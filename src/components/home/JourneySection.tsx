@@ -1,0 +1,373 @@
+"use client";
+
+import Image from "next/image";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
+
+const accent = "#cc5500";
+const ROW_HEIGHT = 540;
+const SPINE = 48;
+
+const chapters = [
+  {
+    years: "1994",
+    title: "The first chapter",
+    place: "MAYFAIR Puri",
+    body: "Hotel operations laid the foundation: understanding the guest, supporting the team, and learning how a hotel works.",
+    image: "/images/home-journey-1994.png",
+    imageAlt: "Coastal hotel in Puri",
+    imageWidth: 553,
+    imageHeight: 369,
+  },
+  {
+    years: "1995–1997",
+    title: "Growing into responsibility",
+    place: "MAYFAIR Rourkela",
+    body: "Greater responsibility brought a closer understanding of people, service, and everyday hotel performance.",
+    image: "/images/home-journey-1995.png",
+    imageAlt: "Hotel reception desk",
+    imageWidth: 528,
+    imageHeight: 352,
+  },
+  {
+    years: "1997–2000",
+    title: "A wider perspective",
+    place: "MAYFAIR Hotels & Resorts",
+    body: "Management roles across Darjeeling, Rourkela, and Bhubaneswar broadened his experience across properties and destinations.",
+    image: "/images/home-journey-1997.png",
+    imageAlt: "Three destination hotels",
+    imageWidth: 601,
+    imageHeight: 240,
+  },
+  {
+    years: "2000–2005",
+    title: "Leading a hotel",
+    place: "MAYFAIR Lagoon",
+    body: "As General Manager, he brought the whole picture together: teams, guest experiences, and business performance.",
+    image: "/images/home-journey-2000.png",
+    imageAlt: "Lagoon resort with a pool",
+    imageWidth: 646,
+    imageHeight: 323,
+  },
+  {
+    years: "2005–2010",
+    title: "Thinking beyond one property",
+    place: "MAYFAIR Hotels & Resorts",
+    body: "Advanced from Vice President — Sales & Marketing to Executive Vice President — Business Planning & Development, driving growth and strategy.",
+    image: "/images/home-journey-2005.png",
+    imageAlt: "Hotel growth planning",
+    imageWidth: 648,
+    imageHeight: 324,
+  },
+  {
+    years: "2010–2020",
+    title: "Helping lead the group",
+    place: "MAYFAIR Hotels & Resorts",
+    body: "As Chief Operating Officer and later Executive Director, operational experience met broader business leadership.",
+    image: "/images/home-journey-2010.png",
+    imageAlt: "Leadership meeting",
+    imageWidth: 667,
+    imageHeight: 257,
+  },
+  {
+    years: "2021–Present",
+    title: "Opening a regional chapter",
+    place: "Atmosphere Core",
+    body: "Leading the group’s business across India, Nepal, Bhutan, and Sri Lanka.",
+    image: "/images/home-journey-2021.png",
+    imageAlt: "Regional expansion across South Asia",
+    imageWidth: 628,
+    imageHeight: 314,
+  },
+];
+
+type Point = { x: number; y: number };
+
+type Anchor = Point & { left: number; right: number; top: number; bottom: number };
+
+/** Smooth curve through every point, so the bends have no corner. */
+function smoothSpline(knots: Point[]) {
+  if (knots.length === 0) return "";
+
+  let d = `M ${knots[0].x.toFixed(1)} ${knots[0].y.toFixed(1)}`;
+
+  for (let i = 0; i < knots.length - 1; i++) {
+    const p0 = knots[Math.max(0, i - 1)];
+    const p1 = knots[i];
+    const p2 = knots[i + 1];
+    const p3 = knots[Math.min(knots.length - 1, i + 2)];
+    const c1x = p1.x + (p2.x - p0.x) / 6;
+    const c1y = p1.y + (p2.y - p0.y) / 6;
+    const c2x = p2.x - (p3.x - p1.x) / 6;
+    const c2y = p2.y - (p3.y - p1.y) / 6;
+    d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+  }
+
+  return d;
+}
+
+function buildOrganicPath(anchors: Anchor[]) {
+  if (anchors.length === 0) return "";
+
+  const knots: Point[] = [];
+
+  for (let i = 0; i < anchors.length; i++) {
+    const a = anchors[i];
+    knots.push({ x: a.x, y: a.y });
+    const prev = anchors[i - 1];
+    if (prev) {
+      const dir = a.x >= prev.x ? 1 : -1;
+      knots.push({ x: a.x + dir * 36, y: a.y + 72 });
+    }
+    const b = anchors[i + 1];
+    if (!b) continue;
+
+    const aOnLeft = a.x < b.x;
+    const gutter = aOnLeft ? (a.right + b.left) / 2 : (b.right + a.left) / 2;
+    const beside = aOnLeft ? b.left - 48 : b.right + 48;
+    const span = b.y - a.y;
+
+    knots.push({ x: (a.x + gutter) / 2, y: a.y + span * 0.28 });
+    knots.push({ x: gutter, y: a.y + span * 0.48 });
+    knots.push({ x: beside, y: a.y + span * 0.72 });
+    knots.push({ x: beside, y: b.y - 8 });
+  }
+
+  const last = anchors[anchors.length - 1];
+  const prev = anchors[anchors.length - 2];
+  if (last && prev) {
+    const dir = last.x >= prev.x ? 1 : -1;
+    knots.push({ x: last.x + dir * 20, y: last.y + 130 });
+  }
+
+  return smoothSpline(knots);
+}
+
+function ChapterCopy({
+  years,
+  title,
+  place,
+  body,
+}: (typeof chapters)[number]) {
+  return (
+    <div className="w-full max-w-[28rem] text-left">
+      <p
+        className="font-serif text-[43.6px] leading-none tracking-tight lg:text-[2.75rem] text-semibold"
+        style={{ color: accent }}
+      >
+        {years}
+      </p>
+      <h3 className="mt-4 text-[33.69px] font-semibold text-[#111] sm:text-2xl">{title}</h3>
+      <p className="mt-2 text-[24.75px] font-medium tracking-[0.18em] text-[#292827] uppercase">
+        {place}
+      </p>
+      <p className="mt-5 max-w-[26rem] text-[22px] leading-[1.4] font-normal text-[#777]">
+        {body}
+      </p>
+    </div>
+  );
+}
+
+function ChapterIllustration({
+  chapter,
+  imageRef,
+}: {
+  chapter: (typeof chapters)[number];
+  imageRef: (node: HTMLDivElement | null) => void;
+}) {
+  return (
+    <div ref={imageRef} className="mx-auto w-[min(72vw,420px)] lg:mx-0">
+      <Image
+        src={chapter.image}
+        alt={chapter.imageAlt}
+        width={chapter.imageWidth}
+        height={chapter.imageHeight}
+        className="h-auto w-full object-contain"
+        sizes="420px"
+      />
+    </div>
+  );
+}
+
+function ChapterRow({
+  chapter,
+  imageOnLeft,
+  imageRef,
+}: {
+  chapter: (typeof chapters)[number];
+  imageOnLeft: boolean;
+  imageRef: (node: HTMLDivElement | null) => void;
+}) {
+  return (
+    <article
+      className="grid items-center gap-8 py-10 lg:min-h-[var(--journey-row-h)] lg:grid-cols-[minmax(0,1fr)_var(--journey-spine)_minmax(0,1fr)] lg:items-start lg:gap-x-12 lg:py-0 lg:pt-2"
+      style={
+        {
+          "--journey-row-h": `${ROW_HEIGHT}px`,
+          "--journey-spine": `${SPINE}px`,
+        } as CSSProperties
+      }
+    >
+      {imageOnLeft ? (
+        <>
+          <div className="flex justify-center lg:col-start-1 lg:justify-end lg:pr-2">
+            <ChapterIllustration chapter={chapter} imageRef={imageRef} />
+          </div>
+          <div className="hidden lg:col-start-2 lg:block" aria-hidden />
+          <div className="flex justify-center lg:col-start-3 lg:justify-start lg:pl-2 lg:pt-1">
+            <ChapterCopy {...chapter} />
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="flex justify-center lg:col-start-1 lg:justify-end lg:pr-2 lg:pt-1">
+            <ChapterCopy {...chapter} />
+          </div>
+          <div className="hidden lg:col-start-2 lg:block" aria-hidden />
+          <div className="flex justify-center lg:col-start-3 lg:justify-start lg:pl-2">
+            <ChapterIllustration chapter={chapter} imageRef={imageRef} />
+          </div>
+        </>
+      )}
+    </article>
+  );
+}
+
+export function JourneySection() {
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const imageRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [curve, setCurve] = useState<{
+    d: string;
+    dots: Point[];
+    width: number;
+    height: number;
+  }>({
+    d: "",
+    dots: [],
+    width: 0,
+    height: 0,
+  });
+
+  const measure = useCallback(() => {
+    const timeline = timelineRef.current;
+    if (!timeline || window.innerWidth < 1024) {
+      setCurve({ d: "", dots: [], width: 0, height: 0 });
+      return;
+    }
+
+    const bounds = timeline.getBoundingClientRect();
+    const anchors: Anchor[] = [];
+
+    chapters.forEach((_, index) => {
+      const image = imageRefs.current[index];
+      if (!image) return;
+      const rect = image.getBoundingClientRect();
+      const imageOnLeft = index % 2 === 0;
+      const x = imageOnLeft
+        ? rect.left + rect.width * 0.62 - bounds.left
+        : rect.left + rect.width * 0.38 - bounds.left;
+      const y = rect.bottom - bounds.top + 10;
+      anchors.push({
+        x,
+        y,
+        left: rect.left - bounds.left,
+        right: rect.right - bounds.left,
+        top: rect.top - bounds.top,
+        bottom: rect.bottom - bounds.top,
+      });
+    });
+
+    const dots = anchors.map(({ x, y }) => ({ x, y }));
+
+    setCurve({
+      d: buildOrganicPath(anchors),
+      dots,
+      width: bounds.width,
+      height: bounds.height,
+    });
+  }, []);
+
+  useEffect(() => {
+    measure();
+    const timeline = timelineRef.current;
+    if (!timeline) return;
+
+    const observer = new ResizeObserver(() => measure());
+    observer.observe(timeline);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [measure]);
+
+  return (
+    <section
+      id="my-journey"
+      className="border-t border-[#efefef] bg-white px-6 py-16 lg:px-10 lg:py-20"
+    >
+      <header className="mx-auto mb-14 max-w-[1400px] text-center lg:mb-20">
+        <p
+          className="mb-6 font-[family-name:var(--font-fasthand)] text-[clamp(3rem,12vw,76px)] leading-none text-[#e4e4e4] lg:mb-10"
+          aria-hidden
+        >
+          Journey
+        </p>
+        <h2 className="-mt-4 text-[67px] leading-[1.05] font-bold tracking-tight text-[#111]">
+          A career. Chapter by chapter.
+        </h2>
+      </header>
+
+      <div
+        ref={timelineRef}
+        className="relative mx-auto max-w-6xl overflow-visible pb-16"
+        style={
+          {
+            "--journey-row-h": `${ROW_HEIGHT}px`,
+            "--journey-spine": `${SPINE}px`,
+          } as CSSProperties
+        }
+      >
+        {curve.d ? (
+          <svg
+            className="pointer-events-none absolute inset-0 hidden h-full w-full overflow-visible lg:block"
+            viewBox={`0 0 ${curve.width} ${curve.height}`}
+            preserveAspectRatio="none"
+            aria-hidden
+          >
+            <path
+              d={curve.d}
+              fill="none"
+              stroke={accent}
+              strokeWidth="2.25"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {curve.dots.map((dot, index) => (
+              <circle
+                key={chapters[index]?.years ?? index}
+                cx={dot.x}
+                cy={dot.y}
+                r={6.5}
+                fill={accent}
+              />
+            ))}
+          </svg>
+        ) : null}
+
+        <div className="flex flex-col">
+          {chapters.map((chapter, index) => (
+            <ChapterRow
+              key={chapter.years}
+              chapter={chapter}
+              imageOnLeft={index % 2 === 0}
+              imageRef={(node) => {
+                imageRefs.current[index] = node;
+              }}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

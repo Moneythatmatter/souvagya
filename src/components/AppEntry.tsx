@@ -1,0 +1,23 @@
+"use client";
+
+import { useState } from "react";
+import { HomePage } from "@/components/home/HomePage";
+import { InkBleedCanvas } from "@/components/loading/InkBleedCanvas";
+
+export function AppEntry() {
+  const [introDone, setIntroDone] = useState(false);
+
+  return (
+    <>
+      <div className={introDone ? undefined : "pointer-events-none"}>
+        <HomePage />
+      </div>
+
+      {!introDone && (
+        <div className="pointer-events-none fixed inset-0 z-[100]">
+          <InkBleedCanvas onComplete={() => setIntroDone(true)} />
+        </div>
+      )}
+    </>
+  );
+}
