@@ -170,28 +170,109 @@ function drawCover(
   ctx.drawImage(img, dx, dy, dw, dh);
 }
 
-function drawTitle(
-  ctx: CanvasRenderingContext2D,
-  width: number,
-  height: number,
-  alpha: number
-) {
-  if (alpha <= 0) return;
-  const family =
+const WRITE_START = 380;
+const WRITE_END = 2860;
+const LIFT_MS = 150;
+
+function titleFont(width: number) {
+  const raw =
     getComputedStyle(document.documentElement).getPropertyValue("--font-fasthand").trim() ||
     "cursive";
+  const family = raw.split(",")[0].trim().replace(/^["']|["']$/g, "") || "cursive";
   const size = Math.min(42.4, Math.max(28, width * 0.05));
-  const lineH = size * 1.35;
+  return { family, size, lineH: size * 1.35 };
+}
+
+function drawNib(ctx: CanvasRenderingContext2D, x: number, y: number, size: number) {
+  ctx.save();
+  ctx.translate(x, y - size * 0.04);
+  ctx.rotate(-0.7);
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath();
+  ctx.ellipse(0, 0, Math.max(1.6, size * 0.045), Math.max(2.4, size * 0.09), 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawWrittenLine(
+  ctx: CanvasRenderingContext2D,
+  line: string,
+  x: number,
+  y: number,
+  size: number,
+  shown: number
+) {
+  const full = ctx.measureText(line).width;
+  if (shown >= full - 0.5) {
+    ctx.fillText(line, x, y);
+    return;
+  }
+  const pen = Math.max(0, shown);
+  const slant = size * 0.28;
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(x - size, y - size);
+  ctx.lineTo(x + pen + size * 0.08, y - size * 0.42);
+  ctx.lineTo(x + pen - slant, y + size * 0.72);
+  ctx.lineTo(x - size, y + size);
+  ctx.closePath();
+  ctx.clip();
+  ctx.fillText(line, x, y);
+  ctx.restore();
+  drawNib(ctx, x + pen, y, size);
+}
+
+function drawTitle(ctx: CanvasRenderingContext2D, width: number, height: number, elapsed: number) {
+  const { family, size, lineH } = titleFont(width);
   ctx.save();
   ctx.font = `400 ${size}px ${family}`;
-  ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
-  ctx.textAlign = "center";
+  ctx.fillStyle = "#ffffff";
+  ctx.textAlign = "left";
   ctx.textBaseline = "middle";
+
+  const widths = LINES.map((line) => ctx.measureText(line).width);
+  const totalWidth = widths.reduce((sum, w) => sum + w, 0);
+  if (totalWidth < 1) {
+    ctx.restore();
+    return;
+  }
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && elapsed < WRITE_START) {
+    ctx.restore();
+    return;
+  }
+  const budget = Math.max(400, WRITE_END - WRITE_START - LIFT_MS * (LINES.length - 1));
+  const speed = totalWidth / budget;
+  const writingMs = reduce || elapsed >= WRITE_END ? budget + LIFT_MS * LINES.length : Math.max(0, elapsed - WRITE_START);
+  let timeLeft = writingMs;
   let y = height / 2 - (lineH * (LINES.length - 1)) / 2;
-  for (const line of LINES) {
-    ctx.fillText(line, width / 2, y);
+
+  for (let i = 0; i < LINES.length; i++) {
+    const line = LINES[i];
+    const lineWidth = widths[i];
+    const x = (width - lineWidth) / 2;
+    const duration = lineWidth / speed;
+
+    if (timeLeft >= duration) {
+      ctx.fillText(line, x, y);
+      timeLeft -= duration;
+    } else {
+      drawWrittenLine(ctx, line, x, y, size, timeLeft * speed);
+      ctx.restore();
+      return;
+    }
+
+    if (i < LINES.length - 1) {
+      if (timeLeft < LIFT_MS) {
+        ctx.restore();
+        return;
+      }
+      timeLeft -= LIFT_MS;
+    }
     y += lineH;
   }
+
   ctx.restore();
 }
 
@@ -252,9 +333,7 @@ export function InkBleedCanvas({ onComplete }: { onComplete?: () => void }) {
         ctx.fillRect(0, 0, width, height);
       }
 
-      const textAlpha =
-        elapsed <= 700 ? 0 : Math.min(1, (elapsed - 700) / 1300);
-      drawTitle(ctx, width, height, textAlpha);
+      drawTitle(ctx, width, height, elapsed);
 
       if (bleedElapsed > 0) {
         ctx.globalCompositeOperation = "destination-out";
