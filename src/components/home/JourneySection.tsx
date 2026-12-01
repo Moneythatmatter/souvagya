@@ -152,7 +152,7 @@ function ChapterCopy({
   return (
     <div className="w-full max-w-[28rem] text-left">
       <p
-        className="font-serif text-[43.6px] leading-none tracking-tight lg:text-[2.75rem] text-semibold"
+        className="font-inter text-[43.6px] leading-none tracking-tight lg:text-[2.75rem] text-semibold"
         style={{ color: accent }}
       >
         {years}
@@ -313,7 +313,7 @@ export function JourneySection() {
         >
           Journey
         </p>
-        <h2 className="-mt-4 text-[67px] leading-[1.05] font-bold tracking-tight text-[#111]">
+        <h2 className="-mt-4 text-[67px] leading-[1.05] font-semibold tracking-tight text-[#111]">
           A career. Chapter by chapter.
         </h2>
       </header>

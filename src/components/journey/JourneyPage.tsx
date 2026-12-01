@@ -489,7 +489,7 @@ export function JourneyPage() {
                   className="h-[205px] w-auto max-w-full object-contain object-bottom"
                   sizes="250px"
                 />
-                <p className="mt-4 text-center font-serif text-[1.65rem] text-[#3a3a3a] italic">
+                <p className="mt-4 text-center font-[family-name:var(--font-fasthand)] text-[1.65rem] text-[#3a3a3a]">
                   {region.name}
                 </p>
               </li>

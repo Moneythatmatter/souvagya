@@ -214,7 +214,7 @@ export function LeadershipPage() {
                     className="h-[200px] w-full object-contain object-bottom"
                     sizes="240px"
                   />
-                  <p className="mt-3 font-serif text-[26px] italic text-[#3a3a3a]">
+                  <p className="mt-3 font-[family-name:var(--font-fasthand)] text-[26px] text-[#3a3a3a]">
                     {region.name}
                   </p>
                 </li>

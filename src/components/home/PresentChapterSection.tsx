@@ -54,44 +54,54 @@ export function PresentChapterSection() {
       id="present-chapter"
       className="border-t border-[#e8e4de] bg-[#f6f4f0] text-[#222]"
     >
-      <div className="relative mx-auto max-w-[1400px] px-6 pt-14 pb-16 lg:px-10 lg:pt-20 lg:pb-24">
-        <p
-          className="pointer-events-none absolute top-10 left-6 max-w-[11rem] font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,8vw,3.75rem)] leading-[0.95] text-[#ddd9d2] opacity-35 lg:left-10 lg:max-w-md lg:text-[3.25rem]"
+      <div className="relative overflow-hidden">
+        <Image
+          src="/images/background-image/country-background.png"
+          alt=""
+          fill
+          className="pointer-events-none object-cover object-center"
+          sizes="100vw"
           aria-hidden
-        >
-          the present chapter
-        </p>
-        <p
-          className="pointer-events-none absolute top-24 right-6 text-right font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,8vw,3.75rem)] leading-[0.95] text-[#ddd9d2] opacity-35 lg:top-16 lg:right-10 lg:text-[3.25rem]"
-          aria-hidden
-        >
-          of atmosphere core
-        </p>
+        />
+        <div className="relative z-10 mx-auto max-w-[1400px] px-6 pt-14 pb-16 lg:px-10 lg:pt-20 lg:pb-24">
+          <p
+            className="pointer-events-none absolute top-10 left-6 max-w-[11rem] font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,8vw,3.75rem)] leading-[0.95] text-[#ddd9d2] opacity-35 lg:left-10 lg:max-w-md lg:text-[3.25rem]"
+            aria-hidden
+          >
+            the present chapter
+          </p>
+          <p
+            className="pointer-events-none absolute top-24 right-6 text-right font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,8vw,3.75rem)] leading-[0.95] text-[#ddd9d2] opacity-35 lg:top-16 lg:right-10 lg:text-[3.25rem]"
+            aria-hidden
+          >
+            of atmosphere core
+          </p>
 
-        <h2 className="relative z-10 mx-auto mt-20 text-center text-[67px] leading-[1.05] font-semibold tracking-tight text-[#111] lg:mt-24">
-          <span className="block">Four countries One responsibility:</span>
-          <span className="block">shaping what comes next.</span>
-        </h2>
+          <h2 className="relative z-10 mx-auto mt-20 text-center text-[67px] leading-[1.05] font-semibold tracking-tight text-[#111] lg:mt-24">
+            <span className="block">Four countries One responsibility:</span>
+            <span className="block">shaping what comes next.</span>
+          </h2>
 
-        <div className="relative z-10 mt-14 lg:mt-16">
-          <RegionConnector />
-          <ul className="relative grid grid-cols-2 items-end gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-8">
-            {regions.map((region) => (
-              <li key={region.name} className="relative z-10 flex flex-col items-center">
-                <Image
-                  src={region.image}
-                  alt=""
-                  width={region.width}
-                  height={region.height}
-                  className="h-[220px] w-auto max-w-full object-contain object-bottom"
-                  sizes="280px"
-                />
-                <p className="mt-4 text-center font-serif text-[1.65rem] text-[#3a3a3a] italic">
-                  {region.name}
-                </p>
-              </li>
-            ))}
-          </ul>
+          <div className="relative z-10 mt-14 lg:mt-16">
+            <RegionConnector />
+            <ul className="relative grid grid-cols-2 items-end gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-8">
+              {regions.map((region) => (
+                <li key={region.name} className="relative z-10 flex flex-col items-center">
+                  <Image
+                    src={region.image}
+                    alt=""
+                    width={region.width}
+                    height={region.height}
+                    className="h-[220px] w-auto max-w-full object-contain object-bottom"
+                    sizes="280px"
+                  />
+                  <p className="mt-4 text-center font-[family-name:var(--font-fasthand)] text-[1.65rem] text-[#3a3a3a]">
+                    {region.name}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
 
