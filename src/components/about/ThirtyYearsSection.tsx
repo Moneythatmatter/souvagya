@@ -8,7 +8,7 @@ export function ThirtyYearsSection() {
         <div className="absolute top-1/3 -left-20 size-56 rounded-full bg-white/15 blur-3xl" />
         <div className="absolute right-[15%] bottom-32 size-40 rounded-full bg-white/20 blur-2xl" />
         <div
-          className="absolute inset-0 opacity-40"
+          className="absolute inset-0 opacity-35"
           style={{
             background:
               "radial-gradient(ellipse 80% 60% at 90% 15%, rgba(255,255,255,0.35), transparent 50%), radial-gradient(ellipse 70% 50% at 10% 85%, rgba(255,220,180,0.25), transparent 45%)",

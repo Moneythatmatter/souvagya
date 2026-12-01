@@ -9,7 +9,7 @@ export function MyStorySection() {
       <div className="mx-auto flex justify-center px-4 sm:px-6 lg:px-10">
         <div className="inline-flex max-w-full flex-col items-center gap-8 sm:gap-10 lg:flex-row lg:items-center lg:gap-7 xl:gap-11">
           <p
-            className="pointer-events-none shrink-0 self-start pl-1 font-[family-name:var(--font-fasthand)] text-[clamp(3.25rem,11vw,4.75rem)] leading-none whitespace-nowrap text-[#c8c8c8] -rotate-[14deg] lg:self-center lg:pl-0 lg:text-[clamp(3.75rem,4.8vw,5.25rem)] lg:-rotate-[15deg]"
+            className="pointer-events-none shrink-0 self-start pl-1 font-[family-name:var(--font-fasthand)] text-[clamp(3.25rem,11vw,4.75rem)] leading-none whitespace-nowrap text-[#c8c8c8] -rotate-[14deg] lg:self-center lg:pl-0 lg:text-[clamp(3.75rem,4.8vw,5.25rem)] lg:-rotate-[15deg] opacity-35"
             aria-hidden
           >
             My story

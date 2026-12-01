@@ -8,7 +8,7 @@ const heroImage = "/images/hero-main.png";
 function IntroBlock({ className = "" }: { className?: string }) {
   return (
     <div className={`flex flex-col items-start text-left ${className}`}>
-      <p className="text-[18px] font-semibold leading-none text-[#222]">
+      <p className="text-[18px] font-semibold leading-none text-[#222] mt-8">
         Hello, I&apos;m
       </p>
       <h1 className="mt-2 w-full font-[family-name:var(--font-inter)] text-[clamp(2.15rem,4.35vw,5.334375rem)] font-semibold tracking-[-0.023em] text-[#111]">
@@ -23,9 +23,7 @@ function IntroBlock({ className = "" }: { className?: string }) {
         className="mt-7 w-full text-[15px] font-medium leading-[1.5] lg:mt-8 lg:text-[16px] lg:leading-[1.55]"
         style={{ color: accent }}
       >
-        Managing Director – South Asia
-        <br />
-        Atmosphere Core
+        Managing Director – South Asia Atmosphere Core
       </p>
     </div>
   );
@@ -34,7 +32,7 @@ function IntroBlock({ className = "" }: { className?: string }) {
 function BioBlock({ className = "" }: { className?: string }) {
   return (
     <div className={` ${className} flex justify-center items-center flex-col`}>
-      <p className="box-border w-full max-w-[25.5rem] pr-6 text-left font-[family-name:var(--font-open-sans)] text-[21px] font-normal leading-[29px] tracking-normal text-[#666] sm:pr-8 lg:max-w-[24rem] lg:pr-14 xl:pr-20">
+      <p className="box-border w-full max-w-[25.5rem] pr-6 text-left font-[family-name:var(--font-open-sans)] text-[21px] font-normal leading-[29px] tracking-normal text-[#363535] sm:pr-8 lg:max-w-[24rem] lg:pr-14 xl:pr-20">
         <span className="block sm:whitespace-nowrap">
           From hotel operations to regional
         </span>
@@ -53,9 +51,9 @@ function BioBlock({ className = "" }: { className?: string }) {
 
 export function HeroSection() {
   return (
-    <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_90%_60%_at_50%_28%,#fafafa_0%,transparent_58%),linear-gradient(to_bottom,#ffffff_0%,#f6f6f6_42%,#efefef_72%,#ebebeb_100%)] pt-6 sm:pt-8 lg:pt-10">
+    <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_90%_60%_at_50%_28%,#fafafa_0%,transparent_58%),linear-gradient(to_bottom,#ffffff_0%,#f6f6f6_42%,#efefef_72%,#ebebeb_100%)] pt-6 sm:pt-10 lg:pt-12">
       <div className="pointer-events-none absolute inset-0 z-[1]">
-        <DecorativeScript className="top-4 left-[4%] origin-left -rotate-[15deg] text-[clamp(3.25rem,11vw,118px)] leading-[0.86] opacity-40 lg:top-[19%] lg:left-[7%]">
+        <DecorativeScript className="top-4 left-[4%] origin-left -rotate-[15deg] text-[clamp(3.25rem,11vw,118px)] leading-[0.86] opacity-35 lg:top-[19%] lg:left-[7%]">
           <span className="block">Hospitality</span>
           <span className="mt-1 block pl-10 md:pl-14">People</span>
         </DecorativeScript>
@@ -65,7 +63,7 @@ export function HeroSection() {
         </DecorativeScript>
       </div>
 
-      <div className="relative z-10 mx-auto min-h-0 max-w-[1240px] px-5 pt-4 pb-10 sm:px-8 lg:min-h-[680px] lg:px-10 lg:pt-6 lg:pb-20">
+      <div className="relative z-10 mx-auto min-h-0 max-w-[1240px] px-5 pt-4 pb-9 sm:px-8 lg:min-h-[680px] lg:px-10 lg:pt-6 lg:pb-19">
         <div className="relative z-30 flex flex-col lg:hidden">
           <p className="mt-36 max-w-[21rem] font-[family-name:var(--font-open-sans)] text-[18px] leading-[1.45] font-normal text-[#666]">
             From hotel operations to regional leadership. A journey shaped by people, places, and more than three decades of experience.
@@ -80,7 +78,7 @@ export function HeroSection() {
                 variant="hero"
                 priority
               />
-              <DecorativeScript className="right-1 bottom-[20%] origin-right -rotate-[15deg] text-right text-[clamp(2.15rem,8vw,3rem)] leading-[0.88] opacity-40">
+              <DecorativeScript className="right-1 bottom-[20%] origin-right -rotate-[15deg] text-right text-[clamp(2.15rem,8vw,3rem)] leading-[0.88] opacity-35">
                 <span className="mb-2 block">Honorary</span>
                 <span className="block pr-6">Doctorate</span>
               </DecorativeScript>
@@ -90,7 +88,7 @@ export function HeroSection() {
           <IntroBlock className="relative z-30 mt-1 w-full max-w-[20.5rem]" />
         </div>
 
-        <div className="pointer-events-none absolute bottom-14 left-1/2 z-20 hidden w-[min(46vw,560px)] -translate-x-[52%] lg:block">
+        <div className="pointer-events-none absolute bottom-14 left-1/2 z-20 hidden w-[min(46vw,562px)] -translate-x-[52%] lg:block">
           <PortraitFrame
             src={heroImage}
             alt="Dr. Souvagya Mohapatra"
