@@ -12,7 +12,7 @@ const links = [
   { label: "My Journey", href: "/my-journey" },
   { label: "Leadership", href: "/leadership" },
   { label: "Recognition & Media", href: "/recognition" },
-  { label: "Blogs", href: "/#blogs" },
+  { label: "Blogs", href: "/blogs" },
 ];
 
 export function Navbar() {

@@ -25,7 +25,7 @@ export function ContactForm() {
             type="text"
             name="name"
             autoComplete="given-name"
-            placeholder="Value"
+            placeholder="Enter your first name"
             className={inputClass}
             required
           />
@@ -36,7 +36,7 @@ export function ContactForm() {
             type="text"
             name="surname"
             autoComplete="family-name"
-            placeholder="Value"
+            placeholder="Enter your last name"
             className={inputClass}
             required
           />
@@ -47,7 +47,7 @@ export function ContactForm() {
             type="email"
             name="email"
             autoComplete="email"
-            placeholder="Value"
+            placeholder="Enter your email"
             className={inputClass}
             required
           />
@@ -57,7 +57,7 @@ export function ContactForm() {
           <textarea
             name="message"
             rows={5}
-            placeholder="Value"
+            placeholder="Write a message"
             className={`${inputClass} resize-y min-h-[120px]`}
             required
           />
