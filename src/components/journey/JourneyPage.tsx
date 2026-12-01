@@ -344,7 +344,7 @@ export function JourneyPage() {
       <main>
         <section className="relative px-6 py-16 lg:px-10 lg:py-24">
           <p
-            className="pointer-events-none absolute top-8 left-6 font-[family-name:var(--font-fasthand)] text-[clamp(4rem,16vw,7rem)] leading-none text-[#ececec] lg:left-10"
+            className="pointer-events-none absolute top-8 left-6 font-[family-name:var(--font-fasthand)] text-[clamp(4rem,16vw,7rem)] leading-none text-[#ececec] opacity-35 lg:left-10"
             aria-hidden
           >
             My Journey

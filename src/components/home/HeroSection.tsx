@@ -57,7 +57,7 @@ export function HeroSection() {
           <span className="block">Hospitality</span>
           <span className="mt-1 block pl-10 md:pl-14">People</span>
         </DecorativeScript>
-        <DecorativeScript className="right-[2%] bottom-[24%] left-[69%] origin-right -rotate-[15deg] text-right text-[clamp(2.6rem,8vw,100px)] leading-[0.88] opacity-40 max-lg:hidden lg:right-[8%]">
+        <DecorativeScript className="right-[2%] bottom-[24%] left-[69%] origin-right -rotate-[15deg] text-right text-[clamp(2.6rem,8vw,100px)] leading-[0.88] opacity-35 max-lg:hidden lg:right-[8%]">
           <span className="mb-3 block lg:mb-5">Honorary</span>
           <span className="block pr-10 md:pr-14">Doctorate</span>
         </DecorativeScript>

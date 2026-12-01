@@ -37,7 +37,7 @@ export function GallerySection() {
     <section id="gallery" className="border-t border-[#efefef] bg-white px-4 py-16 sm:px-6 lg:px-10 lg:py-24">
       <header className="relative mx-auto mb-8 max-w-[1400px] text-center sm:mb-10 lg:mb-12">
         <p
-          className="pointer-events-none mb-10 font-[family-name:var(--font-fasthand)] text-[clamp(2.75rem,7vw,4.5rem)] leading-none text-[#e8e8e8]"
+          className="pointer-events-none mb-10 font-[family-name:var(--font-fasthand)] text-[clamp(2.75rem,7vw,4.5rem)] leading-none text-[#e8e8e8] opacity-35"
           aria-hidden
         >
           gallery

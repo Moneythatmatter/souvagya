@@ -45,7 +45,7 @@ export function Navbar() {
       >
         <div className="flex items-center justify-between">
           <p
-            className="font-[family-name:var(--font-fasthand)] text-[34px] leading-none text-[#e4e4e4]"
+            className="font-[family-name:var(--font-fasthand)] text-[34px] leading-none text-[#e4e4e4] opacity-35"
             aria-hidden
           >
             menu

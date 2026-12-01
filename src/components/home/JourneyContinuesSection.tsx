@@ -43,9 +43,9 @@ export function JourneyContinuesSection() {
           <div className="mt-3 h-px w-full bg-[#d8d8d8]" aria-hidden />
         </div>
 
-        <div className="mx-auto mt-6 flex justify-center px-4 pt-16 pb-14 sm:mt-8 sm:pt-[4.5rem]">
+        <div className="mx-auto mt-6 flex justify-center px-4 pt-10 pb-14 sm:pt-[3.5rem]">
           <p
-            className="pointer-events-none w-fit max-w-[min(94vw,34rem)] -rotate-[11deg] font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,10vw,4.25rem)] leading-[0.92] text-[#ededed] select-none"
+            className="pointer-events-none w-fit max-w-[min(94vw,34rem)] -rotate-[6deg] font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,10vw,4.25rem)] leading-[0.92] text-[#ededed] opacity-35 select-none"
             aria-hidden
           >
             the journey continues...

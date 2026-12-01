@@ -24,7 +24,7 @@ export function AboutPage() {
           <div className="mx-auto grid h-full min-h-0 w-full max-w-[1400px] items-center gap-8 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-12">
             <div className="min-w-0">
               <p
-                className="pointer-events-none mb-2 font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,4vw,3.5rem)] leading-none text-[#d8d8d8]"
+                className="pointer-events-none mb-2 font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,4vw,3.5rem)] leading-none text-[#d8d8d8] opacity-35"
                 aria-hidden
               >
                 My story
@@ -200,7 +200,7 @@ export function AboutPage() {
           <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
             <div>
               <p
-                className="font-[family-name:var(--font-fasthand)] text-[2.6rem] text-[#d5d5d5] sm:text-[3rem]"
+                className="font-[family-name:var(--font-fasthand)] text-[2.6rem] text-[#d5d5d5] opacity-35 sm:text-[3rem]"
                 aria-hidden
               >
                 outside the boardroom

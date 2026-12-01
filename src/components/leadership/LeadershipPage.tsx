@@ -120,7 +120,7 @@ export function LeadershipPage() {
             <div className="min-w-0">
               <div className="relative mt-[14rem]">
                 <p
-                  className="pointer-events-none absolute bottom-full left-0 mb-16 font-[family-name:var(--font-fasthand)] text-[77px] leading-none text-[#e8e8e8]"
+                  className="pointer-events-none absolute bottom-full left-0 mb-16 font-[family-name:var(--font-fasthand)] text-[77px] leading-none text-[#e8e8e8] opacity-35"
                   aria-hidden
                 >
                   Leadership &amp; Impact
@@ -245,7 +245,7 @@ export function LeadershipPage() {
           <div className="mx-auto grid max-w-[1160px] items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div className="relative max-w-[42rem]">
               <p
-                className="pointer-events-none absolute -top-14 left-0 font-[family-name:var(--font-fasthand)] text-[72px] leading-none text-[#ececec]"
+                className="pointer-events-none absolute -top-14 left-0 font-[family-name:var(--font-fasthand)] text-[72px] leading-none text-[#ececec] opacity-35"
                 aria-hidden
               >
                 roots

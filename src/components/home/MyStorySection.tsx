@@ -1,11 +1,13 @@
 import Image from "next/image";
+import { StorySignatureQuote } from "./CalligraphySignature";
+import { HotelKeyTag } from "./HotelKeyTag";
 
 const storyImage = "/images/story-portrait.jpg";
 const quoteAccent = "#cc5500";
 
 export function MyStorySection() {
   return (
-    <section id="about" className="bg-[#ebebeb] pt-16 pb-12 sm:pt-20 lg:pt-24 lg:pb-14">
+    <section id="about" className="bg-[#ebebeb] pt-16 pb-16 sm:pt-20 sm:pb-20 lg:pt-24 lg:pb-28">
       <div className="mx-auto flex justify-center px-4 sm:px-6 lg:px-10">
         <div className="inline-flex max-w-full flex-col items-center gap-8 sm:gap-10 lg:flex-row lg:items-center lg:gap-7 xl:gap-11">
           <p
@@ -29,18 +31,23 @@ export function MyStorySection() {
             </div>
           </div>
 
-          <div className="origin-left -rotate-[6deg] text-center lg:ml-1 lg:text-left">
-            <p className="font-[family-name:var(--font-fasthand)] text-[2.2rem] leading-[1.12] text-black sm:text-[2.45rem] lg:text-[2.65rem]">
-              Every guest matters
-            </p>
-            <p
-              className="font-[family-name:var(--font-fasthand)] text-[2.2rem] leading-[1.12] sm:text-[2.45rem] lg:text-[2.65rem]"
-              style={{ color: quoteAccent }}
-            >
-              Every detail counts
-            </p>
-          </div>
+          <StorySignatureQuote accentColor={quoteAccent} />
         </div>
+      </div>
+
+      <div className="relative mx-auto mt-16 max-w-[54rem] px-6 text-center sm:mt-20 lg:mt-24">
+        <p className="text-[11px] font-medium tracking-[0.2em] text-[#777] uppercase sm:text-[12px]">
+          32+ years in hospitality. still looking ahead.
+        </p>
+        <p className="mt-5 font-[family-name:var(--font-poppins)] text-[clamp(1.25rem,2.4vw,2rem)] leading-[1.45] font-normal text-[#1a1a1a]">
+          Over 32 years, my journey has taken me from hotel operations to
+          hospitality leadership across four countries. Recognised with an{" "}
+          <span className="italic" style={{ color: quoteAccent }}>
+            Honorary Doctorate from ICFAI University, Sikkim,
+          </span>{" "}
+          I continue to contribute to the industry that has shaped my life.
+        </p>
+        <HotelKeyTag className="pointer-events-none mx-auto mt-6 h-[5.5rem] w-auto !mix-blend-normal sm:absolute sm:right-2 sm:-bottom-10 sm:mt-0 sm:h-[6.5rem] lg:-right-4 lg:-bottom-12 lg:h-[7.25rem]" />
       </div>
     </section>
   );

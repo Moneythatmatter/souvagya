@@ -79,7 +79,7 @@ export function RecognitionMediaPage() {
             <div className="pt-6">
               <div className="relative mt-10">
                 <p
-                  className="pointer-events-none absolute -top-12 left-0 font-[family-name:var(--font-fasthand)] text-[72px] leading-none text-[#dedede] mt-10"
+                  className="pointer-events-none absolute -top-12 left-0 font-[family-name:var(--font-fasthand)] text-[72px] leading-none text-[#dedede] opacity-35 mt-10"
                   aria-hidden
                 >
                   moments

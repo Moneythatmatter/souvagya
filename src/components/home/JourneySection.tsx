@@ -158,7 +158,7 @@ function ChapterCopy({
         {years}
       </p>
       <h3 className="mt-4 text-[33.69px] font-semibold text-[#111] sm:text-2xl">{title}</h3>
-      <p className="mt-2 text-[24.75px] font-medium tracking-[0.18em] text-[#292827] uppercase">
+      <p className="mt-2 text-[24.75px] font-medium tracking-[0.06em] text-[#292827] uppercase">
         {place}
       </p>
       <p className="mt-5 max-w-[26rem] text-[22px] leading-[1.4] font-normal text-[#777]">
@@ -176,7 +176,7 @@ function ChapterIllustration({
   imageRef: (node: HTMLDivElement | null) => void;
 }) {
   return (
-    <div ref={imageRef} className="mx-auto w-[min(72vw,420px)] lg:mx-0">
+    <div ref={imageRef} className="mx-auto w-[min(72vw,490px)] lg:mx-0">
       <Image
         src={chapter.image}
         alt={chapter.imageAlt}
@@ -308,7 +308,7 @@ export function JourneySection() {
     >
       <header className="mx-auto mb-14 max-w-[1400px] text-center lg:mb-20">
         <p
-          className="mb-6 font-[family-name:var(--font-fasthand)] text-[clamp(3rem,12vw,76px)] leading-none text-[#e4e4e4] lg:mb-10"
+          className="mb-6 font-[family-name:var(--font-fasthand)] text-[clamp(3rem,12vw,76px)] leading-none text-[#e4e4e4] opacity-35 lg:mb-10"
           aria-hidden
         >
           Journey
