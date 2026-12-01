@@ -47,7 +47,7 @@ export function MyStorySection() {
           </span>{" "}
           I continue to contribute to the industry that has shaped my life.
         </p>
-        <HotelKeyTag className="pointer-events-none mx-auto mt-6 h-[5.5rem] w-auto !mix-blend-normal sm:absolute sm:right-2 sm:-bottom-10 sm:mt-0 sm:h-[6.5rem] lg:-right-4 lg:-bottom-12 lg:h-[7.25rem]" />
+        <HotelKeyTag className="pointer-events-none mx-auto mt-6 h-[5.5rem] w-auto !mix-blend-normal sm:absolute sm:right-2 sm:-bottom-10 sm:mt-0 sm:h-[6.5rem] lg:-right-10 lg:-bottom-12 lg:h-[7.25rem]" />
       </div>
     </section>
   );
