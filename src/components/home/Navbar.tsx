@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { ArrowLinkCTA } from "@/components/shared/ArrowLinkCTA";
 
 const accent = "#cc5500";
 
@@ -74,16 +75,12 @@ export function Navbar() {
             </Link>
           ))}
         </nav>
-        <Link
+        <ArrowLinkCTA
           href="/contact"
-          className="mt-8 inline-flex w-fit items-center gap-1.5 border-b border-[#bdbdbd] pb-0.5 text-[17px] text-[#444]"
+          label="Let's connect"
+          className="mt-8 inline-flex w-fit"
           onClick={() => setOpen(false)}
-        >
-          Let&apos;s connect
-          <span aria-hidden className="text-[11px]">
-            ↗
-          </span>
-        </Link>
+        />
       </aside>
     </>
   );
@@ -113,15 +110,11 @@ export function Navbar() {
             ))}
           </nav>
 
-          <Link
+          <ArrowLinkCTA
             href="/contact"
-            className="hidden shrink-0 items-center gap-1.5 border-b border-[#bdbdbd] pb-0.5 text-[17px] text-[#444] transition-colors hover:border-[#cc5500] hover:text-[#cc5500] lg:inline-flex"
-          >
-            Let&apos;s connect
-            <span aria-hidden className="text-[11px]">
-              ↗
-            </span>
-          </Link>
+            label="Let's connect"
+            className="hidden shrink-0 lg:inline-flex"
+          />
 
           <button
             type="button"

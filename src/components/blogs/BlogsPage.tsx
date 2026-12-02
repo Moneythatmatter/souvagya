@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { HotelKeyTag } from "@/components/home/HotelKeyTag";
 import { Navbar } from "@/components/home/Navbar";
+import { ArrowLinkCTA } from "@/components/shared/ArrowLinkCTA";
 import { JourneyClosingSection } from "@/components/shared/JourneyClosingSection";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 
@@ -89,15 +90,11 @@ export function BlogsPage() {
                     ↗
                   </span>
                 </Link>
-                <Link
+                <ArrowLinkCTA
                   href="/contact"
-                  className="inline-flex items-center gap-1.5 border-b border-[#bdbdbd] pb-0.5 text-[16px] font-medium text-[#333] transition-colors hover:border-[#cc5500] hover:text-[#cc5500]"
-                >
-                  Let&apos;s connect
-                  <span aria-hidden className="text-[12px]">
-                    ↗
-                  </span>
-                </Link>
+                  label="Let's connect"
+                  className="inline-flex text-[16px] font-medium"
+                />
               </div>
             </div>
           </div>
