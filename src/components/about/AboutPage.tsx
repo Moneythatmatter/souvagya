@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ThirtyYearsSection } from "@/components/about/ThirtyYearsSection";
 import { Navbar } from "@/components/home/Navbar";
+import { ArrowLinkCTA } from "@/components/shared/ArrowLinkCTA";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 
 const accent = "#cc5500";
@@ -317,19 +318,12 @@ export function AboutPage() {
               aria-hidden
             />
             <div className="w-[15.5rem]">
-              <Link
+              <ArrowLinkCTA
                 href={linkedInUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 text-[15px] font-medium tracking-[0.01em]"
-                style={{ color: accent }}
-              >
-                Find Souvagya on LinkedIn
-                <span className="text-[17px] leading-none" aria-hidden>
-                  ↗
-                </span>
-              </Link>
-              <div className="mt-2.5 h-px w-full bg-[#cfcfcf]" aria-hidden />
+                label="Find Souvagya on LinkedIn"
+                variant="accent"
+                external
+              />
             </div>
           </div>
         </section>

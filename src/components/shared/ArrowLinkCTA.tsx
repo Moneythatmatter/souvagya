@@ -7,6 +7,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 type ArrowLinkCTAProps = {
   href: string;
   label: string;
+  variant?: "nav" | "accent";
+  external?: boolean;
   className?: string;
   onClick?: () => void;
 };
@@ -14,7 +16,7 @@ type ArrowLinkCTAProps = {
 const EXIT_EASE = "cubic-bezier(0.65, 0, 0.35, 1)";
 const ENTER_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
-function ArrowGlyph() {
+function ArrowGlyph({ className = "size-[11px]" }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 12 12"
@@ -23,7 +25,7 @@ function ArrowGlyph() {
       strokeWidth={1.35}
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="size-[11px]"
+      className={className}
     >
       <path d="M2.5 9.5L9.5 2.5" />
       <path d="M4 2.5H9.5V8" />
@@ -31,10 +33,11 @@ function ArrowGlyph() {
   );
 }
 
-
 export function ArrowLinkCTA({
   href,
   label,
+  variant = "nav",
+  external = false,
   className = "",
   onClick,
 }: ArrowLinkCTAProps) {
@@ -102,35 +105,50 @@ export function ArrowLinkCTA({
     setActive(false);
   }, []);
 
+  const isAccent = variant === "accent";
+  const textToneClass = isAccent
+    ? "text-[#cc5500]"
+    : active
+      ? "text-[#cc5500]"
+      : "text-[#444]";
+  const baseLineColor = isAccent ? "bg-[#d8d8d8]" : "bg-[#bdbdbd]";
+  const activeLineColor = active ? "bg-[#cc5500]" : baseLineColor;
+  const variantLayoutClass = isAccent
+    ? "inline-flex w-full justify-center pb-3 text-[15px] font-medium tracking-[0.02em]"
+    : "pb-0.5 text-[17px]";
+
   return (
     <Link
       href={href}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
       onClick={onClick}
       onMouseEnter={handleEnter}
       onMouseLeave={handleLeave}
       onFocus={handleEnter}
       onBlur={handleLeave}
-      className={`relative items-center gap-1.5 pb-0.5 text-[17px] transition-colors duration-300 ${active ? "text-[#cc5500]" : "text-[#444]"
-        } ${className}`}
+      className={`relative items-center gap-1.5 transition-colors duration-300 ${variantLayoutClass} ${textToneClass} ${className}`}
     >
       <span>{label}</span>
 
       <span
-        className="relative inline-flex size-[12px] shrink-0 items-center justify-center overflow-hidden"
+        className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden ${
+          isAccent ? "size-[13px]" : "size-[12px]"
+        }`}
         aria-hidden="true"
       >
         <span
           ref={arrowOutRef}
           className="inline-flex items-center justify-center will-change-transform"
         >
-          <ArrowGlyph />
+          <ArrowGlyph className={isAccent ? "size-[12px]" : "size-[11px]"} />
         </span>
         <span
           ref={arrowInRef}
           className="absolute inset-0 inline-flex items-center justify-center will-change-transform"
           style={{ transform: "translate3d(-125%, 125%, 0)" }}
         >
-          <ArrowGlyph />
+          <ArrowGlyph className={isAccent ? "size-[12px]" : "size-[11px]"} />
         </span>
       </span>
 
@@ -140,12 +158,11 @@ export function ArrowLinkCTA({
       >
         <span
           ref={lineOutRef}
-          className="block h-full w-full bg-[#bdbdbd] will-change-transform"
+          className={`block h-full w-full will-change-transform ${baseLineColor}`}
         />
         <span
           ref={lineInRef}
-          className={`absolute inset-0 block h-full w-full transition-colors duration-300 will-change-transform ${active ? "bg-[#cc5500]" : "bg-[#bdbdbd]"
-            }`}
+          className={`absolute inset-0 block h-full w-full transition-colors duration-300 will-change-transform ${activeLineColor}`}
           style={{ transform: "translate3d(-105%, 0, 0)" }}
         />
       </span>

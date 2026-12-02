@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowLinkCTA } from "@/components/shared/ArrowLinkCTA";
 import {
   CalligraphySequence,
   CalligraphySignature,
 } from "@/components/shared/CalligraphySignature";
 
-const accent = "#cc5500";
 const linkedInUrl = "https://www.linkedin.com/";
 
 export function JourneyContinuesSection() {
@@ -37,19 +37,12 @@ export function JourneyContinuesSection() {
         </div>
 
         <div className="relative z-10 mx-auto mt-14 max-w-[15rem] sm:mt-16">
-          <Link
+          <ArrowLinkCTA
             href={linkedInUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 text-[15px] font-medium tracking-[0.02em] transition-opacity hover:opacity-80"
-            style={{ color: accent }}
-          >
-            Find Souvagya on LinkedIn
-            <span className="text-lg leading-none" aria-hidden>
-              ↗
-            </span>
-          </Link>
-          <div className="mt-3 h-px w-full bg-[#d8d8d8]" aria-hidden />
+            label="Find Souvagya on LinkedIn"
+            variant="accent"
+            external
+          />
         </div>
 
         <div className="mx-auto mt-6 flex justify-center px-4 pt-10 pb-14 sm:pt-[3.5rem]">
