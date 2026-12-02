@@ -5,7 +5,7 @@ import { HomePage } from "@/components/home/HomePage";
 import { InkBleedCanvas } from "@/components/loading/InkBleedCanvas";
 
 export function AppEntry() {
-  const [introDone, setIntroDone] = useState(false);
+  const [introDone, setIntroDone] = useState(true);
 
   return (
     <>

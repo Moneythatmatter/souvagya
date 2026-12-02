@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { StorySignatureQuote } from "./CalligraphySignature";
 import { HotelKeyTag } from "./HotelKeyTag";
+import { StoryPortraitReveal } from "./StoryPortraitReveal";
 
 const storyImage = "/images/story-portrait.jpg";
 const quoteAccent = "#cc5500";
@@ -17,7 +18,7 @@ export function MyStorySection() {
             My story
           </p>
 
-          <div className="shrink-0">
+          <StoryPortraitReveal className="shrink-0">
             <div className="bg-white p-2.5 shadow-[0_4px_8px_rgba(0,0,0,0.08)]">
               <div className="relative aspect-square w-[min(76vw,268px)] sm:w-[292px] lg:w-[296px]">
                 <Image
@@ -29,7 +30,7 @@ export function MyStorySection() {
                 />
               </div>
             </div>
-          </div>
+          </StoryPortraitReveal>
 
           <StorySignatureQuote accentColor={quoteAccent} />
         </div>
