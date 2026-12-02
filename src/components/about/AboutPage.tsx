@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ThirtyYearsSection } from "@/components/about/ThirtyYearsSection";
 import { Navbar } from "@/components/home/Navbar";
+import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 
 const accent = "#cc5500";
 const linkedInUrl = "https://www.linkedin.com/";
@@ -27,7 +28,11 @@ export function AboutPage() {
                 className="pointer-events-none mb-2 font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,4vw,3.5rem)] leading-none text-[#d8d8d8] opacity-35"
                 aria-hidden
               >
-                My story
+                <CalligraphySignature
+                  text="My story"
+                  trigger="mount"
+                  delay={0.15}
+                />
               </p>
               <h1 className="font-[family-name:var(--font-inter)] text-[100px] font-semibold tracking-[-0.023em] text-[#111]">
                 <span className="block leading-[96px] whitespace-nowrap">
@@ -203,7 +208,7 @@ export function AboutPage() {
                 className="font-[family-name:var(--font-fasthand)] text-[2.6rem] text-[#d5d5d5] opacity-35 sm:text-[3rem]"
                 aria-hidden
               >
-                outside the boardroom
+                <CalligraphySignature text="outside the boardroom" />
               </p>
               <h2 className="mt-3 text-[clamp(2.5rem,5vw,67px)] font-bold leading-[1.05] tracking-tight text-[#111] lg:text-[67px]">
                 There&apos;s another

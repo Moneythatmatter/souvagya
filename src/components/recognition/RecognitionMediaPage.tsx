@@ -2,6 +2,7 @@ import Image from "next/image";
 import { LaurelBadge } from "@/components/home/LaurelBadge";
 import { Navbar } from "@/components/home/Navbar";
 import { MediaStoriesGrid } from "@/components/recognition/MediaStoriesGrid";
+import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 import { JourneyClosingSection } from "@/components/shared/JourneyClosingSection";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 
@@ -82,7 +83,11 @@ export function RecognitionMediaPage() {
                   className="pointer-events-none absolute -top-12 left-0 font-[family-name:var(--font-fasthand)] text-[72px] leading-none text-[#dedede] opacity-35 mt-10"
                   aria-hidden
                 >
-                  moments
+                  <CalligraphySignature
+                    text="moments"
+                    trigger="mount"
+                    delay={0.15}
+                  />
                 </p>
                 <h1 className="relative text-[80px] leading-[0.98] font-bold tracking-tight text-[#111] pt-20">
                   <span className="block">

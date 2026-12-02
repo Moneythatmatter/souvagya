@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowLinkCTA } from "@/components/shared/ArrowLinkCTA";
+import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 
 const accent = "#cc5500";
 
@@ -49,7 +50,12 @@ export function Navbar() {
             className="font-[family-name:var(--font-fasthand)] text-[34px] leading-none text-[#e4e4e4] opacity-35"
             aria-hidden
           >
-            menu
+            <CalligraphySignature
+              text="menu"
+              trigger="manual"
+              active={open}
+              delay={0.1}
+            />
           </p>
           <button
             type="button"

@@ -1,5 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import {
+  CalligraphySequence,
+  CalligraphySignature,
+} from "@/components/shared/CalligraphySignature";
 
 const accent = "#cc5500";
 const linkedInUrl = "https://www.linkedin.com/";
@@ -17,14 +21,19 @@ export function JourneyContinuesSection() {
             className="absolute bottom-[0.15em] left-0 h-16 w-auto -translate-x-[78%] -rotate-[8deg] object-contain sm:h-[4.75rem] sm:-translate-x-[82%]"
             aria-hidden
           />
-          <div className="text-left">
-            <p className="font-[family-name:var(--font-fasthand)] text-[clamp(2.75rem,8vw,4.75rem)] leading-[1.05] text-[#1a1a1a]">
-              More places to shape.
-            </p>
-            <p className="mt-1 font-[family-name:var(--font-fasthand)] text-[clamp(2.75rem,8vw,4.75rem)] leading-[1.05] text-[#1a1a1a]">
-              More stories ahead.
-            </p>
-          </div>
+          <CalligraphySequence
+            className="text-left"
+            lineHeight={1.05}
+            lineClassName="font-[family-name:var(--font-fasthand)] text-[clamp(2.15rem,7.2vw,4.75rem)] leading-[1.05] text-[#1a1a1a]"
+            lines={[
+              { text: "More places to shape.", delay: 0.1 },
+              {
+                text: "More stories ahead.",
+                delay: 1.3,
+                className: "mt-1",
+              },
+            ]}
+          />
         </div>
 
         <div className="relative z-10 mx-auto mt-14 max-w-[15rem] sm:mt-16">
@@ -48,7 +57,11 @@ export function JourneyContinuesSection() {
             className="pointer-events-none w-fit max-w-[min(94vw,34rem)] -rotate-[6deg] font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,10vw,4.25rem)] leading-[0.92] text-[#ededed] opacity-35 select-none"
             aria-hidden
           >
-            the journey continues...
+            <CalligraphySignature
+              text="the journey continues..."
+              align="center"
+              lineHeight={0.92}
+            />
           </p>
         </div>
       </div>

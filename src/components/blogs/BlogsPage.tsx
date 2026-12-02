@@ -2,6 +2,7 @@ import Link from "next/link";
 import { HotelKeyTag } from "@/components/home/HotelKeyTag";
 import { Navbar } from "@/components/home/Navbar";
 import { ArrowLinkCTA } from "@/components/shared/ArrowLinkCTA";
+import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 import { JourneyClosingSection } from "@/components/shared/JourneyClosingSection";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 
@@ -27,7 +28,11 @@ export function BlogsPage() {
                 className="pointer-events-none mb-2 font-[family-name:var(--font-fasthand)] text-[clamp(2.75rem,5vw,4.25rem)] leading-none text-[#c8c8c8] opacity-35"
                 aria-hidden
               >
-                perspectives
+                <CalligraphySignature
+                  text="perspectives"
+                  trigger="mount"
+                  delay={0.15}
+                />
               </p>
               <h1 className="font-[family-name:var(--font-inter)] text-[clamp(2.5rem,5.5vw,5rem)] font-semibold leading-[1.03] tracking-[-0.023em] text-[#111]">
                 <span className="block">
@@ -60,7 +65,7 @@ export function BlogsPage() {
                 className="pointer-events-none font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,6vw,4rem)] leading-none text-[#c8c8c8] opacity-35"
                 aria-hidden
               >
-                coming soon
+                <CalligraphySignature text="coming soon" align="center" />
               </p>
 
               <p

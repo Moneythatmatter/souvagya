@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 
 const photos = {
   podium: { src: "/images/gallery-podium.png", alt: "Speaking at a MAYFAIR podium" },
@@ -40,7 +41,7 @@ export function GallerySection() {
           className="pointer-events-none mb-10 font-[family-name:var(--font-fasthand)] text-[clamp(2.75rem,7vw,4.5rem)] leading-none text-[#e8e8e8] opacity-35"
           aria-hidden
         >
-          gallery
+          <CalligraphySignature text="gallery" align="center" />
         </p>
         <h2 className="relative -mt-2 text-[clamp(1.7rem,7vw,74.34px)] leading-none font-medium tracking-tight text-[#111] lg:text-[74.34px] lg:whitespace-nowrap mb-10 lg:mb-30">
           A life in hospitality. In pictures.

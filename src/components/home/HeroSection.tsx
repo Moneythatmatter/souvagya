@@ -1,3 +1,4 @@
+import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 import { DecorativeScript } from "./DecorativeScript";
 import { HotelKeyTag } from "./HotelKeyTag";
 import { PortraitFrame } from "./PortraitFrame";
@@ -54,12 +55,42 @@ export function HeroSection() {
     <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_90%_60%_at_50%_28%,#fafafa_0%,transparent_58%),linear-gradient(to_bottom,#ffffff_0%,#f6f6f6_42%,#efefef_72%,#ebebeb_100%)] pt-6 sm:pt-10 lg:pt-12">
       <div className="pointer-events-none absolute inset-0 z-[1]">
         <DecorativeScript className="top-4 left-[4%] origin-left -rotate-[15deg] text-[clamp(3.25rem,11vw,118px)] leading-[0.86] opacity-35 lg:top-[19%] lg:left-[7%]">
-          <span className="block">Hospitality</span>
-          <span className="mt-1 block pl-10 md:pl-14">People</span>
+          <span className="block">
+            <CalligraphySignature
+              text="Hospitality"
+              trigger="mount"
+              lineHeight={0.86}
+              delay={0.15}
+            />
+          </span>
+          <span className="mt-1 block pl-10 md:pl-14">
+            <CalligraphySignature
+              text="People"
+              trigger="mount"
+              lineHeight={0.86}
+              delay={0.72}
+            />
+          </span>
         </DecorativeScript>
         <DecorativeScript className="right-[2%] bottom-[24%] left-[69%] origin-right -rotate-[15deg] text-right text-[clamp(2.6rem,8vw,100px)] leading-[0.88] opacity-35 max-lg:hidden lg:right-[8%]">
-          <span className="mb-3 block lg:mb-5">Honorary</span>
-          <span className="block pr-10 md:pr-14">Doctorate</span>
+          <span className="mb-3 block lg:mb-5">
+            <CalligraphySignature
+              text="Honorary"
+              trigger="mount"
+              lineHeight={0.88}
+              align="right"
+              delay={0.25}
+            />
+          </span>
+          <span className="block pr-10 md:pr-14">
+            <CalligraphySignature
+              text="Doctorate"
+              trigger="mount"
+              lineHeight={0.88}
+              align="right"
+              delay={0.75}
+            />
+          </span>
         </DecorativeScript>
       </div>
 
@@ -79,8 +110,24 @@ export function HeroSection() {
                 priority
               />
               <DecorativeScript className="right-1 bottom-[20%] origin-right -rotate-[15deg] text-right text-[clamp(2.15rem,8vw,3rem)] leading-[0.88] opacity-35">
-                <span className="mb-2 block">Honorary</span>
-                <span className="block pr-6">Doctorate</span>
+                <span className="mb-2 block">
+                  <CalligraphySignature
+                    text="Honorary"
+                    trigger="mount"
+                    lineHeight={0.88}
+                    align="right"
+                    delay={0.25}
+                  />
+                </span>
+                <span className="block pr-6">
+                  <CalligraphySignature
+                    text="Doctorate"
+                    trigger="mount"
+                    lineHeight={0.88}
+                    align="right"
+                    delay={0.75}
+                  />
+                </span>
               </DecorativeScript>
             </div>
           </div>

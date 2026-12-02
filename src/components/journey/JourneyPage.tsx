@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Navbar } from "@/components/home/Navbar";
+import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 import { JourneyClosingSection } from "@/components/shared/JourneyClosingSection";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 
@@ -347,7 +348,7 @@ export function JourneyPage() {
             className="pointer-events-none absolute top-8 left-6 font-[family-name:var(--font-fasthand)] text-[clamp(4rem,16vw,7rem)] leading-none text-[#ececec] opacity-35 lg:left-10"
             aria-hidden
           >
-            My Journey
+            <CalligraphySignature text="My Journey" />
           </p>
           <div className="relative mx-auto max-w-5xl text-center">
             <p

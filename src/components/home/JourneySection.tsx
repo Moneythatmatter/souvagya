@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
+import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 
 const accent = "#cc5500";
 const ROW_HEIGHT = 540;
@@ -311,7 +312,7 @@ export function JourneySection() {
           className="mb-6 font-[family-name:var(--font-fasthand)] text-[clamp(3rem,12vw,76px)] leading-none text-[#e4e4e4] opacity-35 lg:mb-10"
           aria-hidden
         >
-          Journey
+          <CalligraphySignature text="Journey" align="center" />
         </p>
         <h2 className="-mt-4 text-[67px] leading-[1.05] font-semibold tracking-tight text-[#111]">
           A career. Chapter by chapter.

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 import { LaurelBadge } from "./LaurelBadge";
 
 const accent = "#cc5500";
@@ -68,13 +69,31 @@ export function PresentChapterSection() {
             className="pointer-events-none absolute top-10 left-6 max-w-[11rem] font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,8vw,3.75rem)] leading-[0.95] text-[#ddd9d2] opacity-35 lg:left-10 lg:max-w-md lg:text-[3.25rem]"
             aria-hidden
           >
-            the present chapter
+            <span className="block lg:hidden">
+              <CalligraphySignature text="the present" lineHeight={0.95} />
+              <CalligraphySignature
+                text="chapter"
+                lineHeight={0.95}
+                delay={0.45}
+              />
+            </span>
+            <span className="hidden lg:block">
+              <CalligraphySignature
+                text="the present chapter"
+                lineHeight={0.95}
+              />
+            </span>
           </p>
           <p
             className="pointer-events-none absolute top-24 right-6 text-right font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,8vw,3.75rem)] leading-[0.95] text-[#ddd9d2] opacity-35 lg:top-16 lg:right-10 lg:text-[3.25rem]"
             aria-hidden
           >
-            of atmosphere core
+            <CalligraphySignature
+              text="of atmosphere core"
+              align="right"
+              lineHeight={0.95}
+              delay={0.35}
+            />
           </p>
 
           <h2 className="relative z-10 mx-auto mt-20 text-center text-[67px] leading-[1.05] font-semibold tracking-tight text-[#111] lg:mt-24">
@@ -126,7 +145,7 @@ export function PresentChapterSection() {
                 className="font-[family-name:var(--font-fasthand)] text-[clamp(4.25rem,9vw,5.75rem)] leading-none text-[#e6e6e6] opacity-35"
                 aria-hidden
               >
-                milestones
+                <CalligraphySignature text="milestones" />
               </p>
               <p className="mt-5 max-w-[15rem] text-[15px] leading-relaxed text-[#8d8d8d]">
                 Milestones from a lifetime in hospitality and tourism.

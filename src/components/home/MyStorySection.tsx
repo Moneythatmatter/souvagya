@@ -1,5 +1,8 @@
 import Image from "next/image";
-import { StorySignatureQuote } from "./CalligraphySignature";
+import {
+  CalligraphySignature,
+  StorySignatureQuote,
+} from "@/components/shared/CalligraphySignature";
 import { HotelKeyTag } from "./HotelKeyTag";
 import { StoryPortraitReveal } from "./StoryPortraitReveal";
 
@@ -15,7 +18,7 @@ export function MyStorySection() {
             className="pointer-events-none shrink-0 self-start pl-1 font-[family-name:var(--font-fasthand)] text-[clamp(3.25rem,11vw,4.75rem)] leading-none whitespace-nowrap text-[#c8c8c8] -rotate-[14deg] lg:self-center lg:pl-0 lg:text-[clamp(3.75rem,4.8vw,5.25rem)] lg:-rotate-[15deg] opacity-35"
             aria-hidden
           >
-            My story
+            <CalligraphySignature text="My story" />
           </p>
 
           <StoryPortraitReveal className="shrink-0">

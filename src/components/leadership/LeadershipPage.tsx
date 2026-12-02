@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Navbar } from "@/components/home/Navbar";
+import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 import { JourneyClosingSection } from "@/components/shared/JourneyClosingSection";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 
@@ -123,7 +124,11 @@ export function LeadershipPage() {
                   className="pointer-events-none absolute bottom-full left-0 mb-16 font-[family-name:var(--font-fasthand)] text-[77px] leading-none text-[#e8e8e8] opacity-35"
                   aria-hidden
                 >
-                  Leadership &amp; Impact
+                  <CalligraphySignature
+                    text="Leadership & Impact"
+                    trigger="mount"
+                    delay={0.15}
+                  />
                 </p>
                 <h1 className="relative font-[family-name:var(--font-inter)] text-[90px] font-semibold tracking-[-0.023em] text-[#111]">
                   <span className="block leading-[86px] whitespace-nowrap">
@@ -248,7 +253,7 @@ export function LeadershipPage() {
                 className="pointer-events-none absolute -top-14 left-0 font-[family-name:var(--font-fasthand)] text-[72px] leading-none text-[#ececec] opacity-35"
                 aria-hidden
               >
-                roots
+                <CalligraphySignature text="roots" />
               </p>
               <h2 className="relative text-[67px] leading-[1.05] font-bold tracking-tight text-[#111]">
                 <span className="block">
