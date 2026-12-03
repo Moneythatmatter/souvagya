@@ -53,20 +53,18 @@ export function PresentChapterSection() {
   return (
     <section
       id="present-chapter"
-      className="border-t border-[#e8e4de] bg-[#f6f4f0] text-[#222]"
+      className="border-t border-[#e5e5e5] bg-[#ededed] text-[#222]"
     >
-      <div className="relative overflow-hidden">
-        <Image
-          src="/images/background-image/country-background.png"
-          alt=""
-          fill
-          className="pointer-events-none object-cover object-center"
-          sizes="100vw"
-          aria-hidden
-        />
+      <div
+        className="relative overflow-hidden bg-[#ededed] bg-cover bg-[position:center_78%] bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('/images/background-image/country-background.png')",
+        }}
+      >
         <div className="relative z-10 mx-auto max-w-[1400px] px-6 pt-14 pb-16 lg:px-10 lg:pt-20 lg:pb-24">
           <p
-            className="pointer-events-none absolute top-10 left-6 max-w-[11rem] font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,8vw,3.75rem)] leading-[0.95] text-[#ddd9d2] opacity-35 lg:left-10 lg:max-w-md lg:text-[3.25rem]"
+            className="pointer-events-none absolute top-10 left-6 max-w-[11rem] font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,8vw,3.75rem)] leading-[0.95] text-[#c8c8c8] opacity-35 lg:left-10 lg:max-w-md lg:text-[3.25rem]"
             aria-hidden
           >
             <span className="block lg:hidden">
@@ -85,7 +83,7 @@ export function PresentChapterSection() {
             </span>
           </p>
           <p
-            className="pointer-events-none absolute top-24 right-6 text-right font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,8vw,3.75rem)] leading-[0.95] text-[#ddd9d2] opacity-35 lg:top-16 lg:right-10 lg:text-[3.25rem]"
+            className="pointer-events-none absolute top-24 right-6 text-right font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,8vw,3.75rem)] leading-[0.95] text-[#c8c8c8] opacity-35 lg:top-16 lg:right-10 lg:text-[3.25rem]"
             aria-hidden
           >
             <CalligraphySignature
