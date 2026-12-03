@@ -30,8 +30,8 @@ const LINES = [
   "Souvagya Mohapatra",
 ];
 
-const HOLD_MS = 3200;
-const BLEED_MS = 4600;
+const HOLD_MS = 2050;
+const BLEED_MS = 2600;
 
 function createPlumes(count: number, spin: number): Plume[] {
   return Array.from({ length: count }, (_, i) => {
@@ -122,7 +122,7 @@ function drawInkSpread(ctx: CanvasRenderingContext2D, spot: BleedSpot, time: num
   drawSmokeDisc(ctx, spot.x, spot.y, radius * 0.92, 1, 1, 0, true);
 
   for (const plume of spot.plumes) {
-    plume.reach = Math.min(plume.maxReach, plume.reach + plume.speed * 0.0065);
+    plume.reach = Math.min(plume.maxReach, plume.reach + plume.speed * 0.011);
     const curl = Math.sin(time * 0.0005 * plume.curl + plume.angle) * 0.7;
     const angle = plume.angle + curl;
     const dist = radius * (0.28 + plume.reach);
@@ -170,9 +170,9 @@ function drawCover(
   ctx.drawImage(img, dx, dy, dw, dh);
 }
 
-const WRITE_START = 380;
-const WRITE_END = 2860;
-const LIFT_MS = 150;
+const WRITE_START = 200;
+const WRITE_END = 1800;
+const LIFT_MS = 90;
 
 function titleFont(width: number) {
   const raw =
@@ -339,7 +339,7 @@ export function InkBleedCanvas({ onComplete }: { onComplete?: () => void }) {
         ctx.globalCompositeOperation = "destination-out";
         for (const spot of spots) {
           if (spot.radius < spot.maxRadius) {
-            spot.radius += spot.speed * (0.7 + progress * 0.85);
+            spot.radius += spot.speed * (1.25 + progress * 1.5);
           }
           drawInkSpread(ctx, spot, time);
         }
