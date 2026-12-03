@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
+import { TimelineScrollCurve } from "@/components/shared/TimelineScrollCurve";
 
 const accent = "#cc5500";
 const ROW_HEIGHT = 540;
@@ -329,32 +330,14 @@ export function JourneySection() {
           } as CSSProperties
         }
       >
-        {curve.d ? (
-          <svg
-            className="pointer-events-none absolute inset-0 hidden h-full w-full overflow-visible lg:block"
-            viewBox={`0 0 ${curve.width} ${curve.height}`}
-            preserveAspectRatio="none"
-            aria-hidden
-          >
-            <path
-              d={curve.d}
-              fill="none"
-              stroke={accent}
-              strokeWidth="2.25"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            {curve.dots.map((dot, index) => (
-              <circle
-                key={chapters[index]?.years ?? index}
-                cx={dot.x}
-                cy={dot.y}
-                r={6.5}
-                fill={accent}
-              />
-            ))}
-          </svg>
-        ) : null}
+        <TimelineScrollCurve
+          containerRef={timelineRef}
+          d={curve.d}
+          dots={curve.dots}
+          width={curve.width}
+          height={curve.height}
+          color={accent}
+        />
 
         <div className="flex flex-col">
           {chapters.map((chapter, index) => (

@@ -47,7 +47,7 @@ export function StoryPortraitReveal({
           },
         },
       );
-    }, triggerRef);
+    }, trigger);
 
     return () => ctx.revert();
   }, []);

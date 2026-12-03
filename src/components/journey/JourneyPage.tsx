@@ -6,6 +6,7 @@ import { Navbar } from "@/components/home/Navbar";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 import { JourneyClosingSection } from "@/components/shared/JourneyClosingSection";
 import { SiteFooter } from "@/components/shared/SiteFooter";
+import { TimelineScrollCurve } from "@/components/shared/TimelineScrollCurve";
 
 const accent = "#cc5500";
 
@@ -390,33 +391,17 @@ export function JourneyPage() {
             ref={timelineRef}
             className="relative mx-auto max-w-[1320px] overflow-visible pt-8 pb-20"
           >
-            {curve.d ? (
-              <svg
-                className="pointer-events-none absolute inset-0 hidden h-full w-full overflow-visible lg:block"
-                viewBox={`0 0 ${curve.width} ${curve.height}`}
-                preserveAspectRatio="none"
-                aria-hidden
-              >
-                <path
-                  d={curve.d}
-                  fill="none"
-                  stroke={accent}
-                  strokeWidth="1.75"
-                  strokeDasharray="6 8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                {curve.dots.map((dot, index) => (
-                  <circle
-                    key={earlyChapters[index]?.marker ?? index}
-                    cx={dot.x}
-                    cy={dot.y}
-                    r={5}
-                    fill={accent}
-                  />
-                ))}
-              </svg>
-            ) : null}
+            <TimelineScrollCurve
+              containerRef={timelineRef}
+              d={curve.d}
+              dots={curve.dots}
+              width={curve.width}
+              height={curve.height}
+              color={accent}
+              strokeWidth={1.75}
+              dotRadius={5}
+              dashArray="6 8"
+            />
 
             <div className="flex flex-col">
               {earlyChapters.map((chapter, index) => (
