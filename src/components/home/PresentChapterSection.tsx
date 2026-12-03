@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
+import { MeltyText } from "@/components/shared/MeltyText";
 import { LaurelBadge } from "./LaurelBadge";
 
 const accent = "#cc5500";
@@ -94,10 +95,13 @@ export function PresentChapterSection() {
             />
           </p>
 
-          <h2 className="relative z-10 mx-auto mt-20 text-center text-[67px] leading-[1.05] font-semibold tracking-tight text-[#111] lg:mt-24">
-            <span className="block">Four countries One responsibility:</span>
-            <span className="block">shaping what comes next.</span>
-          </h2>
+          <MeltyText
+            text={[
+              "Four countries One responsibility:",
+              "shaping what comes next.",
+            ]}
+            className="relative z-10 mx-auto mt-20 text-center text-[67px] leading-[1.05] font-semibold tracking-tight text-[#111] lg:mt-24"
+          />
 
           <div className="relative z-10 mt-14 lg:mt-16">
             <RegionConnector />
@@ -149,9 +153,10 @@ export function PresentChapterSection() {
                 Milestones from a lifetime in hospitality and tourism.
               </p>
             </div>
-            <h2 className="mb-8 text-[clamp(2.45rem,4.2vw,3.45rem)] font-semibold leading-none tracking-[-0.02em] text-[#1a1a1a] lg:mb-28">
-              Achievements
-            </h2>
+            <MeltyText
+              text="Achievements"
+              className="mb-8 text-[clamp(2.45rem,4.2vw,3.45rem)] font-semibold leading-none tracking-[-0.02em] text-[#1a1a1a] lg:mb-28"
+            />
           </div>
 
           <ul className="flex flex-col justify-between gap-12 sm:gap-14">

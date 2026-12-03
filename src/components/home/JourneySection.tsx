@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
+import { MeltyText } from "@/components/shared/MeltyText";
 import { TimelineScrollCurve } from "@/components/shared/TimelineScrollCurve";
 
 const accent = "#cc5500";
@@ -306,7 +307,7 @@ export function JourneySection() {
   return (
     <section
       id="my-journey"
-      className="border-t border-[#efefef] bg-white px-6 py-16 lg:px-10 lg:py-20"
+      className="border-t border-[#efefef] bg-[#FAF9F9] px-6 py-16 lg:px-10 lg:py-20"
     >
       <header className="mx-auto mb-14 max-w-[1400px] text-center lg:mb-20">
         <p
@@ -315,9 +316,10 @@ export function JourneySection() {
         >
           <CalligraphySignature text="Journey" align="center" />
         </p>
-        <h2 className="-mt-4 text-[67px] leading-[1.05] font-semibold tracking-tight text-[#111]">
-          A career. Chapter by chapter.
-        </h2>
+        <MeltyText
+          text="A career. Chapter by chapter."
+          className="-mt-4 text-[67px] leading-[1.05] font-semibold tracking-tight text-[#111]"
+        />
       </header>
 
       <div

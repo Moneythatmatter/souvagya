@@ -36,6 +36,11 @@ h3 {
   transform: translateY(26px);
 }
 
+[data-melty-text] {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   h1,
   h2,

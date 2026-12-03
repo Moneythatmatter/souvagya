@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
+import { MeltyText } from "@/components/shared/MeltyText";
 
 const photos = {
   podium: { src: "/images/gallery-podium.png", alt: "Speaking at a MAYFAIR podium" },
@@ -43,9 +44,10 @@ export function GallerySection() {
         >
           <CalligraphySignature text="gallery" align="center" />
         </p>
-        <h2 className="relative -mt-2 text-[clamp(1.7rem,7vw,74.34px)] leading-none font-medium tracking-tight text-[#111] lg:text-[74.34px] lg:whitespace-nowrap mb-10 lg:mb-30">
-          A life in hospitality. In pictures.
-        </h2>
+        <MeltyText
+          text="A life in hospitality. In pictures."
+          className="relative -mt-2 text-[clamp(1.7rem,7vw,74.34px)] leading-none font-medium tracking-tight text-[#111] lg:text-[74.34px] lg:whitespace-nowrap mb-10 lg:mb-30"
+        />
       </header>
 
       <div className="mx-auto grid max-w-5xl items-start gap-3 sm:gap-4 lg:grid-cols-[509fr_190fr]">
