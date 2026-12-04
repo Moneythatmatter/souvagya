@@ -3,7 +3,8 @@
 import { useLayoutEffect } from "react";
 import { usePathname } from "next/navigation";
 
-const SELECTOR = "h1:not([data-melty-text]), h2:not([data-melty-text]), h3:not([data-melty-text])";
+const SELECTOR =
+  "h1:not([data-melty-text]):not([data-gsap-reveal]), h2:not([data-melty-text]):not([data-gsap-reveal]), h3:not([data-melty-text]):not([data-gsap-reveal])";
 const DURATION_MS = 1400;
 const revealed = new WeakSet<Element>();
 

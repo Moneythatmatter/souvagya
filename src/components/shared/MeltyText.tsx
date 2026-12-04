@@ -36,7 +36,7 @@ export function MeltyText({
             <span key={`${line}-${lineIndex}`} className="block">
               {words.map((word, wordIndex) => (
                 <span key={`${word}-${wordIndex}`}>
-                  <span className="inline-block">
+                  <span data-melty-word className="inline-block whitespace-nowrap">
                     {Array.from(word).map((char, charIndex) => {
                       const delay = globalCharIndex++ * stagger;
 

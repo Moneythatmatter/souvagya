@@ -36,7 +36,8 @@ h3 {
   transform: translateY(26px);
 }
 
-[data-melty-text] {
+[data-melty-text],
+[data-gsap-reveal] {
   opacity: 1;
   transform: none;
 }
@@ -67,6 +68,10 @@ h3 {
   h2 span {
     line-height: inherit !important;
     white-space: normal !important;
+  }
+
+  h2 span[data-melty-word] {
+    white-space: nowrap !important;
   }
 
   h3 {

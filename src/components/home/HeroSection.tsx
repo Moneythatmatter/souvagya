@@ -12,16 +12,16 @@ function IntroBlock({ className = "" }: { className?: string }) {
       <p className="text-[18px] font-semibold leading-none text-[#222] mt-8">
         Hello, I&apos;m
       </p>
-      <h1 className="mt-2 w-full font-[family-name:var(--font-inter)] text-[clamp(2.15rem,4.35vw,5.334375rem)] font-semibold tracking-[-0.023em] text-[#111]">
-        <span className="block leading-[clamp(2rem,4vw,4.88125rem)] whitespace-nowrap">
+      <h1 className="mt-2 w-full font-[family-name:var(--font-inter)] text-[clamp(2.35rem,4.85vw,5.75rem)] font-semibold tracking-[-0.023em] text-[#111]">
+        <span className="block leading-[clamp(2.2rem,4.45vw,5.25rem)] whitespace-nowrap">
           Dr.&nbsp;Souvagya
         </span>
-        <span className="block leading-[clamp(2rem,4vw,4.88125rem)]">
+        <span className="block leading-[clamp(2.2rem,4.45vw,5.25rem)]">
           Mohapatra
         </span>
       </h1>
       <p
-        className="mt-7 w-full text-[15px] font-medium leading-[1.5] lg:mt-8 lg:text-[16px] lg:leading-[1.55]"
+        className="mt-7 w-full text-[15px] font-medium leading-[1.5] lg:mt-4.5 lg:text-[18.5px] lg:leading-[1.55]"
         style={{ color: accent }}
       >
         Managing Director – South Asia Atmosphere Core
@@ -33,17 +33,17 @@ function IntroBlock({ className = "" }: { className?: string }) {
 function BioBlock({ className = "" }: { className?: string }) {
   return (
     <div className={` ${className} flex justify-center items-center flex-col`}>
-      <p className="box-border w-full max-w-[25.5rem] pr-6 text-left font-[family-name:var(--font-open-sans)] text-[21px] font-normal leading-[29px] tracking-normal text-[#363535] sm:pr-8 lg:max-w-[24rem] lg:pr-14 xl:pr-20">
+      <p className="box-border w-full max-w-[25.5rem] pr-6 text-left font-[family-name:var(--font-open-sans)] text-[18px] font-normal leading-[29px] tracking-normal text-[#363535] sm:pr-8 lg:max-w-[24rem] lg:pr-14 xl:pr-20">
         <span className="block sm:whitespace-nowrap">
-          From hotel operations to regional
+          From hotel operations to regional leadership.
         </span>
         <span className="block sm:whitespace-nowrap">
-          leadership. A journey shaped by people,
+          A journey shaped by people, places, and
         </span>
         <span className="block sm:whitespace-nowrap">
-          places, and more than three decades of
+          more than three decades of experience.
         </span>
-        <span className="block sm:whitespace-nowrap">experience.</span>
+
       </p>
       <HotelKeyTag className="mt-7 h-[10rem] w-[5.25rem] sm:h-[10.5rem] sm:w-[5.5rem]" />
     </div>

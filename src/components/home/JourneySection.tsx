@@ -1,11 +1,15 @@
 "use client";
 
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 import { MeltyText } from "@/components/shared/MeltyText";
 import { TimelineScrollCurve } from "@/components/shared/TimelineScrollCurve";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const accent = "#cc5500";
 const ROW_HEIGHT = 540;
@@ -155,16 +159,29 @@ function ChapterCopy({
   return (
     <div className="w-full max-w-[28rem] text-left">
       <p
+        data-journey-reveal
         className="font-inter text-[43.6px] leading-none tracking-tight lg:text-[2.75rem] text-semibold"
         style={{ color: accent }}
       >
         {years}
       </p>
-      <h3 className="mt-4 text-[33.69px] font-semibold text-[#111] sm:text-2xl">{title}</h3>
-      <p className="mt-2 text-[24.75px] font-medium tracking-[0.06em] text-[#292827] uppercase">
+      <h3
+        data-gsap-reveal
+        data-journey-reveal
+        className="mt-4 text-[33.69px] font-semibold text-[#111] sm:text-2xl"
+      >
+        {title}
+      </h3>
+      <p
+        data-journey-reveal
+        className="mt-2 text-[24.75px] font-medium tracking-[0.06em] text-[#292827] uppercase"
+      >
         {place}
       </p>
-      <p className="mt-5 max-w-[26rem] text-[22px] leading-[1.4] font-normal text-[#777]">
+      <p
+        data-journey-reveal
+        className="mt-5 max-w-[26rem] text-[22px] leading-[1.4] font-normal text-[#777]"
+      >
         {body}
       </p>
     </div>
@@ -180,14 +197,16 @@ function ChapterIllustration({
 }) {
   return (
     <div ref={imageRef} className="mx-auto w-[min(72vw,490px)] lg:mx-0">
-      <Image
-        src={chapter.image}
-        alt={chapter.imageAlt}
-        width={chapter.imageWidth}
-        height={chapter.imageHeight}
-        className="h-auto w-full object-contain"
-        sizes="420px"
-      />
+      <div data-journey-reveal className="will-change-transform">
+        <Image
+          src={chapter.image}
+          alt={chapter.imageAlt}
+          width={chapter.imageWidth}
+          height={chapter.imageHeight}
+          className="h-auto w-full object-contain"
+          sizes="420px"
+        />
+      </div>
     </div>
   );
 }
@@ -203,6 +222,7 @@ function ChapterRow({
 }) {
   return (
     <article
+      data-journey-row
       className="grid items-center gap-8 py-10 lg:min-h-[var(--journey-row-h)] lg:grid-cols-[minmax(0,1fr)_var(--journey-spine)_minmax(0,1fr)] lg:items-start lg:gap-x-12 lg:py-0 lg:pt-2"
       style={
         {
@@ -303,6 +323,54 @@ export function JourneySection() {
       window.removeEventListener("resize", measure);
     };
   }, [measure]);
+
+  useEffect(() => {
+    const timeline = timelineRef.current;
+    if (!timeline) return;
+
+    const rows = Array.from(
+      timeline.querySelectorAll<HTMLElement>("[data-journey-row]"),
+    );
+    if (rows.length === 0) return;
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      rows.forEach((row) => {
+        const items = row.querySelectorAll<HTMLElement>("[data-journey-reveal]");
+        gsap.set(items, { y: 0, opacity: 1 });
+      });
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      rows.forEach((row) => {
+        const items = Array.from(
+          row.querySelectorAll<HTMLElement>("[data-journey-reveal]"),
+        );
+        if (items.length === 0) return;
+
+        gsap.fromTo(
+          items,
+          { y: 52, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.85,
+            stagger: 0.08,
+            ease: "power3.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: row,
+              start: "top 82%",
+              once: true,
+            },
+          },
+        );
+      });
+    }, timeline);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <section
