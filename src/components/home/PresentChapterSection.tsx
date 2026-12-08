@@ -100,7 +100,7 @@ export function PresentChapterSection() {
               "Four countries One responsibility:",
               "shaping what comes next.",
             ]}
-            className="relative z-10 mx-auto mt-20 text-center text-[67px] leading-[1.05] font-semibold tracking-tight text-[#111] lg:mt-24"
+            className="relative z-10 mx-auto mt-20 text-center text-[58px] leading-[1.05] font-semibold tracking-tight text-[#111] lg:mt-24"
           />
 
           <div className="relative z-10 mt-14 lg:mt-16">

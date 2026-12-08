@@ -39,11 +39,11 @@ export function MyStorySection() {
         </div>
       </div>
 
-      <div className="relative mx-auto mt-16 max-w-[54rem] px-6 text-center sm:mt-20 lg:mt-24">
+      <div className="relative mx-auto mt-16 max-w-[59rem] px-6 text-center sm:mt-20 lg:mt-24">
         <p className="text-[11px] font-medium tracking-[0.2em] text-[#777] uppercase sm:text-[12px]">
           32+ years in hospitality. still looking ahead.
         </p>
-        <p className="mt-5 font-[family-name:var(--font-poppins)] text-[clamp(1.25rem,2.4vw,2rem)] leading-[1.45] font-normal text-[#1a1a1a]">
+        <p className="mt-5 font-[family-name:var(--font-poppins)] text-[clamp(1.25rem,2.4vw,2rem)] leading-[1.45] font-semibold text-[#1a1a1a]">
           Over 32 years, my journey has taken me from hotel operations to
           hospitality leadership across four countries. Recognised with an{" "}
           <span className="italic" style={{ color: quoteAccent }}>
