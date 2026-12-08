@@ -93,11 +93,10 @@ export function ArrowLinkCTA({
     : active
       ? "text-[#cc5500]"
       : "text-[#444]";
-  const baseLineColor = isAccent ? "bg-[#d8d8d8]" : "bg-[#bdbdbd]";
-  const activeLineColor = active ? "bg-[#cc5500]" : baseLineColor;
   const variantLayoutClass = isAccent
     ? "inline-flex w-full justify-center pb-3 text-[15px] font-medium tracking-[0.02em]"
     : "pb-0.5 text-[17px]";
+  const arrowClass = isAccent ? "size-[12px]" : "size-[11px]";
 
   return (
     <Link
@@ -109,25 +108,7 @@ export function ArrowLinkCTA({
       onMouseLeave={handleLeave}
       onFocus={handleEnter}
       onBlur={handleLeave}
-<<<<<<< Updated upstream
-      className={`relative items-center gap-1.5 transition-colors duration-300 ${variantLayoutClass} ${textToneClass} ${className}`}
-    >
-      <span>{label}</span>
-
-      <span
-        className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden ${
-          isAccent ? "size-[13px]" : "size-[12px]"
-        }`}
-        aria-hidden="true"
-      >
-        <span
-          ref={arrowOutRef}
-          className="inline-flex items-center justify-center will-change-transform"
-        >
-          <ArrowGlyph className={isAccent ? "size-[12px]" : "size-[11px]"} />
-=======
-      className={`group relative flex-col text-[17px] transition-colors duration-300 ${active ? "text-[#cc5500]" : "text-[#444]"
-        } ${className}`}
+      className={`group relative flex-col transition-colors duration-300 ${variantLayoutClass} ${textToneClass} ${className}`}
     >
       <span className="inline-flex items-center gap-1.5">
         <span className="block h-[1.35em] overflow-hidden leading-[1.35]">
@@ -140,53 +121,34 @@ export function ArrowLinkCTA({
           >
             {label}
           </span>
->>>>>>> Stashed changes
         </span>
 
         <span
-          className="relative inline-flex size-[12px] shrink-0 items-center justify-center overflow-hidden"
+          className={`relative inline-flex shrink-0 items-center justify-center overflow-hidden ${
+            isAccent ? "size-[13px]" : "size-[12px]"
+          }`}
           aria-hidden="true"
         >
-<<<<<<< Updated upstream
-          <ArrowGlyph className={isAccent ? "size-[12px]" : "size-[11px]"} />
-=======
           <span
             ref={arrowOutRef}
             className="inline-flex items-center justify-center will-change-transform"
           >
-            <ArrowGlyph />
+            <ArrowGlyph className={arrowClass} />
           </span>
           <span
             ref={arrowInRef}
             className="absolute inset-0 inline-flex items-center justify-center will-change-transform"
             style={{ transform: "translate3d(-125%, 125%, 0)" }}
           >
-            <ArrowGlyph />
+            <ArrowGlyph className={arrowClass} />
           </span>
->>>>>>> Stashed changes
         </span>
       </span>
 
       <span
-<<<<<<< Updated upstream
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px overflow-hidden"
-        aria-hidden="true"
-      >
-        <span
-          ref={lineOutRef}
-          className={`block h-full w-full will-change-transform ${baseLineColor}`}
-        />
-        <span
-          ref={lineInRef}
-          className={`absolute inset-0 block h-full w-full transition-colors duration-300 will-change-transform ${activeLineColor}`}
-          style={{ transform: "translate3d(-105%, 0, 0)" }}
-        />
-      </span>
-=======
         aria-hidden
         className="mt-1.5 block h-[2px] w-full origin-left scale-x-0 bg-current transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] delay-75 group-hover:scale-x-100 group-focus:scale-x-100 motion-reduce:transition-none"
       />
->>>>>>> Stashed changes
     </Link>
   );
 }

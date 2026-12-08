@@ -1,10 +1,7 @@
 import Image from "next/image";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
-<<<<<<< Updated upstream
 import { MeltyText } from "@/components/shared/MeltyText";
-=======
 import { CountryRow } from "./CountryRow";
->>>>>>> Stashed changes
 import { LaurelBadge } from "./LaurelBadge";
 import { RiseSequence } from "./RiseSequence";
 
@@ -100,7 +97,6 @@ export function PresentChapterSection() {
             />
           </p>
 
-<<<<<<< Updated upstream
           <MeltyText
             text={[
               "Four countries One responsibility:",
@@ -108,12 +104,6 @@ export function PresentChapterSection() {
             ]}
             className="relative z-10 mx-auto mt-20 text-center text-[58px] leading-[1.05] font-semibold tracking-tight text-[#111] lg:mt-24"
           />
-=======
-          <h2 className="relative z-10 mx-auto mt-20 text-center text-[58px] leading-[1.05] font-semibold tracking-tight text-[#111] lg:mt-24">
-            <span className="block">Four countries One responsibility:</span>
-            <span className="block">shaping what comes next.</span>
-          </h2>
->>>>>>> Stashed changes
 
           <div className="relative z-10 mt-14 lg:mt-16">
             <RegionConnector />
@@ -149,18 +139,12 @@ export function PresentChapterSection() {
                 Milestones from a lifetime in hospitality and tourism.
               </p>
             </div>
-<<<<<<< Updated upstream
-            <MeltyText
-              text="Achievements"
-              className="mb-8 text-[clamp(2.45rem,4.2vw,3.45rem)] font-semibold leading-none tracking-[-0.02em] text-[#1a1a1a] lg:mb-28"
-            />
-=======
             <div data-rise>
-              <h2 className="mb-8 text-[clamp(2.45rem,4.2vw,3.45rem)] font-semibold leading-none tracking-[-0.02em] text-[#1a1a1a] lg:mb-28">
-                Achievements
-              </h2>
+              <MeltyText
+                text="Achievements"
+                className="mb-8 text-[clamp(2.45rem,4.2vw,3.45rem)] font-semibold leading-none tracking-[-0.02em] text-[#1a1a1a] lg:mb-28"
+              />
             </div>
->>>>>>> Stashed changes
           </div>
 
           <ul className="flex flex-col justify-between gap-12 sm:gap-14">

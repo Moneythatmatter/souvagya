@@ -40,28 +40,12 @@ export function MyStorySection() {
         </div>
       </div>
 
-<<<<<<< Updated upstream
-      <div className="relative mx-auto mt-16 max-w-[59rem] px-6 text-center sm:mt-20 lg:mt-24">
-        <p className="text-[11px] font-medium tracking-[0.2em] text-[#777] uppercase sm:text-[12px]">
-          32+ years in hospitality. still looking ahead.
-        </p>
-        <p className="mt-5 font-[family-name:var(--font-poppins)] text-[clamp(1.25rem,2.4vw,2rem)] leading-[1.45] font-semibold text-[#1a1a1a]">
-          Over 32 years, my journey has taken me from hotel operations to
-          hospitality leadership across four countries. Recognised with an{" "}
-          <span className="italic" style={{ color: quoteAccent }}>
-            Honorary Doctorate from ICFAI University, Sikkim,
-          </span>{" "}
-          I continue to contribute to the industry that has shaped my life.
-        </p>
-        <HotelKeyTag className="pointer-events-none mx-auto mt-6 h-[5.5rem] w-auto !mix-blend-normal sm:absolute sm:right-2 sm:-bottom-10 sm:mt-0 sm:h-[6.5rem] lg:-right-10 lg:-bottom-12 lg:h-[7.25rem]" />
-      </div>
-=======
-      <RiseSequence className="relative mx-auto mt-16 max-w-[54rem] px-6 text-center sm:mt-20 lg:mt-24">
+      <RiseSequence className="relative mx-auto mt-16 max-w-[59rem] px-6 text-center sm:mt-20 lg:mt-24">
         <div data-rise>
           <p className="text-[11px] font-medium tracking-[0.2em] text-[#777] uppercase sm:text-[12px]">
             32+ years in hospitality. still looking ahead.
           </p>
-          <p className="mt-5 font-[family-name:var(--font-poppins)] text-[clamp(1.25rem,2.4vw,2rem)] leading-[1.45] font-normal text-[#1a1a1a]">
+          <p className="mt-5 font-[family-name:var(--font-poppins)] text-[clamp(1.25rem,2.4vw,2rem)] leading-[1.45] font-semibold text-[#1a1a1a]">
             Over 32 years, my journey has taken me from hotel operations to
             hospitality leadership across four countries. Recognised with an{" "}
             <span className="italic" style={{ color: quoteAccent }}>
@@ -72,7 +56,6 @@ export function MyStorySection() {
           <HotelKeyTag className="pointer-events-none mx-auto mt-6 h-[5.5rem] w-auto !mix-blend-normal sm:absolute sm:right-2 sm:-bottom-10 sm:mt-0 sm:h-[6.5rem] lg:-right-10 lg:-bottom-12 lg:h-[7.25rem]" />
         </div>
       </RiseSequence>
->>>>>>> Stashed changes
     </section>
   );
 }

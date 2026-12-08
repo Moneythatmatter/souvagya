@@ -44,16 +44,10 @@ export function GallerySection() {
         >
           <CalligraphySignature text="gallery" align="center" />
         </p>
-<<<<<<< Updated upstream
         <MeltyText
           text="A life in hospitality. In pictures."
-          className="relative -mt-2 text-[clamp(1.7rem,7vw,74.34px)] leading-none font-medium tracking-tight text-[#111] lg:text-[58px] lg:whitespace-nowrap mb-10 lg:mb-30"
+          className="relative -mt-2 mb-10 text-[58px] leading-none font-medium tracking-tight text-[#111] lg:mb-30 lg:whitespace-nowrap"
         />
-=======
-        <h2 className="relative -mt-2 mb-10 text-[58px] leading-none font-medium tracking-tight text-[#111] lg:mb-30 lg:whitespace-nowrap">
-          A life in hospitality. In pictures.
-        </h2>
->>>>>>> Stashed changes
       </header>
 
       <div className="mx-auto grid max-w-5xl items-start gap-3 sm:gap-4 lg:grid-cols-[509fr_190fr]">

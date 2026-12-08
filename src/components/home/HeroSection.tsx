@@ -33,11 +33,7 @@ function IntroBlock({ className = "" }: { className?: string }) {
 function BioBlock({ className = "" }: { className?: string }) {
   return (
     <div className={` ${className} flex justify-center items-center flex-col`}>
-<<<<<<< Updated upstream
-      <p className="box-border w-full max-w-[25.5rem] pr-6 text-left font-[family-name:var(--font-open-sans)] text-[18px] font-normal leading-[29px] tracking-normal text-[#363535] sm:pr-8 lg:max-w-[24rem] lg:pr-14 xl:pr-20">
-=======
-      <p className="hero-copy-rise box-border w-full max-w-[25.5rem] pr-6 text-left font-[family-name:var(--font-open-sans)] text-[21px] font-normal leading-[29px] tracking-normal text-[#363535] sm:pr-8 lg:max-w-[24rem] lg:pr-14 xl:pr-20">
->>>>>>> Stashed changes
+      <p className="hero-copy-rise box-border w-full max-w-[25.5rem] pr-6 text-left font-[family-name:var(--font-open-sans)] text-[18px] font-normal leading-[29px] tracking-normal text-[#363535] sm:pr-8 lg:max-w-[24rem] lg:pr-14 xl:pr-20">
         <span className="block sm:whitespace-nowrap">
           From hotel operations to regional leadership.
         </span>
