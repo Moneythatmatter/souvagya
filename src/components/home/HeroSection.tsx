@@ -33,7 +33,11 @@ function IntroBlock({ className = "" }: { className?: string }) {
 function BioBlock({ className = "" }: { className?: string }) {
   return (
     <div className={` ${className} flex justify-center items-center flex-col`}>
+<<<<<<< Updated upstream
       <p className="box-border w-full max-w-[25.5rem] pr-6 text-left font-[family-name:var(--font-open-sans)] text-[18px] font-normal leading-[29px] tracking-normal text-[#363535] sm:pr-8 lg:max-w-[24rem] lg:pr-14 xl:pr-20">
+=======
+      <p className="hero-copy-rise box-border w-full max-w-[25.5rem] pr-6 text-left font-[family-name:var(--font-open-sans)] text-[21px] font-normal leading-[29px] tracking-normal text-[#363535] sm:pr-8 lg:max-w-[24rem] lg:pr-14 xl:pr-20">
+>>>>>>> Stashed changes
         <span className="block sm:whitespace-nowrap">
           From hotel operations to regional leadership.
         </span>
@@ -96,19 +100,21 @@ export function HeroSection() {
 
       <div className="relative z-10 mx-auto min-h-0 max-w-[1240px] px-5 pt-4 pb-9 sm:px-8 lg:min-h-[680px] lg:px-10 lg:pt-6 lg:pb-19">
         <div className="relative z-30 flex flex-col lg:hidden">
-          <p className="mt-36 max-w-[21rem] font-[family-name:var(--font-open-sans)] text-[18px] leading-[1.45] font-normal text-[#666]">
+          <p className="hero-copy-rise mt-36 max-w-[21rem] font-[family-name:var(--font-open-sans)] text-[18px] leading-[1.45] font-normal text-[#666]">
             From hotel operations to regional leadership. A journey shaped by people, places, and more than three decades of experience.
           </p>
 
           <div className="relative mt-8">
             <HotelKeyTag className="absolute top-[34%] left-0 z-20 h-[6.75rem] w-[3.5rem] !mix-blend-normal" />
             <div className="relative ml-auto w-[min(72vw,300px)]">
-              <PortraitFrame
-                src={heroImage}
-                alt="Dr. Souvagya Mohapatra"
-                variant="hero"
-                priority
-              />
+              <div className="hero-portrait-rise">
+                <PortraitFrame
+                  src={heroImage}
+                  alt="Dr. Souvagya Mohapatra"
+                  variant="hero"
+                  priority
+                />
+              </div>
               <DecorativeScript className="right-1 bottom-[20%] origin-right -rotate-[15deg] text-right text-[clamp(2.15rem,8vw,3rem)] leading-[0.88] opacity-35">
                 <span className="mb-2 block">
                   <CalligraphySignature
@@ -136,12 +142,14 @@ export function HeroSection() {
         </div>
 
         <div className="pointer-events-none absolute bottom-14 left-1/2 z-20 hidden w-[min(46vw,562px)] -translate-x-[52%] lg:block">
-          <PortraitFrame
-            src={heroImage}
-            alt="Dr. Souvagya Mohapatra"
-            variant="hero"
-            priority
-          />
+          <div className="hero-portrait-rise">
+            <PortraitFrame
+              src={heroImage}
+              alt="Dr. Souvagya Mohapatra"
+              variant="hero"
+              priority
+            />
+          </div>
         </div>
 
         <div className="relative z-30 hidden min-h-[inherit] lg:block">

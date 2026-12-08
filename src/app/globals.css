@@ -23,6 +23,73 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Hero portrait and bio ease up on load without a position snap. */
+@keyframes hero-portrait-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-portrait-rise {
+  animation: hero-portrait-rise 1.6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.hero-copy-rise {
+  animation: hero-portrait-rise 1.6s cubic-bezier(0.22, 0.61, 0.36, 1) 0.15s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-portrait-rise,
+  .hero-copy-rise {
+    animation: none;
+  }
+}
+
+/* Scroll reveals rise in from the bottom, one after another. */
+@keyframes country-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 48px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.country-rise-pending,
+.rise-pending {
+  opacity: 0;
+  transform: translate3d(0, 48px, 0);
+}
+
+.country-rise.is-shown,
+.rise-item.is-shown {
+  animation: country-rise 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+[data-rise] :is(h1, h2, h3) {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .country-rise-pending,
+  .rise-pending {
+    opacity: 1;
+    transform: none;
+  }
+  .country-rise.is-shown,
+  .rise-item.is-shown {
+    animation: none;
+  }
+}
+
 /* Minimum size for secondary / body copy on marketing pages */
 .text-copy {
   font-size: 23px;

@@ -44,8 +44,6 @@ export function ArrowLinkCTA({
   const reducedMotion = useReducedMotion();
   const [active, setActive] = useState(false);
 
-  const lineOutRef = useRef<HTMLSpanElement>(null);
-  const lineInRef = useRef<HTMLSpanElement>(null);
   const arrowOutRef = useRef<HTMLSpanElement>(null);
   const arrowInRef = useRef<HTMLSpanElement>(null);
   const animsRef = useRef<Animation[]>([]);
@@ -63,27 +61,11 @@ export function ArrowLinkCTA({
     animsRef.current.forEach((anim) => anim.cancel());
     animsRef.current = [];
 
-    const lineOut = lineOutRef.current;
-    const lineIn = lineInRef.current;
     const arrowOut = arrowOutRef.current;
     const arrowIn = arrowInRef.current;
-    if (!lineOut || !lineIn || !arrowOut || !arrowIn) return;
+    if (!arrowOut || !arrowIn) return;
 
     animsRef.current = [
-      lineOut.animate(
-        [
-          { transform: "translate3d(0%, 0, 0)" },
-          { transform: "translate3d(105%, 0, 0)" },
-        ],
-        { duration: 360, easing: EXIT_EASE, fill: "forwards" },
-      ),
-      lineIn.animate(
-        [
-          { transform: "translate3d(-105%, 0, 0)" },
-          { transform: "translate3d(0%, 0, 0)" },
-        ],
-        { duration: 420, delay: 110, easing: ENTER_EASE, fill: "both" },
-      ),
       arrowOut.animate(
         [
           { transform: "translate3d(0%, 0%, 0)" },
@@ -127,6 +109,7 @@ export function ArrowLinkCTA({
       onMouseLeave={handleLeave}
       onFocus={handleEnter}
       onBlur={handleLeave}
+<<<<<<< Updated upstream
       className={`relative items-center gap-1.5 transition-colors duration-300 ${variantLayoutClass} ${textToneClass} ${className}`}
     >
       <span>{label}</span>
@@ -142,17 +125,50 @@ export function ArrowLinkCTA({
           className="inline-flex items-center justify-center will-change-transform"
         >
           <ArrowGlyph className={isAccent ? "size-[12px]" : "size-[11px]"} />
+=======
+      className={`group relative flex-col text-[17px] transition-colors duration-300 ${active ? "text-[#cc5500]" : "text-[#444]"
+        } ${className}`}
+    >
+      <span className="inline-flex items-center gap-1.5">
+        <span className="block h-[1.35em] overflow-hidden leading-[1.35]">
+          <span className="block transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full group-focus:-translate-y-full motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+            {label}
+          </span>
+          <span
+            aria-hidden
+            className="block transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full group-focus:-translate-y-full motion-reduce:hidden"
+          >
+            {label}
+          </span>
+>>>>>>> Stashed changes
         </span>
+
         <span
-          ref={arrowInRef}
-          className="absolute inset-0 inline-flex items-center justify-center will-change-transform"
-          style={{ transform: "translate3d(-125%, 125%, 0)" }}
+          className="relative inline-flex size-[12px] shrink-0 items-center justify-center overflow-hidden"
+          aria-hidden="true"
         >
+<<<<<<< Updated upstream
           <ArrowGlyph className={isAccent ? "size-[12px]" : "size-[11px]"} />
+=======
+          <span
+            ref={arrowOutRef}
+            className="inline-flex items-center justify-center will-change-transform"
+          >
+            <ArrowGlyph />
+          </span>
+          <span
+            ref={arrowInRef}
+            className="absolute inset-0 inline-flex items-center justify-center will-change-transform"
+            style={{ transform: "translate3d(-125%, 125%, 0)" }}
+          >
+            <ArrowGlyph />
+          </span>
+>>>>>>> Stashed changes
         </span>
       </span>
 
       <span
+<<<<<<< Updated upstream
         className="pointer-events-none absolute inset-x-0 bottom-0 h-px overflow-hidden"
         aria-hidden="true"
       >
@@ -166,6 +182,11 @@ export function ArrowLinkCTA({
           style={{ transform: "translate3d(-105%, 0, 0)" }}
         />
       </span>
+=======
+        aria-hidden
+        className="mt-1.5 block h-[2px] w-full origin-left scale-x-0 bg-current transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] delay-75 group-hover:scale-x-100 group-focus:scale-x-100 motion-reduce:transition-none"
+      />
+>>>>>>> Stashed changes
     </Link>
   );
 }

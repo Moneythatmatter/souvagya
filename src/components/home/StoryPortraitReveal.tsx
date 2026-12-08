@@ -11,7 +11,6 @@ type StoryPortraitRevealProps = {
   className?: string;
 };
 
-
 export function StoryPortraitReveal({
   children,
   className = "",

@@ -211,7 +211,7 @@ export function AboutPage() {
               >
                 <CalligraphySignature text="outside the boardroom" />
               </p>
-              <h2 className="mt-3 text-[clamp(2.5rem,5vw,67px)] font-bold leading-[1.05] tracking-tight text-[#111] lg:text-[67px]">
+              <h2 className="mt-3 text-[clamp(2.5rem,5vw,58px)] font-bold leading-[1.05] tracking-tight text-[#111] lg:text-[58px]">
                 There&apos;s another
                 <br />
                 side to the story.
@@ -271,7 +271,7 @@ export function AboutPage() {
               <p className="text-[18px] font-medium text-[#222]">
                 2025 / ICFAI University, Gangtok
               </p>
-              <h2 className="mt-4 text-[clamp(2.5rem,5vw,67px)] font-bold leading-[1.05] tracking-tight text-[#111] lg:text-[67px]">
+              <h2 className="mt-4 text-[clamp(2.5rem,5vw,58px)] font-bold leading-[1.05] tracking-tight text-[#111] lg:text-[58px]">
                 A recognition
                 <br />
                 of the journey.

@@ -140,7 +140,7 @@ export function RecognitionMediaPage() {
             <p className="inline-block -rotate-6 font-[family-name:var(--font-fasthand)] text-[67px] leading-none text-white">
               the moment
             </p>
-            <h2 className="mt-6 text-[67px] leading-[1.05] font-bold tracking-tight">
+            <h2 className="mt-6 text-[58px] leading-[1.05] font-bold tracking-tight">
               <span className="block">A lifetime in hospitality.</span>
               <span className="block">A doctoral recognition.</span>
             </h2>

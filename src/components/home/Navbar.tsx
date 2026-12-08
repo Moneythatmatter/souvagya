@@ -52,6 +52,7 @@ export function Navbar() {
   }, [open]);
 
   return (
+<<<<<<< Updated upstream
     <header className="sticky top-0 z-50">
       <div
         className="pointer-events-none absolute inset-0 bg-white/30 backdrop-blur-xs"
@@ -66,6 +67,51 @@ export function Navbar() {
         >
           Souvagya Mohapatra
         </Link>
+=======
+    <>
+      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm">
+        <div className="relative z-50 mx-auto flex max-w-[1200px] items-center justify-between gap-6 px-6 py-5 lg:px-10 lg:py-6">
+          <Link
+            href="/"
+            className="shrink-0 text-[13px] font-semibold tracking-[0.08em] uppercase sm:text-[16px] sm:tracking-[0.12em] lg:text-sm lg:tracking-[0.14em]"
+            style={{ color: accent }}
+            onClick={() => setOpen(false)}
+          >
+            Souvagya Mohapatra
+          </Link>
+
+          <nav className="hidden flex-1 items-center justify-center gap-7 text-[17px] lg:flex">
+            {links.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="group inline-flex flex-col whitespace-nowrap text-[#8a8a8a] transition-colors duration-300 hover:text-[#2a211c]"
+              >
+                <span className="block h-[1.35em] overflow-hidden leading-[1.35]">
+                  <span className="block transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+                    {item.label}
+                  </span>
+                  <span
+                    aria-hidden
+                    className="block transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full motion-reduce:hidden"
+                  >
+                    {item.label}
+                  </span>
+                </span>
+                <span
+                  aria-hidden
+                  className="mt-1.5 block h-[2px] w-full origin-left scale-x-0 bg-[#3d241c] transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] delay-75 group-hover:scale-x-100 motion-reduce:transition-none"
+                />
+              </Link>
+            ))}
+          </nav>
+
+          <ArrowLinkCTA
+            href="/contact"
+            label="Let's connect"
+            className="hidden shrink-0 lg:inline-flex"
+          />
+>>>>>>> Stashed changes
 
         <div ref={menuAreaRef} className="relative">
           <button

@@ -34,7 +34,9 @@ export function TitleAppear() {
   const pathname = usePathname();
 
   useLayoutEffect(() => {
-    const headings = Array.from(document.querySelectorAll(SELECTOR));
+    const headings = Array.from(document.querySelectorAll(SELECTOR)).filter(
+      (heading) => !heading.closest("[data-rise]"),
+    );
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (reduce) {

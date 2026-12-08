@@ -523,7 +523,7 @@ export function JourneyPage() {
               <p className="text-[16px] font-medium text-[#2a2a2a]">
                 2025 / ICFAI University, Gangtok
               </p>
-              <h2 className="mt-4 text-[67px] leading-[1.05] font-bold tracking-tight text-[#111]">
+              <h2 className="mt-4 text-[58px] leading-[1.05] font-bold tracking-tight text-[#111]">
                 <span className="block">A recognition</span>
                 <span className="block">of the journey.</span>
                 <span className="block">Not the end of it.</span>

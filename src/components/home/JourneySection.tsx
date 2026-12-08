@@ -384,10 +384,16 @@ export function JourneySection() {
         >
           <CalligraphySignature text="Journey" align="center" />
         </p>
+<<<<<<< Updated upstream
         <MeltyText
           text="A career. Chapter by chapter."
           className="-mt-4 text-[67px] leading-[1.05] font-semibold tracking-tight text-[#111]"
         />
+=======
+        <h2 className="-mt-4 text-[58px] leading-[1.05] font-semibold tracking-tight text-[#111]">
+          A career. Chapter by chapter.
+        </h2>
+>>>>>>> Stashed changes
       </header>
 
       <div

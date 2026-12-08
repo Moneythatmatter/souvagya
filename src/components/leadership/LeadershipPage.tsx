@@ -197,7 +197,7 @@ export function LeadershipPage() {
             <div className="absolute right-[22%] bottom-16 size-48 rounded-full bg-white/80 blur-2xl" />
           </div>
           <div className="relative">
-            <h2 className="text-[67px] leading-[1.05] font-bold tracking-tight text-[#111]">
+            <h2 className="text-[58px] leading-[1.05] font-bold tracking-tight text-[#111]">
               <span className="block" style={{ color: accent }}>
                 Four countries.
               </span>
@@ -255,7 +255,7 @@ export function LeadershipPage() {
               >
                 <CalligraphySignature text="roots" />
               </p>
-              <h2 className="relative text-[67px] leading-[1.05] font-bold tracking-tight text-[#111]">
+              <h2 className="relative text-[58px] leading-[1.05] font-bold tracking-tight text-[#111]">
                 <span className="block">
                   <span style={{ color: accent }}>Odisha</span> deserves
                 </span>
@@ -312,7 +312,7 @@ export function LeadershipPage() {
               </figcaption>
             </figure>
             <div className="max-w-[42rem]">
-              <h2 className="text-[67px] leading-[1.05] font-bold tracking-tight text-[#111]">
+              <h2 className="text-[58px] leading-[1.05] font-bold tracking-tight text-[#111]">
                 <span className="block">
                   Every <span style={{ color: accent }}>destination</span>
                 </span>
@@ -332,7 +332,7 @@ export function LeadershipPage() {
         <section className="relative overflow-hidden px-6 pt-16 pb-10 text-center text-white lg:px-10 lg:pt-28 lg:pb-12">
           <BokehWash />
           <div className="relative z-10 mx-auto max-w-4xl">
-            <h2 className="text-[67px] leading-[1.05] font-bold tracking-tight">
+            <h2 className="text-[58px] leading-[1.05] font-bold tracking-tight">
               A stronger industry creates opportunities far beyond hotels.
             </h2>
           </div>

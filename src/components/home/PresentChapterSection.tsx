@@ -1,7 +1,12 @@
 import Image from "next/image";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
+<<<<<<< Updated upstream
 import { MeltyText } from "@/components/shared/MeltyText";
+=======
+import { CountryRow } from "./CountryRow";
+>>>>>>> Stashed changes
 import { LaurelBadge } from "./LaurelBadge";
+import { RiseSequence } from "./RiseSequence";
 
 const accent = "#cc5500";
 
@@ -95,6 +100,7 @@ export function PresentChapterSection() {
             />
           </p>
 
+<<<<<<< Updated upstream
           <MeltyText
             text={[
               "Four countries One responsibility:",
@@ -102,26 +108,16 @@ export function PresentChapterSection() {
             ]}
             className="relative z-10 mx-auto mt-20 text-center text-[58px] leading-[1.05] font-semibold tracking-tight text-[#111] lg:mt-24"
           />
+=======
+          <h2 className="relative z-10 mx-auto mt-20 text-center text-[58px] leading-[1.05] font-semibold tracking-tight text-[#111] lg:mt-24">
+            <span className="block">Four countries One responsibility:</span>
+            <span className="block">shaping what comes next.</span>
+          </h2>
+>>>>>>> Stashed changes
 
           <div className="relative z-10 mt-14 lg:mt-16">
             <RegionConnector />
-            <ul className="relative grid grid-cols-2 items-end gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-8">
-              {regions.map((region) => (
-                <li key={region.name} className="relative z-10 flex flex-col items-center">
-                  <Image
-                    src={region.image}
-                    alt=""
-                    width={region.width}
-                    height={region.height}
-                    className="h-[220px] w-auto max-w-full object-contain object-bottom"
-                    sizes="280px"
-                  />
-                  <p className="mt-4 text-center font-[family-name:var(--font-fasthand)] text-[1.65rem] text-[#3a3a3a]">
-                    {region.name}
-                  </p>
-                </li>
-              ))}
-            </ul>
+            <CountryRow regions={regions} />
           </div>
         </div>
       </div>
@@ -140,9 +136,9 @@ export function PresentChapterSection() {
           aria-hidden
         />
 
-        <div className="relative mx-auto grid max-w-6xl gap-14 px-6 py-16 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:items-stretch lg:gap-x-28 lg:px-10 lg:py-24">
+        <RiseSequence className="relative mx-auto grid max-w-6xl gap-14 px-6 py-16 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:items-stretch lg:gap-x-28 lg:px-10 lg:py-24">
           <div className="flex flex-col justify-between gap-14 lg:pr-4">
-            <div>
+            <div data-rise>
               <p
                 className="font-[family-name:var(--font-fasthand)] text-[clamp(4.25rem,9vw,5.75rem)] leading-none text-[#e6e6e6] opacity-35"
                 aria-hidden
@@ -153,15 +149,23 @@ export function PresentChapterSection() {
                 Milestones from a lifetime in hospitality and tourism.
               </p>
             </div>
+<<<<<<< Updated upstream
             <MeltyText
               text="Achievements"
               className="mb-8 text-[clamp(2.45rem,4.2vw,3.45rem)] font-semibold leading-none tracking-[-0.02em] text-[#1a1a1a] lg:mb-28"
             />
+=======
+            <div data-rise>
+              <h2 className="mb-8 text-[clamp(2.45rem,4.2vw,3.45rem)] font-semibold leading-none tracking-[-0.02em] text-[#1a1a1a] lg:mb-28">
+                Achievements
+              </h2>
+            </div>
+>>>>>>> Stashed changes
           </div>
 
           <ul className="flex flex-col justify-between gap-12 sm:gap-14">
             {achievements.map((item) => (
-              <li key={item.title} className="flex items-center gap-5 sm:gap-7">
+              <li data-rise key={item.title} className="flex items-center gap-5 sm:gap-7">
                 <LaurelBadge label={item.badge} />
                 <div>
                   <h3 className="text-[1.15rem] font-bold leading-snug text-[#1a1a1a] sm:text-[1.35rem]">
@@ -174,7 +178,7 @@ export function PresentChapterSection() {
               </li>
             ))}
           </ul>
-        </div>
+        </RiseSequence>
       </div>
     </section>
   );
