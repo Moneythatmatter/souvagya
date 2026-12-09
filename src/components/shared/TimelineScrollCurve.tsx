@@ -19,6 +19,7 @@ type TimelineScrollCurveProps = {
   strokeWidth?: number;
   dotRadius?: number;
   dashArray?: string;
+  showOnMobile?: boolean;
 };
 
 /**
@@ -67,6 +68,7 @@ export function TimelineScrollCurve({
   strokeWidth = 2.25,
   dotRadius = 6.5,
   dashArray,
+  showOnMobile = false,
 }: TimelineScrollCurveProps) {
   const maskId = useId().replace(/:/g, "");
   const svgRef = useRef<SVGSVGElement>(null);
@@ -165,7 +167,9 @@ export function TimelineScrollCurve({
   return (
     <svg
       ref={svgRef}
-      className="pointer-events-none absolute inset-0 hidden h-full w-full overflow-visible lg:block"
+      className={`pointer-events-none absolute inset-0 h-full w-full overflow-visible ${
+        showOnMobile ? "block" : "hidden lg:block"
+      }`}
       viewBox={`0 0 ${width} ${height}`}
       preserveAspectRatio="none"
       aria-hidden
