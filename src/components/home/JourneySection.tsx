@@ -161,7 +161,7 @@ function buildMobilePath(
   if (anchors.length === 0) return "";
 
   const knots: Point[] = [];
-  const rightEdge = width + 6;
+  const rightEdge = width + 14;
 
   for (let i = 0; i < anchors.length; i++) {
     const a = anchors[i];
@@ -169,37 +169,30 @@ function buildMobilePath(
     const img = imageBoxes[i];
     knots.push({ x: a.x, y: a.y });
 
+    if (copy) {
+      knots.push({ x: width * 0.96, y: copy.top + 24 });
+      knots.push({
+        x: rightEdge,
+        y: (copy.top + copy.bottom) * 0.5,
+      });
+      knots.push({ x: width * 0.92, y: copy.bottom + 14 });
+    }
+
     const b = anchors[i + 1];
-    if (!b || !copy) continue;
-
-    const isOdd = i % 2 === 1;
-    if (isOdd) {
-      knots.push({ x: width * 0.64, y: copy.top + 26 });
-    } else {
-      knots.push({ x: width * 0.76, y: copy.top + 24 });
-    }
-
-    knots.push({
-      x: rightEdge,
-      y: (copy.top + copy.bottom) * 0.5,
-    });
-    knots.push({ x: width * 0.82, y: copy.bottom + 14 });
-
-    if (isOdd && img) {
+    if (b && img) {
+      const nextCopy = copyBoxes[i + 1];
       const nextImg = imageBoxes[i + 1];
-      const gapY = nextImg
-        ? (img.bottom + nextImg.top) * 0.5
-        : img.bottom + 24;
-      knots.push({ x: width * 0.34, y: gapY });
+      const gapY = nextCopy
+        ? (img.bottom + nextCopy.top) * 0.5
+        : nextImg
+          ? (img.bottom + nextImg.top) * 0.5
+          : img.bottom + 28;
+      knots.push({ x: width * 0.94, y: img.bottom - 10 });
+      knots.push({ x: width * 0.52, y: gapY });
+    } else if (!b && img) {
+      knots.push({ x: width * 0.94, y: img.bottom - 10 });
+      knots.push({ x: width * 0.65, y: img.bottom + 28 });
     }
-  }
-
-  const last = anchors[anchors.length - 1];
-  const lastCopy = copyBoxes[anchors.length - 1];
-  if (last && lastCopy) {
-    knots.push({ x: width * 0.76, y: lastCopy.top + 24 });
-    knots.push({ x: rightEdge, y: (lastCopy.top + lastCopy.bottom) * 0.5 });
-    knots.push({ x: width * 0.65, y: lastCopy.bottom + 36 });
   }
 
   return smoothSpline(knots);
@@ -218,7 +211,7 @@ function ChapterCopy({
     <div ref={copyRef} className="w-full max-w-[28rem] text-left">
       <p
         data-journey-reveal
-        className="font-inter text-[43.6px] leading-none tracking-tight lg:text-[2.75rem] text-semibold"
+        className="font-inter text-[43.6px] leading-none tracking-tight lg:text-[2.75rem] font-semibold"
         style={{ color: accent }}
       >
         {years}
@@ -293,11 +286,11 @@ function ChapterRow({
     >
       {imageOnLeft ? (
         <>
-          <div className="flex justify-center lg:col-start-1 lg:justify-end lg:pr-2">
+          <div className="order-2 flex justify-center lg:order-none lg:col-start-1 lg:justify-end lg:pr-2">
             <ChapterIllustration chapter={chapter} imageRef={imageRef} />
           </div>
           <div className="hidden lg:col-start-2 lg:block" aria-hidden />
-          <div className="flex justify-center lg:col-start-3 lg:justify-start lg:pl-2 lg:pt-1">
+          <div className="order-1 flex justify-center lg:order-none lg:col-start-3 lg:justify-start lg:pl-2 lg:pt-1">
             <ChapterCopy {...chapter} copyRef={copyRef} />
           </div>
         </>
@@ -363,18 +356,10 @@ export function JourneySection() {
           bottom: copyRect.bottom - bounds.top,
         });
 
-        const isEven = index % 2 === 0;
-        if (isEven) {
-          mobileDots.push({
-            x: imgRect.left + imgRect.width * 0.5 - bounds.left,
-            y: imgRect.bottom - bounds.top + 10,
-          });
-        } else {
-          mobileDots.push({
-            x: bounds.width * 0.72,
-            y: copyRect.top - bounds.top - 16,
-          });
-        }
+        mobileDots.push({
+          x: bounds.width * 0.86,
+          y: copyRect.top - bounds.top - 16,
+        });
       });
 
       setCurve({

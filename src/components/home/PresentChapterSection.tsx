@@ -133,36 +133,43 @@ export function PresentChapterSection() {
           aria-hidden
         />
 
-        <RiseSequence className="relative mx-auto grid max-w-6xl gap-14 px-6 py-16 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:items-stretch lg:gap-x-28 lg:px-10 lg:py-24">
-          <div className="flex flex-col justify-between gap-14 lg:pr-4">
-            <div data-rise>
+        <RiseSequence className="relative mx-auto grid max-w-6xl gap-12 px-6 py-16 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:items-stretch lg:gap-x-28 lg:gap-y-14 lg:px-10 lg:py-24">
+          <div className="flex flex-col items-center justify-between gap-8 text-center lg:items-start lg:gap-14 lg:pr-4 lg:text-left">
+            <div data-rise className="w-full">
               <p
                 className="font-[family-name:var(--font-fasthand)] text-[clamp(4.25rem,9vw,5.75rem)] leading-none text-[#e6e6e6] opacity-35"
                 aria-hidden
               >
-                <CalligraphySignature text="milestones" />
+                <CalligraphySignature
+                  text="milestones"
+                  className="mx-auto lg:mx-0"
+                />
               </p>
-              <p className="mt-5 max-w-[15rem] text-[15px] leading-relaxed text-[#8d8d8d]">
+              <p className="hidden md:block mx-auto mt-3 max-w-[22rem] text-[15px] leading-relaxed text-[#8d8d8d] lg:mx-0 lg:mt-5 lg:max-w-[15rem]">
                 Milestones from a lifetime in hospitality and tourism.
               </p>
             </div>
-            <div data-rise>
+            <div data-rise className="w-full">
               <MeltyText
                 text="Achievements"
-                className="mb-8 text-[clamp(2.45rem,4.2vw,3.45rem)] font-semibold leading-none tracking-[-0.02em] text-[#1a1a1a] lg:mb-28"
+                className="mb-2 text-center text-[clamp(2.45rem,4.2vw,3.45rem)] font-semibold leading-none tracking-[-0.02em] text-[#1a1a1a] lg:mb-28 lg:text-left"
               />
             </div>
           </div>
 
           <ul className="flex flex-col justify-between gap-12 sm:gap-14">
             {achievements.map((item) => (
-              <li data-rise key={item.title} className="flex items-center gap-5 sm:gap-7">
+              <li
+                data-rise
+                key={item.title}
+                className="flex flex-col items-center gap-3.5 text-center sm:gap-4 lg:flex-row lg:items-center lg:gap-7 lg:text-left"
+              >
                 <LaurelBadge label={item.badge} />
                 <div>
                   <h3 className="text-[1.15rem] font-bold leading-snug text-[#1a1a1a] sm:text-[1.35rem]">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 max-w-md text-[15px] leading-relaxed text-[#8a8a8a]">
+                  <p className="mx-auto mt-1.5 max-w-[22rem] text-[15px] leading-relaxed text-[#8a8a8a] lg:mx-0 lg:max-w-md">
                     {item.body}
                   </p>
                 </div>
