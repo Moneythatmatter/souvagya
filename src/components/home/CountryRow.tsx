@@ -1,7 +1,8 @@
 "use client";
 
+import gsap from "gsap";
 import Image from "next/image";
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 
 type Region = {
   name: string;
@@ -11,6 +12,8 @@ type Region = {
 };
 
 const STAGGER = 0.16;
+const FLOAT_PHASES = [0, 0.27, 0.54, 0.81];
+const FLOAT_DURATIONS = [2.4, 2.8, 2.6, 3.0];
 
 export function CountryRow({ regions }: { regions: Region[] }) {
   const listRef = useRef<HTMLUListElement>(null);
@@ -52,6 +55,44 @@ export function CountryRow({ regions }: { regions: Region[] }) {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+
+    const targets = [
+      ...list.querySelectorAll<HTMLElement>("[data-country-float]"),
+    ];
+    if (targets.length === 0) return;
+
+    const ctx = gsap.context(() => {
+      targets.forEach((target, index) => {
+        const tilt = index % 2 === 0 ? 0.8 : -0.8;
+        const duration = FLOAT_DURATIONS[index % FLOAT_DURATIONS.length];
+        const phase = FLOAT_PHASES[index % FLOAT_PHASES.length];
+
+        gsap
+          .fromTo(
+            target,
+            { y: 6, rotation: -tilt },
+            {
+              y: -18,
+              rotation: tilt,
+              duration,
+              ease: "sine.inOut",
+              repeat: -1,
+              yoyo: true,
+            },
+          )
+          .progress(phase);
+      });
+    }, list);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <ul
       ref={listRef}
@@ -64,14 +105,16 @@ export function CountryRow({ regions }: { regions: Region[] }) {
           className="country-rise relative z-10 flex flex-col items-center"
           style={{ animationDelay: `${index * STAGGER}s` }}
         >
-          <Image
-            src={region.image}
-            alt=""
-            width={region.width}
-            height={region.height}
-            className="h-[220px] w-auto max-w-full object-contain object-bottom"
-            sizes="280px"
-          />
+          <div data-country-float className="will-change-transform">
+            <Image
+              src={region.image}
+              alt=""
+              width={region.width}
+              height={region.height}
+              className="h-[220px] w-auto max-w-full object-contain object-bottom"
+              sizes="280px"
+            />
+          </div>
           <p className="mt-4 text-center font-[family-name:var(--font-fasthand)] text-[1.65rem] text-[#3a3a3a]">
             {region.name}
           </p>

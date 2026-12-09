@@ -152,7 +152,7 @@ export function PresentChapterSection() {
             <div data-rise className="w-full">
               <MeltyText
                 text="Achievements"
-                className="mb-2 text-center text-[clamp(2.45rem,4.2vw,3.45rem)] font-semibold leading-none tracking-[-0.02em] text-[#1a1a1a] lg:mb-28 lg:text-left"
+                className="mb-2 text-center text-[3rem]! md:text-[clamp(2.45rem,4.2vw,3.45rem)] font-semibold leading-none tracking-[-0.02em] text-[#1a1a1a] lg:mb-28 lg:text-left"
               />
             </div>
           </div>
