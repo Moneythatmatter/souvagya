@@ -6,7 +6,7 @@ import { InkBleedCanvas } from "@/components/loading/InkBleedCanvas";
 import { LoadingAudio } from "@/components/loading/LoadingAudio";
 
 export function AppEntry() {
-  const [introDone, setIntroDone] = useState(false);
+  const [introDone, setIntroDone] = useState(true);
 
   return (
     <>
