@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 import { MeltyText } from "@/components/shared/MeltyText";
 import { CountryRow } from "./CountryRow";
@@ -65,28 +64,36 @@ export function PresentChapterSection() {
             "url('/images/background-image/country-background.png')",
         }}
       >
-        <div className="relative z-10 mx-auto max-w-[1400px] px-6 pt-14 pb-16 lg:px-10 lg:pt-20 lg:pb-24">
-          <p
-            className="pointer-events-none absolute top-10 left-6 max-w-[11rem] font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,8vw,3.75rem)] leading-[0.95] text-[#c8c8c8] opacity-35 lg:left-10 lg:max-w-md lg:text-[3.25rem]"
+        <div className="relative z-10 mx-auto max-w-[1400px] px-6 pt-12 pb-16 lg:px-10 lg:pt-20 lg:pb-24">
+          <div
+            className="pointer-events-none flex flex-col items-center text-center font-[family-name:var(--font-fasthand)] text-[clamp(1.75rem,7.2vw,2.5rem)] leading-[0.95] text-[#c8c8c8] opacity-35 lg:hidden"
             aria-hidden
           >
-            <span className="block lg:hidden">
-              <CalligraphySignature text="the present" lineHeight={0.95} />
-              <CalligraphySignature
-                text="chapter"
-                lineHeight={0.95}
-                delay={0.45}
-              />
-            </span>
-            <span className="hidden lg:block">
-              <CalligraphySignature
-                text="the present chapter"
-                lineHeight={0.95}
-              />
-            </span>
+            <CalligraphySignature
+              text="the present chapter"
+              align="center"
+              lineHeight={0.95}
+            />
+            <CalligraphySignature
+              text="of atmosphere core"
+              align="center"
+              lineHeight={0.95}
+              delay={0.45}
+              className="mt-1"
+            />
+          </div>
+
+          <p
+            className="pointer-events-none absolute top-10 left-10 hidden max-w-md font-[family-name:var(--font-fasthand)] text-[3.25rem] leading-[0.95] text-[#c8c8c8] opacity-35 lg:block"
+            aria-hidden
+          >
+            <CalligraphySignature
+              text="the present chapter"
+              lineHeight={0.95}
+            />
           </p>
           <p
-            className="pointer-events-none absolute top-24 right-6 text-right font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,8vw,3.75rem)] leading-[0.95] text-[#c8c8c8] opacity-35 lg:top-16 lg:right-10 lg:text-[3.25rem]"
+            className="pointer-events-none absolute top-16 right-10 hidden text-right font-[family-name:var(--font-fasthand)] text-[3.25rem] leading-[0.95] text-[#c8c8c8] opacity-35 lg:block"
             aria-hidden
           >
             <CalligraphySignature
@@ -102,10 +109,10 @@ export function PresentChapterSection() {
               "Four countries One responsibility:",
               "shaping what comes next.",
             ]}
-            className="relative z-10 mx-auto mt-20 text-center text-[58px] leading-[1.05] font-semibold tracking-tight text-[#111] lg:mt-24"
+            className="relative z-10 mx-auto mt-6 text-center text-[58px] leading-[1.05] font-semibold tracking-tight text-[#111] lg:mt-24"
           />
 
-          <div className="relative z-10 mt-14 lg:mt-16">
+          <div className="relative z-10 mt-10 lg:mt-16">
             <RegionConnector />
             <CountryRow regions={regions} />
           </div>

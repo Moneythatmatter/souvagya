@@ -45,7 +45,7 @@ export function CountryRow({ regions }: { regions: Region[] }) {
         show();
         observer.disconnect();
       },
-      { threshold: 0.28 },
+      { threshold: 0.12 },
     );
     observer.observe(list);
 
@@ -55,7 +55,7 @@ export function CountryRow({ regions }: { regions: Region[] }) {
   return (
     <ul
       ref={listRef}
-      className="relative grid grid-cols-2 items-end gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-8"
+      className="relative grid grid-cols-1 items-end gap-y-12 sm:gap-y-14 lg:grid-cols-4 lg:gap-x-8"
     >
       {regions.map((region, index) => (
         <li
