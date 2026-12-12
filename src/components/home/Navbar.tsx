@@ -65,7 +65,7 @@ export function Navbar() {
           style={{ color: accent }}
           onClick={() => setOpen(false)}
         >
-          Souvagya Mohapatra
+          Dr. Souvagya Mohapatra
         </Link>
 
         <nav className="hidden flex-1 items-center justify-center gap-7 text-[17px] lg:flex">

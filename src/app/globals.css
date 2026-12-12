@@ -1,5 +1,5 @@
-@import "tailwindcss";
-
+@import 'tailwindcss';
+@plugin 'lightswind/plugin';
 :root {
   --background: #ffffff;
   --foreground: #222222;
@@ -137,6 +137,7 @@ h3 {
     white-space: normal !important;
   }
 
+  h1 span[data-melty-word],
   h2 span[data-melty-word] {
     white-space: nowrap !important;
   }

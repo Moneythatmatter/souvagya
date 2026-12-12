@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 import { MeltyText } from "@/components/shared/MeltyText";
 import { CountryRow } from "./CountryRow";
@@ -65,28 +64,36 @@ export function PresentChapterSection() {
             "url('/images/background-image/country-background.png')",
         }}
       >
-        <div className="relative z-10 mx-auto max-w-[1400px] px-6 pt-14 pb-16 lg:px-10 lg:pt-20 lg:pb-24">
-          <p
-            className="pointer-events-none absolute top-10 left-6 max-w-[11rem] font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,8vw,3.75rem)] leading-[0.95] text-[#c8c8c8] opacity-35 lg:left-10 lg:max-w-md lg:text-[3.25rem]"
+        <div className="relative z-10 mx-auto max-w-[1400px] px-6 pt-12 pb-16 lg:px-10 lg:pt-20 lg:pb-24">
+          <div
+            className="pointer-events-none flex flex-col items-center text-center font-[family-name:var(--font-fasthand)] text-[clamp(1.75rem,7.2vw,2.5rem)] leading-[0.95] text-[#c8c8c8] opacity-35 lg:hidden"
             aria-hidden
           >
-            <span className="block lg:hidden">
-              <CalligraphySignature text="the present" lineHeight={0.95} />
-              <CalligraphySignature
-                text="chapter"
-                lineHeight={0.95}
-                delay={0.45}
-              />
-            </span>
-            <span className="hidden lg:block">
-              <CalligraphySignature
-                text="the present chapter"
-                lineHeight={0.95}
-              />
-            </span>
+            <CalligraphySignature
+              text="the present chapter"
+              align="center"
+              lineHeight={0.95}
+            />
+            <CalligraphySignature
+              text="of atmosphere core"
+              align="center"
+              lineHeight={0.95}
+              delay={0.45}
+              className="mt-1"
+            />
+          </div>
+
+          <p
+            className="pointer-events-none absolute top-10 left-10 hidden max-w-md font-[family-name:var(--font-fasthand)] text-[3.25rem] leading-[0.95] text-[#c8c8c8] opacity-35 lg:block"
+            aria-hidden
+          >
+            <CalligraphySignature
+              text="the present chapter"
+              lineHeight={0.95}
+            />
           </p>
           <p
-            className="pointer-events-none absolute top-24 right-6 text-right font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,8vw,3.75rem)] leading-[0.95] text-[#c8c8c8] opacity-35 lg:top-16 lg:right-10 lg:text-[3.25rem]"
+            className="pointer-events-none absolute top-16 right-10 hidden text-right font-[family-name:var(--font-fasthand)] text-[3.25rem] leading-[0.95] text-[#c8c8c8] opacity-35 lg:block"
             aria-hidden
           >
             <CalligraphySignature
@@ -102,11 +109,11 @@ export function PresentChapterSection() {
               "Four countries One responsibility:",
               "shaping what comes next.",
             ]}
-            className="relative z-10 mx-auto mt-20 text-center text-[58px] leading-[1.05] font-semibold tracking-tight text-[#111] lg:mt-24"
+            className="relative z-10 mx-auto mt-6 text-center text-[58px] leading-[1.05] font-semibold tracking-tight text-[#111] lg:mt-24"
           />
 
-          <div className="relative z-10 mt-14 lg:mt-16">
-            <RegionConnector />
+          <div className="relative z-10 mt-10 lg:mt-16">
+
             <CountryRow regions={regions} />
           </div>
         </div>
@@ -126,36 +133,43 @@ export function PresentChapterSection() {
           aria-hidden
         />
 
-        <RiseSequence className="relative mx-auto grid max-w-6xl gap-14 px-6 py-16 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:items-stretch lg:gap-x-28 lg:px-10 lg:py-24">
-          <div className="flex flex-col justify-between gap-14 lg:pr-4">
-            <div data-rise>
+        <RiseSequence className="relative mx-auto grid max-w-6xl gap-12 px-6 py-16 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:items-stretch lg:gap-x-28 lg:gap-y-14 lg:px-10 lg:py-24">
+          <div className="flex flex-col items-center justify-between gap-8 text-center lg:items-start lg:gap-14 lg:pr-4 lg:text-left">
+            <div data-rise className="w-full">
               <p
                 className="font-[family-name:var(--font-fasthand)] text-[clamp(4.25rem,9vw,5.75rem)] leading-none text-[#e6e6e6] opacity-35"
                 aria-hidden
               >
-                <CalligraphySignature text="milestones" />
+                <CalligraphySignature
+                  text="milestones"
+                  className="mx-auto lg:mx-0"
+                />
               </p>
-              <p className="mt-5 max-w-[15rem] text-[15px] leading-relaxed text-[#8d8d8d]">
+              <p className="hidden md:block mx-auto mt-3 max-w-[22rem] text-[15px] leading-relaxed text-[#8d8d8d] lg:mx-0 lg:mt-5 lg:max-w-[15rem]">
                 Milestones from a lifetime in hospitality and tourism.
               </p>
             </div>
-            <div data-rise>
+            <div data-rise className="w-full">
               <MeltyText
                 text="Achievements"
-                className="mb-8 text-[clamp(2.45rem,4.2vw,3.45rem)] font-semibold leading-none tracking-[-0.02em] text-[#1a1a1a] lg:mb-28"
+                className="mb-2 text-center text-[3rem]! md:text-[clamp(2.45rem,4.2vw,3.45rem)] font-semibold leading-none tracking-[-0.02em] text-[#1a1a1a] lg:mb-28 lg:text-left"
               />
             </div>
           </div>
 
           <ul className="flex flex-col justify-between gap-12 sm:gap-14">
             {achievements.map((item) => (
-              <li data-rise key={item.title} className="flex items-center gap-5 sm:gap-7">
+              <li
+                data-rise
+                key={item.title}
+                className="flex flex-col items-center gap-3.5 text-center sm:gap-4 lg:flex-row lg:items-center lg:gap-7 lg:text-left"
+              >
                 <LaurelBadge label={item.badge} />
                 <div>
                   <h3 className="text-[1.15rem] font-bold leading-snug text-[#1a1a1a] sm:text-[1.35rem]">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 max-w-md text-[15px] leading-relaxed text-[#8a8a8a]">
+                  <p className="mx-auto mt-1.5 max-w-[22rem] text-[15px] leading-relaxed text-[#8a8a8a] lg:mx-0 lg:max-w-md">
                     {item.body}
                   </p>
                 </div>
