@@ -113,7 +113,7 @@ export function PresentChapterSection() {
           />
 
           <div className="relative z-10 mt-10 lg:mt-16">
-            <RegionConnector />
+
             <CountryRow regions={regions} />
           </div>
         </div>

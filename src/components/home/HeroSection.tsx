@@ -1,4 +1,5 @@
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
+import { MeltyText } from "@/components/shared/MeltyText";
 import { DecorativeScript } from "./DecorativeScript";
 import { HotelKeyTag } from "./HotelKeyTag";
 import { PortraitFrame } from "./PortraitFrame";
@@ -24,16 +25,14 @@ function IntroBlock({
       >
         Hello, I&apos;m
       </p>
-      <h1 className="mt-2 w-full font-[family-name:var(--font-inter)] text-[clamp(2.35rem,4.85vw,5.75rem)] font-semibold tracking-[-0.023em] text-[#111]">
-        <span className="block leading-[clamp(2.2rem,4.45vw,5.25rem)] whitespace-nowrap">
-          Dr.&nbsp;Souvagya
-        </span>
-        <span className="block leading-[clamp(2.2rem,4.45vw,5.25rem)]">
-          Mohapatra
-        </span>
-      </h1>
+      <MeltyText
+        as="h1"
+        text={["Dr.\u00A0Souvagya", "Mohapatra"]}
+        className="mt-2 w-full font-[family-name:var(--font-inter)] text-[clamp(2.35rem,4.85vw,5.75rem)] font-semibold tracking-[-0.023em] text-[#111]"
+        lineClassName="leading-[clamp(2.2rem,4.45vw,5.25rem)]"
+      />
       <p
-        className={`w-full text-[15px] font-medium leading-[1.5] lg:mt-4.5 lg:text-[18.5px] lg:leading-[1.55] ${centered ? "mt-3" : "mt-7"
+        className={`hero-copy-rise w-full text-[15px] font-medium leading-[1.5] lg:mt-4.5 lg:text-[18.5px] lg:leading-[1.55] ${centered ? "mt-3" : "mt-7"
           }`}
         style={{ color: accent }}
       >

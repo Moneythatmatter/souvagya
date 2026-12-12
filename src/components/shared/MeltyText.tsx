@@ -5,7 +5,9 @@ import { useRef } from "react";
 
 type MeltyTextProps = {
   text: string | readonly string[];
+  as?: "h1" | "h2";
   className?: string;
+  lineClassName?: string;
   stagger?: number;
   duration?: number;
 };
@@ -13,7 +15,9 @@ type MeltyTextProps = {
 
 export function MeltyText({
   text,
+  as = "h2",
   className = "",
+  lineClassName = "",
   stagger = 0.024,
   duration = 1.2,
 }: MeltyTextProps) {
@@ -21,19 +25,20 @@ export function MeltyText({
   const inView = useInView(headingRef, { once: true, amount: 0.15 });
   const reducedMotion = useReducedMotion();
 
+  const Tag = as;
   const lines = typeof text === "string" ? [text] : text;
   const accessibleText = lines.join(" ");
 
   let globalCharIndex = 0;
 
   return (
-    <h2 ref={headingRef} data-melty-text className={className}>
+    <Tag ref={headingRef} data-melty-text className={className}>
       <span className="sr-only">{accessibleText}</span>
       <span className="block" aria-hidden="true">
         {lines.map((line, lineIndex) => {
           const words = line.split(" ");
           return (
-            <span key={`${line}-${lineIndex}`} className="block">
+            <span key={`${line}-${lineIndex}`} className={`block ${lineClassName}`}>
               {words.map((word, wordIndex) => (
                 <span key={`${word}-${wordIndex}`}>
                   <span data-melty-word className="inline-block whitespace-nowrap">
@@ -94,6 +99,6 @@ export function MeltyText({
           );
         })}
       </span>
-    </h2>
+    </Tag>
   );
 }
