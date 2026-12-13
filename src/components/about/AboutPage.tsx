@@ -19,7 +19,7 @@ const regions = [
 
 export function AboutPage() {
   return (
-    <div className="overflow-x-hidden text-[#222]">
+    <div className="overflow-x-clip text-[#222]">
       <div className="flex h-dvh w-full flex-col">
         <Navbar />
 
@@ -118,9 +118,9 @@ export function AboutPage() {
           />
         </section>
 
-        <AboutGroundUpSection accent={accent} />
-
-        <ThirtyYearsSection />
+        <AboutGroundUpSection accent={accent}>
+          <ThirtyYearsSection />
+        </AboutGroundUpSection>
 
         {/* Four countries */}
         <section className="relative overflow-hidden bg-[#f4f4f4] px-6 py-16 lg:px-10 lg:py-24">
