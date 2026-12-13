@@ -3,11 +3,12 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
-import { Fragment, type ReactNode, useEffect, useRef } from "react";
+import { Fragment, type ReactNode, useEffect, useRef, useState } from "react";
 import {
   SplitJumpText,
   type TextSegment,
 } from "@/components/home/StoryScrollTrail";
+import { BoardroomContent } from "./AboutBoardroomSection";
 import {
   type AboutRegion,
   COUNTRIES_STATEMENT,
@@ -18,17 +19,19 @@ import { createInkBuffer, renderOrangeInkClouds } from "./orangeInkCanvas";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const BEAT_ENTER_PROGRESS = 0.08;
-const BEAT_EXIT_PROGRESS = 0.18;
-const INK_START_PROGRESS = 0.21;
-const INK_SPAN_PROGRESS = 0.1;
-const CAREER_ENTER_PROGRESS = 0.47;
-const CAREER_EXIT_PROGRESS = 0.56;
-const ATMOSPHERE_ENTER_PROGRESS = 0.59;
-const ATMOSPHERE_EXIT_PROGRESS = 0.68;
-const TODAY_ENTER_PROGRESS = 0.71;
-const TODAY_EXIT_PROGRESS = 0.91;
-const COUNTRIES_ENTER_PROGRESS = 0.9;
+const BEAT_ENTER_PROGRESS = 0.06;
+const BEAT_EXIT_PROGRESS = 0.15;
+const INK_START_PROGRESS = 0.17;
+const INK_SPAN_PROGRESS = 0.08;
+const CAREER_ENTER_PROGRESS = 0.4;
+const CAREER_EXIT_PROGRESS = 0.48;
+const ATMOSPHERE_ENTER_PROGRESS = 0.5;
+const ATMOSPHERE_EXIT_PROGRESS = 0.58;
+const TODAY_ENTER_PROGRESS = 0.6;
+const TODAY_EXIT_PROGRESS = 0.76;
+const COUNTRIES_ENTER_PROGRESS = 0.76;
+const COUNTRIES_EXIT_PROGRESS = 0.86;
+const BOARDROOM_ENTER_PROGRESS = 0.89;
 const FLOAT_PHASES = [0, 0.27, 0.54, 0.81];
 const FLOAT_DURATIONS = [2.4, 2.8, 2.6, 3.0];
 
@@ -97,6 +100,7 @@ export function AboutGroundUpSection({
   const outerRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [boardroomActive, setBoardroomActive] = useState(false);
 
   useEffect(() => {
     const outer = outerRef.current;
@@ -119,6 +123,7 @@ export function AboutGroundUpSection({
     const todayBeat = stage.querySelector<HTMLElement>("[data-today-beat]");
     const countriesBg = stage.querySelector<HTMLElement>("[data-countries-bg]");
     const countriesStage = stage.querySelector<HTMLElement>("[data-countries-stage]");
+    const boardroomStage = stage.querySelector<HTMLElement>("[data-boardroom-stage]");
 
     if (!grid || !beat || chars.length === 0 || !thirtyWrap) return;
 
@@ -288,7 +293,60 @@ export function AboutGroundUpSection({
       if (thirtyParallax) gsap.set(thirtyParallax, { y: 0, scale: 1 });
       if (todayHeading) gsap.set(todayHeading, { y: 0, opacity: 1 });
       if (todayExpand) gsap.set(todayExpand, { y: 0, scale: 1 });
-      if (countriesBg) gsap.set(countriesBg, { opacity: 0 });
+      if (countriesBg) {
+        gsap.set(countriesBg, { opacity: 0, backgroundColor: "#f4f4f4" });
+      }
+
+      const boardroomCopy =
+        boardroomStage?.querySelector<HTMLElement>("[data-boardroom-copy]") ?? null;
+      const boardroomFigure =
+        boardroomStage?.querySelector<HTMLElement>("[data-boardroom-figure]") ?? null;
+      const boardroomParts = [boardroomCopy, boardroomFigure].filter(
+        (el): el is HTMLElement => el !== null,
+      );
+
+      let boardroomShown = false;
+      if (boardroomStage) {
+        gsap.set(boardroomStage, { opacity: 0, y: 0 });
+        gsap.set(boardroomParts, { y: 40, opacity: 0 });
+      }
+
+      const showBoardroom = () => {
+        if (!boardroomStage || boardroomShown) return;
+        boardroomShown = true;
+        setBoardroomActive(true);
+        gsap.killTweensOf([boardroomStage, ...boardroomParts]);
+        gsap.set(boardroomStage, { opacity: 1, y: 0 });
+        gsap.fromTo(
+          boardroomParts,
+          { y: 40, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            stagger: 0.12,
+            ease: "power2.out",
+            overwrite: true,
+          },
+        );
+      };
+
+      const hideBoardroom = () => {
+        if (!boardroomStage || !boardroomShown) return;
+        boardroomShown = false;
+        setBoardroomActive(false);
+        gsap.killTweensOf([boardroomStage, ...boardroomParts]);
+        gsap.to(boardroomStage, {
+          opacity: 0,
+          duration: 0.22,
+          ease: "power2.out",
+          onComplete: () => {
+            if (!boardroomShown) {
+              gsap.set(boardroomParts, { y: 40, opacity: 0 });
+            }
+          },
+        });
+      };
 
       // Continuous weightless float loop for country illustrations
       countryFloats.forEach((target, index) => {
@@ -335,7 +393,7 @@ export function AboutGroundUpSection({
         },
         {
           enter: COUNTRIES_ENTER_PROGRESS,
-          exit: Number.POSITIVE_INFINITY,
+          exit: COUNTRIES_EXIT_PROGRESS,
           ctrl: initCharBeat(countriesStage, countryCards),
         },
       ];
@@ -352,11 +410,17 @@ export function AboutGroundUpSection({
               ctrl.hide(p >= exit);
             }
           });
+
+          if (p >= BOARDROOM_ENTER_PROGRESS) {
+            showBoardroom();
+          } else {
+            hideBoardroom();
+          }
         },
         scrollTrigger: {
           trigger: stage,
           start: "top top",
-          end: () => `+=${window.innerHeight * 6.8}`,
+          end: () => `+=${window.innerHeight * 8.0}`,
           pin: true,
           scrub: 0.65,
           anticipatePin: 1,
@@ -368,51 +432,51 @@ export function AboutGroundUpSection({
         },
       });
 
-      // Stage 1 (0 -> 0.07): Fade/lift out the 2-column grid & OZEN image
-      tl.to(grid, { y: -44, opacity: 0, duration: 0.07, ease: "power2.in" }, 0);
+      // Stage 1 (0 -> 0.06): Fade/lift out the 2-column grid & OZEN image
+      tl.to(grid, { y: -44, opacity: 0, duration: 0.06, ease: "power2.in" }, 0);
       if (topBlend) {
-        tl.to(topBlend, { opacity: 0, duration: 0.07, ease: "sine.inOut" }, 0.19);
+        tl.to(topBlend, { opacity: 0, duration: 0.06, ease: "sine.inOut" }, 0.15);
       }
 
       // Blend smoothly into sharp about-orange-bg.png only after the cloud front sweeps over the top
       if (orangeFinish) {
-        tl.to(orangeFinish, { opacity: 1, duration: 0.03, ease: "sine.inOut" }, 0.29);
+        tl.to(orangeFinish, { opacity: 1, duration: 0.03, ease: "sine.inOut" }, 0.23);
       }
 
-      // Stage 3 (0.33 -> 0.38): Reveal 30+ Years text & portrait with deeper foreground parallax travel
+      // Stage 3 (0.27 -> 0.31): Reveal 30+ Years text & portrait with deeper foreground parallax travel
       tl.to(
         thirtyWrap,
-        { opacity: 1, y: 0, duration: 0.05, ease: "power2.out" },
-        0.33,
+        { opacity: 1, y: 0, duration: 0.04, ease: "power2.out" },
+        0.27,
       );
       if (thirtyPortrait) {
         tl.to(
           thirtyPortrait,
-          { y: 0, opacity: 1, scale: 1, duration: 0.05, ease: "power2.out" },
-          0.33,
+          { y: 0, opacity: 1, scale: 1, duration: 0.04, ease: "power2.out" },
+          0.27,
         );
       }
 
-      // Hold Stage 3 cleanly, then lift 30+ Years + portrait completely out by 0.45 before Stage 4 fires at 0.47
+      // Hold Stage 3 cleanly, then lift 30+ Years + portrait completely out by 0.38 before Stage 4 fires at 0.40
       tl.to(
         thirtyWrap,
         { opacity: 0, y: -90, duration: 0.04, ease: "power2.in" },
-        0.41,
+        0.34,
       );
       if (thirtyParallax) {
         tl.to(
           thirtyParallax,
           { y: 44, scale: 1.03, duration: 0.04, ease: "sine.inOut" },
-          0.41,
+          0.34,
         );
       }
 
-      // Stage 6 expansion (0.76 -> 0.84): Lift headline cleanly while the meeting photo expands edge-to-edge
+      // Stage 6 expansion (0.64 -> 0.71): Lift headline cleanly while the meeting photo expands edge-to-edge
       if (todayHeading) {
         tl.to(
           todayHeading,
           { y: -56, opacity: 0, duration: 0.04, ease: "power2.inOut" },
-          0.76,
+          0.64,
         );
       }
       if (todayExpand && todayBeat) {
@@ -445,18 +509,24 @@ export function AboutGroundUpSection({
             scale: () => measureTodayTarget().scale,
             y: () => measureTodayTarget().y,
             force3D: true,
-            duration: 0.08,
+            duration: 0.07,
             ease: "sine.inOut",
           },
-          0.76,
+          0.64,
         );
       }
 
-      // Crossfade seamlessly from full-width meeting photo into the #f4f4f4 backdrop (0.86 -> 0.90)
+      // Crossfade seamlessly from full-width meeting photo into the #f4f4f4 backdrop (0.72 -> 0.76),
+      // then smoothly shift backgroundColor from #f4f4f4 -> #ececec for Outside the boardroom (0.84 -> 0.92)
       if (countriesBg) {
-        tl.to(countriesBg, { opacity: 1, duration: 0.04, ease: "sine.inOut" }, 0.86);
+        tl.to(countriesBg, { opacity: 1, duration: 0.04, ease: "sine.inOut" }, 0.72)
+          .to(
+            countriesBg,
+            { backgroundColor: "#ececec", duration: 0.08, ease: "sine.inOut" },
+            0.84,
+          );
       }
-      tl.to({}, { duration: 0.1 }, 0.9);
+      tl.to({}, { duration: 0.08 }, 0.92);
 
       requestAnimationFrame(() => ScrollTrigger.refresh());
     }, outer);
@@ -672,6 +742,18 @@ export function AboutGroundUpSection({
             </p>
             <CountriesGrid regions={regions} />
           </div>
+        </div>
+
+        {/* Stage 8: Outside the boardroom over smoothly interpolated #ececec backdrop */}
+        <div
+          data-boardroom-stage
+          className="pointer-events-none absolute inset-0 z-50 flex items-center justify-center px-6 py-8 opacity-0 motion-reduce:hidden lg:px-10"
+        >
+          <BoardroomContent
+            signatureTrigger="manual"
+            signatureActive={boardroomActive}
+            compactForStage
+          />
         </div>
 
         {/* Reduced-motion fallback: static combined view */}

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { AboutBoardroomSection } from "@/components/about/AboutBoardroomSection";
 import { AboutCountriesSection } from "@/components/about/AboutCountriesSection";
 import { AboutGroundUpSection } from "@/components/about/AboutGroundUpSection";
 import { ThirtyYearsSection } from "@/components/about/ThirtyYearsSection";
@@ -127,55 +128,7 @@ export function AboutPage() {
         <AboutCountriesSection regions={regions} />
 
         {/* Outside the boardroom */}
-        <section className="relative overflow-hidden bg-[#ececec] px-6 py-16 lg:px-10 lg:py-24">
-          <div className="pointer-events-none absolute inset-0" aria-hidden>
-            <div className="absolute top-10 left-8 size-64 rounded-full bg-white/80 blur-3xl" />
-            <div className="absolute bottom-8 left-1/4 size-48 rounded-full bg-white/70 blur-3xl" />
-            <div className="absolute top-16 right-10 size-56 rounded-full bg-white/60 blur-3xl" />
-          </div>
-          <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
-            <div>
-              <p
-                className="font-[family-name:var(--font-fasthand)] text-[2.6rem] text-[#d5d5d5] opacity-35 sm:text-[3rem]"
-                aria-hidden
-              >
-                <CalligraphySignature text="outside the boardroom" />
-              </p>
-              <h2 className="mt-3 text-[clamp(2.5rem,5vw,58px)] font-bold leading-[1.05] tracking-tight text-[#111] lg:text-[58px]">
-                There&apos;s another
-                <br />
-                side to the story.
-              </h2>
-              <div className="mt-8 max-w-md space-y-4 text-[22px] leading-relaxed text-[#6a6a6a]">
-                <p>
-                  Away from hotel developments, meetings and travel schedules, he
-                  values time with family and the calm of nature.
-                </p>
-                <p>
-                  His terrace garden, overlooking Chandaka Wildlife Sanctuary in
-                  Odisha, is one of his favourite places to unwind.
-                </p>
-                <p>
-                  A quieter space within a life spent connecting people, places
-                  and possibilities.
-                </p>
-              </div>
-            </div>
-            <figure className="mx-auto w-full max-w-[560px] lg:justify-self-end">
-              <Image
-                src="/images/about-boardroom.png"
-                alt="Souvagya Mohapatra with family at the 39th World Congress of Poets"
-                width={642}
-                height={507}
-                className="h-auto w-full"
-                sizes="(max-width: 1024px) 90vw, 560px"
-              />
-              <figcaption className="mt-1 pr-4 text-right font-[family-name:var(--font-fasthand)] text-[2.15rem] text-[#cc5500] sm:pr-8 sm:text-[2.4rem]">
-                a quieter moment.
-              </figcaption>
-            </figure>
-          </div>
-        </section>
+        <AboutBoardroomSection />
 
         {/* Recognition */}
         <section className="relative overflow-hidden bg-[#ececec] px-6 py-16 lg:px-10 lg:py-24">
