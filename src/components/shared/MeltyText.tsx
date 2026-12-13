@@ -10,6 +10,8 @@ type MeltyTextProps = {
   lineClassName?: string;
   stagger?: number;
   duration?: number;
+  initialScaleX?: number;
+  initialScaleY?: number;
 };
 
 
@@ -20,6 +22,8 @@ export function MeltyText({
   lineClassName = "",
   stagger = 0.024,
   duration = 1.2,
+  initialScaleX = 0.88,
+  initialScaleY = 1.24,
 }: MeltyTextProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const inView = useInView(headingRef, { once: true, amount: 0.15 });
@@ -60,8 +64,8 @@ export function MeltyText({
                           initial={{
                             opacity: 0,
                             y: 10,
-                            scaleY: 1.24,
-                            scaleX: 0.88,
+                            scaleY: initialScaleY,
+                            scaleX: initialScaleX,
                             filter: "blur(0px)",
                           }}
                           animate={
@@ -76,8 +80,8 @@ export function MeltyText({
                               : {
                                 opacity: 0,
                                 y: 10,
-                                scaleY: 1.24,
-                                scaleX: 0.88,
+                                scaleY: initialScaleY,
+                                scaleX: initialScaleX,
                                 filter: "blur(0px)",
                               }
                           }
