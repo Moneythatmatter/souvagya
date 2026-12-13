@@ -8,10 +8,14 @@ import {
   SplitJumpText,
   type TextSegment,
 } from "@/components/home/StoryScrollTrail";
+import { createInkBuffer, renderOrangeInkClouds } from "./orangeInkCanvas";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SWITCH_PROGRESS = 0.4;
+const BEAT_ENTER_PROGRESS = 0.2;
+const BEAT_EXIT_PROGRESS = 0.48;
+const INK_START_PROGRESS = 0.62;
+const INK_SPAN_PROGRESS = 0.22;
 
 const GROUND_UP_STATEMENT: TextSegment[] = [
   {
@@ -25,31 +29,105 @@ const GROUND_UP_STATEMENT: TextSegment[] = [
 
 export function AboutGroundUpSection({ accent }: { accent: string }) {
   const stageRef = useRef<HTMLElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const stage = stageRef.current;
-    if (!stage) return;
+    const canvas = canvasRef.current;
+    if (!stage || !canvas) return;
 
     const grid = stage.querySelector<HTMLElement>("[data-groundup-grid]");
+    const topBlend = stage.querySelector<HTMLElement>("[data-top-blend]");
     const beat = stage.querySelector<HTMLElement>("[data-groundup-beat]");
     const chars = beat
       ? Array.from(beat.querySelectorAll<HTMLElement>("[data-char]"))
       : [];
-    if (!grid || !beat || chars.length === 0) return;
+    const orangeFinish = stage.querySelector<HTMLElement>("[data-orange-finish]");
+    const thirtyWrap = stage.querySelector<HTMLElement>("[data-thirty-stage]");
+    const thirtyPortrait = stage.querySelector<HTMLElement>("[data-thirty-portrait]");
+
+    if (!grid || !beat || chars.length === 0 || !thirtyWrap) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
 
-    const ctx = gsap.context(() => {
-      gsap.set(beat, { opacity: 0 });
+    const ctx2d = canvas.getContext("2d");
+    const inkBuffer = createInkBuffer();
+    if (!ctx2d || !inkBuffer) return;
+
+    let cssW = stage.clientWidth;
+    let cssH = stage.clientHeight;
+    let progress = 0;
+    let rafId = 0;
+    let isVisible = false;
+
+    const resizeCanvas = () => {
+      cssW = Math.max(1, stage.clientWidth);
+      cssH = Math.max(1, stage.clientHeight);
+      canvas.width = cssW;
+      canvas.height = cssH;
+    };
+
+    resizeCanvas();
+    const ro = new ResizeObserver(resizeCanvas);
+    ro.observe(stage);
+
+    const drawCurrentFrame = (now: number) => {
+      const inkProgress = (progress - INK_START_PROGRESS) / INK_SPAN_PROGRESS;
+      renderOrangeInkClouds({
+        ctx2d,
+        buffer: inkBuffer,
+        w: cssW,
+        h: cssH,
+        inkProgress,
+        timeMs: now,
+      });
+    };
+
+    const tick = (now: number) => {
+      drawCurrentFrame(now);
+      if (isVisible) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    const startLoop = () => {
+      if (!rafId && isVisible) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const visibilityObserver = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) {
+          startLoop();
+        } else if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      },
+      { rootMargin: "200px 0px" },
+    );
+    visibilityObserver.observe(stage);
+    drawCurrentFrame(performance.now());
+
+    const gsapCtx = gsap.context(() => {
+      gsap.set(beat, { opacity: 0, y: 0 });
       gsap.set(chars, { y: 36, opacity: 0 });
+      if (orangeFinish) gsap.set(orangeFinish, { opacity: 0 });
+      gsap.set(thirtyWrap, { opacity: 0, y: 24 });
+      if (thirtyPortrait) gsap.set(thirtyPortrait, { y: 24, opacity: 0, scale: 0.96 });
 
       let beatShown = false;
 
       const showBeat = () => {
         if (beatShown) return;
         beatShown = true;
-        gsap.set(beat, { opacity: 1 });
+        gsap.killTweensOf([beat, ...chars]);
+        gsap.set(beat, { opacity: 1, y: 0 });
         gsap.fromTo(
           chars,
           { y: 36, opacity: 0 },
@@ -64,16 +142,20 @@ export function AboutGroundUpSection({ accent }: { accent: string }) {
         );
       };
 
-      const hideBeat = () => {
+      const hideBeat = (upward: boolean) => {
         if (!beatShown) return;
         beatShown = false;
         gsap.killTweensOf([beat, ...chars]);
         gsap.to(beat, {
           opacity: 0,
-          duration: 0.2,
+          y: upward ? -24 : 0,
+          duration: 0.28,
           ease: "power2.out",
           onComplete: () => {
-            if (!beatShown) gsap.set(chars, { y: 36, opacity: 0 });
+            if (!beatShown) {
+              gsap.set(beat, { y: 0 });
+              gsap.set(chars, { y: 36, opacity: 0 });
+            }
           },
         });
       };
@@ -83,29 +165,60 @@ export function AboutGroundUpSection({ accent }: { accent: string }) {
         scrollTrigger: {
           trigger: stage,
           start: "top top",
-          end: () => `+=${window.innerHeight * 1.9}`,
+          end: () => `+=${window.innerHeight * 2.6}`,
           pin: true,
-          scrub: 0.65,
+          scrub: 0.3,
           anticipatePin: 1,
           invalidateOnRefresh: true,
+          refreshPriority: 1,
           onUpdate: (self) => {
-            if (self.progress >= SWITCH_PROGRESS) {
+            progress = self.progress;
+            const inBeatWindow =
+              progress >= BEAT_ENTER_PROGRESS && progress < BEAT_EXIT_PROGRESS;
+            if (inBeatWindow) {
               showBeat();
             } else {
-              hideBeat();
+              hideBeat(progress >= BEAT_EXIT_PROGRESS);
             }
           },
         },
       });
 
-      // Scroll away the two-column content smoothly, then hold while the centered beat plays.
-      tl.to(grid, { y: -44, opacity: 0, duration: 0.4, ease: "power2.in" }, 0)
-        .to({}, { duration: 0.6 }, 0.4);
+      // Stage 1 (0 -> 0.20): Fade/lift out the 2-column grid & OZEN image
+      tl.to(grid, { y: -44, opacity: 0, duration: 0.2, ease: "power2.in" }, 0);
+      if (topBlend) {
+        tl.to(topBlend, { opacity: 0, duration: 0.14, ease: "sine.inOut" }, 0.6);
+      }
+
+      // Blend smoothly into sharp about-orange-bg.png only after the cloud front sweeps over the top
+      if (orangeFinish) {
+        tl.to(orangeFinish, { opacity: 1, duration: 0.05, ease: "sine.inOut" }, 0.8);
+      }
+
+      // Stage 3 (0.85 -> 0.96): Reveal 30 YEARS text & portrait only after ink fully covers the screen
+      tl.to(
+        thirtyWrap,
+        { opacity: 1, y: 0, duration: 0.1, ease: "power2.out" },
+        0.85,
+      );
+      if (thirtyPortrait) {
+        tl.to(
+          thirtyPortrait,
+          { y: 0, opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" },
+          0.86,
+        );
+      }
+      tl.to({}, { duration: 0.04 }, 0.96);
 
       requestAnimationFrame(() => ScrollTrigger.refresh());
     }, stage);
 
-    return () => ctx.revert();
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      visibilityObserver.disconnect();
+      ro.disconnect();
+      gsapCtx.revert();
+    };
   }, []);
 
   return (
@@ -116,15 +229,34 @@ export function AboutGroundUpSection({ accent }: { accent: string }) {
         backgroundImage: "url('/images/background-image/about-bg.png')",
       }}
     >
+      {/* Hardware-blurred 2D fractal orange cloud ink canvas */}
+      <canvas
+        ref={canvasRef}
+        className="pointer-events-none absolute inset-0 h-full w-full scale-[1.06] blur-[10px] motion-reduce:hidden"
+        aria-hidden
+      />
+
+      {/* Crisp bokeh finish layer matching ThirtyYearsSection seamlessly */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#e5e5e5] to-transparent"
+        data-orange-finish
+        className="pointer-events-none absolute inset-0 bg-[#cc5503] bg-cover bg-center bg-no-repeat opacity-0 motion-reduce:hidden"
+        style={{
+          backgroundImage: "url('/images/background-image/about-orange-bg.png')",
+        }}
+        aria-hidden
+      />
+
+      {/* Soft top edge blend into Philosophy section above (fades out as orange ink rises) */}
+      <div
+        data-top-blend
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-24 bg-gradient-to-b from-[#e5e5e5] to-transparent"
         aria-hidden
       />
 
       {/* Stage 1: Two-column narrative and image */}
       <div
         data-groundup-grid
-        className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-6 will-change-transform sm:gap-10 lg:grid-cols-2 lg:gap-20 xl:gap-24 motion-reduce:hidden"
+        className="relative z-20 mx-auto grid w-full max-w-6xl items-center gap-6 will-change-transform sm:gap-10 lg:grid-cols-2 lg:gap-20 xl:gap-24 motion-reduce:hidden"
       >
         <div className="max-w-xl lg:pt-4">
           <h2 className="text-[1.75rem] font-semibold leading-[1.15] tracking-tight text-[#111] sm:text-4xl lg:text-[2.65rem]">
@@ -175,6 +307,41 @@ export function AboutGroundUpSection({ accent }: { accent: string }) {
         <p className="max-w-[30ch] text-center font-[family-name:var(--font-poppins)] text-[clamp(1.25rem,2.35vw,2.5rem)] leading-[1.24] font-medium tracking-tight text-[#1a1a1a] md:max-w-[34ch]">
           <SplitJumpText segments={GROUND_UP_STATEMENT} />
         </p>
+      </div>
+
+      {/* Stage 3: Next section ("30 YEARS") revealed only once the orange ink covers the screen */}
+      <div
+        data-thirty-stage
+        className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center px-6 py-6 text-center text-white opacity-0 will-change-transform motion-reduce:hidden"
+      >
+        <div className="mx-auto flex max-w-[760px] flex-col items-center">
+          <div className="flex items-start justify-center gap-3 sm:gap-4">
+            <span className="font-[family-name:var(--font-inter)] text-[clamp(3.75rem,12vw,136px)] font-semibold leading-none tracking-tight text-white">
+              30
+            </span>
+            <span className="mt-2 font-[family-name:var(--font-inter)] text-[clamp(1rem,2.8vw,2.1rem)] font-semibold tracking-[0.18em] text-white sm:mt-3 sm:tracking-[0.22em]">
+              YEARS
+            </span>
+          </div>
+
+          <p className="mt-2 font-[family-name:var(--font-fasthand)] text-[clamp(1.75rem,5.5vw,3.25rem)] leading-none text-white/95">
+            one defining chapter.
+          </p>
+
+          <div
+            data-thirty-portrait
+            className="mt-5 will-change-transform sm:mt-6"
+          >
+            <Image
+              src="/images/about-30-portrait.png"
+              alt="Souvagya Mohapatra"
+              width={529}
+              height={794}
+              className="mx-auto h-[min(56svh,640px)] w-auto max-w-[88vw] object-contain sm:h-[min(62svh,640px)]"
+              sizes="(max-width: 768px) 88vw, 529px"
+            />
+          </div>
+        </div>
       </div>
 
       {/* Reduced-motion fallback: static combined view */}

@@ -3,35 +3,42 @@ import Image from "next/image";
 export function ThirtyYearsSection() {
   return (
     <section
-      className="relative isolate overflow-hidden bg-[#cc5503] bg-cover bg-center bg-no-repeat text-white"
+      className="relative isolate overflow-x-clip bg-[#cc5503] bg-cover bg-center bg-no-repeat text-white"
       style={{
         backgroundImage: "url('/images/background-image/about-orange-bg.png')",
       }}
     >
-      <div className="relative z-10 mx-auto max-w-[760px] px-6 py-16 text-center lg:py-24">
-        <div className="flex items-start justify-center gap-3 sm:gap-4">
-          <span className="font-[family-name:var(--font-inter)] text-[clamp(5.5rem,22vw,253.14px)] font-semibold leading-none tracking-tight">
-            30
-          </span>
-          <span className="mt-3 font-[family-name:var(--font-inter)] text-[clamp(1.15rem,4.8vw,48.12px)] font-semibold tracking-[0.18em] sm:mt-5 sm:tracking-[0.22em]">
-            YEARS
-          </span>
+      {/* Seamless blend from the pinned orange ink stage directly above */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#cc5503]/90 to-transparent"
+        aria-hidden
+      />
+
+      <div className="relative z-10 mx-auto max-w-[760px] px-6 pt-12 pb-16 text-center lg:pt-16 lg:pb-24">
+        {/* Reduced-motion fallback header (animated header plays inside AboutGroundUpSection) */}
+        <div className="mb-14 hidden flex-col items-center motion-reduce:flex">
+          <div className="flex items-start justify-center gap-3 sm:gap-4">
+            <span className="font-[family-name:var(--font-inter)] text-[clamp(4.25rem,14vw,150px)] font-semibold leading-none tracking-tight">
+              30
+            </span>
+            <span className="mt-2 font-[family-name:var(--font-inter)] text-[clamp(1rem,3vw,2.25rem)] font-semibold tracking-[0.18em] sm:mt-3 sm:tracking-[0.22em]">
+              YEARS
+            </span>
+          </div>
+          <p className="mt-2 font-[family-name:var(--font-fasthand)] text-[clamp(1.85rem,6vw,3.5rem)] leading-none text-white/95">
+            one defining chapter.
+          </p>
+          <Image
+            src="/images/about-30-portrait.png"
+            alt="Souvagya Mohapatra"
+            width={529}
+            height={794}
+            className="mx-auto mt-10 h-auto w-[min(86vw,529px)] shadow-[0_12px_40px_rgba(0,0,0,0.28)]"
+            sizes="529px"
+          />
         </div>
 
-        <p className="mt-3 font-[family-name:var(--font-fasthand)] text-[clamp(2.25rem,8vw,73.34px)] leading-none text-white/95">
-          one defining chapter.
-        </p>
-
-        <Image
-          src="/images/about-30-portrait.png"
-          alt="Souvagya Mohapatra"
-          width={529}
-          height={794}
-          className="mx-auto mt-12 h-auto w-[min(86vw,529px)] shadow-[0_12px_40px_rgba(0,0,0,0.28)]"
-          sizes="529px"
-        />
-
-        <div className="mx-auto mt-22 max-w-3xl text-center text-white/95">
+        <div className="mx-auto max-w-3xl text-center text-white/95">
           <p className="text-[clamp(1.05rem,4.4vw,35px)] leading-[1.45] font-medium lg:relative lg:left-1/2 lg:w-max lg:max-w-[92vw] lg:-translate-x-1/2">
             Souvagya Mohapatra began his career with The Oberoi Group
             <br className="hidden lg:block" />
