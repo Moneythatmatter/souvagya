@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AboutBoardroomSection } from "@/components/about/AboutBoardroomSection";
 import { AboutCountriesSection } from "@/components/about/AboutCountriesSection";
+import { AboutGrayToWhiteTransition } from "@/components/about/AboutGrayToWhiteTransition";
 import { AboutGroundUpSection } from "@/components/about/AboutGroundUpSection";
 import { ThirtyYearsSection } from "@/components/about/ThirtyYearsSection";
 import { Navbar } from "@/components/home/Navbar";
@@ -23,52 +24,40 @@ export function AboutPage() {
   return (
     <div className="overflow-x-clip text-[#222]">
       <div className="flex h-dvh w-full flex-col">
-        <Navbar />
+        <Navbar backgroundClassName="bg-[#ebebeb]" />
 
-        <section className="relative flex min-h-0 w-full flex-1 flex-col overflow-hidden bg-gradient-to-b from-[#ebebeb] via-[#ebebeb] to-[#e5e5e5] px-6 lg:px-10">
-          <div className="mx-auto grid h-full min-h-0 w-full max-w-[1400px] items-center gap-8 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-12">
-            <div className="min-w-0">
-              <p
-                className="pointer-events-none mb-2 font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,4vw,3.5rem)] leading-none text-[#d8d8d8] opacity-35"
-                aria-hidden
-              >
-                <CalligraphySignature
-                  text="My story"
-                  trigger="mount"
-                  delay={0.15}
-                />
-              </p>
-              <MeltyText
-                as="h1"
-                className="font-[family-name:var(--font-inter)] text-[100px] font-semibold tracking-[-0.023em] text-[#111]"
-                lineClassName="leading-[96px] whitespace-nowrap"
-                initialScaleX={1}
-                initialScaleY={1.12}
-                text={[
-                  "Behind the title",
-                  [
-                    "there is a ",
-                    { text: "story", style: { color: accent } },
-                  ],
-                  [{ text: "worth knowing.", style: { color: accent } }],
-                ]}
+        <section className="relative flex min-h-0 w-full flex-1 flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#ebebeb] via-[#ebebeb] to-[#e5e5e5] px-6 pb-16 sm:pb-20 lg:px-10 lg:pb-24">
+          <div className="mx-auto flex w-full max-w-[1400px] flex-col items-center text-center">
+            <p
+              className="pointer-events-none mb-2 font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,4vw,3.5rem)] leading-none text-[#d8d8d8] opacity-35"
+              aria-hidden
+            >
+              <CalligraphySignature
+                text="My story"
+                align="center"
+                trigger="mount"
+                delay={0.15}
               />
-              <p className="hero-copy-rise mt-5 max-w-[32rem] text-[24px] leading-[33px] text-[#555]">
-                A career shaped by people, places, and more than three decades of
-                experience in hospitality.
-              </p>
-            </div>
-            <div className="flex h-full min-h-0 items-end justify-center self-stretch lg:justify-end">
-              <Image
-                src="/images/hero-main.png"
-                alt="Dr. Souvagya Mohapatra"
-                width={717}
-                height={877}
-                priority
-                className="h-[min(100%,820px)] w-auto max-w-full object-contain object-bottom"
-                sizes="46vw"
-              />
-            </div>
+            </p>
+            <MeltyText
+              as="h1"
+              className="text-center font-[family-name:var(--font-inter)] text-[clamp(2rem,6vw,80px)] font-semibold tracking-[-0.023em] text-[#111]"
+              lineClassName="leading-[0.96] whitespace-nowrap"
+              initialScaleX={1}
+              initialScaleY={1.12}
+              text={[
+                "Behind the title",
+                [
+                  "there is a ",
+                  { text: "story", style: { color: accent } },
+                ],
+                [{ text: "worth knowing.", style: { color: accent } }],
+              ]}
+            />
+            <p className="hero-copy-rise mx-auto mt-5 max-w-[32rem] text-center text-[clamp(1rem,2vw,24px)] leading-[1.38] text-[#555] lg:leading-[33px]">
+              A career shaped by people, places, and more than three decades of
+              experience in hospitality.
+            </p>
           </div>
         </section>
       </div>
@@ -130,86 +119,99 @@ export function AboutPage() {
         {/* Outside the boardroom */}
         <AboutBoardroomSection />
 
-        {/* Recognition */}
-        <section className="relative overflow-hidden bg-[#ececec] px-6 py-16 lg:px-10 lg:py-24">
-          <div className="pointer-events-none absolute inset-0" aria-hidden>
-            <div className="absolute top-8 left-10 size-56 rounded-full bg-white/70 blur-3xl" />
-            <div className="absolute right-8 bottom-10 size-64 rounded-full bg-white/80 blur-3xl" />
-          </div>
-          <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12">
-            <figure className="mx-auto w-full max-w-[560px] lg:justify-self-start">
-              <Image
-                src="/images/about-recognition.png"
-                alt="Souvagya Mohapatra receiving a doctorate at ICFAI University, Gangtok"
-                width={656}
-                height={483}
-                className="h-auto w-full"
-                sizes="(max-width: 1024px) 90vw, 560px"
-              />
-              <figcaption className="mt-2 pl-2 font-[family-name:var(--font-fasthand)] text-[2.15rem] text-[#cc5500] sm:pl-8 sm:text-[2.4rem]">
-                a moment to remember
-              </figcaption>
-            </figure>
-            <div>
-              <p className="text-[18px] font-medium text-[#222]">
-                2025 / ICFAI University, Gangtok
-              </p>
-              <h2 className="mt-4 text-[clamp(2.5rem,5vw,58px)] font-bold leading-[1.05] tracking-tight text-[#111] lg:text-[58px]">
-                A recognition
-                <br />
-                of the journey.
-                <br />
-                Not the end of it.
-              </h2>
-              <p className="mt-6 text-[22px] font-semibold text-[#cc5500]">
-                Doctorate in Philosophy in Hospitality and Tourism
-              </p>
-              <div className="mt-6 max-w-xl space-y-6 text-[22px] leading-relaxed text-[#6a6a6a]">
-                <p>
-                  Conferred in recognition of his longstanding contributions to
-                  hospitality and tourism.
+        <AboutGrayToWhiteTransition>
+          {/* Recognition */}
+          <section
+            data-recognition-panel
+            className="relative flex h-full w-full items-center overflow-hidden bg-transparent px-6 py-8 lg:px-10 lg:py-12 motion-reduce:block motion-reduce:h-auto motion-reduce:bg-[#ececec] motion-reduce:py-16 lg:motion-reduce:pt-24 lg:motion-reduce:pb-28"
+          >
+            <div
+              data-recognition-glow
+              className="pointer-events-none absolute inset-0"
+              aria-hidden
+            >
+              <div className="absolute top-8 left-10 size-56 rounded-full bg-white/70 blur-3xl" />
+              <div className="absolute right-8 bottom-10 size-64 rounded-full bg-white/80 blur-3xl" />
+            </div>
+            <div className="relative mx-auto grid w-full max-w-9xl items-center gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12">
+              <figure className="relative mx-auto w-full max-w-[560px] lg:justify-self-start">
+                <Image
+                  src="/images/about-recognition.png"
+                  alt="Souvagya Mohapatra receiving a doctorate at ICFAI University, Gangtok"
+                  width={656}
+                  height={483}
+                  className="mx-auto h-auto max-h-[26svh] w-auto max-w-full object-contain sm:max-h-[34svh] lg:max-h-[58svh] lg:w-full"
+                  sizes="(max-width: 1024px) 90vw, 560px"
+                />
+                <figcaption className="mt-2 pl-2 font-[family-name:var(--font-fasthand)] text-[1.75rem] text-[#cc5500] sm:pl-8 sm:text-[2.15rem] lg:pointer-events-none lg:absolute lg:top-full lg:left-0 lg:mt-2 lg:text-[2.4rem]">
+                  a moment to remember
+                </figcaption>
+              </figure>
+              <div>
+                <p className="text-[15px] font-medium text-[#222] lg:text-[18px]">
+                  2025 / ICFAI University, Gangtok
                 </p>
-                <p>
-                  A milestone that also reflects his commitment to continued
-                  learning, mentoring and giving back to the industry.
+                <h2 className="mt-2 text-[clamp(1.75rem,4.5vw,58px)] font-bold leading-[1.05] tracking-tight text-[#111] lg:mt-4 lg:text-[58px]">
+                  A recognition
+                  of the journey.
+                  Not the end of it.
+                </h2>
+                <p className="mt-3 text-[17px] font-semibold text-[#cc5500] lg:mt-6 lg:text-[22px]">
+                  Doctorate in Philosophy in Hospitality and Tourism
                 </p>
+                <div className="mt-3 max-w-2xl space-y-4 text-[clamp(0.95rem,1.45vw,20px)] leading-relaxed text-[#6a6a6a] lg:mt-6">
+                  <p>
+                    Conferred in recognition of his longstanding contributions to
+                    hospitality and tourism. A milestone that also reflects his commitment to continued
+                    learning, mentoring and giving back to the industry.
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* Close */}
-        <section className="bg-white px-6 pt-24 pb-20 text-center lg:pt-32 lg:pb-28">
-          <p className="font-[family-name:var(--font-fasthand)] text-[clamp(2.4rem,5.3vw,4.2rem)] leading-none text-[#cc5500]">
-            the journey continues...
-          </p>
-          <div className="mt-3">
-            <p className="font-[family-name:var(--font-fasthand)] text-[clamp(3.15rem,7.3vw,5.85rem)] leading-[0.92] text-[#1a1a1a]">
-              The story continues through
+          {/* Close */}
+          <section
+            data-close-panel
+            className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-transparent px-6 text-center opacity-0 motion-reduce:static motion-reduce:block motion-reduce:bg-white motion-reduce:pt-24 motion-reduce:pb-20 motion-reduce:opacity-100 lg:motion-reduce:pt-32 lg:motion-reduce:pb-28"
+          >
+            <p
+              data-close-item
+              className="font-[family-name:var(--font-fasthand)] text-[clamp(2.4rem,5.3vw,4.2rem)] leading-none text-[#cc5500]"
+            >
+              the journey continues...
             </p>
-            <p className="font-[family-name:var(--font-fasthand)] text-[clamp(3.15rem,7.3vw,5.85rem)] leading-[0.92] text-[#1a1a1a]">
-              every new responsibility
-            </p>
-          </div>
-          <div className="mt-10 flex items-center justify-center gap-2 sm:mt-12">
-            <Image
-              src="/images/hotel-keycard.png"
-              alt=""
-              width={120}
-              height={120}
-              className="h-[4.75rem] w-auto -rotate-[8deg] object-contain sm:h-[5.25rem]"
-              aria-hidden
-            />
-            <div className="w-[15.5rem]">
-              <ArrowLinkCTA
-                href={linkedInUrl}
-                label="Find Souvagya on LinkedIn"
-                variant="accent"
-                external
-              />
+            <div data-close-item className="mt-3">
+              <p className="font-[family-name:var(--font-fasthand)] text-[clamp(3.15rem,7.3vw,5.85rem)] leading-[0.92] text-[#1a1a1a]">
+                The story continues through
+              </p>
+              <p className="font-[family-name:var(--font-fasthand)] text-[clamp(3.15rem,7.3vw,5.85rem)] leading-[0.92] text-[#1a1a1a]">
+                every new responsibility
+              </p>
             </div>
-          </div>
-        </section>
+            <div
+              data-close-item
+              className="mt-10 flex items-center justify-center gap-2 sm:mt-12"
+            >
+              <Image
+                src="/images/hotel-keycard.png"
+                alt=""
+                width={120}
+                height={120}
+                className="h-[4.75rem] w-auto -rotate-[8deg] object-contain sm:h-[5.25rem]"
+                aria-hidden
+              />
+              <div className="w-[15.5rem]">
+                <ArrowLinkCTA
+                  href={linkedInUrl}
+                  label="Find Souvagya on LinkedIn"
+                  variant="accent"
+                  external
+                />
+              </div>
+            </div>
+          </section>
+        </AboutGrayToWhiteTransition>
 
         <footer className="border-t border-[#ebebeb] bg-white px-4 py-5 sm:px-6 lg:px-10">
           <div className="mx-auto flex max-w-6xl flex-col gap-4 text-[10px] font-medium tracking-[0.14em] text-[#c4c4c4] uppercase sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:text-[11px]">

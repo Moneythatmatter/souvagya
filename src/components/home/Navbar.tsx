@@ -18,7 +18,11 @@ const links = [
 ];
 
 
-export function Navbar() {
+export function Navbar({
+  backgroundClassName = "bg-white/30 backdrop-blur-xs",
+}: {
+  backgroundClassName?: string;
+}) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const reducedMotion = useReducedMotion();
@@ -54,7 +58,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50">
       <div
-        className="pointer-events-none absolute inset-0 bg-white/30 backdrop-blur-xs"
+        className={`pointer-events-none absolute inset-0 ${backgroundClassName}`}
         aria-hidden="true"
       />
       <div className="relative z-50 mx-auto flex max-w-[1200px] items-center justify-between gap-6 px-6 py-5 lg:px-10 lg:py-6">

@@ -11,47 +11,51 @@ export function BoardroomContent({
   compactForStage?: boolean;
 }) {
   return (
-    <div className="relative mx-auto grid w-full max-w-7xl items-center gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
-      <div data-boardroom-copy className="will-change-transform">
-        <p
-          className="font-[family-name:var(--font-fasthand)] text-[2rem] text-[#d5d5d5] opacity-35 sm:text-[2.6rem] lg:text-[3rem]"
-          aria-hidden
-        >
-          <CalligraphySignature
-            text="outside the boardroom"
-            trigger={signatureTrigger}
-            active={signatureActive}
-          />
-        </p>
-        <h2 className="mt-2 text-[clamp(1.85rem,4.6vw,58px)] font-bold leading-[1.05] tracking-tight text-[#111] lg:mt-3 lg:text-[58px]">
-          There&apos;s another
-          <br />
-          side to the story.
-        </h2>
-        <div
-          className={
-            compactForStage
-              ? "mt-4 max-w-md space-y-2.5 text-[clamp(0.95rem,1.45vw,22px)] leading-[1.5] text-[#6a6a6a] lg:mt-8 lg:space-y-4 lg:leading-relaxed"
-              : "mt-8 max-w-md space-y-4 text-[22px] leading-relaxed text-[#6a6a6a]"
-          }
-        >
-          <p>
-            Away from hotel developments, meetings and travel schedules, he
-            values time with family and the calm of nature.
+    <div className="relative mx-auto grid w-full max-w-7xl items-center gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-10">
+      <div data-boardroom-copy className="will-change-transform lg:pl-12 xl:pl-20">
+        <div className="relative">
+          <p
+            className="font-[family-name:var(--font-fasthand)] text-[2rem] text-[#d5d5d5] opacity-35 sm:text-[2.6rem] lg:pointer-events-none lg:absolute lg:bottom-full lg:left-0 lg:mb-3 lg:text-[3rem]"
+            aria-hidden
+          >
+            <CalligraphySignature
+              text="outside the boardroom"
+              trigger={signatureTrigger}
+              active={signatureActive}
+            />
           </p>
-          <p>
-            His terrace garden, overlooking Chandaka Wildlife Sanctuary in
-            Odisha, is one of his favourite places to unwind.
-          </p>
-          <p>
-            A quieter space within a life spent connecting people, places and
-            possibilities.
-          </p>
+          <h2 className="mt-2 text-[clamp(1.85rem,4.6vw,58px)] font-bold leading-[1.05] tracking-tight text-[#111] lg:mt-0 lg:text-[58px]">
+            There&apos;s another
+            <br />
+            side to the story.
+          </h2>
+          <div
+            className={
+              compactForStage
+                ? "mt-4 max-w-[38rem] space-y-2.5 text-[clamp(0.95rem,1.3vw,20px)] leading-[1.5] text-[#6a6a6a] lg:mt-8 lg:space-y-4 lg:leading-relaxed"
+                : "mt-8 max-w-[38rem] space-y-4 text-[clamp(1rem,1.3vw,20px)] leading-relaxed text-[#6a6a6a]"
+            }
+          >
+            <p>
+              Away from hotel developments, meetings and travel schedules,
+              <br className="hidden lg:block" /> he values time with family and
+              the calm of nature.
+            </p>
+            <p>
+              His terrace garden, overlooking Chandaka Wildlife Sanctuary
+              <br className="hidden lg:block" /> in Odisha, is one of his
+              favourite places to unwind.
+            </p>
+            <p>
+              A quieter space within a life spent connecting
+              <br className="hidden lg:block" /> people, places and possibilities.
+            </p>
+          </div>
         </div>
       </div>
       <figure
         data-boardroom-figure
-        className="mx-auto w-full max-w-[560px] will-change-transform lg:justify-self-end"
+        className="relative mx-auto w-full max-w-[560px] will-change-transform lg:justify-self-end"
       >
         <Image
           src="/images/about-boardroom.png"
@@ -65,7 +69,7 @@ export function BoardroomContent({
           }
           sizes="(max-width: 1024px) 90vw, 560px"
         />
-        <figcaption className="mt-1 pr-4 text-right font-[family-name:var(--font-fasthand)] text-[1.75rem] text-[#cc5500] sm:pr-8 sm:text-[2.15rem] lg:text-[2.4rem]">
+        <figcaption className="mt-1 pr-4 text-right font-[family-name:var(--font-fasthand)] text-[1.75rem] text-[#cc5500] sm:pr-8 sm:text-[2.15rem] lg:pointer-events-none lg:absolute lg:top-full lg:right-0 lg:mt-2 lg:text-[2.4rem]">
           a quieter moment.
         </figcaption>
       </figure>

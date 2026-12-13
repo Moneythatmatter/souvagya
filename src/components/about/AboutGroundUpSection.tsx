@@ -109,12 +109,12 @@ export function AboutGroundUpSection({
     if (!outer || !stage || !canvas) return;
 
     const grid = stage.querySelector<HTMLElement>("[data-groundup-grid]");
-    const topBlend = outer.querySelector<HTMLElement>("[data-top-blend]");
+    const topBlend = stage.querySelector<HTMLElement>("[data-top-blend]");
     const beat = stage.querySelector<HTMLElement>("[data-groundup-beat]");
     const chars = beat
       ? Array.from(beat.querySelectorAll<HTMLElement>("[data-char]"))
       : [];
-    const orangeFinish = outer.querySelector<HTMLElement>("[data-orange-finish]");
+    const orangeFinish = stage.querySelector<HTMLElement>("[data-orange-finish]");
     const thirtyWrap = stage.querySelector<HTMLElement>("[data-thirty-stage]");
     const thirtyPortrait = stage.querySelector<HTMLElement>("[data-thirty-portrait]");
     const thirtyParallax = stage.querySelector<HTMLElement>("[data-thirty-parallax]");
@@ -541,25 +541,24 @@ export function AboutGroundUpSection({
 
   return (
     <div ref={outerRef} className="relative overflow-x-clip">
-      {/* Shared sticky backdrop so orange stages flow into ThirtyYearsSection with zero seam */}
-      <div
-        className="pointer-events-none sticky top-0 z-0 -mb-[100svh] h-[100svh] w-full overflow-hidden bg-[#e5e5e5] bg-cover bg-center bg-no-repeat motion-reduce:hidden"
+      <section
+        ref={stageRef}
+        className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-[#e5e5e5] bg-cover bg-center bg-no-repeat px-6 py-12 lg:h-[100svh] lg:px-10 lg:py-0"
         style={{
           backgroundImage: "url('/images/background-image/about-bg.png')",
         }}
-        aria-hidden
       >
         {/* Hardware-blurred 2D fractal orange cloud ink canvas */}
         <canvas
           ref={canvasRef}
-          className="pointer-events-none absolute inset-0 h-full w-full scale-[1.06] blur-[10px]"
+          className="pointer-events-none absolute inset-0 h-full w-full scale-[1.06] blur-[10px] motion-reduce:hidden"
           aria-hidden
         />
 
-        {/* Crisp bokeh finish layer shared seamlessly with ThirtyYearsSection below */}
+        {/* Crisp bokeh finish layer for the orange stages */}
         <div
           data-orange-finish
-          className="pointer-events-none absolute inset-0 bg-[#cc5503] bg-cover bg-center bg-no-repeat opacity-0"
+          className="pointer-events-none absolute inset-0 bg-[#cc5503] bg-cover bg-center bg-no-repeat opacity-0 motion-reduce:hidden"
           style={{
             backgroundImage: "url('/images/background-image/about-orange-bg.png')",
           }}
@@ -572,12 +571,6 @@ export function AboutGroundUpSection({
           className="pointer-events-none absolute inset-x-0 top-0 z-10 h-24 bg-gradient-to-b from-[#e5e5e5] to-transparent"
           aria-hidden
         />
-      </div>
-
-      <section
-        ref={stageRef}
-        className="relative z-10 flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-transparent px-6 py-12 lg:h-[100svh] lg:px-10 lg:py-0 motion-reduce:bg-[#e5e5e5] motion-reduce:bg-[url('/images/background-image/about-bg.png')] motion-reduce:bg-cover motion-reduce:bg-center motion-reduce:bg-no-repeat"
-      >
 
         {/* Stage 1: Two-column narrative and image */}
         <div
