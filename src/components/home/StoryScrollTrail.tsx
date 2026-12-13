@@ -88,7 +88,7 @@ function TrailNode({ item, attr }: { item: TrailItem; attr: "data-arc" | "data-r
 const textBase =
   "font-[family-name:var(--font-poppins)] text-[#1a1a1a] text-center font-medium leading-[1.18] tracking-tight text-[clamp(1.45rem,2.8vw,3.25rem)]";
 
-export type TextSegment = { text: string; italic?: boolean };
+export type TextSegment = { text: string; italic?: boolean; bold?: boolean };
 
 export function SplitJumpText({ segments }: { segments: TextSegment[] }) {
   return (
@@ -117,13 +117,21 @@ export function SplitJumpText({ segments }: { segments: TextSegment[] }) {
           );
         });
 
-        return seg.italic ? (
-          <em key={segIdx} className="italic text-[#cc5500]">
-            {content}
-          </em>
-        ) : (
-          <Fragment key={segIdx}>{content}</Fragment>
-        );
+        if (seg.italic) {
+          return (
+            <em key={segIdx} className="italic text-[#cc5500]">
+              {content}
+            </em>
+          );
+        }
+        if (seg.bold) {
+          return (
+            <strong key={segIdx} className="font-bold text-[#2a2a2a]">
+              {content}
+            </strong>
+          );
+        }
+        return <Fragment key={segIdx}>{content}</Fragment>;
       })}
     </>
   );

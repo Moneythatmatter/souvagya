@@ -8,19 +8,29 @@ import {
   SplitJumpText,
   type TextSegment,
 } from "@/components/home/StoryScrollTrail";
+import {
+  type AboutRegion,
+  COUNTRIES_STATEMENT,
+  CountriesBackdropGlow,
+  CountriesGrid,
+} from "./AboutCountriesSection";
 import { createInkBuffer, renderOrangeInkClouds } from "./orangeInkCanvas";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const BEAT_ENTER_PROGRESS = 0.09;
-const BEAT_EXIT_PROGRESS = 0.21;
-const INK_START_PROGRESS = 0.24;
-const INK_SPAN_PROGRESS = 0.11;
-const CAREER_ENTER_PROGRESS = 0.53;
-const CAREER_EXIT_PROGRESS = 0.63;
-const ATMOSPHERE_ENTER_PROGRESS = 0.67;
-const ATMOSPHERE_EXIT_PROGRESS = 0.77;
-const TODAY_ENTER_PROGRESS = 0.81;
+const BEAT_ENTER_PROGRESS = 0.08;
+const BEAT_EXIT_PROGRESS = 0.18;
+const INK_START_PROGRESS = 0.21;
+const INK_SPAN_PROGRESS = 0.1;
+const CAREER_ENTER_PROGRESS = 0.47;
+const CAREER_EXIT_PROGRESS = 0.56;
+const ATMOSPHERE_ENTER_PROGRESS = 0.59;
+const ATMOSPHERE_EXIT_PROGRESS = 0.68;
+const TODAY_ENTER_PROGRESS = 0.71;
+const TODAY_EXIT_PROGRESS = 0.91;
+const COUNTRIES_ENTER_PROGRESS = 0.9;
+const FLOAT_PHASES = [0, 0.27, 0.54, 0.81];
+const FLOAT_DURATIONS = [2.4, 2.8, 2.6, 3.0];
 
 const GROUND_UP_STATEMENT: TextSegment[] = [
   {
@@ -77,9 +87,11 @@ function SplitLines({
 
 export function AboutGroundUpSection({
   accent,
+  regions,
   children,
 }: {
   accent: string;
+  regions: AboutRegion[];
   children?: ReactNode;
 }) {
   const outerRef = useRef<HTMLDivElement>(null);
@@ -105,6 +117,8 @@ export function AboutGroundUpSection({
     const careerBeat = stage.querySelector<HTMLElement>("[data-career-beat]");
     const atmosphereBeat = stage.querySelector<HTMLElement>("[data-atmosphere-beat]");
     const todayBeat = stage.querySelector<HTMLElement>("[data-today-beat]");
+    const countriesBg = stage.querySelector<HTMLElement>("[data-countries-bg]");
+    const countriesStage = stage.querySelector<HTMLElement>("[data-countries-stage]");
 
     if (!grid || !beat || chars.length === 0 || !thirtyWrap) return;
 
@@ -178,21 +192,19 @@ export function AboutGroundUpSection({
       const createCharBeat = (
         container: HTMLElement,
         nodeChars: HTMLElement[],
-        companionImage?: HTMLElement | null,
+        companions: HTMLElement[] = [],
       ) => {
         let shown = false;
         gsap.set(container, { opacity: 0, y: 0 });
         gsap.set(nodeChars, { y: 36, opacity: 0 });
-        if (companionImage) {
-          gsap.set(companionImage, { y: 40, opacity: 0, scale: 0.96 });
+        if (companions.length > 0) {
+          gsap.set(companions, { y: 44, opacity: 0, scale: 0.94 });
         }
 
         const show = () => {
           if (shown) return;
           shown = true;
-          const targets = companionImage
-            ? [container, companionImage, ...nodeChars]
-            : [container, ...nodeChars];
+          const targets = [container, ...companions, ...nodeChars];
           gsap.killTweensOf(targets);
           gsap.set(container, { opacity: 1, y: 0 });
           gsap.fromTo(
@@ -207,15 +219,16 @@ export function AboutGroundUpSection({
               overwrite: true,
             },
           );
-          if (companionImage) {
+          if (companions.length > 0) {
             gsap.fromTo(
-              companionImage,
-              { y: 40, opacity: 0, scale: 0.96 },
+              companions,
+              { y: 44, opacity: 0, scale: 0.94 },
               {
                 y: 0,
                 opacity: 1,
                 scale: 1,
                 duration: 0.65,
+                stagger: companions.length > 1 ? 0.1 : 0,
                 ease: "power2.out",
                 overwrite: true,
               },
@@ -226,9 +239,7 @@ export function AboutGroundUpSection({
         const hide = (upward: boolean) => {
           if (!shown) return;
           shown = false;
-          const targets = companionImage
-            ? [container, companionImage, ...nodeChars]
-            : [container, ...nodeChars];
+          const targets = [container, ...companions, ...nodeChars];
           gsap.killTweensOf(targets);
           gsap.to(container, {
             opacity: 0,
@@ -239,8 +250,8 @@ export function AboutGroundUpSection({
               if (!shown) {
                 gsap.set(container, { y: 0 });
                 gsap.set(nodeChars, { y: 36, opacity: 0 });
-                if (companionImage) {
-                  gsap.set(companionImage, { y: 40, opacity: 0, scale: 0.96 });
+                if (companions.length > 0) {
+                  gsap.set(companions, { y: 44, opacity: 0, scale: 0.94 });
                 }
               }
             },
@@ -252,18 +263,24 @@ export function AboutGroundUpSection({
 
       const initCharBeat = (
         container: HTMLElement | null,
-        companionImage?: HTMLElement | null,
+        companions: HTMLElement[] = [],
       ) => {
         if (!container) return null;
         const nodeChars = Array.from(container.querySelectorAll<HTMLElement>("[data-char]"));
         return nodeChars.length > 0
-          ? createCharBeat(container, nodeChars, companionImage)
+          ? createCharBeat(container, nodeChars, companions)
           : null;
       };
 
       const todayHeading = todayBeat?.querySelector<HTMLElement>("[data-today-heading]") ?? null;
       const todayImage = todayBeat?.querySelector<HTMLElement>("[data-today-image]") ?? null;
       const todayExpand = todayBeat?.querySelector<HTMLElement>("[data-today-expand]") ?? null;
+      const countryCards = countriesStage
+        ? Array.from(countriesStage.querySelectorAll<HTMLElement>("[data-country-card]"))
+        : [];
+      const countryFloats = countriesStage
+        ? Array.from(countriesStage.querySelectorAll<HTMLElement>("[data-country-float]"))
+        : [];
 
       if (orangeFinish) gsap.set(orangeFinish, { opacity: 0 });
       gsap.set(thirtyWrap, { opacity: 0, y: 22 });
@@ -271,6 +288,29 @@ export function AboutGroundUpSection({
       if (thirtyParallax) gsap.set(thirtyParallax, { y: 0, scale: 1 });
       if (todayHeading) gsap.set(todayHeading, { y: 0, opacity: 1 });
       if (todayExpand) gsap.set(todayExpand, { y: 0, scale: 1 });
+      if (countriesBg) gsap.set(countriesBg, { opacity: 0 });
+
+      // Continuous weightless float loop for country illustrations
+      countryFloats.forEach((target, index) => {
+        const tilt = index % 2 === 0 ? 0.8 : -0.8;
+        const duration = FLOAT_DURATIONS[index % FLOAT_DURATIONS.length];
+        const phase = FLOAT_PHASES[index % FLOAT_PHASES.length];
+
+        gsap
+          .fromTo(
+            target,
+            { y: 6, rotation: -tilt },
+            {
+              y: -18,
+              rotation: tilt,
+              duration,
+              ease: "sine.inOut",
+              repeat: -1,
+              yoyo: true,
+            },
+          )
+          .progress(phase);
+      });
 
       const beatSpecs = [
         {
@@ -290,8 +330,13 @@ export function AboutGroundUpSection({
         },
         {
           enter: TODAY_ENTER_PROGRESS,
+          exit: TODAY_EXIT_PROGRESS,
+          ctrl: initCharBeat(todayBeat, todayImage ? [todayImage] : []),
+        },
+        {
+          enter: COUNTRIES_ENTER_PROGRESS,
           exit: Number.POSITIVE_INFINITY,
-          ctrl: initCharBeat(todayBeat, todayImage),
+          ctrl: initCharBeat(countriesStage, countryCards),
         },
       ];
 
@@ -311,7 +356,7 @@ export function AboutGroundUpSection({
         scrollTrigger: {
           trigger: stage,
           start: "top top",
-          end: () => `+=${window.innerHeight * 6.0}`,
+          end: () => `+=${window.innerHeight * 6.8}`,
           pin: true,
           scrub: 0.65,
           anticipatePin: 1,
@@ -323,51 +368,51 @@ export function AboutGroundUpSection({
         },
       });
 
-      // Stage 1 (0 -> 0.08): Fade/lift out the 2-column grid & OZEN image
-      tl.to(grid, { y: -44, opacity: 0, duration: 0.08, ease: "power2.in" }, 0);
+      // Stage 1 (0 -> 0.07): Fade/lift out the 2-column grid & OZEN image
+      tl.to(grid, { y: -44, opacity: 0, duration: 0.07, ease: "power2.in" }, 0);
       if (topBlend) {
-        tl.to(topBlend, { opacity: 0, duration: 0.08, ease: "sine.inOut" }, 0.22);
+        tl.to(topBlend, { opacity: 0, duration: 0.07, ease: "sine.inOut" }, 0.19);
       }
 
       // Blend smoothly into sharp about-orange-bg.png only after the cloud front sweeps over the top
       if (orangeFinish) {
-        tl.to(orangeFinish, { opacity: 1, duration: 0.03, ease: "sine.inOut" }, 0.33);
+        tl.to(orangeFinish, { opacity: 1, duration: 0.03, ease: "sine.inOut" }, 0.29);
       }
 
-      // Stage 3 (0.37 -> 0.43): Reveal 30+ Years text & portrait with deeper foreground parallax travel
+      // Stage 3 (0.33 -> 0.38): Reveal 30+ Years text & portrait with deeper foreground parallax travel
       tl.to(
         thirtyWrap,
-        { opacity: 1, y: 0, duration: 0.06, ease: "power2.out" },
-        0.37,
+        { opacity: 1, y: 0, duration: 0.05, ease: "power2.out" },
+        0.33,
       );
       if (thirtyPortrait) {
         tl.to(
           thirtyPortrait,
-          { y: 0, opacity: 1, scale: 1, duration: 0.06, ease: "power2.out" },
-          0.37,
+          { y: 0, opacity: 1, scale: 1, duration: 0.05, ease: "power2.out" },
+          0.33,
         );
       }
 
-      // Hold Stage 3 cleanly, then lift 30+ Years + portrait completely out by 0.51 before Stage 4 fires at 0.53
+      // Hold Stage 3 cleanly, then lift 30+ Years + portrait completely out by 0.45 before Stage 4 fires at 0.47
       tl.to(
         thirtyWrap,
-        { opacity: 0, y: -90, duration: 0.05, ease: "power2.in" },
-        0.46,
+        { opacity: 0, y: -90, duration: 0.04, ease: "power2.in" },
+        0.41,
       );
       if (thirtyParallax) {
         tl.to(
           thirtyParallax,
-          { y: 44, scale: 1.03, duration: 0.05, ease: "sine.inOut" },
-          0.46,
+          { y: 44, scale: 1.03, duration: 0.04, ease: "sine.inOut" },
+          0.41,
         );
       }
 
-      // Stage 6 expansion (0.85 -> 0.98): Lift headline cleanly while the meeting photo expands edge-to-edge with zero residue
+      // Stage 6 expansion (0.76 -> 0.84): Lift headline cleanly while the meeting photo expands edge-to-edge
       if (todayHeading) {
         tl.to(
           todayHeading,
-          { y: -56, opacity: 0, duration: 0.055, ease: "power2.inOut" },
-          0.85,
+          { y: -56, opacity: 0, duration: 0.04, ease: "power2.inOut" },
+          0.76,
         );
       }
       if (todayExpand && todayBeat) {
@@ -400,13 +445,18 @@ export function AboutGroundUpSection({
             scale: () => measureTodayTarget().scale,
             y: () => measureTodayTarget().y,
             force3D: true,
-            duration: 0.13,
+            duration: 0.08,
             ease: "sine.inOut",
           },
-          0.85,
+          0.76,
         );
       }
-      tl.to({}, { duration: 0.02 }, 0.98);
+
+      // Crossfade seamlessly from full-width meeting photo into the #f4f4f4 backdrop (0.86 -> 0.90)
+      if (countriesBg) {
+        tl.to(countriesBg, { opacity: 1, duration: 0.04, ease: "sine.inOut" }, 0.86);
+      }
+      tl.to({}, { duration: 0.1 }, 0.9);
 
       requestAnimationFrame(() => ScrollTrigger.refresh());
     }, outer);
@@ -599,6 +649,28 @@ export function AboutGroundUpSection({
                 />
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* Stage 7 background crossfade over full-screen meeting photo */}
+        <div
+          data-countries-bg
+          className="pointer-events-none absolute inset-0 z-40 overflow-hidden bg-[#f4f4f4] opacity-0 motion-reduce:hidden"
+          aria-hidden
+        >
+          <CountriesBackdropGlow />
+        </div>
+
+        {/* Stage 7: Centered Four Countries text + floating illustrations appearing together */}
+        <div
+          data-countries-stage
+          className="pointer-events-none absolute inset-0 z-50 flex flex-col items-center justify-center px-6 py-10 opacity-0 motion-reduce:hidden lg:px-10"
+        >
+          <div className="mx-auto flex w-full max-w-6xl flex-col items-center">
+            <p className="mx-auto max-w-[44rem] text-center text-[clamp(1.35rem,2.4vw,1.95rem)] font-medium leading-[1.45] text-[#3a3a3a]">
+              <SplitJumpText segments={COUNTRIES_STATEMENT} />
+            </p>
+            <CountriesGrid regions={regions} />
           </div>
         </div>
 
