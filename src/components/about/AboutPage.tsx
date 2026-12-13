@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { AboutGroundUpSection } from "@/components/about/AboutGroundUpSection";
 import { ThirtyYearsSection } from "@/components/about/ThirtyYearsSection";
 import { Navbar } from "@/components/home/Navbar";
 import { ArrowLinkCTA } from "@/components/shared/ArrowLinkCTA";
@@ -111,64 +112,13 @@ export function AboutPage() {
               People, Places And Hospitality.
             </p>
           </div>
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#e5e5e5] to-transparent"
+            aria-hidden
+          />
         </section>
 
-        {/* Ground up */}
-        <section className="relative overflow-hidden bg-[#ebebeb] px-6 py-16 lg:px-10 lg:py-28">
-          <div
-            className="pointer-events-none absolute -left-16 top-10 size-72 rounded-full bg-white/70 blur-3xl"
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute right-10 bottom-8 size-64 rounded-full bg-white/80 blur-3xl"
-            aria-hidden
-          />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-2 lg:gap-20 xl:gap-24">
-            <div className="max-w-xl lg:pt-4">
-              <h2 className="text-[2rem] font-semibold leading-[1.15] tracking-tight text-[#111] sm:text-4xl lg:text-[2.65rem]">
-                A career built from
-                <br />
-                the ground up.
-              </h2>
-              <div className="text-copy mt-8 space-y-6 text-[#6f6f6f]">
-                <p>
-                  Souvagya Mohapatra began his career with The Oberoi Group before
-                  joining{" "}
-                  <strong className="font-semibold text-[#4a4a4a]">
-                    MAYFAIR Hotels &amp; Resorts
-                  </strong>{" "}
-                  in 1994.
-                </p>
-                <p>
-                  What followed was a remarkable 30+ year chapter from managing
-                  day-to-day hotel operations to becoming Executive Director of one of
-                  eastern India&apos;s prominent hospitality groups.
-                </p>
-                <p>
-                  Along the way, he gained experience across operations, marketing,
-                  business development and leadership, building an understanding of
-                  hospitality from the ground up.
-                </p>
-              </div>
-            </div>
-            <figure className="mx-auto flex w-full max-w-[520px] flex-col items-end lg:mx-0 lg:justify-self-end">
-              <Image
-                src="/images/about-ozen-card.png"
-                alt="Team at OZEN Reserve Bolifushi"
-                width={754}
-                height={493}
-                className="h-auto w-full"
-                sizes="(max-width: 1024px) 90vw, 520px"
-              />
-              <figcaption
-                className="mt-2 mr-4 -rotate-[8deg] font-[family-name:var(--font-fasthand)] text-[1.85rem] leading-none sm:mr-8 sm:text-[2.15rem]"
-                style={{ color: accent }}
-              >
-                the beginning...
-              </figcaption>
-            </figure>
-          </div>
-        </section>
+        <AboutGroundUpSection accent={accent} />
 
         <ThirtyYearsSection />
 
