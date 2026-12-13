@@ -28,13 +28,15 @@ const GROUND_UP_STATEMENT: TextSegment[] = [
 ];
 
 export function AboutGroundUpSection({ accent }: { accent: string }) {
+  const outerRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    const outer = outerRef.current;
     const stage = stageRef.current;
     const canvas = canvasRef.current;
-    if (!stage || !canvas) return;
+    if (!outer || !stage || !canvas) return;
 
     const grid = stage.querySelector<HTMLElement>("[data-groundup-grid]");
     const topBlend = stage.querySelector<HTMLElement>("[data-top-blend]");
@@ -45,6 +47,7 @@ export function AboutGroundUpSection({ accent }: { accent: string }) {
     const orangeFinish = stage.querySelector<HTMLElement>("[data-orange-finish]");
     const thirtyWrap = stage.querySelector<HTMLElement>("[data-thirty-stage]");
     const thirtyPortrait = stage.querySelector<HTMLElement>("[data-thirty-portrait]");
+    const thirtyParallax = stage.querySelector<HTMLElement>("[data-thirty-parallax]");
 
     if (!grid || !beat || chars.length === 0 || !thirtyWrap) return;
 
@@ -118,8 +121,8 @@ export function AboutGroundUpSection({ accent }: { accent: string }) {
       gsap.set(beat, { opacity: 0, y: 0 });
       gsap.set(chars, { y: 36, opacity: 0 });
       if (orangeFinish) gsap.set(orangeFinish, { opacity: 0 });
-      gsap.set(thirtyWrap, { opacity: 0, y: 24 });
-      if (thirtyPortrait) gsap.set(thirtyPortrait, { y: 24, opacity: 0, scale: 0.96 });
+      gsap.set(thirtyWrap, { opacity: 0, y: 22 });
+      if (thirtyPortrait) gsap.set(thirtyPortrait, { y: 68, opacity: 0, scale: 0.94 });
 
       let beatShown = false;
 
@@ -195,7 +198,7 @@ export function AboutGroundUpSection({ accent }: { accent: string }) {
         tl.to(orangeFinish, { opacity: 1, duration: 0.05, ease: "sine.inOut" }, 0.8);
       }
 
-      // Stage 3 (0.85 -> 0.96): Reveal 30 YEARS text & portrait only after ink fully covers the screen
+      // Stage 3 (0.85 -> 0.97): Reveal 30 YEARS text & portrait with deeper foreground parallax travel
       tl.to(
         thirtyWrap,
         { opacity: 1, y: 0, duration: 0.1, ease: "power2.out" },
@@ -204,11 +207,32 @@ export function AboutGroundUpSection({ accent }: { accent: string }) {
       if (thirtyPortrait) {
         tl.to(
           thirtyPortrait,
-          { y: 0, opacity: 1, scale: 1, duration: 0.1, ease: "power2.out" },
-          0.86,
+          { y: 0, opacity: 1, scale: 1, duration: 0.12, ease: "power2.out" },
+          0.85,
         );
       }
-      tl.to({}, { duration: 0.04 }, 0.96);
+      tl.to({}, { duration: 0.03 }, 0.97);
+
+      // Post-pin scroll-out parallax: portrait drifts gently behind the scrolling text plane
+      if (thirtyParallax) {
+        gsap.fromTo(
+          thirtyParallax,
+          { y: 0, scale: 1 },
+          {
+            y: 44,
+            scale: 1.03,
+            ease: "none",
+            scrollTrigger: {
+              trigger: outer,
+              start: "bottom bottom",
+              end: "bottom top",
+              scrub: true,
+              invalidateOnRefresh: true,
+              refreshPriority: 0,
+            },
+          },
+        );
+      }
 
       requestAnimationFrame(() => ScrollTrigger.refresh());
     }, stage);
@@ -222,174 +246,179 @@ export function AboutGroundUpSection({ accent }: { accent: string }) {
   }, []);
 
   return (
-    <section
-      ref={stageRef}
-      className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-[#e5e5e5] bg-cover bg-center bg-no-repeat px-6 py-12 lg:h-[100svh] lg:px-10 lg:py-0"
-      style={{
-        backgroundImage: "url('/images/background-image/about-bg.png')",
-      }}
-    >
-      {/* Hardware-blurred 2D fractal orange cloud ink canvas */}
-      <canvas
-        ref={canvasRef}
-        className="pointer-events-none absolute inset-0 h-full w-full scale-[1.06] blur-[10px] motion-reduce:hidden"
-        aria-hidden
-      />
-
-      {/* Crisp bokeh finish layer matching ThirtyYearsSection seamlessly */}
-      <div
-        data-orange-finish
-        className="pointer-events-none absolute inset-0 bg-[#cc5503] bg-cover bg-center bg-no-repeat opacity-0 motion-reduce:hidden"
+    <div ref={outerRef} className="relative">
+      <section
+        ref={stageRef}
+        className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-[#e5e5e5] bg-cover bg-center bg-no-repeat px-6 py-12 lg:h-[100svh] lg:px-10 lg:py-0"
         style={{
-          backgroundImage: "url('/images/background-image/about-orange-bg.png')",
+          backgroundImage: "url('/images/background-image/about-bg.png')",
         }}
-        aria-hidden
-      />
-
-      {/* Soft top edge blend into Philosophy section above (fades out as orange ink rises) */}
-      <div
-        data-top-blend
-        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-24 bg-gradient-to-b from-[#e5e5e5] to-transparent"
-        aria-hidden
-      />
-
-      {/* Stage 1: Two-column narrative and image */}
-      <div
-        data-groundup-grid
-        className="relative z-20 mx-auto grid w-full max-w-6xl items-center gap-6 will-change-transform sm:gap-10 lg:grid-cols-2 lg:gap-20 xl:gap-24 motion-reduce:hidden"
       >
-        <div className="max-w-xl lg:pt-4">
-          <h2 className="text-[1.75rem] font-semibold leading-[1.15] tracking-tight text-[#111] sm:text-4xl lg:text-[2.65rem]">
-            A career built from
-            <br />
-            the ground up.
-          </h2>
-          <div className="mt-4 space-y-3 text-[16px] leading-[1.55] text-[#6f6f6f] sm:mt-6 sm:space-y-5 sm:text-[19px] lg:mt-8 lg:space-y-6 lg:text-[23px] lg:leading-[1.65]">
-            <p>
-              Souvagya Mohapatra began his career with The Oberoi Group before
-              joining{" "}
-              <strong className="font-semibold text-[#4a4a4a]">
-                MAYFAIR Hotels &amp; Resorts
-              </strong>{" "}
-              in 1994.
-            </p>
-            <p>
-              What followed was a remarkable 30+ year chapter from managing
-              day-to-day hotel operations to becoming Executive Director of one of
-              eastern India&apos;s prominent hospitality groups.
-            </p>
-          </div>
-        </div>
+        {/* Hardware-blurred 2D fractal orange cloud ink canvas */}
+        <canvas
+          ref={canvasRef}
+          className="pointer-events-none absolute inset-0 h-full w-full scale-[1.06] blur-[10px] motion-reduce:hidden"
+          aria-hidden
+        />
 
-        <figure className="mx-auto flex w-full max-w-[260px] flex-col items-end sm:max-w-[380px] lg:mx-0 lg:max-w-[520px] lg:justify-self-end">
-          <Image
-            src="/images/about-ozen-card.png"
-            alt="Team at OZEN Reserve Bolifushi"
-            width={754}
-            height={493}
-            className="h-auto w-full"
-            sizes="(max-width: 1024px) 90vw, 520px"
-          />
-          <figcaption
-            className="mt-2 mr-3 -rotate-[8deg] font-[family-name:var(--font-fasthand)] text-[1.5rem] leading-none sm:mr-8 sm:text-[2.15rem]"
-            style={{ color: accent }}
-          >
-            the beginning...
-          </figcaption>
-        </figure>
-      </div>
+        {/* Crisp bokeh finish layer matching ThirtyYearsSection seamlessly */}
+        <div
+          data-orange-finish
+          className="pointer-events-none absolute inset-0 bg-[#cc5503] bg-cover bg-center bg-no-repeat opacity-0 motion-reduce:hidden"
+          style={{
+            backgroundImage: "url('/images/background-image/about-orange-bg.png')",
+          }}
+          aria-hidden
+        />
 
-      {/* Stage 2: Centered letter-jump statement inside the same section */}
-      <div
-        data-groundup-beat
-        className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-6 opacity-0 motion-reduce:hidden"
-      >
-        <p className="max-w-[30ch] text-center font-[family-name:var(--font-poppins)] text-[clamp(1.25rem,2.35vw,2.5rem)] leading-[1.24] font-medium tracking-tight text-[#1a1a1a] md:max-w-[34ch]">
-          <SplitJumpText segments={GROUND_UP_STATEMENT} />
-        </p>
-      </div>
+        {/* Soft top edge blend into Philosophy section above (fades out as orange ink rises) */}
+        <div
+          data-top-blend
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-24 bg-gradient-to-b from-[#e5e5e5] to-transparent"
+          aria-hidden
+        />
 
-      {/* Stage 3: Next section ("30 YEARS") revealed only once the orange ink covers the screen */}
-      <div
-        data-thirty-stage
-        className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center px-6 py-6 text-center text-white opacity-0 will-change-transform motion-reduce:hidden"
-      >
-        <div className="mx-auto flex max-w-[760px] flex-col items-center">
-          <div className="flex items-start justify-center gap-3 sm:gap-4">
-            <span className="font-[family-name:var(--font-inter)] text-[clamp(3.75rem,12vw,136px)] font-semibold leading-none tracking-tight text-white">
-              30
-            </span>
-            <span className="mt-2 font-[family-name:var(--font-inter)] text-[clamp(1rem,2.8vw,2.1rem)] font-semibold tracking-[0.18em] text-white sm:mt-3 sm:tracking-[0.22em]">
-              YEARS
-            </span>
+        {/* Stage 1: Two-column narrative and image */}
+        <div
+          data-groundup-grid
+          className="relative z-20 mx-auto grid w-full max-w-6xl items-center gap-6 will-change-transform sm:gap-10 lg:grid-cols-2 lg:gap-20 xl:gap-24 motion-reduce:hidden"
+        >
+          <div className="max-w-xl lg:pt-4">
+            <h2 className="text-[1.75rem] font-semibold leading-[1.15] tracking-tight text-[#111] sm:text-4xl lg:text-[2.65rem]">
+              A career built from
+              <br />
+              the ground up.
+            </h2>
+            <div className="mt-4 space-y-3 text-[16px] leading-[1.55] text-[#6f6f6f] sm:mt-6 sm:space-y-5 sm:text-[19px] lg:mt-8 lg:space-y-6 lg:text-[23px] lg:leading-[1.65]">
+              <p>
+                Souvagya Mohapatra began his career with The Oberoi Group before
+                joining{" "}
+                <strong className="font-semibold text-[#4a4a4a]">
+                  MAYFAIR Hotels &amp; Resorts
+                </strong>{" "}
+                in 1994.
+              </p>
+              <p>
+                What followed was a remarkable 30+ year chapter from managing
+                day-to-day hotel operations to becoming Executive Director of one of
+                eastern India&apos;s prominent hospitality groups.
+              </p>
+            </div>
           </div>
 
-          <p className="mt-2 font-[family-name:var(--font-fasthand)] text-[clamp(1.75rem,5.5vw,3.25rem)] leading-none text-white/95">
-            one defining chapter.
-          </p>
-
-          <div
-            data-thirty-portrait
-            className="mt-5 will-change-transform sm:mt-6"
-          >
+          <figure className="mx-auto flex w-full max-w-[260px] flex-col items-end sm:max-w-[380px] lg:mx-0 lg:max-w-[520px] lg:justify-self-end">
             <Image
-              src="/images/about-30-portrait.png"
-              alt="Souvagya Mohapatra"
-              width={529}
-              height={794}
-              className="mx-auto h-[min(56svh,640px)] w-auto max-w-[88vw] object-contain sm:h-[min(62svh,640px)]"
-              sizes="(max-width: 768px) 88vw, 529px"
+              src="/images/about-ozen-card.png"
+              alt="Team at OZEN Reserve Bolifushi"
+              width={754}
+              height={493}
+              className="h-auto w-full"
+              sizes="(max-width: 1024px) 90vw, 520px"
             />
-          </div>
+            <figcaption
+              className="mt-2 mr-3 -rotate-[8deg] font-[family-name:var(--font-fasthand)] text-[1.5rem] leading-none sm:mr-8 sm:text-[2.15rem]"
+              style={{ color: accent }}
+            >
+              the beginning...
+            </figcaption>
+          </figure>
         </div>
-      </div>
 
-      {/* Reduced-motion fallback: static combined view */}
-      <div className="relative z-10 hidden w-full max-w-6xl items-center gap-14 py-12 lg:grid-cols-2 lg:gap-20 xl:gap-24 motion-reduce:grid">
-        <div className="max-w-xl">
-          <h2 className="text-[2rem] font-semibold leading-[1.15] tracking-tight text-[#111] sm:text-4xl lg:text-[2.65rem]">
-            A career built from
-            <br />
-            the ground up.
-          </h2>
-          <div className="text-copy mt-8 space-y-6 text-[#6f6f6f]">
-            <p>
-              Souvagya Mohapatra began his career with The Oberoi Group before
-              joining{" "}
-              <strong className="font-semibold text-[#4a4a4a]">
-                MAYFAIR Hotels &amp; Resorts
-              </strong>{" "}
-              in 1994.
+        {/* Stage 2: Centered letter-jump statement inside the same section */}
+        <div
+          data-groundup-beat
+          className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-6 opacity-0 motion-reduce:hidden"
+        >
+          <p className="max-w-[30ch] text-center font-[family-name:var(--font-poppins)] text-[clamp(1.25rem,2.35vw,2.5rem)] leading-[1.24] font-medium tracking-tight text-[#1a1a1a] md:max-w-[34ch]">
+            <SplitJumpText segments={GROUND_UP_STATEMENT} />
+          </p>
+        </div>
+
+        {/* Stage 3: Next section ("30 YEARS") revealed only once the orange ink covers the screen */}
+        <div
+          data-thirty-stage
+          className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center px-6 py-6 text-center text-white opacity-0 will-change-transform motion-reduce:hidden"
+        >
+          <div className="mx-auto flex max-w-[760px] flex-col items-center">
+            <p className="whitespace-nowrap font-[family-name:var(--font-inter)] text-[clamp(3.25rem,8.5vw,118px)] font-semibold leading-none tracking-tight text-white">
+              <span className="relative inline-block">
+                30
+                <sup className="pointer-events-none absolute top-[0.22em] left-full ml-[0.03em] text-[0.4em] font-semibold leading-none">
+                  +
+                </sup>
+              </span>
+              <span className="ml-[0.38em]">Years</span>
             </p>
-            <p>
-              What followed was a remarkable 30+ year chapter from managing
-              day-to-day hotel operations to becoming Executive Director of one of
-              eastern India&apos;s prominent hospitality groups.
+
+            <p className="mt-3 font-[family-name:var(--font-fasthand)] text-[clamp(1.75rem,5.2vw,3.15rem)] leading-none text-white/95">
+              one defining chapter.
             </p>
-            <p>
-              Along the way, he gained experience across operations, marketing,
-              business development and leadership, building an understanding of
-              hospitality from the ground up.
-            </p>
+
+            <div
+              data-thirty-portrait
+              className="mt-10 will-change-transform sm:mt-12"
+            >
+              <div data-thirty-parallax className="will-change-transform">
+                <Image
+                  src="/images/about-30-portrait.png"
+                  alt="Souvagya Mohapatra"
+                  width={529}
+                  height={794}
+                  className="mx-auto h-[min(52svh,580px)] w-auto max-w-[88vw] object-contain sm:h-[min(56svh,600px)]"
+                  sizes="(max-width: 768px) 88vw, 529px"
+                />
+              </div>
+            </div>
           </div>
         </div>
-        <figure className="mx-auto flex w-full max-w-[520px] flex-col items-end lg:mx-0 lg:justify-self-end">
-          <Image
-            src="/images/about-ozen-card.png"
-            alt="Team at OZEN Reserve Bolifushi"
-            width={754}
-            height={493}
-            className="h-auto w-full"
-            sizes="(max-width: 1024px) 90vw, 520px"
-          />
-          <figcaption
-            className="mt-2 mr-4 -rotate-[8deg] font-[family-name:var(--font-fasthand)] text-[1.85rem] leading-none sm:mr-8 sm:text-[2.15rem]"
-            style={{ color: accent }}
-          >
-            the beginning...
-          </figcaption>
-        </figure>
-      </div>
-    </section>
+
+        {/* Reduced-motion fallback: static combined view */}
+        <div className="relative z-10 hidden w-full max-w-6xl items-center gap-14 py-12 lg:grid-cols-2 lg:gap-20 xl:gap-24 motion-reduce:grid">
+          <div className="max-w-xl">
+            <h2 className="text-[2rem] font-semibold leading-[1.15] tracking-tight text-[#111] sm:text-4xl lg:text-[2.65rem]">
+              A career built from
+              <br />
+              the ground up.
+            </h2>
+            <div className="text-copy mt-8 space-y-6 text-[#6f6f6f]">
+              <p>
+                Souvagya Mohapatra began his career with The Oberoi Group before
+                joining{" "}
+                <strong className="font-semibold text-[#4a4a4a]">
+                  MAYFAIR Hotels &amp; Resorts
+                </strong>{" "}
+                in 1994.
+              </p>
+              <p>
+                What followed was a remarkable 30+ year chapter from managing
+                day-to-day hotel operations to becoming Executive Director of one of
+                eastern India&apos;s prominent hospitality groups.
+              </p>
+              <p>
+                Along the way, he gained experience across operations, marketing,
+                business development and leadership, building an understanding of
+                hospitality from the ground up.
+              </p>
+            </div>
+          </div>
+          <figure className="mx-auto flex w-full max-w-[520px] flex-col items-end lg:mx-0 lg:justify-self-end">
+            <Image
+              src="/images/about-ozen-card.png"
+              alt="Team at OZEN Reserve Bolifushi"
+              width={754}
+              height={493}
+              className="h-auto w-full"
+              sizes="(max-width: 1024px) 90vw, 520px"
+            />
+            <figcaption
+              className="mt-2 mr-4 -rotate-[8deg] font-[family-name:var(--font-fasthand)] text-[1.85rem] leading-none sm:mr-8 sm:text-[2.15rem]"
+              style={{ color: accent }}
+            >
+              the beginning...
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
   );
 }

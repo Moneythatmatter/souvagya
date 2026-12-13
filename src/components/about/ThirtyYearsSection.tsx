@@ -17,15 +17,16 @@ export function ThirtyYearsSection() {
       <div className="relative z-10 mx-auto max-w-[760px] px-6 pt-12 pb-16 text-center lg:pt-16 lg:pb-24">
         {/* Reduced-motion fallback header (animated header plays inside AboutGroundUpSection) */}
         <div className="mb-14 hidden flex-col items-center motion-reduce:flex">
-          <div className="flex items-start justify-center gap-3 sm:gap-4">
-            <span className="font-[family-name:var(--font-inter)] text-[clamp(4.25rem,14vw,150px)] font-semibold leading-none tracking-tight">
+          <p className="whitespace-nowrap font-[family-name:var(--font-inter)] text-[clamp(3.25rem,8.5vw,118px)] font-semibold leading-none tracking-tight text-white">
+            <span className="relative inline-block">
               30
+              <sup className="pointer-events-none absolute -top-[0.22em] left-full ml-[0.03em] text-[0.4em] font-semibold leading-none">
+                +
+              </sup>
             </span>
-            <span className="mt-2 font-[family-name:var(--font-inter)] text-[clamp(1rem,3vw,2.25rem)] font-semibold tracking-[0.18em] sm:mt-3 sm:tracking-[0.22em]">
-              YEARS
-            </span>
-          </div>
-          <p className="mt-2 font-[family-name:var(--font-fasthand)] text-[clamp(1.85rem,6vw,3.5rem)] leading-none text-white/95">
+            <span className="ml-[0.38em]">Years</span>
+          </p>
+          <p className="mt-3 font-[family-name:var(--font-fasthand)] text-[clamp(1.75rem,5.2vw,3.15rem)] leading-none text-white/95">
             one defining chapter.
           </p>
           <Image
@@ -33,7 +34,7 @@ export function ThirtyYearsSection() {
             alt="Souvagya Mohapatra"
             width={529}
             height={794}
-            className="mx-auto mt-10 h-auto w-[min(86vw,529px)] shadow-[0_12px_40px_rgba(0,0,0,0.28)]"
+            className="mx-auto mt-12 h-auto w-[min(86vw,529px)] shadow-[0_12px_40px_rgba(0,0,0,0.28)]"
             sizes="529px"
           />
         </div>
