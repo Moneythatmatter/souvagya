@@ -4,6 +4,7 @@ import { ThirtyYearsSection } from "@/components/about/ThirtyYearsSection";
 import { Navbar } from "@/components/home/Navbar";
 import { ArrowLinkCTA } from "@/components/shared/ArrowLinkCTA";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
+import { MeltyText } from "@/components/shared/MeltyText";
 
 const accent = "#cc5500";
 const linkedInUrl = "https://www.linkedin.com/";
@@ -35,18 +36,22 @@ export function AboutPage() {
                   delay={0.15}
                 />
               </p>
-              <h1 className="font-[family-name:var(--font-inter)] text-[100px] font-semibold tracking-[-0.023em] text-[#111]">
-                <span className="block leading-[96px] whitespace-nowrap">
-                  Behind the title
-                </span>
-                <span className="block leading-[96px] whitespace-nowrap">
-                  there is a <span style={{ color: accent }}>story</span>
-                </span>
-                <span className="block leading-[96px] whitespace-nowrap" style={{ color: accent }}>
-                  worth knowing.
-                </span>
-              </h1>
-              <p className="mt-5 max-w-[32rem] text-[24px] leading-[33px] text-[#555]">
+              <MeltyText
+                as="h1"
+                className="font-[family-name:var(--font-inter)] text-[100px] font-semibold tracking-[-0.023em] text-[#111]"
+                lineClassName="leading-[96px] whitespace-nowrap"
+                initialScaleX={1}
+                initialScaleY={1.12}
+                text={[
+                  "Behind the title",
+                  [
+                    "there is a ",
+                    { text: "story", style: { color: accent } },
+                  ],
+                  [{ text: "worth knowing.", style: { color: accent } }],
+                ]}
+              />
+              <p className="hero-copy-rise mt-5 max-w-[32rem] text-[24px] leading-[33px] text-[#555]">
                 A career shaped by people, places, and more than three decades of
                 experience in hospitality.
               </p>

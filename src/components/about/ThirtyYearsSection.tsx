@@ -2,20 +2,12 @@ import Image from "next/image";
 
 export function ThirtyYearsSection() {
   return (
-    <section className="relative isolate overflow-hidden bg-[#cc5503] text-white">
-      <div className="pointer-events-none absolute inset-0" aria-hidden>
-        <div className="absolute -top-24 right-0 size-[min(70vw,420px)] rounded-full bg-white/25 blur-3xl" />
-        <div className="absolute top-1/3 -left-20 size-56 rounded-full bg-white/15 blur-3xl" />
-        <div className="absolute right-[15%] bottom-32 size-40 rounded-full bg-white/20 blur-2xl" />
-        <div
-          className="absolute inset-0 opacity-35"
-          style={{
-            background:
-              "radial-gradient(ellipse 80% 60% at 90% 15%, rgba(255,255,255,0.35), transparent 50%), radial-gradient(ellipse 70% 50% at 10% 85%, rgba(255,220,180,0.25), transparent 45%)",
-          }}
-        />
-      </div>
-
+    <section
+      className="relative isolate overflow-hidden bg-[#cc5503] bg-cover bg-center bg-no-repeat text-white"
+      style={{
+        backgroundImage: "url('/images/background-image/about-orange-bg.png')",
+      }}
+    >
       <div className="relative z-10 mx-auto max-w-[760px] px-6 py-16 text-center lg:py-24">
         <div className="flex items-start justify-center gap-3 sm:gap-4">
           <span className="font-[family-name:var(--font-inter)] text-[clamp(5.5rem,22vw,253.14px)] font-semibold leading-none tracking-tight">
