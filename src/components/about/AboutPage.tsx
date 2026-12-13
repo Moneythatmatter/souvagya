@@ -8,7 +8,6 @@ import { MeltyText } from "@/components/shared/MeltyText";
 
 const accent = "#cc5500";
 const linkedInUrl = "https://www.linkedin.com/";
-const paperBg = "bg-[#ebebeb]";
 
 const regions = [
   { name: "India", image: "/images/leadership-india.png", width: 324, height: 266 },
@@ -23,7 +22,7 @@ export function AboutPage() {
       <div className="flex h-dvh w-full flex-col">
         <Navbar />
 
-        <section className={`${paperBg} relative flex min-h-0 w-full flex-1 flex-col overflow-hidden px-6 lg:px-10`}>
+        <section className="relative flex min-h-0 w-full flex-1 flex-col overflow-hidden bg-gradient-to-b from-[#ebebeb] via-[#ebebeb] to-[#e5e5e5] px-6 lg:px-10">
           <div className="mx-auto grid h-full min-h-0 w-full max-w-[1400px] items-center gap-8 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-12">
             <div className="min-w-0">
               <p
@@ -75,9 +74,16 @@ export function AboutPage() {
 
         {/* Philosophy */}
         <section
-          className="bg-[#dedede] px-6 py-16 lg:px-10 lg:py-24"
+          className="relative isolate overflow-hidden bg-[#e5e5e5] bg-cover bg-center bg-no-repeat px-6 py-16 lg:px-10 lg:py-24"
+          style={{
+            backgroundImage: "url('/images/background-image/about-bg.png')",
+          }}
         >
-          <div className="mx-auto flex max-w-6xl flex-col items-center justify-center gap-10 text-center lg:flex-row lg:items-center lg:gap-16">
+          <div
+            className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#e5e5e5] via-[#e5e5e5]/75 to-transparent sm:h-40"
+            aria-hidden
+          />
+          <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center justify-center gap-10 text-center lg:flex-row lg:items-center lg:gap-16">
             <Image
               src="/images/about-philosophy.png"
               alt="Souvagya Mohapatra at a FICCI event in Odisha"
@@ -93,7 +99,7 @@ export function AboutPage() {
             </h2>
           </div>
 
-          <div className="mx-auto mt-16 max-w-3xl text-center lg:mt-24">
+          <div className="relative z-10 mx-auto mt-16 max-w-3xl text-center lg:mt-24">
             <p className="text-[40px] text-[#444]">
               From The Oberoi Group to MAYFAIR and Atmosphere Core, each chapter
               brought a new perspective on
