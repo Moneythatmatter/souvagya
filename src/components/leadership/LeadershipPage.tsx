@@ -1,7 +1,10 @@
 import Image from "next/image";
 import { Navbar } from "@/components/home/Navbar";
+import { LeadershipIntroSection } from "@/components/leadership/LeadershipIntroSection";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
+import { ExpandingHeroPhoto } from "@/components/shared/ExpandingHeroPhoto";
 import { JourneyClosingSection } from "@/components/shared/JourneyClosingSection";
+import { MeltyText } from "@/components/shared/MeltyText";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 
 const accent = "#cc5500";
@@ -111,64 +114,53 @@ function BokehWash() {
 
 export function LeadershipPage() {
   return (
-    <div className="overflow-x-hidden text-[#222]">
-      <Navbar />
+    <div className="overflow-x-clip text-[#222]">
+      <Navbar backgroundClassName="bg-[#ebebeb]" />
 
       <main>
         {/* Hero */}
-        <section className="bg-white px-6 pt-8 pb-10 lg:px-10 lg:pt-10 lg:pb-14">
-          <div className="mx-auto grid max-w-[1400px] items-center gap-8 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-6">
-            <div className="min-w-0">
-              <div className="relative mt-[14rem]">
-                <p
-                  className="pointer-events-none absolute bottom-full left-0 mb-16 font-[family-name:var(--font-fasthand)] text-[77px] leading-none text-[#e8e8e8] opacity-35"
-                  aria-hidden
-                >
-                  <CalligraphySignature
-                    text="Leadership & Impact"
-                    trigger="mount"
-                    delay={0.15}
-                  />
-                </p>
-                <h1 className="relative font-[family-name:var(--font-inter)] text-[90px] font-semibold tracking-[-0.023em] text-[#111]">
-                  <span className="block leading-[86px] whitespace-nowrap">
-                    Hospitality knows
-                  </span>
-                  <span className="block leading-[86px] whitespace-nowrap">
-                    no <span style={{ color: accent }}>borders</span>. Neither
-                  </span>
-                  <span className="block leading-[86px] whitespace-nowrap">
-                    does opportunity.
-                  </span>
-                </h1>
-              </div>
-              <p
-                className="mt-8 text-[24px] font-semibold"
-                style={{ color: accent }}
-              >
-                Dr. Souvagya Mohapatra
-              </p>
-              <p className="mt-1 text-[24px] font-semibold text-[#1a1a1a]">
-                Managing Director – South Asia, Atmosphere Core
-              </p>
-              <p className="mt-5 max-w-[40rem] text-[24px] leading-[33px] font-semibold text-[#1a1a1a]">
-                Four countries. Distinct destinations. New opportunities to shape
-                the hospitality landscape.
-              </p>
-            </div>
-            <div className="flex items-end justify-center lg:justify-end">
-              <Image
-                src="/images/hero-main.png"
-                alt="Dr. Souvagya Mohapatra"
-                width={717}
-                height={877}
-                priority
-                className="h-[min(78vh,820px)] w-auto max-w-full object-contain object-bottom"
-                sizes="46vw"
+        <section className="relative flex w-full flex-col items-center justify-center overflow-hidden bg-[#ebebeb] px-6 pt-6 pb-8 sm:pt-8 sm:pb-10 lg:px-10 lg:pt-8 lg:pb-10">
+          <div className="mx-auto flex w-full max-w-[1400px] flex-col items-center text-center">
+            <p
+              className="pointer-events-none mt-4 mb-3 -rotate-[6deg] font-[family-name:var(--font-fasthand)] text-[clamp(2.25rem,4vw,3.5rem)] leading-none text-[#a3a3a3] opacity-60 sm:mt-6 sm:mb-5"
+              aria-hidden
+            >
+              <CalligraphySignature
+                text="Leadership & Impact"
+                align="center"
+                trigger="mount"
+                delay={0.15}
               />
-            </div>
+            </p>
+            <MeltyText
+              as="h1"
+              className="text-center font-[family-name:var(--font-inter)] text-[clamp(1.75rem,5.5vw,77px)] font-semibold tracking-[-0.023em] text-[#111]"
+              lineClassName="leading-[0.96] whitespace-nowrap"
+              initialScaleX={1}
+              initialScaleY={1.12}
+              text={[
+                "Hospitality knows",
+                [
+                  "no ",
+                  { text: "borders", style: { color: accent } },
+                  ". Neither",
+                ],
+                "does opportunity.",
+              ]}
+            />
           </div>
         </section>
+
+        <ExpandingHeroPhoto
+          src="/images/hero-main.png"
+          alt="Dr. Souvagya Mohapatra"
+          frameClassName="relative aspect-[717/877] w-[min(86vw,calc(70svh*0.817),480px)] origin-center overflow-hidden will-change-transform motion-reduce:w-[min(86vw,calc(60svh*0.817),420px)]"
+          imageClassName="object-contain object-top"
+          topBiasRatio={0.36}
+          refreshPriority={2}
+        />
+
+        <LeadershipIntroSection />
 
         {/* Guest arrives */}
         <section className="bg-white px-6 py-16 text-center lg:px-10 lg:py-24">

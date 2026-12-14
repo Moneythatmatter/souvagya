@@ -28,7 +28,7 @@ export const PHILOSOPHY_BEAT_2: TextSegment[] = [
 ];
 
 // Beat 1 trail: images entering from the left edge and sweeping right
-const LEFT_TRAIL_ITEMS: TrailItem[] = [
+export const LEFT_TRAIL_ITEMS: TrailItem[] = [
   { kind: "img", src: "/images/trailing-images/1F2A9324.JPG", w: 6000, h: 4000, size: 265, laneY: 0.03 },
   { kind: "img", src: "/images/trailing-images/hotelier-india-cover-lighting.webp", w: 1141, h: 1378, size: 175, laneY: 0.14 },
   { kind: "block", color: "#cc5500", size: 42, laneY: 0.12 },
