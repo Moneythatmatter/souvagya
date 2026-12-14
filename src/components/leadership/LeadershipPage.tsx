@@ -1,5 +1,12 @@
 import Image from "next/image";
 import { Navbar } from "@/components/home/Navbar";
+import {
+  LeadershipCountriesBeatContent,
+  LeadershipCountriesGlow,
+  LeadershipHospitalitySection,
+  LeadershipOdishaBeatContent,
+  LeadershipVisionBeatContent,
+} from "@/components/leadership/LeadershipHospitalitySection";
 import { LeadershipIntroSection } from "@/components/leadership/LeadershipIntroSection";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 import { ExpandingHeroPhoto } from "@/components/shared/ExpandingHeroPhoto";
@@ -162,131 +169,25 @@ export function LeadershipPage() {
 
         <LeadershipIntroSection />
 
-        {/* Guest arrives */}
-        <section className="bg-white px-6 py-16 text-center lg:px-10 lg:py-24">
-          <h2 className="mx-auto max-w-5xl text-[64px] font-semibold leading-[1.15] tracking-tight text-[#111]">
-            Great <span style={{ color: accent }}>hospitality</span> begins long before
-            a guest arrives.
-          </h2>
-          <p
-            className="mt-8 font-[family-name:var(--font-fasthand)] text-[43px]"
-            style={{ color: accent }}
-          >
-            every place has a story...
-          </p>
-          <p className="mx-auto mt-8 max-w-3xl text-[24px] leading-[33px] font-semibold text-[#1a1a1a]">
-            It begins with a destination worth discovering, people who understand its
-            character, and the vision to create something meaningful.
-          </p>
-        </section>
+        <LeadershipHospitalitySection regions={regions} />
 
-        {/* Four countries */}
-        <section className="relative overflow-hidden bg-[#e8e8e8] px-6 py-16 text-center lg:px-10 lg:py-24">
-          <div className="pointer-events-none absolute inset-0" aria-hidden>
-            <div className="absolute -top-20 left-[6%] size-64 rounded-full bg-white/80 blur-3xl" />
-            <div className="absolute top-[38%] -right-10 size-80 rounded-full bg-white/70 blur-3xl" />
-            <div className="absolute bottom-8 left-[18%] size-72 rounded-full bg-white/60 blur-3xl" />
-            <div className="absolute right-[22%] bottom-16 size-48 rounded-full bg-white/80 blur-2xl" />
-          </div>
-          <div className="relative">
-            <h2 className="text-[58px] leading-[1.05] font-bold tracking-tight text-[#111]">
-              <span className="block" style={{ color: accent }}>
-                Four countries.
-              </span>
-              <span className="block">One evolving vision.</span>
-            </h2>
-            <p className="mx-auto mt-6 max-w-[46rem] text-[28px] leading-[1.5] text-[#6a6a6a]">
-              At Atmosphere Core, Dr. Mohapatra leads regional business development
-              and expansion, bringing international hospitality brands into new
-              markets.
-            </p>
-            <ul className="mx-auto mt-14 grid max-w-6xl grid-cols-2 items-end gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-10">
-              {regions.map((region) => (
-                <li key={region.name} className="flex flex-col items-center">
-                  <Image
-                    src={region.image}
-                    alt=""
-                    width={region.width}
-                    height={region.height}
-                    className="h-[200px] w-full object-contain object-bottom"
-                    sizes="240px"
-                  />
-                  <p className="mt-3 font-[family-name:var(--font-fasthand)] text-[26px] text-[#3a3a3a]">
-                    {region.name}
-                  </p>
-                </li>
-              ))}
-            </ul>
-            <p
-              className="mt-16 font-[family-name:var(--font-fasthand)] text-[40px]"
-              style={{ color: accent }}
-            >
-              explore the four markets
-            </p>
-            <p className="mx-auto mt-16 max-w-[34rem] text-[18px] leading-[1.65] text-[#6a6a6a]">
-              His work connects developers, partners, destinations, and the ambition
-              to create
-            </p>
-            <p
-              className="mx-auto mt-6 text-[50px] leading-[1.15] font-bold tracking-tight"
-              style={{ color: accent }}
-            >
-              <span className="block">hospitality experiences that reflect</span>
-              <span className="block">the character of each location.</span>
-            </p>
+        {/* Reduced-motion fallback for Four Countries, Vision & Odisha */}
+        <section className="relative hidden overflow-hidden bg-[#e8e8e8] px-6 py-16 text-center lg:px-10 lg:py-24 motion-reduce:block">
+          <LeadershipCountriesGlow />
+          <div className="relative space-y-16">
+            <LeadershipCountriesBeatContent regions={regions} />
+            <LeadershipVisionBeatContent />
           </div>
         </section>
 
-        {/* Odisha */}
-        <section className="bg-white px-6 py-16 lg:px-10 lg:py-24">
-          <div className="mx-auto grid max-w-[1160px] items-center gap-12 lg:grid-cols-2 lg:gap-16">
-            <div className="relative max-w-[42rem]">
-              <p
-                className="pointer-events-none absolute -top-14 left-0 font-[family-name:var(--font-fasthand)] text-[72px] leading-none text-[#ececec] opacity-35"
-                aria-hidden
-              >
-                <CalligraphySignature text="roots" />
-              </p>
-              <h2 className="relative text-[58px] leading-[1.05] font-bold tracking-tight text-[#111]">
-                <span className="block">
-                  <span style={{ color: accent }}>Odisha</span> deserves
-                </span>
-                <span className="block">the world&apos;s</span>
-                <span className="block">attention.</span>
-              </h2>
-              <p
-                className="mt-5 text-[13px] font-semibold tracking-[0.12em] uppercase"
-                style={{ color: accent }}
-              >
-                The Oberoi Group · Early luxury hospitality experience
-              </p>
-              <p className="mt-4 max-w-[28rem] text-[16px] leading-[1.65] text-[#6a6a6a]">
-                From the heritage of Konark to the natural beauty of Chilika, Odisha
-                offers a distinctive combination of culture, landscape and tourism
-                potential.
-              </p>
-            </div>
-            <figure className="justify-self-center lg:justify-self-end">
-              <Image
-                src="/images/leadership-konark.png"
-                alt="The Konark Sun Temple in Odisha"
-                width={693}
-                height={604}
-                className="max-w-full object-contain max-[767px]:!h-auto max-[767px]:!w-full"
-                style={{ width: "545.61px", height: "447.22px" }}
-                sizes="546px"
-              />
-              <figcaption
-                className="mt-1 pr-2 text-right font-[family-name:var(--font-fasthand)] text-[36px]"
-                style={{ color: accent }}
-              >
-                rooted in Odisha...
-              </figcaption>
-            </figure>
-          </div>
+        <section className="hidden bg-white px-6 py-16 lg:px-10 lg:py-24 motion-reduce:block">
+          <LeadershipOdishaBeatContent />
+        </section>
 
-          <div className="mx-auto mt-16 grid max-w-[1160px] items-center gap-12 lg:mt-24 lg:grid-cols-2 lg:gap-16">
-            <figure className="justify-self-center lg:justify-self-start">
+        {/* Odisha continuation */}
+        <section className="bg-white px-6 pt-0 pb-16 lg:px-10 lg:pt-2 lg:pb-24 motion-reduce:py-16 lg:motion-reduce:py-24">
+          <div className="mx-auto grid max-w-[1160px] items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <figure className="relative justify-self-center lg:justify-self-start">
               <Image
                 src="/images/leadership-chariot.png"
                 alt="Festival chariots in Odisha"
@@ -297,21 +198,22 @@ export function LeadershipPage() {
                 sizes="546px"
               />
               <figcaption
-                className="mt-2 text-center font-[family-name:var(--font-fasthand)] text-[36px]"
+                className="mt-2 text-center font-[family-name:var(--font-fasthand)] text-[32px] sm:text-[36px] lg:pointer-events-none lg:absolute lg:top-full lg:inset-x-0 lg:mt-3"
                 style={{ color: accent }}
               >
                 A global perspective. Local roots.
               </figcaption>
             </figure>
             <div className="max-w-[42rem]">
-              <h2 className="text-[58px] leading-[1.05] font-bold tracking-tight text-[#111]">
-                <span className="block">
-                  Every <span style={{ color: accent }}>destination</span>
+              <h2 className="font-[family-name:var(--font-poppins)] text-[clamp(1.45rem,3vw,46px)] leading-[1.08] font-semibold tracking-tight text-[#111]">
+                <span className="block sm:whitespace-nowrap">
+                  Every <span style={{ color: accent }}>destination</span> has
                 </span>
-                <span className="block">has a story worth</span>
-                <span className="block">sharing.</span>
+                <span className="block sm:whitespace-nowrap">
+                  a story worth sharing.
+                </span>
               </h2>
-              <p className="mt-6 max-w-[32rem] text-[16px] leading-[1.65] text-[#6a6a6a]">
+              <p className="mt-5 max-w-[32rem] text-[15px] leading-[1.65] text-[#6a6a6a] sm:text-[16px]">
                 Dr. Mohapatra has advocated for hospitality investment and development
                 that could bring greater recognition to the state while supporting its
                 economic growth.

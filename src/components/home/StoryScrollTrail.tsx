@@ -38,7 +38,7 @@ const ARC_ITEMS: TrailItem[] = [
 ];
 
 // Phase 2: Smaller circular frames popping sequentially around the center text.
-const RING_ITEMS: TrailItem[] = [
+export const RING_ITEMS: TrailItem[] = [
   { kind: "img", src: "/images/gallery-network.png", w: 439, h: 262, size: 118 },
   { kind: "block", color: "#d98a4e", size: 42 },
   { kind: "img", src: "/images/about-poets.jpg", w: 270, h: 310, size: 88 },
