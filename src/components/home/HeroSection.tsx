@@ -27,9 +27,11 @@ function IntroBlock({
       </p>
       <MeltyText
         as="h1"
-        text={["Dr.\u00A0Souvagya", "Mohapatra"]}
+        text={["Dr. Souvagya", "Mohapatra"]}
         className="mt-2 w-full font-[family-name:var(--font-inter)] text-[clamp(2.35rem,4.85vw,5.75rem)] font-semibold tracking-[-0.023em] text-[#111]"
-        lineClassName="leading-[clamp(2.2rem,4.45vw,5.25rem)]"
+        lineClassName="leading-[1.02] lg:leading-[clamp(2.35rem,4.6vw,5.4rem)] lg:whitespace-nowrap"
+        initialScaleX={1}
+        initialScaleY={1.12}
       />
       <p
         className={`hero-copy-rise w-full text-[15px] font-medium leading-[1.5] lg:mt-4.5 lg:text-[18.5px] lg:leading-[1.55] ${centered ? "mt-3" : "mt-7"
@@ -68,7 +70,7 @@ export function HeroSection() {
   return (
     <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_90%_60%_at_50%_28%,#fafafa_0%,transparent_58%),linear-gradient(to_bottom,#ffffff_0%,#f6f6f6_42%,#efefef_72%,#ebebeb_100%)] pt-6 sm:pt-10 lg:pt-12">
       <div className="pointer-events-none absolute inset-0 z-[1]">
-        <DecorativeScript className="top-[19%] left-[2%] origin-left -rotate-[15deg] text-[clamp(3.25rem,11vw,118px)] leading-[0.86] opacity-35 max-lg:hidden">
+        <DecorativeScript className="top-[19%] left-[10%] origin-left -rotate-[15deg] text-[clamp(3.25rem,11vw,118px)] leading-[0.86] opacity-35 max-lg:hidden">
           <span className="block">
             <CalligraphySignature
               text="Hospitality"

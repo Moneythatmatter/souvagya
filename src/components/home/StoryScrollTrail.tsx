@@ -22,7 +22,7 @@ const BG_COLORS = {
   end: "#FAF9F9", // Matches JourneySection right below
 };
 
-type TrailItem =
+export type TrailItem =
   | { kind: "img"; src: string; w: number; h: number; size: number; laneY?: number }
   | { kind: "block"; color: string; size: number; laneY?: number };
 
@@ -38,7 +38,7 @@ const ARC_ITEMS: TrailItem[] = [
 ];
 
 // Phase 2: Smaller circular frames popping sequentially around the center text.
-const RING_ITEMS: TrailItem[] = [
+export const RING_ITEMS: TrailItem[] = [
   { kind: "img", src: "/images/gallery-network.png", w: 439, h: 262, size: 118 },
   { kind: "block", color: "#d98a4e", size: 42 },
   { kind: "img", src: "/images/about-poets.jpg", w: 270, h: 310, size: 88 },
@@ -60,7 +60,7 @@ const RING_ITEMS: TrailItem[] = [
 const itemWidth = (size: number) =>
   `clamp(${Math.round(size * 0.5)}px, ${(size / 14.4).toFixed(2)}vw, ${size}px)`;
 
-function TrailNode({ item, attr }: { item: TrailItem; attr: "data-arc" | "data-ring" }) {
+export function TrailNode({ item, attr }: { item: TrailItem; attr: string }) {
   const props = { [attr]: "" } as Record<string, string>;
   return (
     <div
@@ -88,9 +88,14 @@ function TrailNode({ item, attr }: { item: TrailItem; attr: "data-arc" | "data-r
 const textBase =
   "font-[family-name:var(--font-poppins)] text-[#1a1a1a] text-center font-medium leading-[1.18] tracking-tight text-[clamp(1.45rem,2.8vw,3.25rem)]";
 
-type TextSegment = { text: string; italic?: boolean };
+export type TextSegment = {
+  text: string;
+  italic?: boolean;
+  bold?: boolean;
+  accent?: boolean;
+};
 
-function SplitJumpText({ segments }: { segments: TextSegment[] }) {
+export function SplitJumpText({ segments }: { segments: TextSegment[] }) {
   return (
     <>
       {segments.map((seg, segIdx) => {
@@ -117,13 +122,28 @@ function SplitJumpText({ segments }: { segments: TextSegment[] }) {
           );
         });
 
-        return seg.italic ? (
-          <em key={segIdx} className="italic text-[#cc5500]">
-            {content}
-          </em>
-        ) : (
-          <Fragment key={segIdx}>{content}</Fragment>
-        );
+        if (seg.italic) {
+          return (
+            <em key={segIdx} className="italic text-[#cc5500]">
+              {content}
+            </em>
+          );
+        }
+        if (seg.bold) {
+          return (
+            <strong key={segIdx} className="font-bold text-[#2a2a2a]">
+              {content}
+            </strong>
+          );
+        }
+        if (seg.accent) {
+          return (
+            <span key={segIdx} className="text-[#cc5500]">
+              {content}
+            </span>
+          );
+        }
+        return <Fragment key={segIdx}>{content}</Fragment>;
       })}
     </>
   );

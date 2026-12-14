@@ -2,11 +2,20 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { AboutCountriesSection } from "@/components/about/AboutCountriesSection";
 import { Navbar } from "@/components/home/Navbar";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
+import { ExpandingHeroPhoto } from "@/components/shared/ExpandingHeroPhoto";
 import { JourneyClosingSection } from "@/components/shared/JourneyClosingSection";
+import { MeltyText } from "@/components/shared/MeltyText";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { TimelineScrollCurve } from "@/components/shared/TimelineScrollCurve";
+import { JourneyIntroSection } from "@/components/journey/JourneyIntroSection";
+import {
+  JourneyDoctorateContent,
+  JourneyMayfairInkSection,
+  JourneyNextChapterContent,
+} from "@/components/journey/JourneyMayfairInkSection";
 
 const accent = "#cc5500";
 
@@ -154,12 +163,12 @@ function ChapterCopy({
   return (
     <div className="w-full max-w-[40rem] text-left">
       <p
-        className="text-[95px] leading-none font-extrabold tracking-tight max-[767px]:!text-[3.25rem]"
+        className="text-[67px] leading-none font-extrabold tracking-tight max-[767px]:!text-[3.25rem]"
         style={{ color: accent }}
       >
         {marker}
       </p>
-      <h3 className="mt-3 text-[52px] leading-[1.05] font-bold tracking-tight text-[#161616]">
+      <h3 className="mt-3 text-[42px] leading-[1.05] font-bold tracking-tight text-[#161616]">
         {lines.map((line) => (
           <span key={line} className="block">
             {line}
@@ -292,104 +301,54 @@ export function JourneyPage() {
   }, [measure]);
 
   return (
-    <div className="overflow-x-hidden bg-white text-[#222]">
-      <div className="flex h-dvh w-full flex-col">
-      <Navbar />
+    <div className="overflow-x-clip bg-white text-[#222]">
+      <Navbar backgroundClassName="bg-[#ebebeb]" />
 
-      <section className="relative flex min-h-0 w-full flex-1 flex-col overflow-hidden bg-[#cc5503] px-6 py-5 text-white lg:px-10 lg:py-7">
-          <div className="pointer-events-none absolute inset-0" aria-hidden>
-            <div className="absolute -top-16 right-10 size-56 rounded-full bg-white/20 blur-3xl" />
-            <div className="absolute bottom-8 -left-10 size-48 rounded-full bg-white/15 blur-3xl" />
-            <div className="absolute right-[8%] bottom-6 size-36 rounded-full bg-white/20 blur-2xl" />
-          </div>
-          <div className="relative mx-auto flex h-full min-h-0 w-full max-w-[1240px] flex-col">
-            <p className="shrink-0 text-[13px] font-medium tracking-[0.16em] uppercase">
-              Souvagya Mohapatra
-            </p>
-            <div className="mt-4 grid min-h-0 flex-1 items-center gap-6 lg:mt-3 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)] lg:gap-8">
-              <div className="min-w-0">
-                <p className="font-[family-name:var(--font-fasthand)] text-[clamp(2.6rem,4.5vw,3.75rem)] leading-none">
-                  My Journey
-                </p>
-                <h1 className="mt-2 font-[family-name:var(--font-inter)] text-[100px] font-semibold tracking-[-0.023em] text-white">
-                  <span className="block leading-[96px] whitespace-nowrap">
-                    A career isn&apos;t
-                  </span>
-                  <span className="block leading-[96px] whitespace-nowrap">
-                    built in a single
-                  </span>
-                  <span className="block leading-[96px] whitespace-nowrap">
-                    moment.
-                  </span>
-                </h1>
-                <p className="mt-5 max-w-[36rem] font-[family-name:var(--font-open-sans)] text-[24px] leading-[33px] text-white">
-                  It&apos;s shaped by every responsibility taken, every challenge
-                  encountered, and every opportunity to grow.
-                </p>
-              </div>
-              <div className="flex h-full min-h-0 items-center justify-center self-stretch lg:justify-end">
-                <Image
-                  src="/images/journey-hero.png"
-                  alt="Souvagya Mohapatra walking through a garden courtyard"
-                  width={451}
-                  height={637}
-                  priority
-                  className="h-[min(100%,760px)] w-auto max-w-full object-contain"
-                  sizes="46vw"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <main>
-        <section className="relative px-6 py-16 lg:px-10 lg:py-24">
+      <section className="relative flex w-full flex-col items-center justify-center overflow-hidden bg-[#ebebeb] px-6 pt-6 pb-8 sm:pt-8 sm:pb-10 lg:px-10 lg:pt-8 lg:pb-10">
+        <div className="mx-auto flex w-full max-w-[1400px] flex-col items-center text-center">
           <p
-            className="pointer-events-none absolute top-8 left-6 font-[family-name:var(--font-fasthand)] text-[clamp(4rem,16vw,7rem)] leading-none text-[#ececec] opacity-35 lg:left-10"
+            className="pointer-events-none mt-4 mb-10 -rotate-[6deg] font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,4vw,3.5rem)] leading-none text-[#a3a3a3] opacity-60 sm:mt-6"
             aria-hidden
           >
-            <CalligraphySignature text="My Journey" />
+            <CalligraphySignature
+              text="My Journey"
+              align="center"
+              trigger="mount"
+              delay={0.15}
+            />
           </p>
-          <div className="relative mx-auto max-w-5xl text-center">
-            <p
-              className="text-[16px] font-semibold tracking-[0.2em] uppercase"
-              style={{ color: accent }}
-            >
-              More than three decades in hospitality
-            </p>
-            <h2 className="mt-6 text-[64px] font-semibold leading-[1.15] tracking-tight text-[#111]">
-              Explore the chapters that shaped{" "}
-              <span style={{ color: accent }}>Dr. Souvagya Mohapatra&apos;s</span>{" "}
-              journey.
-            </h2>
-            <p
-              className="mt-8 font-[family-name:var(--font-fasthand)] text-[40px]"
-              style={{ color: accent }}
-            >
-              the beginning...
-            </p>
-          </div>
-        </section>
+          <MeltyText
+            as="h1"
+            className="text-center font-[family-name:var(--font-inter)] text-[clamp(1.65rem,5.5vw,77px)] font-semibold tracking-[-0.023em] text-[#111]"
+            lineClassName="leading-[0.96] whitespace-nowrap"
+            initialScaleX={1}
+            initialScaleY={1.12}
+            text={[
+              "A career isn't built in a",
+              [{ text: "single moment.", style: { color: accent } }],
+            ]}
+          />
+          <p className="hero-copy-rise mx-auto mt-5 max-w-[44rem] text-balance text-center font-[family-name:var(--font-open-sans)] text-[clamp(0.95rem,1.8vw,22px)] leading-[1.38] text-[#555] lg:leading-[33px]">
+            It&apos;s shaped by every responsibility taken, every challenge
+            encountered, and every opportunity to grow.
+          </p>
+        </div>
+      </section>
 
-        <section className="border-t border-[#f0f0f0] px-6 pb-8 pt-4 lg:px-10 lg:pb-10">
-          <div className="mx-auto max-w-6xl text-center">
-            <p
-              className="font-[family-name:var(--font-fasthand)] text-[40px]"
-              style={{ color: accent }}
-            >
-              the early chapters
-            </p>
-            <h2 className="mt-2 text-[100px] font-bold tracking-tight text-[#111]">
-              Where it all <span style={{ color: accent }}>began.</span>
-            </h2>
-          </div>
-        </section>
+      <ExpandingHeroPhoto
+        src="/images/_C9A8418.JPG"
+        alt="Souvagya Mohapatra"
+        frameClassName="relative aspect-[8192/5464] w-[min(95vw,calc(72svh*1.499),1120px)] origin-center overflow-hidden will-change-transform motion-reduce:w-[min(95vw,calc(60svh*1.499),960px)]"
+        refreshPriority={2}
+      />
 
-        <section className="px-6 pb-20 lg:px-10 lg:pb-28">
+      <main>
+        <JourneyIntroSection />
+
+        <section className="relative z-20 -mt-[12svh] px-6 pb-20 sm:-mt-[15svh] lg:-mt-[17svh] lg:px-10 lg:pb-28 motion-reduce:mt-0">
           <div
             ref={timelineRef}
-            className="relative mx-auto max-w-[1320px] overflow-visible pt-8 pb-20"
+            className="relative mx-auto max-w-[1320px] overflow-visible pt-4 pb-20"
           >
             <TimelineScrollCurve
               containerRef={timelineRef}
@@ -418,167 +377,39 @@ export function JourneyPage() {
           </div>
         </section>
 
-        <section className="bg-[#cc5503] px-6 py-16 text-white lg:px-10 lg:py-24">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <p className="text-[16px] font-semibold tracking-[0.08em] uppercase text-white/85">
-                2012 / MAYFAIR HOTELS &amp; RESORTS
-              </p>
-              <h2 className="mt-5 text-[92px] leading-[1.05] font-bold tracking-tight">
-                Twenty-six years. From operations to executive leadership.
-              </h2>
-              <p className="mt-6 text-[16px] leading-[1.65] text-white/90">
-                As Executive Director, he entered the final chapter of his long
-                association with MAYFAIR—a period during which he had witnessed
-                the group&apos;s expansion from one property to twelve.
-              </p>
-              <p className="mt-8 font-[family-name:var(--font-fasthand)] text-[40px] text-white/95">
-                one defining chapter
-              </p>
-            </div>
-            <div className="flex justify-center lg:justify-end">
-              <Image
-                src="/images/journey-mayfair-2012.png"
-                alt="Souvagya Mohapatra with Mayfair colleagues"
-                width={535}
-                height={714}
-                className="h-auto w-[min(100%,535px)]"
-                sizes="535px"
-              />
-            </div>
-          </div>
-        </section>
+        <JourneyMayfairInkSection regions={regions} />
 
-        <section className="relative overflow-hidden bg-[#f4f4f4] px-6 py-16 lg:px-10 lg:py-24">
-          <div className="pointer-events-none absolute inset-0" aria-hidden>
-            <div className="absolute top-8 -left-10 size-56 rounded-full bg-white/80 blur-3xl" />
-            <div className="absolute top-1/3 right-0 size-72 rounded-full bg-white blur-3xl" />
-            <div className="absolute bottom-6 left-1/4 size-48 rounded-full bg-white/70 blur-3xl" />
-            <div className="absolute right-[18%] bottom-16 size-40 rounded-full bg-white/90 blur-2xl" />
-          </div>
-          <p className="relative mx-auto max-w-[47rem] text-center text-[clamp(1.35rem,2.3vw,1.85rem)] leading-[1.45] font-medium text-[#3a3a3a]">
-            The transition brought an international perspective to a career built
-            in Indian hospitality, with responsibilities
-            <br />
-            <strong className="font-bold text-[#2a2a2a]">
-              spanning India, Nepal, Bhutan and Sri Lanka.
-            </strong>
-          </p>
-          <ul className="relative mx-auto mt-16 grid max-w-6xl grid-cols-2 items-end gap-x-6 gap-y-12 lg:mt-20 lg:grid-cols-4 lg:gap-x-10">
-            {regions.map((region) => (
-              <li key={region.name} className="flex flex-col items-center">
-                <Image
-                  src={region.image}
-                  alt=""
-                  width={region.width}
-                  height={region.height}
-                  className="h-[205px] w-auto max-w-full object-contain object-bottom"
-                  sizes="250px"
-                />
-                <p className="mt-4 text-center font-[family-name:var(--font-fasthand)] text-[1.65rem] text-[#3a3a3a]">
-                  {region.name}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <AboutCountriesSection regions={regions} />
 
-        <section className="relative overflow-hidden bg-[#f3f3f3] px-6 py-16 lg:px-10 lg:py-20">
+        <section className="relative hidden overflow-hidden bg-[#e4e4e4] px-6 py-16 lg:px-10 lg:py-20 motion-reduce:block">
           <div className="pointer-events-none absolute inset-0" aria-hidden>
             <div className="absolute top-6 -left-16 size-72 rounded-full bg-white/80 blur-3xl" />
             <div className="absolute top-1/4 right-0 size-80 rounded-full bg-white blur-3xl" />
             <div className="absolute bottom-0 left-1/3 size-64 rounded-full bg-white/70 blur-3xl" />
             <div className="absolute right-[12%] bottom-10 size-48 rounded-full bg-white/90 blur-2xl" />
           </div>
-          <div className="relative mx-auto grid max-w-[1360px] items-center gap-12 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-16">
-            <figure className="mx-auto w-full max-w-[644px] lg:mx-0 lg:w-fit">
-              <div className="relative bg-white p-3.5 shadow-[0_16px_40px_rgba(0,0,0,0.08)]">
-                <Image
-                  src="/images/journey-doctorate.png"
-                  alt="Doctorate ceremony at ICFAI University, Gangtok"
-                  width={660}
-                  height={445}
-                  className="max-w-full object-cover max-[767px]:!h-auto max-[767px]:!w-full"
-                  style={{ width: "644px", height: "429px" }}
-                  sizes="644px"
-                />
-                <span
-                  className="absolute -bottom-5 -left-3 flex size-[104px] items-center justify-center rounded-full text-[20px] font-semibold text-white shadow-[0_10px_24px_rgba(0,0,0,0.16)]"
-                  style={{
-                    background:
-                      "radial-gradient(circle at 35% 30%, #f8e7b0 0%, #e4bc58 42%, #c9962e 100%)",
-                  }}
-                >
-                  2025
-                </span>
-              </div>
-              <figcaption
-                className="mt-8 ml-8 inline-block -rotate-6 font-[family-name:var(--font-fasthand)] text-[40px] leading-none"
-                style={{ color: accent }}
-              >
-                a moment to remember
-              </figcaption>
-            </figure>
-            <div className="lg:pt-2">
-              <p className="text-[16px] font-medium text-[#2a2a2a]">
-                2025 / ICFAI University, Gangtok
-              </p>
-              <h2 className="mt-4 text-[58px] leading-[1.05] font-bold tracking-tight text-[#111]">
-                <span className="block">A recognition</span>
-                <span className="block">of the journey.</span>
-                <span className="block">Not the end of it.</span>
-              </h2>
-              <p className="mt-5 text-[18px] font-semibold" style={{ color: accent }}>
-                Doctorate in Philosophy in Hospitality and Tourism
-              </p>
-              <p className="mt-4 max-w-[28rem] text-[18px] leading-[1.55] text-[#6a6a6a]">
-                Conferred a Doctorate in Philosophy in Hospitality and Tourism for
-                his contributions to the industry.
-              </p>
-            </div>
-          </div>
+          <JourneyDoctorateContent />
         </section>
 
-        <section className="relative overflow-hidden bg-[#1c1c1c] px-6 py-16 text-white lg:px-10 lg:py-20">
+        <section className="relative hidden overflow-hidden bg-[#1c1c1c] px-6 py-16 text-white lg:px-10 lg:py-20 motion-reduce:block">
           <div className="pointer-events-none absolute inset-0" aria-hidden>
             <div className="absolute -top-40 -right-32 size-[34rem] rounded-full bg-[#111]" />
             <div className="absolute -bottom-48 -left-24 size-[32rem] rounded-full bg-black/50" />
             <div className="absolute top-1/3 right-[18%] size-72 rounded-full bg-white/[0.03]" />
           </div>
-          <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12">
-            <div>
-              <h2 className="text-[64px] leading-[1.02] font-bold tracking-tight">
-                <span className="block">The next chapter</span>
-                <span className="block">
-                  is <span style={{ color: accent }}>taking shape.</span>
-                </span>
-              </h2>
-              <p className="mt-6 max-w-xl text-[16px] leading-[1.65] text-white/90">
-                With four South Asian markets under his regional leadership, the
-                focus remains on new destinations, partnerships, and the continued
-                evolution of luxury hospitality.
-              </p>
-              <p
-                className="mt-6 font-[family-name:var(--font-fasthand)] text-[32px]"
-                style={{ color: accent }}
-              >
-                still unfolding...
-              </p>
-            </div>
-            <Image
-              src="/images/journey-next-chapter.png"
-              alt="Souvagya Mohapatra with the team at OZEN Reserve Bolifushi"
-              width={518}
-              height={343}
-              className="mx-auto h-auto w-full max-w-[520px] lg:mx-0 lg:justify-self-end"
-              sizes="(max-width: 1024px) 90vw, 520px"
-            />
-          </div>
+          <JourneyNextChapterContent />
         </section>
 
         <JourneyClosingSection
+          variant="about"
           lineOne="Over three decades behind him."
           lineTwo="New horizons still ahead."
+          mobileLines={[
+            "Over three decades",
+            "behind him.",
+            "New horizons",
+            "still ahead.",
+          ]}
         />
       </main>
 

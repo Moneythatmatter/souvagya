@@ -8,6 +8,11 @@ import type { CSSProperties } from "react";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 import { MeltyText } from "@/components/shared/MeltyText";
 import { TimelineScrollCurve } from "@/components/shared/TimelineScrollCurve";
+import {
+  FIGMA_CURVE_POINTS,
+  FIGMA_CURVE_VIEWBOX,
+  sampleFigmaCurveX,
+} from "./journeyCurveData";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -113,41 +118,38 @@ function smoothSpline(knots: Point[]) {
   return d;
 }
 
-function buildOrganicPath(anchors: Anchor[]) {
-  if (anchors.length === 0) return "";
+function buildFigmaDesktopCurve(anchors: Anchor[], width: number) {
+  if (anchors.length === 0) return { d: "", dots: [] as Point[] };
 
-  const knots: Point[] = [];
+  const startY = anchors[0].y;
+  const endY = anchors[anchors.length - 1].y;
+  const spanY = Math.max(1, endY - startY);
 
-  for (let i = 0; i < anchors.length; i++) {
-    const a = anchors[i];
-    knots.push({ x: a.x, y: a.y });
-    const prev = anchors[i - 1];
-    if (prev) {
-      const dir = a.x >= prev.x ? 1 : -1;
-      knots.push({ x: a.x + dir * 36, y: a.y + 72 });
-    }
-    const b = anchors[i + 1];
-    if (!b) continue;
+  const figmaStartY = FIGMA_CURVE_POINTS[0].y;
+  const figmaSpanY =
+    FIGMA_CURVE_POINTS[FIGMA_CURVE_POINTS.length - 1].y - figmaStartY;
 
-    const aOnLeft = a.x < b.x;
-    const gutter = aOnLeft ? (a.right + b.left) / 2 : (b.right + a.left) / 2;
-    const beside = aOnLeft ? b.left - 48 : b.right + 48;
-    const span = b.y - a.y;
+  const scaleX = Math.min(width * 0.74, 840) / FIGMA_CURVE_VIEWBOX.width;
+  const scaleY = spanY / figmaSpanY;
+  const offsetX = (width - FIGMA_CURVE_VIEWBOX.width * scaleX) / 2;
 
-    knots.push({ x: (a.x + gutter) / 2, y: a.y + span * 0.28 });
-    knots.push({ x: gutter, y: a.y + span * 0.48 });
-    knots.push({ x: beside, y: a.y + span * 0.72 });
-    knots.push({ x: beside, y: b.y - 8 });
-  }
+  const d = smoothSpline(
+    FIGMA_CURVE_POINTS.map((pt) => ({
+      x: offsetX + pt.x * scaleX,
+      y: startY + (pt.y - figmaStartY) * scaleY,
+    })),
+  );
 
-  const last = anchors[anchors.length - 1];
-  const prev = anchors[anchors.length - 2];
-  if (last && prev) {
-    const dir = last.x >= prev.x ? 1 : -1;
-    knots.push({ x: last.x + dir * 20, y: last.y + 130 });
-  }
+  // Place each milestone dot directly on the Figma curve at that row's illustration height.
+  const dots = anchors.map((anchor) => {
+    const figmaY = figmaStartY + (anchor.y - startY) / scaleY;
+    return {
+      x: offsetX + sampleFigmaCurveX(figmaY) * scaleX,
+      y: anchor.y,
+    };
+  });
 
-  return smoothSpline(knots);
+  return { d, dots };
 }
 
 type Box = { top: number; bottom: number };
@@ -161,7 +163,7 @@ function buildMobilePath(
   if (anchors.length === 0) return "";
 
   const knots: Point[] = [];
-  const rightEdge = width + 14;
+  const rightEdge = width + 10;
 
   for (let i = 0; i < anchors.length; i++) {
     const a = anchors[i];
@@ -170,12 +172,7 @@ function buildMobilePath(
     knots.push({ x: a.x, y: a.y });
 
     if (copy) {
-      knots.push({ x: width * 0.96, y: copy.top + 24 });
-      knots.push({
-        x: rightEdge,
-        y: (copy.top + copy.bottom) * 0.5,
-      });
-      knots.push({ x: width * 0.92, y: copy.bottom + 14 });
+      knots.push({ x: rightEdge, y: copy.bottom + 12 });
     }
 
     const b = anchors[i + 1];
@@ -186,12 +183,10 @@ function buildMobilePath(
         ? (img.bottom + nextCopy.top) * 0.5
         : nextImg
           ? (img.bottom + nextImg.top) * 0.5
-          : img.bottom + 28;
-      knots.push({ x: width * 0.94, y: img.bottom - 10 });
-      knots.push({ x: width * 0.52, y: gapY });
+          : img.bottom + 32;
+      knots.push({ x: width * 0.46, y: gapY });
     } else if (!b && img) {
-      knots.push({ x: width * 0.94, y: img.bottom - 10 });
-      knots.push({ x: width * 0.65, y: img.bottom + 28 });
+      knots.push({ x: width * 0.62, y: img.bottom + 28 });
     }
   }
 
@@ -357,7 +352,7 @@ export function JourneySection() {
         });
 
         mobileDots.push({
-          x: bounds.width * 0.86,
+          x: bounds.width * 0.88,
           y: copyRect.top - bounds.top - 16,
         });
       });
@@ -392,10 +387,10 @@ export function JourneySection() {
       });
     });
 
-    const dots = anchors.map(({ x, y }) => ({ x, y }));
+    const { d, dots } = buildFigmaDesktopCurve(anchors, bounds.width);
 
     setCurve({
-      d: buildOrganicPath(anchors),
+      d,
       dots,
       width: bounds.width,
       height: bounds.height,

@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowLinkCTA } from "@/components/shared/ArrowLinkCTA";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -19,7 +18,11 @@ const links = [
 ];
 
 
-export function Navbar() {
+export function Navbar({
+  backgroundClassName = "bg-white/30 backdrop-blur-xs",
+}: {
+  backgroundClassName?: string;
+}) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const reducedMotion = useReducedMotion();
@@ -53,9 +56,9 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50">
+    <header className="relative z-50">
       <div
-        className="pointer-events-none absolute inset-0 bg-white/30 backdrop-blur-xs"
+        className={`pointer-events-none absolute inset-0 ${backgroundClassName}`}
         aria-hidden="true"
       />
       <div className="relative z-50 mx-auto flex max-w-[1200px] items-center justify-between gap-6 px-6 py-5 lg:px-10 lg:py-6">
@@ -68,39 +71,7 @@ export function Navbar() {
           Dr. Souvagya Mohapatra
         </Link>
 
-        <nav className="hidden flex-1 items-center justify-center gap-7 text-[17px] lg:flex">
-          {links.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="group inline-flex flex-col whitespace-nowrap text-[#8a8a8a] transition-colors duration-300 hover:text-[#2a211c]"
-            >
-              <span className="block h-[1.35em] overflow-hidden leading-[1.35]">
-                <span className="block transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
-                  {item.label}
-                </span>
-                <span
-                  aria-hidden
-                  className="block transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full motion-reduce:hidden"
-                >
-                  {item.label}
-                </span>
-              </span>
-              <span
-                aria-hidden
-                className="mt-1.5 block h-[2px] w-full origin-left scale-x-0 bg-[#3d241c] transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] delay-75 group-hover:scale-x-100 motion-reduce:transition-none"
-              />
-            </Link>
-          ))}
-        </nav>
-
-        <ArrowLinkCTA
-          href="/contact"
-          label="Let's connect"
-          className="hidden shrink-0 lg:inline-flex"
-        />
-
-        <div ref={menuAreaRef} className="relative lg:hidden">
+        <div ref={menuAreaRef} className="relative">
           <button
             type="button"
             className="cursor-pointer inline-flex items-center gap-2.5 rounded-full border border-[#d6d6d6] bg-white/90 px-4 py-1.5 text-[14px] font-medium text-[#222] transition-colors hover:border-[#b5b5b5] hover:bg-white"

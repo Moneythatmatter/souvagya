@@ -90,11 +90,10 @@ export function MediaStoriesGrid() {
             key={filter}
             type="button"
             onClick={() => setActive(filter)}
-            className={`rounded-full border px-4 py-2 text-[13px] font-medium transition-colors ${
-              active === filter
-                ? "border-[#333] bg-white text-[#222]"
-                : "border-[#d5d5d5] bg-transparent text-[#777] hover:border-[#bbb]"
-            }`}
+            className={`cursor-pointer rounded-full border px-4 py-2 text-[13px] font-medium transition-colors ${active === filter
+              ? "border-[#333] bg-white text-[#222]"
+              : "border-[#d5d5d5] bg-transparent text-[#777] hover:border-[#bbb]"
+              }`}
           >
             {filter}
           </button>
@@ -111,7 +110,10 @@ export function MediaStoriesGrid() {
               <span style={{ color: accent }}>{story.outlet}</span>
               <span className="text-[#999]">{story.year}</span>
             </div>
-            <h3 className="mt-6 font-serif text-2xl font-semibold leading-snug text-[#111]">
+            <h3
+              data-gsap-reveal
+              className="mt-6 text-2xl font-semibold leading-snug text-[#111]"
+            >
               {story.title}
             </h3>
             <p className="mt-4 flex-1 text-[14px] leading-relaxed text-[#777]">

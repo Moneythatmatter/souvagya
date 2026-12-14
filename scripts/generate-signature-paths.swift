@@ -80,6 +80,19 @@ let labels = [
     "perspectives",
     "coming soon",
     "menu",
+    "The story continues",
+    "through every new",
+    "responsibility",
+    "The story continues through",
+    "every new responsibility",
+    "Over three decades behind him.",
+    "New horizons still ahead.",
+    "Over three decades",
+    "behind him.",
+    "New horizons",
+    "still ahead.",
+    "Shaping destinations.",
+    "Creating possibilities.",
 ]
 
 var glyphMap: [CGGlyph: String] = [:]
