@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Navbar } from "@/components/home/Navbar";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 import { JourneyClosingSection } from "@/components/shared/JourneyClosingSection";
+import { MeltyText } from "@/components/shared/MeltyText";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { TimelineScrollCurve } from "@/components/shared/TimelineScrollCurve";
 
@@ -292,56 +293,57 @@ export function JourneyPage() {
   }, [measure]);
 
   return (
-    <div className="overflow-x-hidden bg-white text-[#222]">
-      <div className="flex h-dvh w-full flex-col">
-      <Navbar />
+    <div className="overflow-x-clip bg-white text-[#222]">
+      <Navbar backgroundClassName="bg-[#ebebeb]" />
 
-      <section className="relative flex min-h-0 w-full flex-1 flex-col overflow-hidden bg-[#cc5503] px-6 py-5 text-white lg:px-10 lg:py-7">
-          <div className="pointer-events-none absolute inset-0" aria-hidden>
-            <div className="absolute -top-16 right-10 size-56 rounded-full bg-white/20 blur-3xl" />
-            <div className="absolute bottom-8 -left-10 size-48 rounded-full bg-white/15 blur-3xl" />
-            <div className="absolute right-[8%] bottom-6 size-36 rounded-full bg-white/20 blur-2xl" />
-          </div>
-          <div className="relative mx-auto flex h-full min-h-0 w-full max-w-[1240px] flex-col">
-            <p className="shrink-0 text-[13px] font-medium tracking-[0.16em] uppercase">
-              Souvagya Mohapatra
-            </p>
-            <div className="mt-4 grid min-h-0 flex-1 items-center gap-6 lg:mt-3 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)] lg:gap-8">
-              <div className="min-w-0">
-                <p className="font-[family-name:var(--font-fasthand)] text-[clamp(2.6rem,4.5vw,3.75rem)] leading-none">
-                  My Journey
-                </p>
-                <h1 className="mt-2 font-[family-name:var(--font-inter)] text-[100px] font-semibold tracking-[-0.023em] text-white">
-                  <span className="block leading-[96px] whitespace-nowrap">
-                    A career isn&apos;t
-                  </span>
-                  <span className="block leading-[96px] whitespace-nowrap">
-                    built in a single
-                  </span>
-                  <span className="block leading-[96px] whitespace-nowrap">
-                    moment.
-                  </span>
-                </h1>
-                <p className="mt-5 max-w-[36rem] font-[family-name:var(--font-open-sans)] text-[24px] leading-[33px] text-white">
-                  It&apos;s shaped by every responsibility taken, every challenge
-                  encountered, and every opportunity to grow.
-                </p>
-              </div>
-              <div className="flex h-full min-h-0 items-center justify-center self-stretch lg:justify-end">
-                <Image
-                  src="/images/journey-hero.png"
-                  alt="Souvagya Mohapatra walking through a garden courtyard"
-                  width={451}
-                  height={637}
-                  priority
-                  className="h-[min(100%,760px)] w-auto max-w-full object-contain"
-                  sizes="46vw"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
+      <section className="relative flex w-full flex-col items-center justify-center overflow-hidden bg-[#ebebeb] px-6 pt-6 pb-8 sm:pt-8 sm:pb-10 lg:px-10 lg:pt-8 lg:pb-10">
+        <div className="mx-auto flex w-full max-w-[1400px] flex-col items-center text-center">
+          <p
+            className="pointer-events-none mt-4 mb-3 -rotate-[6deg] font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,4vw,3.5rem)] leading-none text-[#a3a3a3] opacity-60 sm:mt-6"
+            aria-hidden
+          >
+            <CalligraphySignature
+              text="My Journey"
+              align="center"
+              trigger="mount"
+              delay={0.15}
+            />
+          </p>
+          <MeltyText
+            as="h1"
+            className="text-center font-[family-name:var(--font-inter)] text-[clamp(2rem,6vw,77px)] font-semibold tracking-[-0.023em] text-[#111]"
+            lineClassName="leading-[0.96] whitespace-nowrap"
+            initialScaleX={1}
+            initialScaleY={1.12}
+            text={[
+              "A career isn't",
+              [
+                "built in a ",
+                { text: "single", style: { color: accent } },
+              ],
+              [{ text: "moment.", style: { color: accent } }],
+            ]}
+          />
+          <p className="hero-copy-rise mx-auto mt-5 max-w-[36rem] text-center font-[family-name:var(--font-open-sans)] text-[clamp(1rem,2vw,24px)] leading-[1.38] text-[#555] lg:leading-[33px]">
+            It&apos;s shaped by every responsibility taken, every challenge
+            encountered, and every opportunity to grow.
+          </p>
+        </div>
+      </section>
+
+      <section className="relative w-full overflow-hidden bg-gradient-to-b from-[#ebebeb] via-[#ebebeb] to-white px-6 pt-2 pb-14 lg:px-10 lg:pt-4 lg:pb-20">
+        <div className="mx-auto flex max-w-[1400px] justify-center">
+          <Image
+            src="/images/journey-hero.png"
+            alt="Souvagya Mohapatra walking through a garden courtyard"
+            width={451}
+            height={637}
+            priority
+            className="h-[min(72svh,640px)] w-auto max-w-[92vw] object-contain"
+            sizes="(max-width: 768px) 92vw, 520px"
+          />
+        </div>
+      </section>
 
       <main>
         <section className="relative px-6 py-16 lg:px-10 lg:py-24">
