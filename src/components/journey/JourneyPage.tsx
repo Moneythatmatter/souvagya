@@ -9,6 +9,8 @@ import { JourneyClosingSection } from "@/components/shared/JourneyClosingSection
 import { MeltyText } from "@/components/shared/MeltyText";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { TimelineScrollCurve } from "@/components/shared/TimelineScrollCurve";
+import { JourneyIntroSection } from "@/components/journey/JourneyIntroSection";
+import { JourneyMayfairInkSection } from "@/components/journey/JourneyMayfairInkSection";
 
 const accent = "#cc5500";
 
@@ -341,35 +343,9 @@ export function JourneyPage() {
       />
 
       <main>
-        <section className="relative px-6 py-16 lg:px-10 lg:py-24">
-          <p
-            className="pointer-events-none absolute top-8 left-6 font-[family-name:var(--font-fasthand)] text-[clamp(4rem,16vw,7rem)] leading-none text-[#ececec] opacity-35 lg:left-10"
-            aria-hidden
-          >
-            <CalligraphySignature text="My Journey" />
-          </p>
-          <div className="relative mx-auto max-w-5xl text-center">
-            <p
-              className="text-[16px] font-semibold tracking-[0.2em] uppercase"
-              style={{ color: accent }}
-            >
-              More than three decades in hospitality
-            </p>
-            <h2 className="mt-6 text-[64px] font-semibold leading-[1.15] tracking-tight text-[#111]">
-              Explore the chapters that shaped{" "}
-              <span style={{ color: accent }}>Dr. Souvagya Mohapatra&apos;s</span>{" "}
-              journey.
-            </h2>
-            <p
-              className="mt-8 font-[family-name:var(--font-fasthand)] text-[40px]"
-              style={{ color: accent }}
-            >
-              the beginning...
-            </p>
-          </div>
-        </section>
+        <JourneyIntroSection />
 
-        <section className="border-t border-[#f0f0f0] px-6 pb-8 pt-4 lg:px-10 lg:pb-10">
+        <section className="px-6 pb-8 pt-6 lg:px-10 lg:pb-10">
           <div className="mx-auto max-w-6xl text-center">
             <p
               className="font-[family-name:var(--font-fasthand)] text-[40px]"
@@ -415,36 +391,7 @@ export function JourneyPage() {
           </div>
         </section>
 
-        <section className="bg-[#cc5503] px-6 py-16 text-white lg:px-10 lg:py-24">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <p className="text-[16px] font-semibold tracking-[0.08em] uppercase text-white/85">
-                2012 / MAYFAIR HOTELS &amp; RESORTS
-              </p>
-              <h2 className="mt-5 text-[92px] leading-[1.05] font-bold tracking-tight">
-                Twenty-six years. From operations to executive leadership.
-              </h2>
-              <p className="mt-6 text-[16px] leading-[1.65] text-white/90">
-                As Executive Director, he entered the final chapter of his long
-                association with MAYFAIR—a period during which he had witnessed
-                the group&apos;s expansion from one property to twelve.
-              </p>
-              <p className="mt-8 font-[family-name:var(--font-fasthand)] text-[40px] text-white/95">
-                one defining chapter
-              </p>
-            </div>
-            <div className="flex justify-center lg:justify-end">
-              <Image
-                src="/images/journey-mayfair-2012.png"
-                alt="Souvagya Mohapatra with Mayfair colleagues"
-                width={535}
-                height={714}
-                className="h-auto w-[min(100%,535px)]"
-                sizes="535px"
-              />
-            </div>
-          </div>
-        </section>
+        <JourneyMayfairInkSection />
 
         <section className="relative overflow-hidden bg-[#f4f4f4] px-6 py-16 lg:px-10 lg:py-24">
           <div className="pointer-events-none absolute inset-0" aria-hidden>
