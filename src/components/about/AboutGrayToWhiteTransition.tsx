@@ -2,11 +2,31 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { type ReactNode, useEffect, useRef } from "react";
+import {
+  createContext,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import {
+  CalligraphySignature,
+  type CalligraphySignatureProps,
+} from "@/components/shared/CalligraphySignature";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const CLOSE_ENTER_PROGRESS = 0.46;
+
+const CloseActiveContext = createContext(false);
+
+export function AboutCloseSignature(
+  props: Omit<CalligraphySignatureProps, "trigger" | "active">,
+) {
+  const active = useContext(CloseActiveContext);
+  return <CalligraphySignature {...props} trigger="manual" active={active} />;
+}
 
 export function AboutGrayToWhiteTransition({
   children,
@@ -14,6 +34,7 @@ export function AboutGrayToWhiteTransition({
   children: ReactNode;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
+  const [closeActive, setCloseActive] = useState(false);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -26,11 +47,16 @@ export function AboutGrayToWhiteTransition({
     const closeItems = closePanel
       ? Array.from(closePanel.querySelectorAll<HTMLElement>("[data-close-item]"))
       : [];
+    const keytagFloat = closePanel?.querySelector<HTMLElement>(
+      "[data-close-keytag-float]",
+    );
     const glow = wrap.querySelector<HTMLElement>("[data-recognition-glow]");
     if (!recognitionPanel || !closePanel) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
+    if (reduce) {
+      return;
+    }
 
     const ctx = gsap.context(() => {
       const targets = closeItems.length > 0 ? closeItems : [closePanel];
@@ -42,10 +68,26 @@ export function AboutGrayToWhiteTransition({
       gsap.set(targets, { y: 34, opacity: 0 });
       if (glow) gsap.set(glow, { opacity: 1 });
 
+      if (keytagFloat) {
+        gsap.fromTo(
+          keytagFloat,
+          { y: 6, rotation: -1.4 },
+          {
+            y: -14,
+            rotation: 1.4,
+            duration: 2.5,
+            ease: "sine.inOut",
+            repeat: -1,
+            yoyo: true,
+          },
+        );
+      }
+
       const showClose = () => {
         if (closeShown) return;
         closeShown = true;
         closePanel.style.pointerEvents = "auto";
+        setCloseActive(true);
         gsap.killTweensOf([closePanel, ...targets]);
         gsap.set(closePanel, { opacity: 1 });
         gsap.fromTo(
@@ -66,6 +108,7 @@ export function AboutGrayToWhiteTransition({
         if (!closeShown) return;
         closeShown = false;
         closePanel.style.pointerEvents = "none";
+        setCloseActive(false);
         gsap.killTweensOf([closePanel, ...targets]);
         gsap.to(closePanel, {
           opacity: 0,
@@ -127,11 +170,13 @@ export function AboutGrayToWhiteTransition({
   }, []);
 
   return (
-    <div
-      ref={wrapRef}
-      className="relative h-[100svh] overflow-hidden bg-[#ececec] motion-reduce:h-auto motion-reduce:bg-transparent"
-    >
-      {children}
-    </div>
+    <CloseActiveContext.Provider value={closeActive}>
+      <div
+        ref={wrapRef}
+        className="relative h-[100svh] overflow-hidden bg-[#ececec] motion-reduce:h-auto motion-reduce:bg-transparent"
+      >
+        {children}
+      </div>
+    </CloseActiveContext.Provider>
   );
 }

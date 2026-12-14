@@ -2,7 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { AboutBoardroomSection } from "@/components/about/AboutBoardroomSection";
 import { AboutCountriesSection } from "@/components/about/AboutCountriesSection";
-import { AboutGrayToWhiteTransition } from "@/components/about/AboutGrayToWhiteTransition";
+import {
+  AboutCloseSignature,
+  AboutGrayToWhiteTransition,
+} from "@/components/about/AboutGrayToWhiteTransition";
 import { AboutGroundUpSection } from "@/components/about/AboutGroundUpSection";
 import { AboutPhilosophySection } from "@/components/about/AboutPhilosophySection";
 import { ThirtyYearsSection } from "@/components/about/ThirtyYearsSection";
@@ -129,41 +132,107 @@ export function AboutPage() {
             data-close-panel
             className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-transparent px-6 text-center opacity-0 motion-reduce:static motion-reduce:block motion-reduce:bg-white motion-reduce:pt-24 motion-reduce:pb-20 motion-reduce:opacity-100 lg:motion-reduce:pt-32 lg:motion-reduce:pb-28"
           >
-            <p
-              data-close-item
-              className="font-[family-name:var(--font-fasthand)] text-[clamp(2.4rem,5.3vw,4.2rem)] leading-none text-[#cc5500]"
-            >
-              the journey continues...
-            </p>
-            <div data-close-item className="mt-3">
-              <p className="font-[family-name:var(--font-fasthand)] text-[clamp(3.15rem,7.3vw,5.85rem)] leading-[0.92] text-[#1a1a1a]">
-                The story continues through
-              </p>
-              <p className="font-[family-name:var(--font-fasthand)] text-[clamp(3.15rem,7.3vw,5.85rem)] leading-[0.92] text-[#1a1a1a]">
-                every new responsibility
-              </p>
-            </div>
-            <div
-              data-close-item
-              className="mt-10 flex items-center justify-center gap-2 sm:mt-12"
-            >
-              <Image
-                src="/images/hotel-keycard.png"
-                alt=""
-                width={120}
-                height={120}
-                className="h-[4.75rem] w-auto -rotate-[8deg] object-contain sm:h-[5.25rem]"
-                aria-hidden
-              />
-              <div className="w-[15.5rem]">
-                <ArrowLinkCTA
-                  href={linkedInUrl}
-                  label="Find Souvagya on LinkedIn"
-                  variant="accent"
-                  external
+            <div data-close-item className="mb-6 sm:mb-8">
+              <div data-close-keytag-float className="inline-block will-change-transform">
+                <Image
+                  src="/images/hotel-keycard.png"
+                  alt=""
+                  width={120}
+                  height={120}
+                  className="mx-auto h-[4.75rem] w-auto -rotate-[8deg] object-contain sm:h-[5.5rem]"
+                  aria-hidden
                 />
               </div>
             </div>
+            <div data-close-item>
+              {/* Mobile 3-line calligraphy so "through every new" stays on one single line */}
+              <div className="sm:hidden">
+                <p className="font-[family-name:var(--font-fasthand)] text-[clamp(2.35rem,11vw,3.4rem)] leading-[0.95] text-[#1a1a1a]">
+                  <span className="sr-only">The story continues</span>
+                  <AboutCloseSignature
+                    text="The story continues"
+                    align="center"
+                    lineHeight={0.95}
+                    delay={0.05}
+                    stagger={0.035}
+                    strokeDuration={0.36}
+                  />
+                </p>
+                <p className="mt-1 font-[family-name:var(--font-fasthand)] text-[clamp(2.35rem,11vw,3.4rem)] leading-[0.95] text-[#1a1a1a]">
+                  <span className="sr-only">through every new</span>
+                  <AboutCloseSignature
+                    text="through every new"
+                    align="center"
+                    lineHeight={0.95}
+                    delay={0.55}
+                    stagger={0.035}
+                    strokeDuration={0.36}
+                  />
+                </p>
+                <p className="mt-1 font-[family-name:var(--font-fasthand)] text-[clamp(2.35rem,11vw,3.4rem)] leading-[0.95] text-[#1a1a1a]">
+                  <span className="sr-only">responsibility</span>
+                  <AboutCloseSignature
+                    text="responsibility"
+                    align="center"
+                    lineHeight={0.95}
+                    delay={1.0}
+                    stagger={0.035}
+                    strokeDuration={0.36}
+                  />
+                </p>
+              </div>
+
+              {/* Desktop / tablet 2-line calligraphy */}
+              <div className="hidden sm:block">
+                <p className="font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,7.3vw,5.85rem)] leading-[0.92] text-[#1a1a1a]">
+                  <span className="sr-only">The story continues through</span>
+                  <AboutCloseSignature
+                    text="The story continues through"
+                    align="center"
+                    lineHeight={0.92}
+                    delay={0.05}
+                    stagger={0.035}
+                    strokeDuration={0.36}
+                  />
+                </p>
+                <p className="font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,7.3vw,5.85rem)] leading-[0.92] text-[#1a1a1a]">
+                  <span className="sr-only">every new responsibility</span>
+                  <AboutCloseSignature
+                    text="every new responsibility"
+                    align="center"
+                    lineHeight={0.92}
+                    delay={0.75}
+                    stagger={0.035}
+                    strokeDuration={0.36}
+                  />
+                </p>
+              </div>
+            </div>
+            <div
+              data-close-item
+              className="mx-auto mt-10 flex w-[15.5rem] justify-center sm:mt-12"
+            >
+              <ArrowLinkCTA
+                href={linkedInUrl}
+                label="Find Souvagya on LinkedIn"
+                variant="accent"
+                external
+              />
+            </div>
+            <p
+              data-close-item
+              className="mt-10 -rotate-[6deg] font-[family-name:var(--font-fasthand)] text-[clamp(1.85rem,8.8vw,4.2rem)] leading-none text-[#cc5500] sm:mt-12"
+            >
+              <span className="sr-only">the journey continues...</span>
+              <AboutCloseSignature
+                text="the journey continues..."
+                align="center"
+                lineHeight={1}
+                delay={1.45}
+                stagger={0.032}
+                strokeDuration={0.34}
+              />
+            </p>
           </section>
         </AboutGrayToWhiteTransition>
 
