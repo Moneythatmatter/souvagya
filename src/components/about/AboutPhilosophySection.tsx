@@ -2,7 +2,6 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Image from "next/image";
 import { useEffect, useRef } from "react";
 import {
   SplitJumpText,
@@ -10,6 +9,7 @@ import {
   type TrailItem,
   TrailNode,
 } from "@/components/home/StoryScrollTrail";
+import { ExpandingHeroPhoto } from "@/components/shared/ExpandingHeroPhoto";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -298,95 +298,13 @@ function PhilosophyTrailBand({
 }
 
 export function AboutPhilosophySection() {
-  const stageRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
-
-    const imageBox = stage.querySelector<HTMLElement>("[data-philosophy-expand]");
-    if (!imageBox) return;
-
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-
-    const ctx = gsap.context(() => {
-      gsap.set(imageBox, { scale: 1, y: 0 });
-
-      const measureTarget = () => {
-        const stageW = stage.offsetWidth;
-        const stageH = stage.offsetHeight;
-        const imgW = Math.max(1, imageBox.offsetWidth);
-        const imgH = Math.max(1, imageBox.offsetHeight);
-
-        let topInStage = 0;
-        let el: HTMLElement | null = imageBox;
-        while (el && el !== stage) {
-          topInStage += el.offsetTop;
-          el = el.offsetParent as HTMLElement | null;
-        }
-
-        const scale = Math.max(stageW / imgW, stageH / imgH) * 1.02;
-        const y = stageH / 2 - (topInStage + imgH / 2);
-        return { scale, y };
-      };
-
-      const photoTl = gsap.timeline({
-        defaults: { ease: "none" },
-        scrollTrigger: {
-          trigger: stage,
-          start: "top top",
-          end: () => `+=${window.innerHeight * 1.4}`,
-          pin: true,
-          scrub: 0.65,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          refreshPriority: 3,
-        },
-      });
-
-      photoTl
-        .to(
-          imageBox,
-          {
-            scale: () => measureTarget().scale,
-            y: () => measureTarget().y,
-            force3D: true,
-            duration: 0.65,
-            ease: "sine.inOut",
-          },
-          0.2,
-        )
-        .to({}, { duration: 0.15 }, 0.85);
-
-      requestAnimationFrame(() => ScrollTrigger.refresh());
-    }, stage);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <>
-      <section
-        ref={stageRef}
-        className="relative isolate flex min-h-[100svh] flex-col items-center justify-start overflow-hidden bg-[#ebebeb] pt-6 lg:h-[100svh] lg:pt-8 motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:pb-12"
-      >
-        <div className="relative z-10 flex w-full flex-1 items-start justify-center px-4 sm:px-6 lg:px-10 motion-reduce:flex-none">
-          <div
-            data-philosophy-expand
-            className="relative h-[min(72svh,640px)] w-[min(95vw,1320px)] origin-center overflow-hidden will-change-transform motion-reduce:h-[min(60svh,520px)]"
-          >
-            <Image
-              src="/images/about/awardImage.JPG"
-              alt="Souvagya Mohapatra at a FICCI event in Odisha"
-              fill
-              priority
-              className="object-cover object-top"
-              sizes="100vw"
-            />
-          </div>
-        </div>
-      </section>
+      <ExpandingHeroPhoto
+        src="/images/about/awardImage.JPG"
+        alt="Souvagya Mohapatra at a FICCI event in Odisha"
+        refreshPriority={3}
+      />
 
       {/* Section 1: Images sweep from left edge to right; unpins into Section 2 (AboutGroundUpSection) */}
       <PhilosophyTrailBand

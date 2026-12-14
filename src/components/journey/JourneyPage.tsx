@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Navbar } from "@/components/home/Navbar";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
+import { ExpandingHeroPhoto } from "@/components/shared/ExpandingHeroPhoto";
 import { JourneyClosingSection } from "@/components/shared/JourneyClosingSection";
 import { MeltyText } from "@/components/shared/MeltyText";
 import { SiteFooter } from "@/components/shared/SiteFooter";
@@ -331,19 +332,13 @@ export function JourneyPage() {
         </div>
       </section>
 
-      <section className="relative w-full overflow-hidden bg-gradient-to-b from-[#ebebeb] via-[#ebebeb] to-white px-6 pt-2 pb-14 lg:px-10 lg:pt-4 lg:pb-20">
-        <div className="mx-auto flex max-w-[1400px] justify-center">
-          <Image
-            src="/images/journey-hero.png"
-            alt="Souvagya Mohapatra walking through a garden courtyard"
-            width={451}
-            height={637}
-            priority
-            className="h-[min(72svh,640px)] w-auto max-w-[92vw] object-contain"
-            sizes="(max-width: 768px) 92vw, 520px"
-          />
-        </div>
-      </section>
+      <ExpandingHeroPhoto
+        src="/images/journey-hero.png"
+        alt="Souvagya Mohapatra walking through a garden courtyard"
+        frameClassName="relative h-[min(72svh,640px)] w-[min(88vw,460px)] origin-center overflow-hidden will-change-transform motion-reduce:h-[min(60svh,520px)]"
+        topBiasRatio={0.36}
+        refreshPriority={1}
+      />
 
       <main>
         <section className="relative px-6 py-16 lg:px-10 lg:py-24">
