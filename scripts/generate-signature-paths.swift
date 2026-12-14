@@ -91,6 +91,8 @@ let labels = [
     "behind him.",
     "New horizons",
     "still ahead.",
+    "Shaping destinations.",
+    "Creating possibilities.",
 ]
 
 var glyphMap: [CGGlyph: String] = [:]

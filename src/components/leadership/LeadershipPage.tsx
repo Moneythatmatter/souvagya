@@ -130,7 +130,7 @@ export function LeadershipPage() {
         {/* Industry impact */}
         <LeadershipImpactInkSection />
 
-        <JourneyClosingSection />
+        <JourneyClosingSection variant="about" />
       </main>
 
       <SiteFooter />
