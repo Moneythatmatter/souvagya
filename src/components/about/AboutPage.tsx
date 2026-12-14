@@ -4,6 +4,7 @@ import { AboutBoardroomSection } from "@/components/about/AboutBoardroomSection"
 import { AboutCountriesSection } from "@/components/about/AboutCountriesSection";
 import { AboutGrayToWhiteTransition } from "@/components/about/AboutGrayToWhiteTransition";
 import { AboutGroundUpSection } from "@/components/about/AboutGroundUpSection";
+import { AboutPhilosophySection } from "@/components/about/AboutPhilosophySection";
 import { ThirtyYearsSection } from "@/components/about/ThirtyYearsSection";
 import { Navbar } from "@/components/home/Navbar";
 import { ArrowLinkCTA } from "@/components/shared/ArrowLinkCTA";
@@ -23,91 +24,44 @@ const regions = [
 export function AboutPage() {
   return (
     <div className="overflow-x-clip text-[#222]">
-      <div className="flex h-dvh w-full flex-col">
-        <Navbar backgroundClassName="bg-[#ebebeb]" />
+      <Navbar backgroundClassName="bg-[#ebebeb]" />
 
-        <section className="relative flex min-h-0 w-full flex-1 flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#ebebeb] via-[#ebebeb] to-[#e5e5e5] px-6 pb-16 sm:pb-20 lg:px-10 lg:pb-24">
-          <div className="mx-auto flex w-full max-w-[1400px] flex-col items-center text-center">
-            <p
-              className="pointer-events-none mb-2 font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,4vw,3.5rem)] leading-none text-[#d8d8d8] opacity-35"
-              aria-hidden
-            >
-              <CalligraphySignature
-                text="My story"
-                align="center"
-                trigger="mount"
-                delay={0.15}
-              />
-            </p>
-            <MeltyText
-              as="h1"
-              className="text-center font-[family-name:var(--font-inter)] text-[clamp(2rem,6vw,80px)] font-semibold tracking-[-0.023em] text-[#111]"
-              lineClassName="leading-[0.96] whitespace-nowrap"
-              initialScaleX={1}
-              initialScaleY={1.12}
-              text={[
-                "Behind the title",
-                [
-                  "there is a ",
-                  { text: "story", style: { color: accent } },
-                ],
-                [{ text: "worth knowing.", style: { color: accent } }],
-              ]}
+      <section className="relative flex w-full flex-col items-center justify-center overflow-hidden bg-[#ebebeb] px-6 pt-6 pb-8 sm:pt-8 sm:pb-10 lg:px-10 lg:pt-8 lg:pb-10">
+        <div className="mx-auto flex w-full max-w-[1400px] flex-col items-center text-center">
+          <p
+            className="pointer-events-none mt-4 mb-3 -rotate-[6deg] font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,4vw,3.5rem)] leading-none text-[#a3a3a3] opacity-60 sm:mb-6"
+            aria-hidden
+          >
+            <CalligraphySignature
+              text="My story"
+              align="center"
+              trigger="mount"
+              delay={0.15}
             />
-            <p className="hero-copy-rise mx-auto mt-5 max-w-[32rem] text-center text-[clamp(1rem,2vw,24px)] leading-[1.38] text-[#555] lg:leading-[33px]">
-              A career shaped by people, places, and more than three decades of
-              experience in hospitality.
-            </p>
-          </div>
-        </section>
-      </div>
+          </p>
+          <MeltyText
+            as="h1"
+            className="text-center font-[family-name:var(--font-inter)] text-[clamp(2rem,6vw,77px)] font-semibold tracking-[-0.023em] text-[#111]"
+            lineClassName="leading-[0.96] whitespace-nowrap"
+            initialScaleX={1}
+            initialScaleY={1.12}
+            text={[
+              "Behind the title there is a ",
+              [
+                { text: "story worth knowing.", style: { color: accent } },
+              ]
+            ]}
+          />
+          {/* <p className="hero-copy-rise mx-auto mt-5 max-w-[40rem] text-center text-[clamp(1rem,2vw,21px)] leading-[1.38] text-[#555] lg:leading-[25.6px]">
+            A career shaped by people, places, and more than three decades of
+            experience in hospitality.
+          </p> */}
+        </div>
+      </section>
 
       <main>
-
         {/* Philosophy */}
-        <section
-          className="relative isolate overflow-hidden bg-[#e5e5e5] bg-cover bg-center bg-no-repeat px-6 py-16 lg:px-10 lg:py-24"
-          style={{
-            backgroundImage: "url('/images/background-image/about-bg.png')",
-          }}
-        >
-          <div
-            className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#e5e5e5] via-[#e5e5e5]/75 to-transparent sm:h-40"
-            aria-hidden
-          />
-          <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center justify-center gap-10 text-center lg:flex-row lg:items-center lg:gap-16">
-            <Image
-              src="/images/about-philosophy.png"
-              alt="Souvagya Mohapatra at a FICCI event in Odisha"
-              width={520}
-              height={520}
-              className="h-auto w-[min(92vw,380px)] max-w-[420px] shrink-0 object-contain sm:w-[min(85vw,420px)] lg:max-w-[460px]"
-              sizes="(max-width: 768px) 92vw, (max-width: 1024px) 420px, 460px"
-            />
-            <h2 className="max-w-xl text-2xl font-semibold leading-snug tracking-tight text-[#111] sm:max-w-2xl sm:text-3xl lg:max-w-md lg:text-left lg:text-[50px] ">
-              It was never just about{" "}
-              <span style={{ color: accent }}>managing hotels.</span> It was about
-              understanding what makes them work.
-            </h2>
-          </div>
-
-          <div className="relative z-10 mx-auto mt-16 max-w-3xl text-center lg:mt-24">
-            <p className="text-[40px] text-[#444]">
-              From The Oberoi Group to MAYFAIR and Atmosphere Core, each chapter
-              brought a new perspective on
-            </p>
-            <p
-              className="mt-6 font-[family-name:var(--font-fasthand)] text-[clamp(2.25rem,7vw,3.25rem)] leading-tight"
-              style={{ color: accent }}
-            >
-              People, Places And Hospitality.
-            </p>
-          </div>
-          <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#e5e5e5] to-transparent"
-            aria-hidden
-          />
-        </section>
+        <AboutPhilosophySection />
 
         <AboutGroundUpSection accent={accent} regions={regions}>
           <ThirtyYearsSection />

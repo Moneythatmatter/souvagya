@@ -56,7 +56,7 @@ export function Navbar({
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50">
+    <header className="relative z-50">
       <div
         className={`pointer-events-none absolute inset-0 ${backgroundClassName}`}
         aria-hidden="true"

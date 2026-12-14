@@ -7,6 +7,7 @@ import { Fragment, type ReactNode, useEffect, useRef, useState } from "react";
 import {
   SplitJumpText,
   type TextSegment,
+  TrailNode,
 } from "@/components/home/StoryScrollTrail";
 import { BoardroomContent } from "./AboutBoardroomSection";
 import {
@@ -15,23 +16,30 @@ import {
   CountriesBackdropGlow,
   CountriesGrid,
 } from "./AboutCountriesSection";
+import {
+  PHILOSOPHY_BEAT_2,
+  RIGHT_TRAIL_ITEMS,
+} from "./AboutPhilosophySection";
 import { createInkBuffer, renderOrangeInkClouds } from "./orangeInkCanvas";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const BEAT_ENTER_PROGRESS = 0.06;
-const BEAT_EXIT_PROGRESS = 0.15;
-const INK_START_PROGRESS = 0.17;
-const INK_SPAN_PROGRESS = 0.08;
-const CAREER_ENTER_PROGRESS = 0.4;
-const CAREER_EXIT_PROGRESS = 0.48;
-const ATMOSPHERE_ENTER_PROGRESS = 0.5;
-const ATMOSPHERE_EXIT_PROGRESS = 0.58;
-const TODAY_ENTER_PROGRESS = 0.6;
-const TODAY_EXIT_PROGRESS = 0.76;
-const COUNTRIES_ENTER_PROGRESS = 0.76;
-const COUNTRIES_EXIT_PROGRESS = 0.86;
-const BOARDROOM_ENTER_PROGRESS = 0.89;
+const INTRO_EXIT_PROGRESS = 0.165;
+const GRID_ENTER_PROGRESS = 0.185;
+const GRID_EXIT_PROGRESS = 0.275;
+const BEAT_ENTER_PROGRESS = 0.29;
+const BEAT_EXIT_PROGRESS = 0.365;
+const INK_START_PROGRESS = 0.38;
+const INK_SPAN_PROGRESS = 0.07;
+const CAREER_ENTER_PROGRESS = 0.575;
+const CAREER_EXIT_PROGRESS = 0.64;
+const ATMOSPHERE_ENTER_PROGRESS = 0.655;
+const ATMOSPHERE_EXIT_PROGRESS = 0.72;
+const TODAY_ENTER_PROGRESS = 0.735;
+const TODAY_EXIT_PROGRESS = 0.855;
+const COUNTRIES_ENTER_PROGRESS = 0.855;
+const COUNTRIES_EXIT_PROGRESS = 0.925;
+const BOARDROOM_ENTER_PROGRESS = 0.945;
 const FLOAT_PHASES = [0, 0.27, 0.54, 0.81];
 const FLOAT_DURATIONS = [2.4, 2.8, 2.6, 3.0];
 
@@ -109,6 +117,11 @@ export function AboutGroundUpSection({
     if (!outer || !stage || !canvas) return;
 
     const grid = stage.querySelector<HTMLElement>("[data-groundup-grid]");
+    const gridCopy = grid?.querySelector<HTMLElement>("[data-grid-copy]") ?? null;
+    const gridFigure = grid?.querySelector<HTMLElement>("[data-grid-figure]") ?? null;
+    const introStage = stage.querySelector<HTMLElement>("[data-groundup-intro]");
+    const introSub = introStage?.querySelector<HTMLElement>("[data-intro-sub]") ?? null;
+    const rightEls = Array.from(stage.querySelectorAll<HTMLElement>("[data-arc-right]"));
     const topBlend = stage.querySelector<HTMLElement>("[data-top-blend]");
     const beat = stage.querySelector<HTMLElement>("[data-groundup-beat]");
     const chars = beat
@@ -370,7 +383,24 @@ export function AboutGroundUpSection({
           .progress(phase);
       });
 
+      const introBeat = initCharBeat(introStage, introSub ? [introSub] : []);
+      gsap.set(rightEls, {
+        xPercent: -50,
+        yPercent: -50,
+        scale: 0,
+        opacity: 0,
+      });
+
+      const gridCompanions = [gridCopy, gridFigure].filter(
+        (el): el is HTMLElement => el !== null,
+      );
+
       const beatSpecs = [
+        {
+          enter: GRID_ENTER_PROGRESS,
+          exit: GRID_EXIT_PROGRESS,
+          ctrl: initCharBeat(grid, gridCompanions),
+        },
         {
           enter: BEAT_ENTER_PROGRESS,
           exit: BEAT_EXIT_PROGRESS,
@@ -398,10 +428,27 @@ export function AboutGroundUpSection({
         },
       ];
 
+      let introActive = false;
+
       const tl = gsap.timeline({
         defaults: { ease: "none" },
         onUpdate: () => {
           const p = tl.progress();
+          const rect = stage.getBoundingClientRect();
+          const inIntroWindow =
+            p < INTRO_EXIT_PROGRESS && rect.top <= window.innerHeight * 0.75;
+          if (introBeat) {
+            if (inIntroWindow) {
+              if (!introActive) {
+                introActive = true;
+                introBeat.show();
+              }
+            } else if (introActive) {
+              introActive = false;
+              introBeat.hide(p >= INTRO_EXIT_PROGRESS);
+            }
+          }
+
           beatSpecs.forEach(({ enter, exit, ctrl }) => {
             if (!ctrl) return;
             if (p >= enter && p < exit) {
@@ -420,7 +467,7 @@ export function AboutGroundUpSection({
         scrollTrigger: {
           trigger: stage,
           start: "top top",
-          end: () => `+=${window.innerHeight * 8.0}`,
+          end: () => `+=${window.innerHeight * 9.8}`,
           pin: true,
           scrub: 0.65,
           anticipatePin: 1,
@@ -432,51 +479,72 @@ export function AboutGroundUpSection({
         },
       });
 
-      // Stage 1 (0 -> 0.06): Fade/lift out the 2-column grid & OZEN image
-      tl.to(grid, { y: -44, opacity: 0, duration: 0.06, ease: "power2.in" }, 0);
+      // Stage 0 (0 -> 0.16): Sweep right-to-left trailing photos across the lower half
+      rightEls.forEach((el, i) => {
+        const laneY = RIGHT_TRAIL_ITEMS[i]?.laneY ?? 0.08;
+        const proxy = { p: 0 };
+        tl.to(
+          proxy,
+          {
+            p: 1,
+            duration: 0.055,
+            onUpdate: () => {
+              const p = proxy.p;
+              const x = -(-0.58 + 1.1 * p) * stage.offsetWidth;
+              const y = (laneY + Math.sin(Math.PI * p) * 0.14) * stage.offsetHeight;
+              const scale = 0.72 + 0.28 * Math.sin(Math.PI * p);
+              const opacity = Math.min(1, p * 4.5, (1 - p) * 3.2);
+              gsap.set(el, { x, y, scale, opacity });
+            },
+          },
+          i * 0.0105,
+        );
+      });
+
+      // Stage 1 (0.185 -> 0.275) is animated smoothly by beatSpecs (gridCtrl)
+
       if (topBlend) {
-        tl.to(topBlend, { opacity: 0, duration: 0.06, ease: "sine.inOut" }, 0.15);
+        tl.to(topBlend, { opacity: 0, duration: 0.06, ease: "sine.inOut" }, 0.36);
       }
 
       // Blend smoothly into sharp about-orange-bg.png only after the cloud front sweeps over the top
       if (orangeFinish) {
-        tl.to(orangeFinish, { opacity: 1, duration: 0.03, ease: "sine.inOut" }, 0.23);
+        tl.to(orangeFinish, { opacity: 1, duration: 0.025, ease: "sine.inOut" }, 0.43);
       }
 
-      // Stage 3 (0.27 -> 0.31): Reveal 30+ Years text & portrait with deeper foreground parallax travel
+      // Stage 3 (0.465 -> 0.56): Reveal 30+ Years text & portrait, then lift completely out
       tl.to(
         thirtyWrap,
-        { opacity: 1, y: 0, duration: 0.04, ease: "power2.out" },
-        0.27,
+        { opacity: 1, y: 0, duration: 0.035, ease: "power2.out" },
+        0.465,
       );
       if (thirtyPortrait) {
         tl.to(
           thirtyPortrait,
-          { y: 0, opacity: 1, scale: 1, duration: 0.04, ease: "power2.out" },
-          0.27,
+          { y: 0, opacity: 1, scale: 1, duration: 0.035, ease: "power2.out" },
+          0.465,
         );
       }
 
-      // Hold Stage 3 cleanly, then lift 30+ Years + portrait completely out by 0.38 before Stage 4 fires at 0.40
       tl.to(
         thirtyWrap,
-        { opacity: 0, y: -90, duration: 0.04, ease: "power2.in" },
-        0.34,
+        { opacity: 0, y: -90, duration: 0.035, ease: "power2.in" },
+        0.525,
       );
       if (thirtyParallax) {
         tl.to(
           thirtyParallax,
-          { y: 44, scale: 1.03, duration: 0.04, ease: "sine.inOut" },
-          0.34,
+          { y: 44, scale: 1.03, duration: 0.035, ease: "sine.inOut" },
+          0.525,
         );
       }
 
-      // Stage 6 expansion (0.64 -> 0.71): Lift headline cleanly while the meeting photo expands edge-to-edge
+      // Stage 6 expansion (0.77 -> 0.82): Lift headline cleanly while the meeting photo expands edge-to-edge
       if (todayHeading) {
         tl.to(
           todayHeading,
-          { y: -56, opacity: 0, duration: 0.04, ease: "power2.inOut" },
-          0.64,
+          { y: -56, opacity: 0, duration: 0.03, ease: "power2.inOut" },
+          0.77,
         );
       }
       if (todayExpand && todayBeat) {
@@ -509,24 +577,44 @@ export function AboutGroundUpSection({
             scale: () => measureTodayTarget().scale,
             y: () => measureTodayTarget().y,
             force3D: true,
-            duration: 0.07,
+            duration: 0.05,
             ease: "sine.inOut",
           },
-          0.64,
+          0.77,
         );
       }
 
-      // Crossfade seamlessly from full-width meeting photo into the #f4f4f4 backdrop (0.72 -> 0.76),
-      // then smoothly shift backgroundColor from #f4f4f4 -> #ececec for Outside the boardroom (0.84 -> 0.92)
+      // Crossfade seamlessly from full-width meeting photo into #f4f4f4 (0.82 -> 0.855),
+      // then shift backgroundColor from #f4f4f4 -> #ececec for Outside the boardroom (0.905 -> 0.96)
       if (countriesBg) {
-        tl.to(countriesBg, { opacity: 1, duration: 0.04, ease: "sine.inOut" }, 0.72)
+        tl.to(countriesBg, { opacity: 1, duration: 0.035, ease: "sine.inOut" }, 0.82)
           .to(
             countriesBg,
-            { backgroundColor: "#ececec", duration: 0.08, ease: "sine.inOut" },
-            0.84,
+            { backgroundColor: "#ececec", duration: 0.055, ease: "sine.inOut" },
+            0.905,
           );
       }
-      tl.to({}, { duration: 0.08 }, 0.92);
+      tl.to({}, { duration: 0.04 }, 0.96);
+
+      ScrollTrigger.create({
+        trigger: stage,
+        start: "top 75%",
+        end: "bottom top",
+        invalidateOnRefresh: true,
+        refreshPriority: 1,
+        onEnter: () => {
+          if (introBeat && tl.progress() < INTRO_EXIT_PROGRESS && !introActive) {
+            introActive = true;
+            introBeat.show();
+          }
+        },
+        onLeaveBack: () => {
+          if (introBeat && introActive) {
+            introActive = false;
+            introBeat.hide(false);
+          }
+        },
+      });
 
       requestAnimationFrame(() => ScrollTrigger.refresh());
     }, outer);
@@ -572,18 +660,40 @@ export function AboutGroundUpSection({
           aria-hidden
         />
 
+        {/* Stage 0: Philosophy beat 2 + right-sweeping trailing images transitioning straight into Stage 1 */}
+        {RIGHT_TRAIL_ITEMS.map((item, i) => (
+          <TrailNode key={`right-trail-${i}`} item={item} attr="data-arc-right" />
+        ))}
+        <div
+          data-groundup-intro
+          className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-start px-6 pt-[11svh] text-center opacity-0 sm:pt-[14svh] motion-reduce:hidden"
+        >
+          <p className="max-w-[30ch] font-[family-name:var(--font-poppins)] text-[clamp(1.3rem,2.6vw,2.35rem)] font-medium leading-[1.3] tracking-tight text-[#444]">
+            <SplitJumpText segments={PHILOSOPHY_BEAT_2} />
+          </p>
+          <p
+            data-intro-sub
+            className="mt-4 font-[family-name:var(--font-fasthand)] text-[clamp(2rem,6vw,3.1rem)] leading-tight"
+            style={{ color: accent }}
+          >
+            People, Places And Hospitality.
+          </p>
+        </div>
+
         {/* Stage 1: Two-column narrative and image */}
         <div
           data-groundup-grid
-          className="relative z-20 mx-auto grid w-full max-w-6xl items-center gap-6 will-change-transform sm:gap-10 lg:grid-cols-2 lg:gap-20 xl:gap-24 motion-reduce:hidden"
+          className="relative z-20 mx-auto grid w-full max-w-6xl items-center gap-6 opacity-0 will-change-transform sm:gap-10 lg:grid-cols-2 lg:gap-20 xl:gap-24 motion-reduce:hidden"
         >
-          <div className="max-w-xl lg:pt-4">
+          <div className="max-w-9xl lg:pt-4">
             <h2 className="text-[1.75rem] font-semibold leading-[1.15] tracking-tight text-[#111] sm:text-4xl lg:text-[2.65rem]">
-              A career built from
-              <br />
-              the ground up.
+              <SplitJumpText segments={[{ text: "A career built from the ground up." }]} />
+
             </h2>
-            <div className="mt-4 space-y-3 text-[16px] leading-[1.55] text-[#6f6f6f] sm:mt-6 sm:space-y-5 sm:text-[19px] lg:mt-8 lg:space-y-6 lg:text-[23px] lg:leading-[1.65]">
+            <div
+              data-grid-copy
+              className="mt-4 space-y-3 text-[16px] leading-[1.55] text-[#6f6f6f] will-change-transform sm:mt-6 sm:space-y-5 sm:text-[19px] lg:mt-8 lg:space-y-6 lg:text-[23px] lg:leading-[1.65]"
+            >
               <p>
                 Souvagya Mohapatra began his career with The Oberoi Group before
                 joining{" "}
@@ -600,7 +710,10 @@ export function AboutGroundUpSection({
             </div>
           </div>
 
-          <figure className="mx-auto flex w-full max-w-[260px] flex-col items-end sm:max-w-[380px] lg:mx-0 lg:max-w-[520px] lg:justify-self-end">
+          <figure
+            data-grid-figure
+            className="mx-auto flex w-full max-w-[260px] flex-col items-end will-change-transform sm:max-w-[380px] lg:mx-0 lg:max-w-[520px] lg:justify-self-end"
+          >
             <Image
               src="/images/about-ozen-card.png"
               alt="Team at OZEN Reserve Bolifushi"
@@ -753,9 +866,7 @@ export function AboutGroundUpSection({
         <div className="relative z-10 hidden w-full max-w-6xl items-center gap-14 py-12 lg:grid-cols-2 lg:gap-20 xl:gap-24 motion-reduce:grid">
           <div className="max-w-xl">
             <h2 className="text-[2rem] font-semibold leading-[1.15] tracking-tight text-[#111] sm:text-4xl lg:text-[2.65rem]">
-              A career built from
-              <br />
-              the ground up.
+              A career built from the ground up.
             </h2>
             <div className="text-copy mt-8 space-y-6 text-[#6f6f6f]">
               <p>
