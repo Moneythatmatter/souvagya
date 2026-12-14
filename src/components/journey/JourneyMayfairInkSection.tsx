@@ -69,7 +69,10 @@ export function JourneyDoctorateContent() {
         >
           2025 / ICFAI University, Gangtok
         </p>
-        <h2 className="mt-2 font-[family-name:var(--font-poppins)] text-[clamp(1.35rem,3.45vw,56px)] leading-[1.04] font-bold tracking-tight text-[#111] sm:mt-4">
+        <h2
+          data-gsap-reveal
+          className="mt-2 font-[family-name:var(--font-poppins)] text-[clamp(1.35rem,3.45vw,56px)] leading-[1.04] font-bold tracking-tight text-[#111] sm:mt-4"
+        >
           <span className="block sm:whitespace-nowrap">
             <SplitJumpText segments={[{ text: "A recognition of the" }]} />
           </span>
@@ -100,7 +103,10 @@ export function JourneyNextChapterContent() {
   return (
     <div className="relative mx-auto grid w-full max-w-6xl items-center gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12">
       <div>
-        <h2 className="font-[family-name:var(--font-poppins)] text-[clamp(1.85rem,4.45vw,64px)] leading-[1.02] font-bold tracking-tight text-white">
+        <h2
+          data-gsap-reveal
+          className="font-[family-name:var(--font-poppins)] text-[clamp(1.85rem,4.45vw,64px)] leading-[1.02] font-bold tracking-tight text-white"
+        >
           <span className="block">
             <SplitJumpText segments={[{ text: "The next chapter" }]} />
           </span>
@@ -444,22 +450,22 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
         tl.to(
           orangeFinish,
           { opacity: 1, duration: 0.04, ease: "sine.inOut" },
-          0.145,
+          0.155,
         );
       }
 
-      // Reveal MAYFAIR copy & portrait strictly after background is solid #cc5503
+      // Reveal MAYFAIR copy & portrait strictly after ink is filled and solid #cc5503 is locked
       if (copyEls.length > 0) {
         tl.to(
           copyEls,
           {
             y: 0,
             opacity: 1,
-            duration: 0.08,
-            stagger: 0.015,
+            duration: 0.07,
+            stagger: 0.01,
             ease: "power2.out",
           },
-          0.19,
+          0.21,
         );
       }
       if (imageEl) {
@@ -469,7 +475,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
             y: 0,
             opacity: 1,
             scale: 1,
-            duration: 0.095,
+            duration: 0.08,
             ease: "power2.out",
           },
           0.21,
@@ -556,19 +562,20 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
         <div>
           <p
             data-mayfair-copy-item
-            className="text-[14px] font-semibold tracking-[0.08em] uppercase text-white/85 sm:text-[16px] motion-reduce:opacity-100 motion-reduce:translate-y-0"
+            className="text-[14px] font-semibold tracking-[0.08em] uppercase text-white/85 opacity-0 sm:text-[16px] motion-reduce:opacity-100 motion-reduce:translate-y-0"
           >
             2012 / MAYFAIR HOTELS &amp; RESORTS
           </p>
           <h2
+            data-gsap-reveal
             data-mayfair-copy-item
-            className="mt-3 text-[clamp(2rem,4.9vw,84px)] leading-[1.05] font-bold tracking-tight sm:mt-5 motion-reduce:opacity-100 motion-reduce:translate-y-0"
+            className="mt-3 text-[clamp(2rem,4.9vw,84px)] leading-[1.05] font-bold tracking-tight opacity-0 sm:mt-5 motion-reduce:opacity-100 motion-reduce:translate-y-0"
           >
             Twenty-six years. From operations to executive leadership.
           </h2>
           <p
             data-mayfair-copy-item
-            className="mt-4 text-[15px] leading-[1.65] text-white/90 sm:mt-6 sm:text-[16px] motion-reduce:opacity-100 motion-reduce:translate-y-0"
+            className="mt-4 text-[15px] leading-[1.65] text-white/90 opacity-0 sm:mt-6 sm:text-[16px] motion-reduce:opacity-100 motion-reduce:translate-y-0"
           >
             As Executive Director, he entered the final chapter of his long
             association with MAYFAIR—a period during which he had witnessed
@@ -576,7 +583,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
           </p>
           <p
             data-mayfair-copy-item
-            className="mt-5 font-[family-name:var(--font-fasthand)] text-[30px] text-white/95 sm:mt-8 sm:text-[40px] motion-reduce:opacity-100 motion-reduce:translate-y-0"
+            className="mt-5 font-[family-name:var(--font-fasthand)] text-[30px] text-white/95 opacity-0 sm:mt-8 sm:text-[40px] motion-reduce:opacity-100 motion-reduce:translate-y-0"
           >
             one defining chapter
           </p>
@@ -584,7 +591,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
 
         <div
           data-mayfair-image
-          className="flex justify-center lg:justify-end motion-reduce:opacity-100 motion-reduce:translate-y-0 motion-reduce:scale-100"
+          className="flex justify-center opacity-0 lg:justify-end motion-reduce:opacity-100 motion-reduce:translate-y-0 motion-reduce:scale-100"
         >
           <Image
             src="/images/journey-mayfair-2012.png"

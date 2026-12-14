@@ -226,7 +226,10 @@ export function JourneyIntroSection() {
           More than three decades in hospitality
         </p>
 
-        <h2 className="mt-6 max-w-[26ch] font-[family-name:var(--font-poppins)] text-[clamp(1.65rem,3.6vw,3.5rem)] font-semibold leading-[1.18] tracking-tight text-[#111]">
+        <h2
+          data-gsap-reveal
+          className="mt-6 max-w-[26ch] font-[family-name:var(--font-poppins)] text-[clamp(1.65rem,3.6vw,3.5rem)] font-semibold leading-[1.18] tracking-tight text-[#111]"
+        >
           <SplitJumpText segments={JOURNEY_INTRO_SEGMENTS} />
         </h2>
 
@@ -252,7 +255,10 @@ export function JourneyIntroSection() {
           the early chapters
         </p>
 
-        <h2 className="mt-2 font-[family-name:var(--font-poppins)] text-[clamp(2rem,4.75vw,4.25rem)] font-bold leading-[1.05] tracking-tight text-[#111]">
+        <h2
+          data-gsap-reveal
+          className="mt-2 font-[family-name:var(--font-poppins)] text-[clamp(2rem,4.75vw,4.25rem)] font-semibold leading-[1.05] tracking-tight text-[#111]"
+        >
           <SplitJumpText segments={EARLY_CHAPTERS_SEGMENTS} />
         </h2>
       </div>

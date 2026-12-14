@@ -163,12 +163,12 @@ function ChapterCopy({
   return (
     <div className="w-full max-w-[40rem] text-left">
       <p
-        className="text-[95px] leading-none font-extrabold tracking-tight max-[767px]:!text-[3.25rem]"
+        className="text-[67px] leading-none font-extrabold tracking-tight max-[767px]:!text-[3.25rem]"
         style={{ color: accent }}
       >
         {marker}
       </p>
-      <h3 className="mt-3 text-[52px] leading-[1.05] font-bold tracking-tight text-[#161616]">
+      <h3 className="mt-3 text-[42px] leading-[1.05] font-bold tracking-tight text-[#161616]">
         {lines.map((line) => (
           <span key={line} className="block">
             {line}
@@ -307,7 +307,7 @@ export function JourneyPage() {
       <section className="relative flex w-full flex-col items-center justify-center overflow-hidden bg-[#ebebeb] px-6 pt-6 pb-8 sm:pt-8 sm:pb-10 lg:px-10 lg:pt-8 lg:pb-10">
         <div className="mx-auto flex w-full max-w-[1400px] flex-col items-center text-center">
           <p
-            className="pointer-events-none mt-4 mb-3 -rotate-[6deg] font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,4vw,3.5rem)] leading-none text-[#a3a3a3] opacity-60 sm:mt-6"
+            className="pointer-events-none mt-4 mb-10 -rotate-[6deg] font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,4vw,3.5rem)] leading-none text-[#a3a3a3] opacity-60 sm:mt-6"
             aria-hidden
           >
             <CalligraphySignature
@@ -319,20 +319,16 @@ export function JourneyPage() {
           </p>
           <MeltyText
             as="h1"
-            className="text-center font-[family-name:var(--font-inter)] text-[clamp(2rem,6vw,77px)] font-semibold tracking-[-0.023em] text-[#111]"
+            className="text-center font-[family-name:var(--font-inter)] text-[clamp(1.65rem,5.5vw,77px)] font-semibold tracking-[-0.023em] text-[#111]"
             lineClassName="leading-[0.96] whitespace-nowrap"
             initialScaleX={1}
             initialScaleY={1.12}
             text={[
-              "A career isn't",
-              [
-                "built in a ",
-                { text: "single", style: { color: accent } },
-              ],
-              [{ text: "moment.", style: { color: accent } }],
+              "A career isn't built in a",
+              [{ text: "single moment.", style: { color: accent } }],
             ]}
           />
-          <p className="hero-copy-rise mx-auto mt-5 max-w-[36rem] text-center font-[family-name:var(--font-open-sans)] text-[clamp(1rem,2vw,24px)] leading-[1.38] text-[#555] lg:leading-[33px]">
+          <p className="hero-copy-rise mx-auto mt-5 max-w-[44rem] text-balance text-center font-[family-name:var(--font-open-sans)] text-[clamp(0.95rem,1.8vw,22px)] leading-[1.38] text-[#555] lg:leading-[33px]">
             It&apos;s shaped by every responsibility taken, every challenge
             encountered, and every opportunity to grow.
           </p>
@@ -349,10 +345,10 @@ export function JourneyPage() {
       <main>
         <JourneyIntroSection />
 
-        <section className="px-6 pb-20 lg:px-10 lg:pb-28">
+        <section className="relative z-20 -mt-[12svh] px-6 pb-20 sm:-mt-[15svh] lg:-mt-[17svh] lg:px-10 lg:pb-28 motion-reduce:mt-0">
           <div
             ref={timelineRef}
-            className="relative mx-auto max-w-[1320px] overflow-visible pt-8 pb-20"
+            className="relative mx-auto max-w-[1320px] overflow-visible pt-4 pb-20"
           >
             <TimelineScrollCurve
               containerRef={timelineRef}
