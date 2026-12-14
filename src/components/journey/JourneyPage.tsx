@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { AboutCountriesSection } from "@/components/about/AboutCountriesSection";
 import { Navbar } from "@/components/home/Navbar";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 import { ExpandingHeroPhoto } from "@/components/shared/ExpandingHeroPhoto";
@@ -339,7 +340,7 @@ export function JourneyPage() {
         alt="Souvagya Mohapatra walking through a garden courtyard"
         frameClassName="relative h-[min(72svh,640px)] w-[min(88vw,460px)] origin-center overflow-hidden will-change-transform motion-reduce:h-[min(60svh,520px)]"
         topBiasRatio={0.36}
-        refreshPriority={1}
+        refreshPriority={2}
       />
 
       <main>
@@ -377,41 +378,9 @@ export function JourneyPage() {
           </div>
         </section>
 
-        <JourneyMayfairInkSection />
+        <JourneyMayfairInkSection regions={regions} />
 
-        <section className="relative overflow-hidden bg-[#f4f4f4] px-6 py-16 lg:px-10 lg:py-24">
-          <div className="pointer-events-none absolute inset-0" aria-hidden>
-            <div className="absolute top-8 -left-10 size-56 rounded-full bg-white/80 blur-3xl" />
-            <div className="absolute top-1/3 right-0 size-72 rounded-full bg-white blur-3xl" />
-            <div className="absolute bottom-6 left-1/4 size-48 rounded-full bg-white/70 blur-3xl" />
-            <div className="absolute right-[18%] bottom-16 size-40 rounded-full bg-white/90 blur-2xl" />
-          </div>
-          <p className="relative mx-auto max-w-[47rem] text-center text-[clamp(1.35rem,2.3vw,1.85rem)] leading-[1.45] font-medium text-[#3a3a3a]">
-            The transition brought an international perspective to a career built
-            in Indian hospitality, with responsibilities
-            <br />
-            <strong className="font-bold text-[#2a2a2a]">
-              spanning India, Nepal, Bhutan and Sri Lanka.
-            </strong>
-          </p>
-          <ul className="relative mx-auto mt-16 grid max-w-6xl grid-cols-2 items-end gap-x-6 gap-y-12 lg:mt-20 lg:grid-cols-4 lg:gap-x-10">
-            {regions.map((region) => (
-              <li key={region.name} className="flex flex-col items-center">
-                <Image
-                  src={region.image}
-                  alt=""
-                  width={region.width}
-                  height={region.height}
-                  className="h-[205px] w-auto max-w-full object-contain object-bottom"
-                  sizes="250px"
-                />
-                <p className="mt-4 text-center font-[family-name:var(--font-fasthand)] text-[1.65rem] text-[#3a3a3a]">
-                  {region.name}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <AboutCountriesSection regions={regions} />
 
         <section className="relative overflow-hidden bg-[#f3f3f3] px-6 py-16 lg:px-10 lg:py-20">
           <div className="pointer-events-none absolute inset-0" aria-hidden>

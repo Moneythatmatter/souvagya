@@ -5,15 +5,25 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
+  type AboutRegion,
+  COUNTRIES_STATEMENT,
+  CountriesBackdropGlow,
+  CountriesGrid,
+} from "@/components/about/AboutCountriesSection";
+import {
   createInkBuffer,
   renderOrangeInkClouds,
 } from "@/components/about/orangeInkCanvas";
+import { SplitJumpText } from "@/components/home/StoryScrollTrail";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const INK_END_PROGRESS = 0.42;
+const INK_END_PROGRESS = 0.3;
+const COUNTRIES_ENTER_PROGRESS = 0.7;
+const FLOAT_PHASES = [0, 0.27, 0.54, 0.81];
+const FLOAT_DURATIONS = [2.4, 2.8, 2.6, 3.0];
 
-export function JourneyMayfairInkSection() {
+export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }) {
   const stageRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -92,24 +102,137 @@ export function JourneyMayfairInkSection() {
 
     const gsapCtx = gsap.context(() => {
       const orangeFinish = stage.querySelector<HTMLElement>("[data-orange-finish]");
+      const mayfairStage = stage.querySelector<HTMLElement>("[data-mayfair-stage]");
       const copyEls = Array.from(
         stage.querySelectorAll<HTMLElement>("[data-mayfair-copy-item]"),
       );
       const imageEl = stage.querySelector<HTMLElement>("[data-mayfair-image]");
 
+      const countriesBg = stage.querySelector<HTMLElement>("[data-countries-bg]");
+      const countriesStage = stage.querySelector<HTMLElement>(
+        "[data-countries-stage]",
+      );
+      const countryChars = countriesStage
+        ? Array.from(countriesStage.querySelectorAll<HTMLElement>("[data-char]"))
+        : [];
+      const countryCards = countriesStage
+        ? Array.from(
+            countriesStage.querySelectorAll<HTMLElement>("[data-country-card]"),
+          )
+        : [];
+      const countryFloats = countriesStage
+        ? Array.from(
+            countriesStage.querySelectorAll<HTMLElement>("[data-country-float]"),
+          )
+        : [];
+
       if (orangeFinish) gsap.set(orangeFinish, { opacity: 0 });
+      if (mayfairStage) gsap.set(mayfairStage, { opacity: 1, y: 0 });
       if (copyEls.length > 0) gsap.set(copyEls, { y: 36, opacity: 0 });
       if (imageEl) gsap.set(imageEl, { y: 44, opacity: 0, scale: 0.95 });
+      if (countriesBg) gsap.set(countriesBg, { opacity: 0 });
+
+      // Continuous weightless float loop for country illustrations (matches About page)
+      countryFloats.forEach((target, index) => {
+        const tilt = index % 2 === 0 ? 0.8 : -0.8;
+        const duration = FLOAT_DURATIONS[index % FLOAT_DURATIONS.length];
+        const phase = FLOAT_PHASES[index % FLOAT_PHASES.length];
+
+        gsap
+          .fromTo(
+            target,
+            { y: 6, rotation: -tilt },
+            {
+              y: -18,
+              rotation: tilt,
+              duration,
+              ease: "sine.inOut",
+              repeat: -1,
+              yoyo: true,
+            },
+          )
+          .progress(phase);
+      });
+
+      let countriesShown = false;
+      if (countriesStage) {
+        gsap.set(countriesStage, { opacity: 0, y: 0 });
+        gsap.set(countryChars, { y: 36, opacity: 0 });
+        if (countryCards.length > 0) {
+          gsap.set(countryCards, { y: 44, opacity: 0, scale: 0.94 });
+        }
+      }
+
+      const showCountries = () => {
+        if (!countriesStage || countriesShown) return;
+        countriesShown = true;
+        const targets = [countriesStage, ...countryCards, ...countryChars];
+        gsap.killTweensOf(targets);
+        gsap.set(countriesStage, { opacity: 1, y: 0 });
+        gsap.fromTo(
+          countryChars,
+          { y: 36, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.48,
+            stagger: { amount: 0.36, from: "start" },
+            ease: "back.out(2.1)",
+            overwrite: true,
+          },
+        );
+        if (countryCards.length > 0) {
+          gsap.fromTo(
+            countryCards,
+            { y: 44, opacity: 0, scale: 0.94 },
+            {
+              y: 0,
+              opacity: 1,
+              scale: 1,
+              duration: 0.65,
+              stagger: countryCards.length > 1 ? 0.1 : 0,
+              ease: "power2.out",
+              overwrite: true,
+            },
+          );
+        }
+      };
+
+      const hideCountries = () => {
+        if (!countriesStage || !countriesShown) return;
+        countriesShown = false;
+        const targets = [countriesStage, ...countryCards, ...countryChars];
+        gsap.killTweensOf(targets);
+        gsap.to(countriesStage, {
+          opacity: 0,
+          duration: 0.2,
+          ease: "power2.out",
+          onComplete: () => {
+            if (!countriesShown) {
+              gsap.set(countryChars, { y: 36, opacity: 0 });
+              if (countryCards.length > 0) {
+                gsap.set(countryCards, { y: 44, opacity: 0, scale: 0.94 });
+              }
+            }
+          },
+        });
+      };
 
       const tl = gsap.timeline({
         defaults: { ease: "none" },
         onUpdate: () => {
-          progress = tl.progress();
+          const p = tl.progress();
+          progress = p;
+          if (p >= COUNTRIES_ENTER_PROGRESS) {
+            showCountries();
+          } else {
+            hideCountries();
+          }
         },
         scrollTrigger: {
           trigger: stage,
           start: "top top",
-          end: () => `+=${Math.round(window.innerHeight * 2.0)}`,
+          end: () => `+=${Math.round(window.innerHeight * 3.1)}`,
           pin: true,
           scrub: 0.5,
           anticipatePin: 1,
@@ -118,30 +241,30 @@ export function JourneyMayfairInkSection() {
         },
       });
 
-      // Dummy span to map 0 -> 1 cleanly across the full pinned scroll range
+      // Dummy span mapping 0 -> 1 cleanly across the full pinned scroll range
       tl.to({}, { duration: 1 }, 0);
 
-      // Lock in solid #cc5503 finish once cloud ink has swept top-to-bottom
+      // Lock in solid #cc5503 finish once cloud ink sweeps bottom-to-top
       if (orangeFinish) {
         tl.to(
           orangeFinish,
-          { opacity: 1, duration: 0.08, ease: "sine.inOut" },
-          0.36,
+          { opacity: 1, duration: 0.06, ease: "sine.inOut" },
+          0.25,
         );
       }
 
-      // Reveal copy & portrait strictly after background is solid #cc5503
+      // Reveal MAYFAIR copy & portrait strictly after background is solid #cc5503
       if (copyEls.length > 0) {
         tl.to(
           copyEls,
           {
             y: 0,
             opacity: 1,
-            duration: 0.16,
-            stagger: 0.035,
+            duration: 0.13,
+            stagger: 0.025,
             ease: "power2.out",
           },
-          0.46,
+          0.32,
         );
       }
       if (imageEl) {
@@ -151,12 +274,30 @@ export function JourneyMayfairInkSection() {
             y: 0,
             opacity: 1,
             scale: 1,
-            duration: 0.2,
+            duration: 0.16,
             ease: "power2.out",
           },
-          0.49,
+          0.35,
         );
       }
+
+      // In-place crossfade from MAYFAIR (#cc5503) to Four Countries (#f4f4f4)
+      if (mayfairStage) {
+        tl.to(
+          mayfairStage,
+          { opacity: 0, y: -36, duration: 0.08, ease: "power2.inOut" },
+          0.61,
+        );
+      }
+      if (countriesBg) {
+        tl.to(
+          countriesBg,
+          { opacity: 1, duration: 0.09, ease: "sine.inOut" },
+          0.62,
+        );
+      }
+
+      requestAnimationFrame(() => ScrollTrigger.refresh());
     }, stage);
 
     return () => {
@@ -186,7 +327,11 @@ export function JourneyMayfairInkSection() {
         aria-hidden
       />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-6 lg:grid-cols-2 lg:gap-16">
+      {/* Stage 1: MAYFAIR copy + photo */}
+      <div
+        data-mayfair-stage
+        className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-6 will-change-transform lg:grid-cols-2 lg:gap-16 motion-reduce:opacity-100"
+      >
         <div>
           <p
             data-mayfair-copy-item
@@ -228,6 +373,28 @@ export function JourneyMayfairInkSection() {
             className="h-auto max-h-[34svh] w-auto max-w-full object-contain sm:max-h-[42svh] lg:max-h-[78svh] lg:w-[min(100%,535px)]"
             sizes="(max-width: 1023px) 85vw, 535px"
           />
+        </div>
+      </div>
+
+      {/* Stage 2 background crossfade into Four Countries (#f4f4f4) */}
+      <div
+        data-countries-bg
+        className="pointer-events-none absolute inset-0 z-20 overflow-hidden bg-[#f4f4f4] opacity-0 motion-reduce:hidden"
+        aria-hidden
+      >
+        <CountriesBackdropGlow />
+      </div>
+
+      {/* Stage 2: In-place Four Countries statement + floating illustrations */}
+      <div
+        data-countries-stage
+        className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center px-6 py-10 opacity-0 motion-reduce:hidden lg:px-10"
+      >
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-center">
+          <p className="mx-auto max-w-[44rem] text-center text-[clamp(1.35rem,2.4vw,1.95rem)] font-medium leading-[1.45] text-[#3a3a3a]">
+            <SplitJumpText segments={COUNTRIES_STATEMENT} />
+          </p>
+          <CountriesGrid regions={regions} />
         </div>
       </div>
     </section>

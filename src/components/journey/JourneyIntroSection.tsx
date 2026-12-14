@@ -150,7 +150,7 @@ export function JourneyIntroSection() {
           scrub: 0.5,
           anticipatePin: 1,
           invalidateOnRefresh: true,
-          refreshPriority: 0,
+          refreshPriority: 1,
         },
       });
 
@@ -171,7 +171,7 @@ export function JourneyIntroSection() {
         start: "top 75%",
         end: "bottom top",
         invalidateOnRefresh: true,
-        refreshPriority: 0,
+        refreshPriority: 1,
         onEnter: () => {
           if (tl.progress() < BEAT_2_PROGRESS && !beat1Active) {
             beat1Active = true;
