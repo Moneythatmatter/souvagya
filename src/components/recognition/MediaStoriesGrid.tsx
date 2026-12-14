@@ -110,7 +110,10 @@ export function MediaStoriesGrid() {
               <span style={{ color: accent }}>{story.outlet}</span>
               <span className="text-[#999]">{story.year}</span>
             </div>
-            <h3 className="mt-6 text-2xl font-semibold leading-snug text-[#111]">
+            <h3
+              data-gsap-reveal
+              className="mt-6 text-2xl font-semibold leading-snug text-[#111]"
+            >
               {story.title}
             </h3>
             <p className="mt-4 flex-1 text-[14px] leading-relaxed text-[#777]">
