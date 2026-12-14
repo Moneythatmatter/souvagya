@@ -77,7 +77,7 @@ export function AboutPage() {
           {/* Recognition */}
           <section
             data-recognition-panel
-            className="relative flex h-full w-full items-center overflow-hidden bg-transparent px-6 py-8 lg:px-10 lg:py-12 motion-reduce:block motion-reduce:h-auto motion-reduce:bg-[#ececec] motion-reduce:py-16 lg:motion-reduce:pt-24 lg:motion-reduce:pb-28"
+            className="relative flex h-full w-full items-center overflow-hidden bg-transparent px-6 py-0 lg:px-10 lg:py-12 motion-reduce:block motion-reduce:h-auto motion-reduce:bg-[#ececec] motion-reduce:py-16 lg:motion-reduce:pt-24 lg:motion-reduce:pb-28"
           >
             <div
               data-recognition-glow
@@ -88,20 +88,20 @@ export function AboutPage() {
               <div className="absolute right-8 bottom-10 size-64 rounded-full bg-white/80 blur-3xl" />
             </div>
             <div className="relative mx-auto grid w-full max-w-9xl items-center gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12">
-              <figure className="relative mx-auto w-full max-w-[560px] lg:justify-self-start">
+              <figure className="relative order-2 mx-auto mt-4 w-full max-w-[560px] lg:order-none lg:mt-0 lg:justify-self-start">
                 <Image
                   src="/images/about-recognition.png"
                   alt="Souvagya Mohapatra receiving a doctorate at ICFAI University, Gangtok"
                   width={656}
                   height={483}
-                  className="mx-auto h-auto max-h-[26svh] w-auto max-w-full object-contain sm:max-h-[34svh] lg:max-h-[58svh] lg:w-full"
+                  className="mx-auto h-auto max-h-[34svh] w-[min(88vw,400px)] object-contain sm:max-h-[38svh] lg:max-h-[58svh] lg:w-full"
                   sizes="(max-width: 1024px) 90vw, 560px"
                 />
-                <figcaption className="mt-2 pl-2 font-[family-name:var(--font-fasthand)] text-[1.75rem] text-[#cc5500] sm:pl-8 sm:text-[2.15rem] lg:pointer-events-none lg:absolute lg:top-full lg:left-0 lg:mt-2 lg:text-[2.4rem]">
+                <figcaption className="mt-2 pl-2 font-[family-name:var(--font-fasthand)] text-[2rem] text-[#cc5500] sm:pl-8 sm:text-[2.25rem] lg:pointer-events-none lg:absolute lg:top-full lg:left-0 lg:mt-2 lg:text-[2.4rem]">
                   a moment to remember
                 </figcaption>
               </figure>
-              <div>
+              <div className="order-1 lg:order-none">
                 <p className="text-[15px] font-medium text-[#222] lg:text-[18px]">
                   2025 / ICFAI University, Gangtok
                 </p>

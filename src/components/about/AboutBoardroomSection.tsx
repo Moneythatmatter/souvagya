@@ -11,7 +11,7 @@ export function BoardroomContent({
   compactForStage?: boolean;
 }) {
   return (
-    <div className="relative mx-auto grid w-full max-w-7xl items-center gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-10">
+    <div className="relative mx-auto grid w-full max-w-7xl items-center gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-10">
       <div data-boardroom-copy className="will-change-transform lg:pl-12 xl:pl-20">
         <div className="relative">
           <p
@@ -24,7 +24,7 @@ export function BoardroomContent({
               active={signatureActive}
             />
           </p>
-          <h2 className="mt-2 text-[clamp(1.85rem,4.6vw,58px)] font-bold leading-[1.05] tracking-tight text-[#111] lg:mt-0 lg:text-[58px]">
+          <h2 className="mt-2 text-[clamp(2.15rem,6vw,58px)] font-bold leading-[1.05] tracking-tight text-[#111] lg:mt-0 lg:text-[58px]">
             There&apos;s another
             <br />
             side to the story.
@@ -55,7 +55,7 @@ export function BoardroomContent({
       </div>
       <figure
         data-boardroom-figure
-        className="relative mx-auto w-full max-w-[560px] will-change-transform lg:justify-self-end"
+        className="relative mx-auto mt-4 w-full max-w-[560px] will-change-transform lg:mt-0 lg:justify-self-end"
       >
         <Image
           src="/images/about-boardroom.png"
@@ -64,12 +64,12 @@ export function BoardroomContent({
           height={507}
           className={
             compactForStage
-              ? "mx-auto h-auto max-h-[26svh] w-auto max-w-full object-contain sm:max-h-[34svh] lg:max-h-[56svh] lg:w-full"
+              ? "mx-auto h-auto max-h-[31svh] w-[min(86vw,380px)] object-contain sm:max-h-[36svh] lg:max-h-[56svh] lg:w-full"
               : "h-auto w-full"
           }
-          sizes="(max-width: 1024px) 90vw, 560px"
+          sizes="(max-width: 1024px) 92vw, 560px"
         />
-        <figcaption className="mt-1 pr-4 text-right font-[family-name:var(--font-fasthand)] text-[1.75rem] text-[#cc5500] sm:pr-8 sm:text-[2.15rem] lg:pointer-events-none lg:absolute lg:top-full lg:right-0 lg:mt-2 lg:text-[2.4rem]">
+        <figcaption className="mt-1 pr-2 text-right font-[family-name:var(--font-fasthand)] text-[2.15rem] text-[#cc5500] sm:pr-6 sm:text-[2.35rem] lg:pointer-events-none lg:absolute lg:top-full lg:right-0 lg:mt-2 lg:pr-0 lg:text-[2.4rem]">
           a quieter moment.
         </figcaption>
       </figure>

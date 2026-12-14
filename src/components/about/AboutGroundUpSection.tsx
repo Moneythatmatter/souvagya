@@ -17,6 +17,8 @@ import {
   CountriesGrid,
 } from "./AboutCountriesSection";
 import {
+  applySweepArcFrame,
+  PHILOSOPHY_BEAT_1,
   PHILOSOPHY_BEAT_2,
   RIGHT_TRAIL_ITEMS,
 } from "./AboutPhilosophySection";
@@ -24,6 +26,7 @@ import { createInkBuffer, renderOrangeInkClouds } from "./orangeInkCanvas";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const MOBILE_BEAT1_EXIT_PROGRESS = 0.08;
 const INTRO_EXIT_PROGRESS = 0.165;
 const GRID_ENTER_PROGRESS = 0.185;
 const GRID_EXIT_PROGRESS = 0.275;
@@ -119,6 +122,7 @@ export function AboutGroundUpSection({
     const grid = stage.querySelector<HTMLElement>("[data-groundup-grid]");
     const gridCopy = grid?.querySelector<HTMLElement>("[data-grid-copy]") ?? null;
     const gridFigure = grid?.querySelector<HTMLElement>("[data-grid-figure]") ?? null;
+    const mobileBeat1 = stage.querySelector<HTMLElement>("[data-mobile-beat1]");
     const introStage = stage.querySelector<HTMLElement>("[data-groundup-intro]");
     const introSub = introStage?.querySelector<HTMLElement>("[data-intro-sub]") ?? null;
     const rightEls = Array.from(stage.querySelectorAll<HTMLElement>("[data-arc-right]"));
@@ -150,6 +154,8 @@ export function AboutGroundUpSection({
     let cssW = stage.clientWidth;
     let cssH = stage.clientHeight;
     let progress = 0;
+    let activeInkStart = INK_START_PROGRESS;
+    let activeInkSpan = INK_SPAN_PROGRESS;
     let rafId = 0;
     let isVisible = false;
 
@@ -165,7 +171,7 @@ export function AboutGroundUpSection({
     ro.observe(stage);
 
     const drawCurrentFrame = (now: number) => {
-      const inkProgress = (progress - INK_START_PROGRESS) / INK_SPAN_PROGRESS;
+      const inkProgress = (progress - activeInkStart) / activeInkSpan;
       renderOrangeInkClouds({
         ctx2d,
         buffer: inkBuffer,
@@ -206,7 +212,17 @@ export function AboutGroundUpSection({
     visibilityObserver.observe(stage);
     drawCurrentFrame(performance.now());
 
-    const gsapCtx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    const setupTimeline = (isMobile: boolean) => {
+      const offset = isMobile ? 0.1 : 0;
+      const scaleFactor = isMobile ? 0.9 : 1;
+      const t = (x: number) => offset + x * scaleFactor;
+      const d = (dur: number) => dur * scaleFactor;
+
+      activeInkStart = t(INK_START_PROGRESS);
+      activeInkSpan = d(INK_SPAN_PROGRESS);
+
       const createCharBeat = (
         container: HTMLElement,
         nodeChars: HTMLElement[],
@@ -383,6 +399,7 @@ export function AboutGroundUpSection({
           .progress(phase);
       });
 
+      const mobileBeat1Ctrl = isMobile ? initCharBeat(mobileBeat1) : null;
       const introBeat = initCharBeat(introStage, introSub ? [introSub] : []);
       gsap.set(rightEls, {
         xPercent: -50,
@@ -397,37 +414,38 @@ export function AboutGroundUpSection({
 
       const beatSpecs = [
         {
-          enter: GRID_ENTER_PROGRESS,
-          exit: GRID_EXIT_PROGRESS,
+          enter: t(GRID_ENTER_PROGRESS),
+          exit: t(GRID_EXIT_PROGRESS),
           ctrl: initCharBeat(grid, gridCompanions),
         },
         {
-          enter: BEAT_ENTER_PROGRESS,
-          exit: BEAT_EXIT_PROGRESS,
+          enter: t(BEAT_ENTER_PROGRESS),
+          exit: t(BEAT_EXIT_PROGRESS),
           ctrl: createCharBeat(beat, chars),
         },
         {
-          enter: CAREER_ENTER_PROGRESS,
-          exit: CAREER_EXIT_PROGRESS,
+          enter: t(CAREER_ENTER_PROGRESS),
+          exit: t(CAREER_EXIT_PROGRESS),
           ctrl: initCharBeat(careerBeat),
         },
         {
-          enter: ATMOSPHERE_ENTER_PROGRESS,
-          exit: ATMOSPHERE_EXIT_PROGRESS,
+          enter: t(ATMOSPHERE_ENTER_PROGRESS),
+          exit: t(ATMOSPHERE_EXIT_PROGRESS),
           ctrl: initCharBeat(atmosphereBeat),
         },
         {
-          enter: TODAY_ENTER_PROGRESS,
-          exit: TODAY_EXIT_PROGRESS,
+          enter: t(TODAY_ENTER_PROGRESS),
+          exit: t(TODAY_EXIT_PROGRESS),
           ctrl: initCharBeat(todayBeat, todayImage ? [todayImage] : []),
         },
         {
-          enter: COUNTRIES_ENTER_PROGRESS,
-          exit: COUNTRIES_EXIT_PROGRESS,
+          enter: t(COUNTRIES_ENTER_PROGRESS),
+          exit: t(COUNTRIES_EXIT_PROGRESS),
           ctrl: initCharBeat(countriesStage, countryCards),
         },
       ];
 
+      let mobileBeat1Active = false;
       let introActive = false;
 
       const tl = gsap.timeline({
@@ -435,8 +453,26 @@ export function AboutGroundUpSection({
         onUpdate: () => {
           const p = tl.progress();
           const rect = stage.getBoundingClientRect();
-          const inIntroWindow =
-            p < INTRO_EXIT_PROGRESS && rect.top <= window.innerHeight * 0.75;
+
+          if (mobileBeat1Ctrl) {
+            const inMobileBeat1Window =
+              p < MOBILE_BEAT1_EXIT_PROGRESS &&
+              rect.top <= window.innerHeight * 0.75;
+            if (inMobileBeat1Window) {
+              if (!mobileBeat1Active) {
+                mobileBeat1Active = true;
+                mobileBeat1Ctrl.show();
+              }
+            } else if (mobileBeat1Active) {
+              mobileBeat1Active = false;
+              mobileBeat1Ctrl.hide(p >= MOBILE_BEAT1_EXIT_PROGRESS);
+            }
+          }
+
+          const inIntroWindow = isMobile
+            ? p >= offset && p < t(INTRO_EXIT_PROGRESS)
+            : p < t(INTRO_EXIT_PROGRESS) &&
+              rect.top <= window.innerHeight * 0.75;
           if (introBeat) {
             if (inIntroWindow) {
               if (!introActive) {
@@ -445,7 +481,7 @@ export function AboutGroundUpSection({
               }
             } else if (introActive) {
               introActive = false;
-              introBeat.hide(p >= INTRO_EXIT_PROGRESS);
+              introBeat.hide(p >= t(INTRO_EXIT_PROGRESS));
             }
           }
 
@@ -458,7 +494,7 @@ export function AboutGroundUpSection({
             }
           });
 
-          if (p >= BOARDROOM_ENTER_PROGRESS) {
+          if (p >= t(BOARDROOM_ENTER_PROGRESS)) {
             showBoardroom();
           } else {
             hideBoardroom();
@@ -467,7 +503,7 @@ export function AboutGroundUpSection({
         scrollTrigger: {
           trigger: stage,
           start: "top top",
-          end: () => `+=${window.innerHeight * 9.8}`,
+          end: () => `+=${window.innerHeight * (isMobile ? 11.0 : 9.8)}`,
           pin: true,
           scrub: 0.65,
           anticipatePin: 1,
@@ -479,7 +515,7 @@ export function AboutGroundUpSection({
         },
       });
 
-      // Stage 0 (0 -> 0.16): Sweep right-to-left trailing photos across the lower half
+      // Stage 0 (t(0) -> t(0.16)): Sweep right-to-left trailing photos across the lower half
       rightEls.forEach((el, i) => {
         const laneY = RIGHT_TRAIL_ITEMS[i]?.laneY ?? 0.08;
         const proxy = { p: 0 };
@@ -487,64 +523,64 @@ export function AboutGroundUpSection({
           proxy,
           {
             p: 1,
-            duration: 0.055,
+            duration: d(0.055),
             onUpdate: () => {
-              const p = proxy.p;
-              const x = -(-0.58 + 1.1 * p) * stage.offsetWidth;
-              const y = (laneY + Math.sin(Math.PI * p) * 0.14) * stage.offsetHeight;
-              const scale = 0.72 + 0.28 * Math.sin(Math.PI * p);
-              const opacity = Math.min(1, p * 4.5, (1 - p) * 3.2);
-              gsap.set(el, { x, y, scale, opacity });
+              applySweepArcFrame(
+                el,
+                proxy.p,
+                laneY,
+                -1,
+                stage.offsetWidth,
+                stage.offsetHeight,
+              );
             },
           },
-          i * 0.0105,
+          t(i * 0.0105),
         );
       });
 
-      // Stage 1 (0.185 -> 0.275) is animated smoothly by beatSpecs (gridCtrl)
-
       if (topBlend) {
-        tl.to(topBlend, { opacity: 0, duration: 0.06, ease: "sine.inOut" }, 0.36);
+        tl.to(topBlend, { opacity: 0, duration: d(0.06), ease: "sine.inOut" }, t(0.36));
       }
 
       // Blend smoothly into sharp about-orange-bg.png only after the cloud front sweeps over the top
       if (orangeFinish) {
-        tl.to(orangeFinish, { opacity: 1, duration: 0.025, ease: "sine.inOut" }, 0.43);
+        tl.to(orangeFinish, { opacity: 1, duration: d(0.025), ease: "sine.inOut" }, t(0.43));
       }
 
-      // Stage 3 (0.465 -> 0.56): Reveal 30+ Years text & portrait, then lift completely out
+      // Stage 3: Reveal 30+ Years text & portrait, then lift completely out
       tl.to(
         thirtyWrap,
-        { opacity: 1, y: 0, duration: 0.035, ease: "power2.out" },
-        0.465,
+        { opacity: 1, y: 0, duration: d(0.035), ease: "power2.out" },
+        t(0.465),
       );
       if (thirtyPortrait) {
         tl.to(
           thirtyPortrait,
-          { y: 0, opacity: 1, scale: 1, duration: 0.035, ease: "power2.out" },
-          0.465,
+          { y: 0, opacity: 1, scale: 1, duration: d(0.035), ease: "power2.out" },
+          t(0.465),
         );
       }
 
       tl.to(
         thirtyWrap,
-        { opacity: 0, y: -90, duration: 0.035, ease: "power2.in" },
-        0.525,
+        { opacity: 0, y: -90, duration: d(0.035), ease: "power2.in" },
+        t(0.525),
       );
       if (thirtyParallax) {
         tl.to(
           thirtyParallax,
-          { y: 44, scale: 1.03, duration: 0.035, ease: "sine.inOut" },
-          0.525,
+          { y: 44, scale: 1.03, duration: d(0.035), ease: "sine.inOut" },
+          t(0.525),
         );
       }
 
-      // Stage 6 expansion (0.77 -> 0.82): Lift headline cleanly while the meeting photo expands edge-to-edge
+      // Stage 6 expansion: Lift headline cleanly while the meeting photo expands edge-to-edge
       if (todayHeading) {
         tl.to(
           todayHeading,
-          { y: -56, opacity: 0, duration: 0.03, ease: "power2.inOut" },
-          0.77,
+          { y: -56, opacity: 0, duration: d(0.03), ease: "power2.inOut" },
+          t(0.77),
         );
       }
       if (todayExpand && todayBeat) {
@@ -577,24 +613,24 @@ export function AboutGroundUpSection({
             scale: () => measureTodayTarget().scale,
             y: () => measureTodayTarget().y,
             force3D: true,
-            duration: 0.05,
+            duration: d(0.05),
             ease: "sine.inOut",
           },
-          0.77,
+          t(0.77),
         );
       }
 
-      // Crossfade seamlessly from full-width meeting photo into #f4f4f4 (0.82 -> 0.855),
-      // then shift backgroundColor from #f4f4f4 -> #ececec for Outside the boardroom (0.905 -> 0.96)
+      // Crossfade seamlessly from full-width meeting photo into #f4f4f4,
+      // then shift backgroundColor from #f4f4f4 -> #ececec for Outside the boardroom
       if (countriesBg) {
-        tl.to(countriesBg, { opacity: 1, duration: 0.035, ease: "sine.inOut" }, 0.82)
+        tl.to(countriesBg, { opacity: 1, duration: d(0.035), ease: "sine.inOut" }, t(0.82))
           .to(
             countriesBg,
-            { backgroundColor: "#ececec", duration: 0.055, ease: "sine.inOut" },
-            0.905,
+            { backgroundColor: "#ececec", duration: d(0.055), ease: "sine.inOut" },
+            t(0.905),
           );
       }
-      tl.to({}, { duration: 0.04 }, 0.96);
+      tl.to({}, { duration: d(0.04) }, t(0.96));
 
       ScrollTrigger.create({
         trigger: stage,
@@ -603,12 +639,28 @@ export function AboutGroundUpSection({
         invalidateOnRefresh: true,
         refreshPriority: 1,
         onEnter: () => {
-          if (introBeat && tl.progress() < INTRO_EXIT_PROGRESS && !introActive) {
+          if (mobileBeat1Ctrl) {
+            if (
+              tl.progress() < MOBILE_BEAT1_EXIT_PROGRESS &&
+              !mobileBeat1Active
+            ) {
+              mobileBeat1Active = true;
+              mobileBeat1Ctrl.show();
+            }
+          } else if (
+            introBeat &&
+            tl.progress() < t(INTRO_EXIT_PROGRESS) &&
+            !introActive
+          ) {
             introActive = true;
             introBeat.show();
           }
         },
         onLeaveBack: () => {
+          if (mobileBeat1Ctrl && mobileBeat1Active) {
+            mobileBeat1Active = false;
+            mobileBeat1Ctrl.hide(false);
+          }
           if (introBeat && introActive) {
             introActive = false;
             introBeat.hide(false);
@@ -617,13 +669,16 @@ export function AboutGroundUpSection({
       });
 
       requestAnimationFrame(() => ScrollTrigger.refresh());
-    }, outer);
+    };
+
+    mm.add("(max-width: 639px)", () => setupTimeline(true));
+    mm.add("(min-width: 640px)", () => setupTimeline(false));
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
       visibilityObserver.disconnect();
       ro.disconnect();
-      gsapCtx.revert();
+      mm.revert();
     };
   }, []);
 
@@ -631,7 +686,7 @@ export function AboutGroundUpSection({
     <div ref={outerRef} className="relative overflow-x-clip">
       <section
         ref={stageRef}
-        className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-[#e5e5e5] bg-cover bg-center bg-no-repeat px-6 py-12 lg:h-[100svh] lg:px-10 lg:py-0"
+        className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-[#e5e5e5] bg-cover bg-center bg-no-repeat px-6 py-0 lg:h-[100svh] lg:px-10 lg:py-0"
         style={{
           backgroundImage: "url('/images/background-image/about-bg.png')",
         }}
@@ -660,13 +715,23 @@ export function AboutGroundUpSection({
           aria-hidden
         />
 
+        {/* Mobile-only Beat 1 (no image trail); fades cleanly into Beat 2 right-sweep in place */}
+        <div
+          data-mobile-beat1
+          className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-6 text-center opacity-0 sm:hidden motion-reduce:hidden"
+        >
+          <h2 className="max-w-[26ch] font-[family-name:var(--font-poppins)] text-[clamp(1.55rem,3.3vw,3rem)] font-semibold leading-[1.22] tracking-tight text-[#111]">
+            <SplitJumpText segments={PHILOSOPHY_BEAT_1} />
+          </h2>
+        </div>
+
         {/* Stage 0: Philosophy beat 2 + right-sweeping trailing images transitioning straight into Stage 1 */}
         {RIGHT_TRAIL_ITEMS.map((item, i) => (
           <TrailNode key={`right-trail-${i}`} item={item} attr="data-arc-right" />
         ))}
         <div
           data-groundup-intro
-          className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-start px-6 pt-[11svh] text-center opacity-0 sm:pt-[14svh] motion-reduce:hidden"
+          className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-start px-6 pt-[15svh] text-center opacity-0 sm:pt-[14svh] motion-reduce:hidden"
         >
           <p className="max-w-[30ch] font-[family-name:var(--font-poppins)] text-[clamp(1.3rem,2.6vw,2.35rem)] font-medium leading-[1.3] tracking-tight text-[#444]">
             <SplitJumpText segments={PHILOSOPHY_BEAT_2} />

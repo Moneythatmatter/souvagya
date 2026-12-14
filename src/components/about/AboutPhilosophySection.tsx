@@ -15,7 +15,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const accent = "#cc5500";
 
-const PHILOSOPHY_BEAT_1: TextSegment[] = [
+export const PHILOSOPHY_BEAT_1: TextSegment[] = [
   { text: "It was never just about " },
   { text: "managing hotels.", accent: true },
   { text: " It was about understanding what makes them work." },
@@ -57,6 +57,25 @@ export const RIGHT_TRAIL_ITEMS: TrailItem[] = [
   { kind: "img", src: "/images/trailing-images/IMG_6260.JPG", w: 6000, h: 4000, size: 260, laneY: 0.08 },
 ];
 
+export function applySweepArcFrame(
+  el: HTMLElement,
+  p: number,
+  laneY: number,
+  direction: 1 | -1,
+  W: number,
+  H: number,
+) {
+  const isMobile = W < 640;
+  const x = direction * (-0.58 + 1.1 * p) * W;
+  // Pull mobile arc closer under the top copy instead of sinking into the lower half
+  const y = isMobile
+    ? (laneY * 0.65 - 0.1 + Math.sin(Math.PI * p) * 0.08) * H
+    : (laneY + Math.sin(Math.PI * p) * 0.14) * H;
+  const scale = (isMobile ? 0.92 : 0.72) + 0.28 * Math.sin(Math.PI * p);
+  const opacity = Math.min(1, p * 4.5, (1 - p) * 3.2);
+  gsap.set(el, { x, y, scale, opacity });
+}
+
 type TrailBandProps = {
   items: TrailItem[];
   direction: 1 | -1;
@@ -74,7 +93,7 @@ function PhilosophyTrailBand({
   subtitle,
   as = "p",
   headingClassName,
-  topPaddingClassName = "pt-[12svh] sm:pt-[15svh]",
+  topPaddingClassName = "pt-[16svh] sm:pt-[15svh]",
 }: TrailBandProps) {
   const bandRef = useRef<HTMLElement>(null);
 
@@ -94,7 +113,8 @@ function PhilosophyTrailBand({
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 640px)", () => {
       let W = band.offsetWidth;
       let H = band.offsetHeight;
       const measure = () => {
@@ -181,12 +201,7 @@ function PhilosophyTrailBand({
             p: 1,
             duration,
             onUpdate: () => {
-              const p = proxy.p;
-              const x = direction * (-0.58 + 1.1 * p) * W;
-              const y = (laneY + Math.sin(Math.PI * p) * 0.14) * H;
-              const scale = 0.72 + 0.28 * Math.sin(Math.PI * p);
-              const opacity = Math.min(1, p * 4.5, (1 - p) * 3.2);
-              gsap.set(el, { x, y, scale, opacity });
+              applySweepArcFrame(el, proxy.p, laneY, direction, W, H);
             },
           },
           i * step,
@@ -215,9 +230,9 @@ function PhilosophyTrailBand({
       });
 
       requestAnimationFrame(() => ScrollTrigger.refresh());
-    }, band);
+    });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, [direction, items]);
 
   const Tag = as;
@@ -225,7 +240,7 @@ function PhilosophyTrailBand({
   return (
     <section
       ref={bandRef}
-      className="relative isolate h-[100svh] overflow-hidden bg-[#e5e5e5] bg-cover bg-center bg-no-repeat motion-reduce:h-auto motion-reduce:py-24"
+      className="relative isolate hidden h-[100svh] overflow-hidden bg-[#e5e5e5] bg-cover bg-center bg-no-repeat sm:block motion-reduce:block motion-reduce:h-auto motion-reduce:py-24"
       style={{
         backgroundImage: "url('/images/background-image/about-bg.png')",
       }}
