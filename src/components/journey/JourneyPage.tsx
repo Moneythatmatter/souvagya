@@ -345,20 +345,6 @@ export function JourneyPage() {
       <main>
         <JourneyIntroSection />
 
-        <section className="px-6 pb-8 pt-6 lg:px-10 lg:pb-10">
-          <div className="mx-auto max-w-6xl text-center">
-            <p
-              className="font-[family-name:var(--font-fasthand)] text-[40px]"
-              style={{ color: accent }}
-            >
-              the early chapters
-            </p>
-            <h2 className="mt-2 text-[100px] font-bold tracking-tight text-[#111]">
-              Where it all <span style={{ color: accent }}>began.</span>
-            </h2>
-          </div>
-        </section>
-
         <section className="px-6 pb-20 lg:px-10 lg:pb-28">
           <div
             ref={timelineRef}
