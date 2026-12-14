@@ -14,6 +14,7 @@ import { JourneyIntroSection } from "@/components/journey/JourneyIntroSection";
 import {
   JourneyDoctorateContent,
   JourneyMayfairInkSection,
+  JourneyNextChapterContent,
 } from "@/components/journey/JourneyMayfairInkSection";
 
 const accent = "#cc5500";
@@ -339,10 +340,9 @@ export function JourneyPage() {
       </section>
 
       <ExpandingHeroPhoto
-        src="/images/journey-hero.png"
-        alt="Souvagya Mohapatra walking through a garden courtyard"
-        frameClassName="relative h-[min(72svh,640px)] w-[min(88vw,460px)] origin-center overflow-hidden will-change-transform motion-reduce:h-[min(60svh,520px)]"
-        topBiasRatio={0.36}
+        src="/images/_C9A8418.JPG"
+        alt="Souvagya Mohapatra"
+        frameClassName="relative aspect-[8192/5464] w-[min(95vw,calc(72svh*1.499),1120px)] origin-center overflow-hidden will-change-transform motion-reduce:w-[min(95vw,calc(60svh*1.499),960px)]"
         refreshPriority={2}
       />
 
@@ -395,46 +395,25 @@ export function JourneyPage() {
           <JourneyDoctorateContent />
         </section>
 
-        <section className="relative overflow-hidden bg-[#1c1c1c] px-6 py-16 text-white lg:px-10 lg:py-20">
+        <section className="relative hidden overflow-hidden bg-[#1c1c1c] px-6 py-16 text-white lg:px-10 lg:py-20 motion-reduce:block">
           <div className="pointer-events-none absolute inset-0" aria-hidden>
             <div className="absolute -top-40 -right-32 size-[34rem] rounded-full bg-[#111]" />
             <div className="absolute -bottom-48 -left-24 size-[32rem] rounded-full bg-black/50" />
             <div className="absolute top-1/3 right-[18%] size-72 rounded-full bg-white/[0.03]" />
           </div>
-          <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12">
-            <div>
-              <h2 className="text-[64px] leading-[1.02] font-bold tracking-tight">
-                <span className="block">The next chapter</span>
-                <span className="block">
-                  is <span style={{ color: accent }}>taking shape.</span>
-                </span>
-              </h2>
-              <p className="mt-6 max-w-xl text-[16px] leading-[1.65] text-white/90">
-                With four South Asian markets under his regional leadership, the
-                focus remains on new destinations, partnerships, and the continued
-                evolution of luxury hospitality.
-              </p>
-              <p
-                className="mt-6 font-[family-name:var(--font-fasthand)] text-[32px]"
-                style={{ color: accent }}
-              >
-                still unfolding...
-              </p>
-            </div>
-            <Image
-              src="/images/journey-next-chapter.png"
-              alt="Souvagya Mohapatra with the team at OZEN Reserve Bolifushi"
-              width={518}
-              height={343}
-              className="mx-auto h-auto w-full max-w-[520px] lg:mx-0 lg:justify-self-end"
-              sizes="(max-width: 1024px) 90vw, 520px"
-            />
-          </div>
+          <JourneyNextChapterContent />
         </section>
 
         <JourneyClosingSection
+          variant="about"
           lineOne="Over three decades behind him."
           lineTwo="New horizons still ahead."
+          mobileLines={[
+            "Over three decades",
+            "behind him.",
+            "New horizons",
+            "still ahead.",
+          ]}
         />
       </main>
 
