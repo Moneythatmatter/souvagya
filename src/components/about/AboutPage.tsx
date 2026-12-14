@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { AboutBoardroomSection } from "@/components/about/AboutBoardroomSection";
 import { AboutCountriesSection } from "@/components/about/AboutCountriesSection";
 import {
@@ -13,6 +12,7 @@ import { Navbar } from "@/components/home/Navbar";
 import { ArrowLinkCTA } from "@/components/shared/ArrowLinkCTA";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 import { MeltyText } from "@/components/shared/MeltyText";
+import { SiteFooter } from "@/components/shared/SiteFooter";
 
 const accent = "#cc5500";
 const linkedInUrl = "https://www.linkedin.com/";
@@ -236,21 +236,7 @@ export function AboutPage() {
           </section>
         </AboutGrayToWhiteTransition>
 
-        <footer className="border-t border-[#ebebeb] bg-white px-4 py-5 sm:px-6 lg:px-10">
-          <div className="mx-auto flex max-w-6xl flex-col gap-4 text-[10px] font-medium tracking-[0.14em] text-[#c4c4c4] uppercase sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:text-[11px]">
-            <span>Souvagya Mohapatra</span>
-            <span className="hidden text-center sm:block">
-              Hospitality. Leadership. Tourism.
-            </span>
-            <Link
-              href="/"
-              className="text-center transition-colors hover:text-[#999] sm:text-left"
-            >
-              Back to the beginning ↑
-            </Link>
-            <span className="text-center sm:text-right">© 2026</span>
-          </div>
-        </footer>
+        <SiteFooter />
       </main>
     </div>
   );

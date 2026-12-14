@@ -1,20 +1,30 @@
 import Link from "next/link";
 
-export function SiteFooter() {
+export function SiteFooter({
+  topHref = "/",
+  mutedClassName = "text-[#c4c4c4]",
+}: {
+  topHref?: string;
+  mutedClassName?: string;
+}) {
   return (
     <footer className="border-t border-[#ebebeb] bg-white px-4 py-5 sm:px-6 lg:px-10">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 text-[10px] font-medium tracking-[0.14em] text-[#c4c4c4] uppercase sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:text-[11px]">
+      <div
+        className={`mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-3 text-[10px] font-medium tracking-[0.12em] uppercase sm:flex-nowrap sm:gap-6 sm:text-[11px] sm:tracking-[0.14em] ${mutedClassName}`}
+      >
         <span>Souvagya Mohapatra</span>
         <span className="hidden text-center sm:block">
           Hospitality. Leadership. Tourism.
         </span>
         <Link
-          href="/"
-          className="text-center transition-colors hover:text-[#999] sm:text-left"
+          href={topHref}
+          className="text-right transition-colors hover:text-[#999] sm:text-left"
         >
           Back to the beginning ↑
         </Link>
-        <span className="text-center sm:text-right">© 2026</span>
+        <span className="w-full text-center sm:w-auto sm:text-right">
+          © 2026
+        </span>
       </div>
     </footer>
   );
