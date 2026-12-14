@@ -11,7 +11,10 @@ import { MeltyText } from "@/components/shared/MeltyText";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { TimelineScrollCurve } from "@/components/shared/TimelineScrollCurve";
 import { JourneyIntroSection } from "@/components/journey/JourneyIntroSection";
-import { JourneyMayfairInkSection } from "@/components/journey/JourneyMayfairInkSection";
+import {
+  JourneyDoctorateContent,
+  JourneyMayfairInkSection,
+} from "@/components/journey/JourneyMayfairInkSection";
 
 const accent = "#cc5500";
 
@@ -382,60 +385,14 @@ export function JourneyPage() {
 
         <AboutCountriesSection regions={regions} />
 
-        <section className="relative overflow-hidden bg-[#f3f3f3] px-6 py-16 lg:px-10 lg:py-20">
+        <section className="relative hidden overflow-hidden bg-[#e4e4e4] px-6 py-16 lg:px-10 lg:py-20 motion-reduce:block">
           <div className="pointer-events-none absolute inset-0" aria-hidden>
             <div className="absolute top-6 -left-16 size-72 rounded-full bg-white/80 blur-3xl" />
             <div className="absolute top-1/4 right-0 size-80 rounded-full bg-white blur-3xl" />
             <div className="absolute bottom-0 left-1/3 size-64 rounded-full bg-white/70 blur-3xl" />
             <div className="absolute right-[12%] bottom-10 size-48 rounded-full bg-white/90 blur-2xl" />
           </div>
-          <div className="relative mx-auto grid max-w-[1360px] items-center gap-12 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-16">
-            <figure className="mx-auto w-full max-w-[644px] lg:mx-0 lg:w-fit">
-              <div className="relative bg-white p-3.5 shadow-[0_16px_40px_rgba(0,0,0,0.08)]">
-                <Image
-                  src="/images/journey-doctorate.png"
-                  alt="Doctorate ceremony at ICFAI University, Gangtok"
-                  width={660}
-                  height={445}
-                  className="max-w-full object-cover max-[767px]:!h-auto max-[767px]:!w-full"
-                  style={{ width: "644px", height: "429px" }}
-                  sizes="644px"
-                />
-                <span
-                  className="absolute -bottom-5 -left-3 flex size-[104px] items-center justify-center rounded-full text-[20px] font-semibold text-white shadow-[0_10px_24px_rgba(0,0,0,0.16)]"
-                  style={{
-                    background:
-                      "radial-gradient(circle at 35% 30%, #f8e7b0 0%, #e4bc58 42%, #c9962e 100%)",
-                  }}
-                >
-                  2025
-                </span>
-              </div>
-              <figcaption
-                className="mt-8 ml-8 inline-block -rotate-6 font-[family-name:var(--font-fasthand)] text-[40px] leading-none"
-                style={{ color: accent }}
-              >
-                a moment to remember
-              </figcaption>
-            </figure>
-            <div className="lg:pt-2">
-              <p className="text-[16px] font-medium text-[#2a2a2a]">
-                2025 / ICFAI University, Gangtok
-              </p>
-              <h2 className="mt-4 text-[58px] leading-[1.05] font-bold tracking-tight text-[#111]">
-                <span className="block">A recognition</span>
-                <span className="block">of the journey.</span>
-                <span className="block">Not the end of it.</span>
-              </h2>
-              <p className="mt-5 text-[18px] font-semibold" style={{ color: accent }}>
-                Doctorate in Philosophy in Hospitality and Tourism
-              </p>
-              <p className="mt-4 max-w-[28rem] text-[18px] leading-[1.55] text-[#6a6a6a]">
-                Conferred a Doctorate in Philosophy in Hospitality and Tourism for
-                his contributions to the industry.
-              </p>
-            </div>
-          </div>
+          <JourneyDoctorateContent />
         </section>
 
         <section className="relative overflow-hidden bg-[#1c1c1c] px-6 py-16 text-white lg:px-10 lg:py-20">

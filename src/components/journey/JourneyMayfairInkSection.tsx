@@ -18,10 +18,81 @@ import { SplitJumpText } from "@/components/home/StoryScrollTrail";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const INK_END_PROGRESS = 0.3;
-const COUNTRIES_ENTER_PROGRESS = 0.7;
+const accent = "#cc5500";
+const INK_END_PROGRESS = 0.21;
+const COUNTRIES_ENTER_PROGRESS = 0.51;
+const COUNTRIES_EXIT_PROGRESS = 0.75;
+const DOCTORATE_ENTER_PROGRESS = 0.75;
 const FLOAT_PHASES = [0, 0.27, 0.54, 0.81];
 const FLOAT_DURATIONS = [2.4, 2.8, 2.6, 3.0];
+
+export function JourneyDoctorateContent() {
+  return (
+    <div className="relative mx-auto grid w-full max-w-[1440px] items-center gap-6 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-10 lg:pl-12 xl:gap-12 xl:pl-20">
+      <figure
+        data-doctorate-rise
+        className="relative mx-auto w-full max-w-[340px] sm:max-w-[460px] lg:mx-0 lg:w-fit lg:max-w-[500px]"
+      >
+        <div className="relative bg-white p-2.5 shadow-[0_16px_40px_rgba(0,0,0,0.08)] sm:p-3.5">
+          <Image
+            src="/images/journey-doctorate.png"
+            alt="Doctorate ceremony at ICFAI University, Gangtok"
+            width={660}
+            height={445}
+            className="h-auto max-h-[28svh] w-full object-cover sm:max-h-[35svh] lg:max-h-[48svh] lg:w-[min(34vw,500px)]"
+            sizes="(max-width: 1023px) 90vw, 500px"
+          />
+          <span
+            className="absolute -bottom-3 -left-2 flex size-[64px] items-center justify-center rounded-full text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(0,0,0,0.16)] sm:-bottom-4 sm:-left-3 sm:size-[84px] sm:text-[18px] lg:-bottom-5 lg:size-[98px] lg:text-[20px]"
+            style={{
+              background:
+                "radial-gradient(circle at 35% 30%, #f8e7b0 0%, #e4bc58 42%, #c9962e 100%)",
+            }}
+          >
+            2025
+          </span>
+        </div>
+        <figcaption
+          className="mt-4 ml-5 inline-block -rotate-6 font-[family-name:var(--font-fasthand)] text-[1.65rem] leading-none sm:mt-5 sm:ml-8 sm:text-[2.1rem] lg:pointer-events-none lg:absolute lg:top-full lg:left-6 lg:mt-5 lg:ml-0 lg:text-[40px]"
+          style={{ color: accent }}
+        >
+          a moment to remember
+        </figcaption>
+      </figure>
+
+      <div className="text-left">
+        <p
+          data-doctorate-rise
+          className="text-[14px] font-medium text-[#2a2a2a] sm:text-[16px]"
+        >
+          2025 / ICFAI University, Gangtok
+        </p>
+        <h2 className="mt-2 font-[family-name:var(--font-poppins)] text-[clamp(1.35rem,3.45vw,56px)] leading-[1.04] font-bold tracking-tight text-[#111] sm:mt-4">
+          <span className="block sm:whitespace-nowrap">
+            <SplitJumpText segments={[{ text: "A recognition of the" }]} />
+          </span>
+          <span className="block sm:whitespace-nowrap">
+            <SplitJumpText segments={[{ text: "journey. Not the end of it." }]} />
+          </span>
+        </h2>
+        <p
+          data-doctorate-rise
+          className="mt-3 text-[15px] font-semibold sm:mt-5 sm:text-[18px]"
+          style={{ color: accent }}
+        >
+          Doctorate in Philosophy in Hospitality and Tourism
+        </p>
+        <p
+          data-doctorate-rise
+          className="mt-2 max-w-xl text-[14px] leading-[1.55] text-[#6a6a6a] sm:mt-4 sm:text-[18px]"
+        >
+          Conferred a Doctorate in Philosophy in Hospitality and Tourism for his
+          contributions to the industry.
+        </p>
+      </div>
+    </div>
+  );
+}
 
 export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }) {
   const stageRef = useRef<HTMLElement>(null);
@@ -117,20 +188,34 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
         : [];
       const countryCards = countriesStage
         ? Array.from(
-            countriesStage.querySelectorAll<HTMLElement>("[data-country-card]"),
-          )
+          countriesStage.querySelectorAll<HTMLElement>("[data-country-card]"),
+        )
         : [];
       const countryFloats = countriesStage
         ? Array.from(
-            countriesStage.querySelectorAll<HTMLElement>("[data-country-float]"),
-          )
+          countriesStage.querySelectorAll<HTMLElement>("[data-country-float]"),
+        )
+        : [];
+
+      const doctorateStage = stage.querySelector<HTMLElement>(
+        "[data-doctorate-stage]",
+      );
+      const doctorateChars = doctorateStage
+        ? Array.from(doctorateStage.querySelectorAll<HTMLElement>("[data-char]"))
+        : [];
+      const doctorateRises = doctorateStage
+        ? Array.from(
+          doctorateStage.querySelectorAll<HTMLElement>("[data-doctorate-rise]"),
+        )
         : [];
 
       if (orangeFinish) gsap.set(orangeFinish, { opacity: 0 });
       if (mayfairStage) gsap.set(mayfairStage, { opacity: 1, y: 0 });
       if (copyEls.length > 0) gsap.set(copyEls, { y: 36, opacity: 0 });
       if (imageEl) gsap.set(imageEl, { y: 44, opacity: 0, scale: 0.95 });
-      if (countriesBg) gsap.set(countriesBg, { opacity: 0 });
+      if (countriesBg) {
+        gsap.set(countriesBg, { opacity: 0, backgroundColor: "#f4f4f4" });
+      }
 
       // Continuous weightless float loop for country illustrations (matches About page)
       countryFloats.forEach((target, index) => {
@@ -198,20 +283,85 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
         }
       };
 
-      const hideCountries = () => {
+      const hideCountries = (upward: boolean) => {
         if (!countriesStage || !countriesShown) return;
         countriesShown = false;
         const targets = [countriesStage, ...countryCards, ...countryChars];
         gsap.killTweensOf(targets);
         gsap.to(countriesStage, {
           opacity: 0,
-          duration: 0.2,
+          y: upward ? -24 : 0,
+          duration: 0.22,
           ease: "power2.out",
           onComplete: () => {
             if (!countriesShown) {
+              gsap.set(countriesStage, { y: 0 });
               gsap.set(countryChars, { y: 36, opacity: 0 });
               if (countryCards.length > 0) {
                 gsap.set(countryCards, { y: 44, opacity: 0, scale: 0.94 });
+              }
+            }
+          },
+        });
+      };
+
+      let doctorateShown = false;
+      if (doctorateStage) {
+        gsap.set(doctorateStage, { opacity: 0, y: 0 });
+        gsap.set(doctorateChars, { y: 36, opacity: 0 });
+        if (doctorateRises.length > 0) {
+          gsap.set(doctorateRises, { y: 32, opacity: 0 });
+        }
+      }
+
+      const showDoctorate = () => {
+        if (!doctorateStage || doctorateShown) return;
+        doctorateShown = true;
+        const targets = [doctorateStage, ...doctorateRises, ...doctorateChars];
+        gsap.killTweensOf(targets);
+        gsap.set(doctorateStage, { opacity: 1, y: 0 });
+        gsap.fromTo(
+          doctorateChars,
+          { y: 36, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.48,
+            stagger: { amount: 0.36, from: "start" },
+            ease: "back.out(2.1)",
+            overwrite: true,
+          },
+        );
+        if (doctorateRises.length > 0) {
+          gsap.fromTo(
+            doctorateRises,
+            { y: 32, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.6,
+              stagger: 0.08,
+              ease: "power2.out",
+              overwrite: true,
+            },
+          );
+        }
+      };
+
+      const hideDoctorate = () => {
+        if (!doctorateStage || !doctorateShown) return;
+        doctorateShown = false;
+        const targets = [doctorateStage, ...doctorateRises, ...doctorateChars];
+        gsap.killTweensOf(targets);
+        gsap.to(doctorateStage, {
+          opacity: 0,
+          duration: 0.2,
+          ease: "power2.out",
+          onComplete: () => {
+            if (!doctorateShown) {
+              gsap.set(doctorateChars, { y: 36, opacity: 0 });
+              if (doctorateRises.length > 0) {
+                gsap.set(doctorateRises, { y: 32, opacity: 0 });
               }
             }
           },
@@ -223,16 +373,23 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
         onUpdate: () => {
           const p = tl.progress();
           progress = p;
-          if (p >= COUNTRIES_ENTER_PROGRESS) {
+
+          if (p >= COUNTRIES_ENTER_PROGRESS && p < COUNTRIES_EXIT_PROGRESS) {
             showCountries();
           } else {
-            hideCountries();
+            hideCountries(p >= COUNTRIES_EXIT_PROGRESS);
+          }
+
+          if (p >= DOCTORATE_ENTER_PROGRESS) {
+            showDoctorate();
+          } else {
+            hideDoctorate();
           }
         },
         scrollTrigger: {
           trigger: stage,
           start: "top top",
-          end: () => `+=${Math.round(window.innerHeight * 3.1)}`,
+          end: () => `+=${Math.round(window.innerHeight * 4.4)}`,
           pin: true,
           scrub: 0.5,
           anticipatePin: 1,
@@ -248,8 +405,8 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
       if (orangeFinish) {
         tl.to(
           orangeFinish,
-          { opacity: 1, duration: 0.06, ease: "sine.inOut" },
-          0.25,
+          { opacity: 1, duration: 0.05, ease: "sine.inOut" },
+          0.18,
         );
       }
 
@@ -260,11 +417,11 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
           {
             y: 0,
             opacity: 1,
-            duration: 0.13,
-            stagger: 0.025,
+            duration: 0.1,
+            stagger: 0.02,
             ease: "power2.out",
           },
-          0.32,
+          0.24,
         );
       }
       if (imageEl) {
@@ -274,26 +431,32 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
             y: 0,
             opacity: 1,
             scale: 1,
-            duration: 0.16,
+            duration: 0.12,
             ease: "power2.out",
           },
-          0.35,
+          0.26,
         );
       }
 
-      // In-place crossfade from MAYFAIR (#cc5503) to Four Countries (#f4f4f4)
+      // Stage 1 -> Stage 2: In-place crossfade from MAYFAIR (#cc5503) to Four Countries (#f4f4f4)
       if (mayfairStage) {
         tl.to(
           mayfairStage,
-          { opacity: 0, y: -36, duration: 0.08, ease: "power2.inOut" },
-          0.61,
+          { opacity: 0, y: -36, duration: 0.06, ease: "power2.inOut" },
+          0.45,
         );
       }
       if (countriesBg) {
         tl.to(
           countriesBg,
-          { opacity: 1, duration: 0.09, ease: "sine.inOut" },
-          0.62,
+          { opacity: 1, duration: 0.07, ease: "sine.inOut" },
+          0.46,
+        );
+        // Stage 2 -> Stage 3: Smooth background shift (#f4f4f4 -> #e4e4e4) as Doctorate enters in-place
+        tl.to(
+          countriesBg,
+          { backgroundColor: "#e4e4e4", duration: 0.09, ease: "sine.inOut" },
+          0.7,
         );
       }
 
@@ -376,7 +539,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
         </div>
       </div>
 
-      {/* Stage 2 background crossfade into Four Countries (#f4f4f4) */}
+      {/* Shared backdrop crossfading MAYFAIR (#cc5503) -> Four Countries (#f4f4f4) -> Doctorate (#e4e4e4) */}
       <div
         data-countries-bg
         className="pointer-events-none absolute inset-0 z-20 overflow-hidden bg-[#f4f4f4] opacity-0 motion-reduce:hidden"
@@ -396,6 +559,14 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
           </p>
           <CountriesGrid regions={regions} />
         </div>
+      </div>
+
+      {/* Stage 3: In-place Doctorate Recognition */}
+      <div
+        data-doctorate-stage
+        className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center px-6 py-8 opacity-0 motion-reduce:hidden lg:px-10"
+      >
+        <JourneyDoctorateContent />
       </div>
     </section>
   );
