@@ -58,6 +58,7 @@ let labels = [
     "Every guest matters",
     "Every detail counts",
     "More places to shape.",
+    "More ideas to share.",
     "More stories ahead.",
     "Hospitality",
     "People",
