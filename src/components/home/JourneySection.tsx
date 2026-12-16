@@ -436,12 +436,12 @@ export function JourneySection() {
   return (
     <section
       id="my-journey"
-      className="relative overflow-x-clip border-t border-[#efefef] bg-[#FAF9F9] px-6 py-16 lg:px-10 lg:py-20"
+      className="relative overflow-x-clip border-t border-[#efe4d8] bg-[#FBF3EC] px-6 py-16 lg:px-10 lg:py-20"
     >
 
-      <header className="relative z-10 mx-auto mb-10 max-w-[1400px] text-center lg:mb-14">
+      <header className="relative z-20 mx-auto mb-0 max-w-[1400px] text-center">
         <p
-          className="mb-6 font-[family-name:var(--font-fasthand)] text-[clamp(3rem,12vw,76px)] leading-none text-[#e4e4e4] opacity-35 lg:mb-10"
+          className="mb-6 font-[family-name:var(--font-fasthand)] text-[clamp(3rem,12vw,76px)] leading-none text-[#c8c8c8] opacity-35 lg:mb-7"
           aria-hidden
         >
           <CalligraphySignature text="Journey" align="center" />
@@ -452,14 +452,14 @@ export function JourneySection() {
         />
       </header>
 
-      <div className="relative z-10 mx-auto mb-12 max-w-4xl lg:mb-16">
+      <div className="relative z-10 mx-auto -mt-8 mb-12 max-w-6xl sm:-mt-16 lg:-mt-28 lg:mb-16">
         <Image
           src="/images/background-image/journey-section.png"
           alt=""
-          width={1983}
-          height={793}
-          className="pointer-events-none h-auto w-full opacity-100 mix-blend-multiply select-none"
-          sizes="(max-width: 768px) 92vw, 896px"
+          width={1774}
+          height={887}
+          className="pointer-events-none h-auto w-full opacity-100 mix-blend-multiply select-none [mask-image:radial-gradient(ellipse_92%_88%_at_50%_50%,#000_72%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_92%_88%_at_50%_50%,#000_72%,transparent_100%)]"
+          sizes="(max-width: 808px) 102vw, 1152px"
           aria-hidden
         />
       </div>

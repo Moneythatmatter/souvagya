@@ -18,8 +18,8 @@ const BEAT_2_PROGRESS = 0.34; // Scroll progress (0-1) when Beat 2 replaces Beat
 const BEAT_3_PROGRESS = 0.64; // Scroll progress (0-1) when Beat 3 replaces Beat 2
 const BG_COLORS = {
   start: "#FBF3EC", // Matches top of MyStorySection
-  mid: "#FDF7F1",
-  end: "#FAF9F9", // Matches JourneySection right below
+  mid: "#FCF6F0",
+  end: "#FBF3EC", // Matches JourneySection right below
 };
 
 export type TrailItem =
@@ -292,7 +292,7 @@ export default function StoryScrollTrail() {
         },
       });
 
-      // Continuous smooth background interpolation from #FBF3EC -> #FDF7F1 -> #FAF9F9
+      // Continuous smooth background interpolation from #FBF3EC -> #FCF6F0 -> #FBF3EC
       tl.to(root, { backgroundColor: BG_COLORS.mid, duration: 4.0, ease: "sine.inOut" }, 0.6)
         .to(root, { backgroundColor: BG_COLORS.end, duration: 4.2, ease: "sine.inOut" }, 4.6);
 
@@ -355,7 +355,7 @@ export default function StoryScrollTrail() {
         className="relative h-[100svh] w-full overflow-hidden motion-reduce:hidden"
       >
         <Image
-          src="/images/background-image/04-Story-Heritage-Hotel.webp"
+          src="/images/background-image/left-hospitality-section.webp"
           alt=""
           width={1200}
           height={1310}
@@ -364,7 +364,7 @@ export default function StoryScrollTrail() {
           aria-hidden
         />
         <Image
-          src="/images/background-image/01-Hero-Odisha-Hotel-Backdrop.webp"
+          src="/images/background-image/right-hospitality-section.webp"
           alt=""
           width={1774}
           height={887}
