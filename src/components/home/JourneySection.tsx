@@ -8,11 +8,6 @@ import type { CSSProperties } from "react";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 import { MeltyText } from "@/components/shared/MeltyText";
 import { TimelineScrollCurve } from "@/components/shared/TimelineScrollCurve";
-import {
-  FIGMA_CURVE_POINTS,
-  FIGMA_CURVE_VIEWBOX,
-  sampleFigmaCurveX,
-} from "./journeyCurveData";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -95,7 +90,8 @@ const chapters = [
 
 type Point = { x: number; y: number };
 
-type Anchor = Point & { left: number; right: number; top: number; bottom: number };
+/** How far each arc leans inside the center gutter without touching columns. */
+const DESKTOP_CURVE_REACH = [22, 16, 26, 14, 20];
 
 /** Smooth curve through every point, so the bends have no corner. */
 function smoothSpline(knots: Point[]) {
@@ -118,38 +114,24 @@ function smoothSpline(knots: Point[]) {
   return d;
 }
 
-function buildFigmaDesktopCurve(anchors: Anchor[], width: number) {
-  if (anchors.length === 0) return { d: "", dots: [] as Point[] };
+function buildDesktopSpineCurve(dots: Point[]) {
+  if (dots.length === 0) return "";
 
-  const startY = anchors[0].y;
-  const endY = anchors[anchors.length - 1].y;
-  const spanY = Math.max(1, endY - startY);
+  const knots: Point[] = [];
 
-  const figmaStartY = FIGMA_CURVE_POINTS[0].y;
-  const figmaSpanY =
-    FIGMA_CURVE_POINTS[FIGMA_CURVE_POINTS.length - 1].y - figmaStartY;
+  for (let i = 0; i < dots.length; i++) {
+    knots.push(dots[i]);
+    const next = dots[i + 1];
+    if (!next) continue;
+    const sign = next.x < dots[i].x ? -1 : 1;
+    const reach = DESKTOP_CURVE_REACH[i % DESKTOP_CURVE_REACH.length];
+    knots.push({
+      x: (dots[i].x + next.x) / 2 + sign * reach,
+      y: (dots[i].y + next.y) / 2,
+    });
+  }
 
-  const scaleX = Math.min(width * 0.74, 840) / FIGMA_CURVE_VIEWBOX.width;
-  const scaleY = spanY / figmaSpanY;
-  const offsetX = (width - FIGMA_CURVE_VIEWBOX.width * scaleX) / 2;
-
-  const d = smoothSpline(
-    FIGMA_CURVE_POINTS.map((pt) => ({
-      x: offsetX + pt.x * scaleX,
-      y: startY + (pt.y - figmaStartY) * scaleY,
-    })),
-  );
-
-  // Place each milestone dot directly on the Figma curve at that row's illustration height.
-  const dots = anchors.map((anchor) => {
-    const figmaY = figmaStartY + (anchor.y - startY) / scaleY;
-    return {
-      x: offsetX + sampleFigmaCurveX(figmaY) * scaleX,
-      y: anchor.y,
-    };
-  });
-
-  return { d, dots };
+  return smoothSpline(knots);
 }
 
 type Box = { top: number; bottom: number };
@@ -366,31 +348,23 @@ export function JourneySection() {
       return;
     }
 
-    const anchors: Anchor[] = [];
+    const centerX = bounds.width / 2;
+    const dots: Point[] = [];
 
     chapters.forEach((_, index) => {
+      const copy = copyRefs.current[index];
       const image = imageRefs.current[index];
-      if (!image) return;
-      const rect = image.getBoundingClientRect();
+      if (!copy && !image) return;
+      const copyRect = (copy ?? image)!.getBoundingClientRect();
       const imageOnLeft = index % 2 === 0;
-      const x = imageOnLeft
-        ? rect.left + rect.width * 0.62 - bounds.left
-        : rect.left + rect.width * 0.38 - bounds.left;
-      const y = rect.bottom - bounds.top + 10;
-      anchors.push({
-        x,
-        y,
-        left: rect.left - bounds.left,
-        right: rect.right - bounds.left,
-        top: rect.top - bounds.top,
-        bottom: rect.bottom - bounds.top,
+      dots.push({
+        x: centerX + (imageOnLeft ? 26 : -26),
+        y: copyRect.top - bounds.top + 22,
       });
     });
 
-    const { d, dots } = buildFigmaDesktopCurve(anchors, bounds.width);
-
     setCurve({
-      d,
+      d: buildDesktopSpineCurve(dots),
       dots,
       width: bounds.width,
       height: bounds.height,
