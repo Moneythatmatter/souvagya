@@ -16,7 +16,7 @@ export function JourneyContinuesSection() {
       />
 
       <Image
-        src="/images/background-image/17-Footer-Odisha-Hospitality-Panorama.webp"
+        src="/images/background-image/footer.png"
         alt=""
         width={2172}
         height={724}

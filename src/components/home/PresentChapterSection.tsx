@@ -18,17 +18,35 @@ const achievements = [
   {
     badge: "HON.",
     title: "Honorary Doctorate",
-    body: "ICFAI University, Sikkim. Recognising contributions to hospitality and tourism.",
+    body: (
+      <>
+        ICFAI University, Sikkim. Recognising
+        <br />
+        contributions to hospitality and tourism.
+      </>
+    ),
   },
   {
     badge: "2019",
     title: "Excellence in Tourism & Hospitality",
-    body: "Honorary Diploma presented at the 39th World Congress of Poets.",
+    body: (
+      <>
+        Honorary Diploma presented at the 39th
+        <br />
+        World Congress of Poets.
+      </>
+    ),
   },
   {
     badge: "HON.",
     title: "Hotelier India Power List",
-    body: "Recognized among influential professionals in the hospitality industry.",
+    body: (
+      <>
+        Recognized among influential professionals
+        <br />
+        in the hospitality industry.
+      </>
+    ),
   },
 ];
 
@@ -56,15 +74,17 @@ export function PresentChapterSection() {
   return (
     <section
       id="present-chapter"
-      className="border-t border-[#e5e5e5] bg-[#ededed] text-[#222]"
+      className="border-t border-[#efe4d8] bg-[#FBF3EC] text-[#222]"
     >
-      <div
-        className="relative overflow-hidden bg-[#ededed] bg-cover bg-[position:center_78%] bg-no-repeat"
-        style={{
-          backgroundImage:
-            "url('/images/background-image/country-background.png')",
-        }}
-      >
+      <div className="relative overflow-hidden bg-[#FBF3EC]">
+        <div
+          className="pointer-events-none absolute inset-0 bg-cover bg-[position:center_78%] bg-no-repeat opacity-40 mix-blend-screen"
+          style={{
+            backgroundImage:
+              "url('/images/background-image/country-background.png')",
+          }}
+          aria-hidden
+        />
         <div className="relative z-10 mx-auto max-w-[1400px] px-6 pt-12 pb-16 lg:px-10 lg:pt-20 lg:pb-24">
           <MeltyText
             text={[
@@ -81,7 +101,7 @@ export function PresentChapterSection() {
         </div>
       </div>
 
-      <div className="relative overflow-hidden border-t border-[#ececec] bg-[#f4f4f4]">
+      <div className="relative overflow-hidden border-t border-[#efe4d8] bg-[#FBF3EC]">
         <div
           className="pointer-events-none absolute -left-20 top-6 size-72 rounded-full bg-white/90 blur-3xl"
           aria-hidden
@@ -94,15 +114,17 @@ export function PresentChapterSection() {
           className="pointer-events-none absolute bottom-8 -left-8 size-48 rounded-full bg-white/80 blur-3xl"
           aria-hidden
         />
-        <Image
-          src="/images/background-image/15-Recognition-Hotel-and-Laurel.webp"
-          alt=""
-          width={1122}
-          height={1402}
-          className="pointer-events-none absolute right-0 bottom-0 z-0 hidden w-[clamp(180px,24vw,340px)] opacity-100 mix-blend-multiply select-none lg:block"
-          sizes="(max-width: 1024px) 0px, 340px"
-          aria-hidden
-        />
+        <div className="pointer-events-none absolute right-0 bottom-90 z-0 hidden w-[clamp(300px,50vw,600px)] overflow-hidden lg:block">
+          <Image
+            src="/images/background-image/achievement-background.png"
+            alt=""
+            width={1536}
+            height={1024}
+            className="h-auto w-full -scale-x-100 opacity-100 mix-blend-multiply select-none [mask-image:linear-gradient(to_left,transparent_0%,#000_24%)] [-webkit-mask-image:linear-gradient(to_left,transparent_0%,#000_24%)]"
+            sizes="(max-width: 1024px) 0px, 680px"
+            aria-hidden
+          />
+        </div>
 
         <RiseSequence className="relative z-10 mx-auto grid max-w-6xl gap-12 px-6 py-16 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:items-stretch lg:gap-x-28 lg:gap-y-14 lg:px-10 lg:py-24">
           <div className="flex flex-col items-center justify-between gap-8 text-center lg:items-start lg:gap-14 lg:pr-4 lg:text-left">
@@ -117,7 +139,7 @@ export function PresentChapterSection() {
                 aria-hidden
               />
               <p
-                className="font-[family-name:var(--font-fasthand)] text-[clamp(4.25rem,9vw,5.75rem)] leading-none text-[#e6e6e6] opacity-35"
+                className="font-[family-name:var(--font-fasthand)] text-[clamp(4.25rem,9vw,5.75rem)] leading-none text-[#c8c8c8] opacity-35"
                 aria-hidden
               >
                 <CalligraphySignature

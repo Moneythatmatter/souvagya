@@ -13,7 +13,7 @@ export function MyStorySection() {
   return (
     <section
       id="about"
-      className="relative overflow-x-clip bg-[#ebebeb] pt-16 sm:pt-20 lg:pt-24"
+      className="relative overflow-x-clip bg-[#FBF3EC] pt-16 sm:pt-20 lg:pt-24"
     >
       <div className="relative">
         <Image

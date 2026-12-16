@@ -454,7 +454,7 @@ export function JourneySection() {
 
       <div className="relative z-10 mx-auto mb-12 max-w-4xl lg:mb-16">
         <Image
-          src="/images/background-image/06-Journey-Hospitality-Panorama.webp"
+          src="/images/background-image/journey-section.png"
           alt=""
           width={1983}
           height={793}
