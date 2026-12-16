@@ -356,7 +356,7 @@ export function SpatialGallery({ photos }: SpatialGalleryProps) {
                 onClick={() => handleTileActivate(index)}
                 style={{ width, height }}
                 className={`group absolute top-1/2 left-1/2 overflow-hidden rounded-xl bg-[#f3f3f3] shadow-[0_12px_28px_rgba(0,0,0,0.09)] transition-[box-shadow,ring] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#cc5500] ${isActive
-                  ? "ring-2 ring-[#cc5500] ring-offset-2 ring-offset-white shadow-[0_16px_36px_rgba(204,85,0,0.18)]"
+                  ? "ring-2 ring-[#cc5500] ring-offset-2 ring-offset-[#FBF3EC] shadow-[0_16px_36px_rgba(204,85,0,0.18)]"
                   : "hover:ring-1 hover:ring-black/15"
                   }`}
               >

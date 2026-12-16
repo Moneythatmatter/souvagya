@@ -69,7 +69,7 @@ function BioCopy({
 
 export function HeroSection() {
   return (
-    <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_90%_60%_at_50%_28%,#ffffff_0%,transparent_58%),linear-gradient(to_bottom,#ffffff_0%,#fdfaf6_42%,#fcf6f0_72%,#FBF3EC_100%)] pt-24 sm:pt-28 lg:pt-28">
+    <section className="relative isolate overflow-hidden bg-[#FBF3EC] pt-24 sm:pt-28 lg:pt-28">
       <div className="pointer-events-none absolute inset-0 z-[1]">
         <div className="absolute right-0 bottom-16 w-[116%] max-w-[640px] sm:bottom-20 sm:w-[96%] sm:max-w-none lg:bottom-50 lg:w-[88%] xl:bottom-60 xl:w-[84%]">
           <Image
@@ -84,11 +84,11 @@ export function HeroSection() {
           />
         </div>
         <div
-          className="absolute inset-0 bg-gradient-to-b from-white/95 from-15% via-white/75 via-45% to-transparent lg:hidden"
+          className="absolute inset-0 bg-gradient-to-b from-[#FBF3EC]/95 from-15% via-[#FBF3EC]/75 via-45% to-transparent lg:hidden"
           aria-hidden
         />
         <div
-          className="absolute inset-y-0 left-0 hidden w-[64%] bg-[radial-gradient(ellipse_75%_75%_at_34%_48%,rgba(255,255,255,0.92)_0%,rgba(255,255,255,0.72)_50%,transparent_82%),linear-gradient(to_right,rgba(255,255,255,0.95)_0%,rgba(255,255,255,0.8)_48%,transparent_100%)] lg:block"
+          className="absolute inset-y-0 left-0 hidden w-[64%] bg-[radial-gradient(ellipse_75%_75%_at_34%_48%,rgba(251,243,236,0.94)_0%,rgba(251,243,236,0.74)_50%,transparent_82%),linear-gradient(to_right,rgba(251,243,236,0.96)_0%,rgba(251,243,236,0.82)_48%,transparent_100%)] lg:block"
           aria-hidden
         />
       </div>

@@ -8,7 +8,7 @@ import { Navbar } from "./Navbar";
 
 export function HomePage() {
   return (
-    <div id="home" className="relative overflow-x-hidden bg-white text-[#222]">
+    <div id="home" className="relative overflow-x-hidden bg-[#FBF3EC] text-[#222]">
       <Navbar
         className="absolute inset-x-0 top-0"
         backgroundClassName="bg-transparent"

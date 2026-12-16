@@ -18,7 +18,7 @@ const BEAT_2_PROGRESS = 0.34; // Scroll progress (0-1) when Beat 2 replaces Beat
 const BEAT_3_PROGRESS = 0.64; // Scroll progress (0-1) when Beat 3 replaces Beat 2
 const BG_COLORS = {
   start: "#FBF3EC", // Matches top of MyStorySection
-  mid: "#FCF6F0",
+  mid: "#FBF3EC",
   end: "#FBF3EC", // Matches JourneySection right below
 };
 
@@ -357,18 +357,18 @@ export default function StoryScrollTrail() {
         <Image
           src="/images/background-image/left-hospitality-section.webp"
           alt=""
-          width={1200}
-          height={1310}
-          className="pointer-events-none absolute bottom-0 left-0 z-0 w-[clamp(245px,50vw,500px)] opacity-100 mix-blend-multiply select-none"
+          width={1536}
+          height={1024}
+          className="pointer-events-none absolute bottom-0 left-0 z-0 w-[clamp(245px,50vw,500px)] opacity-100 select-none [mask-image:radial-gradient(ellipse_92%_92%_at_bottom_left,#000_55%,transparent_96%)] [-webkit-mask-image:radial-gradient(ellipse_92%_92%_at_bottom_left,#000_55%,transparent_96%)]"
           sizes="(max-width: 768px) 250px, 500px"
           aria-hidden
         />
         <Image
           src="/images/background-image/right-hospitality-section.webp"
           alt=""
-          width={1774}
-          height={887}
-          className="pointer-events-none absolute right-0 bottom-0 z-0 w-[clamp(320px,52vw,740px)] opacity-100 mix-blend-multiply select-none"
+          width={1536}
+          height={1024}
+          className="pointer-events-none absolute right-0 bottom-0 z-0 w-[clamp(320px,52vw,740px)] opacity-100 select-none [mask-image:radial-gradient(ellipse_92%_92%_at_bottom_right,#000_55%,transparent_96%)] [-webkit-mask-image:radial-gradient(ellipse_92%_92%_at_bottom_right,#000_55%,transparent_96%)]"
           sizes="(max-width: 768px) 340px, 740px"
           aria-hidden
         />

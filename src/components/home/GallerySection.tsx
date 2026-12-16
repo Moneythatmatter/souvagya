@@ -52,7 +52,7 @@ export function GallerySection() {
   return (
     <section
       id="gallery"
-      className="relative overflow-x-clip border-t border-[#efefef] bg-white px-4 py-16 sm:px-6 lg:px-10 lg:py-24"
+      className="relative overflow-x-clip border-t border-[#efe4d8] bg-[#FBF3EC] px-4 py-16 sm:px-6 lg:px-10 lg:py-24"
     >
       <Image
         src="/images/background-image/04-Story-Heritage-Hotel.webp"
@@ -75,7 +75,7 @@ export function GallerySection() {
 
       <header className="relative z-10 mx-auto mb-6 max-w-[1400px] text-center sm:mb-8 lg:mb-10">
         <p
-          className="pointer-events-none mb-10 font-[family-name:var(--font-fasthand)] text-[clamp(2.75rem,7vw,4.5rem)] leading-none text-[#e8e8e8] opacity-35"
+          className="pointer-events-none mb-10 font-[family-name:var(--font-fasthand)] text-[clamp(2.75rem,7vw,4.5rem)] leading-none text-[#c8c8c8] opacity-35"
           aria-hidden
         >
           <CalligraphySignature text="gallery" align="center" />
