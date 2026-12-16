@@ -26,15 +26,19 @@ export type TrailItem =
   | { kind: "img"; src: string; w: number; h: number; size: number; laneY?: number }
   | { kind: "block"; color: string; size: number; laneY?: number };
 
-// Phase 1: Larger frames gliding in from the left edge below Beat 1 text.
-const ARC_ITEMS: TrailItem[] = [
-  { kind: "img", src: "/images/gallery-podium.png", w: 325, h: 263, size: 285, laneY: 0.02 },
-  { kind: "img", src: "/images/about-icfai.jpg", w: 255, h: 290, size: 155, laneY: 0.16 },
-  { kind: "block", color: "#cc5500", size: 42, laneY: 0.14 },
-  { kind: "img", src: "/images/gallery-award-three.png", w: 439, h: 262, size: 270, laneY: 0.09 },
-  { kind: "img", src: "/images/recognition-gown.png", w: 573, h: 550, size: 165, laneY: 0.01 },
-  { kind: "img", src: "/images/about-desk-clean.jpg", w: 199, h: 119, size: 235, laneY: 0.13 },
-  { kind: "img", src: "/images/recognition-podium.png", w: 541, h: 537, size: 190, laneY: 0.06 },
+// Phase 1: Clean full-bleed frames gliding in from the left edge below Beat 1 text.
+export const LEFT_TRAIL_ITEMS: TrailItem[] = [
+  { kind: "img", src: "/images/trailing-images/1F2A9324.JPG", w: 6000, h: 4000, size: 265, laneY: 0.03 },
+  { kind: "img", src: "/images/trailing-images/hotelier-india-cover-lighting.webp", w: 1141, h: 1378, size: 175, laneY: 0.14 },
+  { kind: "block", color: "#cc5500", size: 42, laneY: 0.12 },
+  { kind: "img", src: "/images/trailing-images/IMG-20191003-WA0278.jpg", w: 1280, h: 960, size: 250, laneY: 0.08 },
+  { kind: "img", src: "/images/trailing-images/IMG-20191017-WA0239.jpg", w: 854, h: 1280, size: 165, laneY: 0.02 },
+  { kind: "img", src: "/images/trailing-images/20260123_145158.jpg", w: 4000, h: 3000, size: 245, laneY: 0.13 },
+  { kind: "img", src: "/images/trailing-images/group-selfie-lighting.webp", w: 941, h: 1672, size: 145, laneY: 0.05 },
+  { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0175.jpg", w: 1280, h: 854, size: 255, laneY: 0.11 },
+  { kind: "img", src: "/images/trailing-images/IMG-20191014-WA0380.jpg", w: 1280, h: 959, size: 235, laneY: 0.04 },
+  { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0179.jpg", w: 1280, h: 854, size: 245, laneY: 0.15 },
+  { kind: "img", src: "/images/trailing-images/IMG_5957 - Copy.JPG", w: 6000, h: 4000, size: 255, laneY: 0.07 },
 ];
 
 // Phase 2: Smaller circular frames popping sequentially around the center text.
@@ -290,13 +294,13 @@ export default function StoryScrollTrail() {
 
       // Phase 1: Bigger frames enter from the left edge below Beat 1 text and sweep across
       arcEls.forEach((el, i) => {
-        const laneY = ARC_ITEMS[i]?.laneY ?? 0.08;
+        const laneY = LEFT_TRAIL_ITEMS[i]?.laneY ?? 0.08;
         const proxy = { p: 0 };
         tl.to(
           proxy,
           {
             p: 1,
-            duration: 2.1,
+            duration: 2.0,
             onUpdate: () => {
               const p = proxy.p;
               const x = (-0.58 + 1.1 * p) * W;
@@ -306,7 +310,7 @@ export default function StoryScrollTrail() {
               gsap.set(el, { x, y, scale, opacity });
             },
           },
-          i * 0.34,
+          i * 0.21,
         );
       });
 
@@ -346,7 +350,7 @@ export default function StoryScrollTrail() {
         data-stage
         className="relative h-[100svh] w-full overflow-hidden motion-reduce:hidden"
       >
-        {ARC_ITEMS.map((item, i) => (
+        {LEFT_TRAIL_ITEMS.map((item, i) => (
           <TrailNode key={`arc-${i}`} item={item} attr="data-arc" />
         ))}
         {RING_ITEMS.map((item, i) => (

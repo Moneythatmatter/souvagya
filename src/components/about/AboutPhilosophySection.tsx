@@ -4,11 +4,13 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef } from "react";
 import {
+  LEFT_TRAIL_ITEMS,
   SplitJumpText,
   type TextSegment,
   type TrailItem,
   TrailNode,
 } from "@/components/home/StoryScrollTrail";
+export { LEFT_TRAIL_ITEMS };
 import { ExpandingHeroPhoto } from "@/components/shared/ExpandingHeroPhoto";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -25,21 +27,6 @@ export const PHILOSOPHY_BEAT_2: TextSegment[] = [
   {
     text: "From The Oberoi Group to MAYFAIR and Atmosphere Core, each chapter brought a new perspective on",
   },
-];
-
-// Beat 1 trail: images entering from the left edge and sweeping right
-export const LEFT_TRAIL_ITEMS: TrailItem[] = [
-  { kind: "img", src: "/images/trailing-images/1F2A9324.JPG", w: 6000, h: 4000, size: 265, laneY: 0.03 },
-  { kind: "img", src: "/images/trailing-images/hotelier-india-cover-lighting.webp", w: 1141, h: 1378, size: 175, laneY: 0.14 },
-  { kind: "block", color: "#cc5500", size: 42, laneY: 0.12 },
-  { kind: "img", src: "/images/trailing-images/IMG-20191003-WA0278.jpg", w: 1280, h: 960, size: 250, laneY: 0.08 },
-  { kind: "img", src: "/images/trailing-images/IMG-20191017-WA0239.jpg", w: 854, h: 1280, size: 165, laneY: 0.02 },
-  { kind: "img", src: "/images/trailing-images/20260123_145158.jpg", w: 4000, h: 3000, size: 245, laneY: 0.13 },
-  { kind: "img", src: "/images/trailing-images/group-selfie-lighting.webp", w: 941, h: 1672, size: 145, laneY: 0.05 },
-  { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0175.jpg", w: 1280, h: 854, size: 255, laneY: 0.11 },
-  { kind: "img", src: "/images/trailing-images/IMG-20191014-WA0380.jpg", w: 1280, h: 959, size: 235, laneY: 0.04 },
-  { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0179.jpg", w: 1280, h: 854, size: 245, laneY: 0.15 },
-  { kind: "img", src: "/images/trailing-images/IMG_5957 - Copy.JPG", w: 6000, h: 4000, size: 255, laneY: 0.07 },
 ];
 
 // Beat 2 trail: images entering from the right edge and sweeping left
