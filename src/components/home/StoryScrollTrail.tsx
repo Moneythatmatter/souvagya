@@ -355,7 +355,7 @@ export default function StoryScrollTrail() {
           alt=""
           width={1200}
           height={1310}
-          className="pointer-events-none absolute bottom-0 left-0 z-0 w-[clamp(120px,19vw,280px)] opacity-35 mix-blend-multiply select-none sm:opacity-50"
+          className="pointer-events-none absolute bottom-0 left-0 z-0 w-[clamp(120px,19vw,280px)] opacity-100 mix-blend-multiply select-none"
           sizes="(max-width: 768px) 160px, 280px"
           aria-hidden
         />
@@ -364,7 +364,7 @@ export default function StoryScrollTrail() {
           alt=""
           width={1774}
           height={887}
-          className="pointer-events-none absolute right-0 bottom-0 z-0 w-[clamp(170px,28vw,420px)] opacity-35 mix-blend-multiply select-none sm:opacity-55"
+          className="pointer-events-none absolute right-0 bottom-0 z-0 w-[clamp(170px,28vw,420px)] opacity-100 mix-blend-multiply select-none"
           sizes="(max-width: 768px) 220px, 420px"
           aria-hidden
         />

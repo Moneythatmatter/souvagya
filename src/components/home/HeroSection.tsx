@@ -69,9 +69,9 @@ function BioCopy({
 
 export function HeroSection() {
   return (
-    <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_90%_60%_at_50%_28%,#fafafa_0%,transparent_58%),linear-gradient(to_bottom,#ffffff_0%,#f6f6f6_42%,#efefef_72%,#ebebeb_100%)] pt-4 sm:pt-8 lg:pt-10">
+    <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_90%_60%_at_50%_28%,#fafafa_0%,transparent_58%),linear-gradient(to_bottom,#ffffff_0%,#f6f6f6_42%,#efefef_72%,#ebebeb_100%)] pt-24 sm:pt-28 lg:pt-28">
       <div className="pointer-events-none absolute inset-0 z-[1]">
-        <div className="absolute right-0 bottom-12 w-[116%] max-w-[640px] sm:bottom-14 sm:w-[96%] sm:max-w-none lg:bottom-16 lg:w-[88%] xl:bottom-20 xl:w-[84%]">
+        <div className="absolute right-0 bottom-16 w-[116%] max-w-[640px] sm:bottom-20 sm:w-[96%] sm:max-w-none lg:bottom-50 lg:w-[88%] xl:bottom-60 xl:w-[84%]">
           <Image
             src={heroBackdrop}
             alt=""
@@ -94,13 +94,13 @@ export function HeroSection() {
       </div>
 
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-20 bg-gradient-to-b from-transparent via-[#ebebeb]/70 to-[#ebebeb] sm:h-28 lg:h-36"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-20 bg-gradient-to-b from-transparent via-[#ebebeb]/75 to-[#ebebeb] sm:h-24 lg:h-28 xl:h-32"
         aria-hidden
       />
 
-      <div className="relative z-20 mx-auto max-w-[1280px] px-5 pt-4 pb-10 sm:px-8 lg:px-10 lg:pt-6 lg:pb-0">
+      <div className="relative mx-auto max-w-[1280px] px-5 pt-4 pb-10 sm:px-8 lg:px-10 lg:pt-6 lg:pb-0">
         {/* Mobile & Tablet layout */}
-        <div className="relative z-30 flex flex-col items-center lg:hidden">
+        <div className="relative z-40 flex flex-col items-center lg:hidden">
           <div className="relative w-full max-w-[23rem] pt-10">
             <DecorativeScript className="top-0 left-2 z-10 origin-left -rotate-[12deg] text-[clamp(2rem,8vw,2.75rem)] leading-[0.86] opacity-35">
               <span className="block">
@@ -124,10 +124,10 @@ export function HeroSection() {
             <IntroBlock centered className="relative z-20 w-full" />
           </div>
 
-          <div className="relative mt-2 mb-3 w-full max-w-[27rem]">
+          <div className="relative mt-2 mb-3 w-full max-w-[29rem]">
             <HotelKeyTag className="absolute bottom-[16%] left-2 z-30 h-[5.25rem] w-[2.75rem] !mix-blend-normal" />
 
-            <div className="relative z-20 mx-auto w-[min(95vw,430px)]">
+            <div className="relative z-20 mx-auto w-[min(100vw,470px)]">
               <div className="hero-portrait-rise">
                 <PortraitFrame
                   src={heroImage}
@@ -164,9 +164,9 @@ export function HeroSection() {
         </div>
 
         {/* Desktop layout */}
-        <div className="hidden lg:grid lg:min-h-[680px] lg:grid-cols-12 lg:items-end xl:min-h-[740px]">
-          <div className="relative z-30 col-span-6 self-center pt-20 pb-14 xl:pt-24 xl:pb-16">
-            <DecorativeScript className="top-1 left-6 z-10 origin-left -rotate-[12deg] text-[clamp(2.7rem,4.5vw,4rem)] leading-[0.86] opacity-35 xl:left-10">
+        <div className="hidden lg:grid lg:min-h-[680px] lg:grid-cols-12 lg:items-end xl:min-h-[760px]">
+          <div className="relative z-40 col-span-6 self-center pt-14 pb-10 xl:pt-1 xl:pb-12">
+            {/* <DecorativeScript className="top-1 left-6 z-10 origin-left -rotate-[12deg] text-[clamp(2.7rem,4.5vw,4rem)] leading-[0.86] opacity-35 xl:left-130">
               <span className="block">
                 <CalligraphySignature
                   text="Hospitality"
@@ -183,13 +183,13 @@ export function HeroSection() {
                   delay={0.72}
                 />
               </span>
-            </DecorativeScript>
+            </DecorativeScript> */}
 
             <IntroBlock className="relative z-20" />
 
             <BioCopy className="mt-5 xl:mt-6" />
 
-            <div className="mt-7 flex items-center gap-8 xl:mt-9 xl:gap-12">
+            <div className="mt-6 flex items-center gap-8 xl:mt-7 xl:gap-12">
               <HotelKeyTag className="h-[6.5rem] w-[3.6rem] shrink-0 !mix-blend-normal xl:h-[7.25rem] xl:w-[4rem]" />
 
               <p
@@ -216,8 +216,8 @@ export function HeroSection() {
             </div>
           </div>
 
-          <div className="pointer-events-none relative z-20 col-span-6 flex justify-start self-end lg:pb-14 xl:pb-16">
-            <div className="w-[min(55vw,700px)] lg:-ml-6 xl:w-[min(53vw,760px)] xl:-ml-4">
+          <div className="pointer-events-none relative z-20 col-span-6 flex justify-start self-end lg:pb-8 xl:pb-10">
+            <div className="w-[min(58vw,780px)] shrink-0 lg:-ml-24 xl:w-[min(60vw,800px)] xl:-ml-28">
               <div className="hero-portrait-rise">
                 <PortraitFrame
                   src={heroImage}

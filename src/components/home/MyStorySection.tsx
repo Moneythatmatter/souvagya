@@ -21,7 +21,7 @@ export function MyStorySection() {
           alt=""
           width={1200}
           height={1310}
-          className="pointer-events-none absolute top-2 left-0 z-0 hidden w-[clamp(140px,18vw,280px)] opacity-55 mix-blend-multiply select-none md:block"
+          className="pointer-events-none absolute top-2 left-0 z-0 hidden w-[clamp(140px,18vw,280px)] opacity-100 mix-blend-multiply select-none md:block"
           sizes="(max-width: 768px) 0px, 280px"
           aria-hidden
         />
@@ -30,7 +30,7 @@ export function MyStorySection() {
           alt=""
           width={1240}
           height={1269}
-          className="pointer-events-none absolute top-2 right-0 z-0 hidden w-[clamp(140px,18vw,280px)] opacity-55 mix-blend-multiply select-none md:block"
+          className="pointer-events-none absolute top-2 right-0 z-0 hidden w-[clamp(140px,18vw,280px)] opacity-100 mix-blend-multiply select-none md:block"
           sizes="(max-width: 768px) 0px, 280px"
           aria-hidden
         />

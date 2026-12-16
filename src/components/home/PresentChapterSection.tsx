@@ -99,7 +99,7 @@ export function PresentChapterSection() {
           alt=""
           width={1122}
           height={1402}
-          className="pointer-events-none absolute right-0 bottom-0 z-0 hidden w-[clamp(180px,24vw,340px)] opacity-65 mix-blend-multiply select-none lg:block"
+          className="pointer-events-none absolute right-0 bottom-0 z-0 hidden w-[clamp(180px,24vw,340px)] opacity-100 mix-blend-multiply select-none lg:block"
           sizes="(max-width: 1024px) 0px, 340px"
           aria-hidden
         />
@@ -112,7 +112,7 @@ export function PresentChapterSection() {
                 alt=""
                 width={1448}
                 height={1086}
-                className="pointer-events-none mx-auto mb-4 h-auto w-[135px] opacity-90 mix-blend-multiply select-none sm:w-[155px] lg:mx-0"
+                className="pointer-events-none mx-auto mb-4 h-auto w-[135px] opacity-100 mix-blend-multiply select-none sm:w-[155px] lg:mx-0"
                 sizes="155px"
                 aria-hidden
               />

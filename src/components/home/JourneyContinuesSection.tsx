@@ -73,7 +73,7 @@ export function JourneyContinuesSection() {
         alt=""
         width={2172}
         height={724}
-        className="pointer-events-none relative z-0 -mt-10 h-auto w-full object-cover object-bottom opacity-90 mix-blend-multiply select-none sm:-mt-16 lg:-mt-28"
+        className="pointer-events-none relative z-0 -mt-10 h-auto w-full object-cover object-bottom opacity-100 mix-blend-multiply select-none sm:-mt-16 lg:-mt-28"
         sizes="100vw"
         aria-hidden
       />

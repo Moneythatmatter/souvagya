@@ -469,7 +469,7 @@ export function JourneySection() {
         alt=""
         width={1200}
         height={1310}
-        className="pointer-events-none absolute top-10 left-0 z-0 hidden w-[clamp(120px,15vw,220px)] opacity-35 mix-blend-multiply select-none md:block"
+        className="pointer-events-none absolute top-10 left-0 z-0 hidden w-[clamp(120px,15vw,220px)] opacity-100 mix-blend-multiply select-none md:block"
         sizes="(max-width: 768px) 0px, 220px"
         aria-hidden
       />
@@ -478,7 +478,7 @@ export function JourneySection() {
         alt=""
         width={1240}
         height={1269}
-        className="pointer-events-none absolute top-10 right-0 z-0 hidden w-[clamp(120px,15vw,220px)] opacity-35 mix-blend-multiply select-none md:block"
+        className="pointer-events-none absolute top-10 right-0 z-0 hidden w-[clamp(120px,15vw,220px)] opacity-100 mix-blend-multiply select-none md:block"
         sizes="(max-width: 768px) 0px, 220px"
         aria-hidden
       />
@@ -502,7 +502,7 @@ export function JourneySection() {
           alt=""
           width={1983}
           height={793}
-          className="pointer-events-none h-auto w-full opacity-90 mix-blend-multiply select-none"
+          className="pointer-events-none h-auto w-full opacity-100 mix-blend-multiply select-none"
           sizes="(max-width: 768px) 92vw, 896px"
           aria-hidden
         />
