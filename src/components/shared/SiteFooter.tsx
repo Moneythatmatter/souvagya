@@ -3,12 +3,14 @@ import Link from "next/link";
 export function SiteFooter({
   topHref = "/",
   mutedClassName = "text-[#c4c4c4]",
+  className = "border-t border-[#ebebeb] bg-white",
 }: {
   topHref?: string;
   mutedClassName?: string;
+  className?: string;
 }) {
   return (
-    <footer className="border-t border-[#ebebeb] bg-white px-4 py-5 sm:px-6 lg:px-10">
+    <footer className={`px-4 py-5 sm:px-6 lg:px-10 ${className}`}>
       <div
         className={`mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-3 text-[10px] font-medium tracking-[0.12em] uppercase sm:flex-nowrap sm:gap-6 sm:text-[11px] sm:tracking-[0.14em] ${mutedClassName}`}
       >

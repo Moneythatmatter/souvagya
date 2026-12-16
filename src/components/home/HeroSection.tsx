@@ -31,8 +31,8 @@ function IntroBlock({
       <MeltyText
         as="h1"
         text={["Dr. Souvagya", "Mohapatra"]}
-        className="mt-2.5 w-full font-[family-name:var(--font-inter)] text-[clamp(2.35rem,4.6vw,4.75rem)] font-semibold tracking-[-0.025em] text-[#111]"
-        lineClassName="leading-[1.02] lg:leading-[1.03] lg:whitespace-nowrap"
+        className="mt-2.5 w-full font-['Times_New_Roman',Times,serif] text-[clamp(3.438rem,6.7vw,6.75rem)] tracking-[-0.025em] text-[#111]"
+        lineClassName="leading-[0.98] lg:leading-[0.98] lg:whitespace-nowrap"
         initialScaleX={1}
         initialScaleY={1.12}
       />
@@ -71,15 +71,18 @@ export function HeroSection() {
   return (
     <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_90%_60%_at_50%_28%,#fafafa_0%,transparent_58%),linear-gradient(to_bottom,#ffffff_0%,#f6f6f6_42%,#efefef_72%,#ebebeb_100%)] pt-4 sm:pt-8 lg:pt-10">
       <div className="pointer-events-none absolute inset-0 z-[1]">
-        <Image
-          src={heroBackdrop}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[78%_bottom] opacity-40 mix-blend-multiply select-none sm:opacity-65 lg:object-right-bottom lg:opacity-30"
-          aria-hidden
-        />
+        <div className="absolute right-0 bottom-12 w-[116%] max-w-[640px] sm:bottom-14 sm:w-[96%] sm:max-w-none lg:bottom-16 lg:w-[88%] xl:bottom-20 xl:w-[84%]">
+          <Image
+            src={heroBackdrop}
+            alt=""
+            width={1774}
+            height={887}
+            priority
+            sizes="(max-width: 1024px) 100vw, 86vw"
+            className="h-auto w-full mix-blend-multiply select-none [mask-image:linear-gradient(to_top,transparent_0%,rgba(0,0,0,0.65)_12%,#000_26%)] [-webkit-mask-image:linear-gradient(to_top,transparent_0%,rgba(0,0,0,0.65)_12%,#000_26%)]"
+            aria-hidden
+          />
+        </div>
         <div
           className="absolute inset-0 bg-gradient-to-b from-white/85 via-[#f6f6f6]/35 to-transparent lg:hidden"
           aria-hidden
@@ -91,7 +94,7 @@ export function HeroSection() {
       </div>
 
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-16 bg-gradient-to-b from-transparent to-[#ebebeb] sm:h-20"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-20 bg-gradient-to-b from-transparent via-[#ebebeb]/70 to-[#ebebeb] sm:h-28 lg:h-36"
         aria-hidden
       />
 
@@ -121,10 +124,10 @@ export function HeroSection() {
             <IntroBlock centered className="relative z-20 w-full" />
           </div>
 
-          <div className="relative mt-6 w-full max-w-[23rem]">
+          <div className="relative mt-2 mb-3 w-full max-w-[27rem]">
             <HotelKeyTag className="absolute bottom-[16%] left-2 z-30 h-[5.25rem] w-[2.75rem] !mix-blend-normal" />
 
-            <div className="relative z-20 mx-auto w-[min(78vw,320px)]">
+            <div className="relative z-20 mx-auto w-[min(95vw,430px)]">
               <div className="hero-portrait-rise">
                 <PortraitFrame
                   src={heroImage}
@@ -161,7 +164,7 @@ export function HeroSection() {
         </div>
 
         {/* Desktop layout */}
-        <div className="hidden lg:grid lg:min-h-[650px] lg:grid-cols-12 lg:items-end xl:min-h-[700px]">
+        <div className="hidden lg:grid lg:min-h-[680px] lg:grid-cols-12 lg:items-end xl:min-h-[740px]">
           <div className="relative z-30 col-span-6 self-center pt-20 pb-14 xl:pt-24 xl:pb-16">
             <DecorativeScript className="top-1 left-6 z-10 origin-left -rotate-[12deg] text-[clamp(2.7rem,4.5vw,4rem)] leading-[0.86] opacity-35 xl:left-10">
               <span className="block">
@@ -213,8 +216,8 @@ export function HeroSection() {
             </div>
           </div>
 
-          <div className="pointer-events-none relative z-20 col-span-6 flex justify-start self-end">
-            <div className="w-[min(43vw,510px)] lg:-ml-4 xl:w-[min(41vw,545px)] xl:-ml-2">
+          <div className="pointer-events-none relative z-20 col-span-6 flex justify-start self-end lg:pb-14 xl:pb-16">
+            <div className="w-[min(55vw,700px)] lg:-ml-6 xl:w-[min(53vw,760px)] xl:-ml-4">
               <div className="hero-portrait-rise">
                 <PortraitFrame
                   src={heroImage}

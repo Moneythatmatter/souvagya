@@ -11,8 +11,31 @@ const quoteAccent = "#cc5500";
 
 export function MyStorySection() {
   return (
-    <section id="about" className="bg-[#ebebeb] pt-16 sm:pt-20 lg:pt-24">
-      <div className="mx-auto flex justify-center px-4 sm:px-6 lg:px-10">
+    <section
+      id="about"
+      className="relative overflow-x-clip bg-[#ebebeb] pt-16 sm:pt-20 lg:pt-24"
+    >
+      <div className="relative">
+        <Image
+          src="/images/background-image/04-Story-Heritage-Hotel.webp"
+          alt=""
+          width={1200}
+          height={1310}
+          className="pointer-events-none absolute top-2 left-0 z-0 hidden w-[clamp(140px,18vw,280px)] opacity-55 mix-blend-multiply select-none md:block"
+          sizes="(max-width: 768px) 0px, 280px"
+          aria-hidden
+        />
+        <Image
+          src="/images/background-image/05-Story-Garden-Veranda.webp"
+          alt=""
+          width={1240}
+          height={1269}
+          className="pointer-events-none absolute top-2 right-0 z-0 hidden w-[clamp(140px,18vw,280px)] opacity-55 mix-blend-multiply select-none md:block"
+          sizes="(max-width: 768px) 0px, 280px"
+          aria-hidden
+        />
+
+        <div className="relative z-10 mx-auto flex justify-center px-4 sm:px-6 lg:px-10">
         <div className="inline-flex max-w-full flex-col items-center gap-12 sm:gap-10 lg:flex-row lg:items-center lg:gap-7 xl:gap-11">
           <p
             className="pointer-events-none shrink-0 self-start pl-1 font-[family-name:var(--font-fasthand)] text-[clamp(3.25rem,11vw,4.75rem)] leading-none whitespace-nowrap text-[#c8c8c8] -rotate-[14deg] lg:self-center lg:pl-0 lg:text-[clamp(3.75rem,4.8vw,5.25rem)] lg:-rotate-[15deg] opacity-35"
@@ -36,6 +59,7 @@ export function MyStorySection() {
           </StoryPortraitReveal>
 
           <StorySignatureQuote accentColor={quoteAccent} />
+        </div>
         </div>
       </div>
 

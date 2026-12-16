@@ -462,9 +462,28 @@ export function JourneySection() {
   return (
     <section
       id="my-journey"
-      className="border-t border-[#efefef] bg-[#FAF9F9] px-6 py-16 lg:px-10 lg:py-20"
+      className="relative overflow-x-clip border-t border-[#efefef] bg-[#FAF9F9] px-6 py-16 lg:px-10 lg:py-20"
     >
-      <header className="mx-auto mb-14 max-w-[1400px] text-center lg:mb-20">
+      <Image
+        src="/images/background-image/04-Story-Heritage-Hotel.webp"
+        alt=""
+        width={1200}
+        height={1310}
+        className="pointer-events-none absolute top-10 left-0 z-0 hidden w-[clamp(120px,15vw,220px)] opacity-35 mix-blend-multiply select-none md:block"
+        sizes="(max-width: 768px) 0px, 220px"
+        aria-hidden
+      />
+      <Image
+        src="/images/background-image/05-Story-Garden-Veranda.webp"
+        alt=""
+        width={1240}
+        height={1269}
+        className="pointer-events-none absolute top-10 right-0 z-0 hidden w-[clamp(120px,15vw,220px)] opacity-35 mix-blend-multiply select-none md:block"
+        sizes="(max-width: 768px) 0px, 220px"
+        aria-hidden
+      />
+
+      <header className="relative z-10 mx-auto mb-10 max-w-[1400px] text-center lg:mb-14">
         <p
           className="mb-6 font-[family-name:var(--font-fasthand)] text-[clamp(3rem,12vw,76px)] leading-none text-[#e4e4e4] opacity-35 lg:mb-10"
           aria-hidden
@@ -476,6 +495,18 @@ export function JourneySection() {
           className="-mt-4 text-[58px] leading-[1.05] font-semibold tracking-tight text-[#111]"
         />
       </header>
+
+      <div className="relative z-10 mx-auto mb-12 max-w-4xl lg:mb-16">
+        <Image
+          src="/images/background-image/06-Journey-Hospitality-Panorama.webp"
+          alt=""
+          width={1983}
+          height={793}
+          className="pointer-events-none h-auto w-full opacity-90 mix-blend-multiply select-none"
+          sizes="(max-width: 768px) 92vw, 896px"
+          aria-hidden
+        />
+      </div>
 
       <div
         ref={timelineRef}

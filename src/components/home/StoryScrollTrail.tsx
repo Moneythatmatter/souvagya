@@ -90,7 +90,7 @@ export function TrailNode({ item, attr }: { item: TrailItem; attr: string }) {
 }
 
 const textBase =
-  "font-[family-name:var(--font-poppins)] text-[#1a1a1a] text-center font-medium leading-[1.18] tracking-tight text-[clamp(1.45rem,2.8vw,3.25rem)]";
+  "font-['Times_New_Roman',Times,serif] text-[#1a1a1a] text-center font-medium leading-[1.18] tracking-tight text-[clamp(1.45rem,2.8vw,3.25rem)]";
 
 export type TextSegment = {
   text: string;
@@ -350,6 +350,25 @@ export default function StoryScrollTrail() {
         data-stage
         className="relative h-[100svh] w-full overflow-hidden motion-reduce:hidden"
       >
+        <Image
+          src="/images/background-image/04-Story-Heritage-Hotel.webp"
+          alt=""
+          width={1200}
+          height={1310}
+          className="pointer-events-none absolute bottom-0 left-0 z-0 w-[clamp(120px,19vw,280px)] opacity-35 mix-blend-multiply select-none sm:opacity-50"
+          sizes="(max-width: 768px) 160px, 280px"
+          aria-hidden
+        />
+        <Image
+          src="/images/background-image/01-Hero-Odisha-Hotel-Backdrop.webp"
+          alt=""
+          width={1774}
+          height={887}
+          className="pointer-events-none absolute right-0 bottom-0 z-0 w-[clamp(170px,28vw,420px)] opacity-35 mix-blend-multiply select-none sm:opacity-55"
+          sizes="(max-width: 768px) 220px, 420px"
+          aria-hidden
+        />
+
         {LEFT_TRAIL_ITEMS.map((item, i) => (
           <TrailNode key={`arc-${i}`} item={item} attr="data-arc" />
         ))}

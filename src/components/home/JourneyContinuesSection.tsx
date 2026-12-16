@@ -10,8 +10,11 @@ const linkedInUrl = "https://www.linkedin.com/";
 
 export function JourneyContinuesSection() {
   return (
-    <section id="connect" className="border-t border-[#f0f0f0] bg-white">
-      <div className="relative mx-auto max-w-6xl overflow-hidden px-6 pt-20 pb-10 text-center sm:px-8 lg:pt-28 lg:pb-14">
+    <section
+      id="connect"
+      className="relative overflow-x-clip border-t border-[#f0f0f0] bg-white"
+    >
+      <div className="relative mx-auto max-w-6xl overflow-hidden px-6 pt-20 pb-6 text-center sm:px-8 lg:pt-28 lg:pb-8">
         <div className="relative z-10 mx-auto w-fit max-w-full">
           <Image
             src="/images/hotel-keycard.png"
@@ -45,7 +48,7 @@ export function JourneyContinuesSection() {
           />
         </div>
 
-        <div className="mx-auto mt-6 flex justify-center px-4 pt-10 pb-14 sm:pt-[3.5rem]">
+        <div className="mx-auto mt-6 flex justify-center px-4 pt-8 pb-4 sm:pt-12">
           <p
             className="pointer-events-none w-fit max-w-[min(94vw,34rem)] -rotate-[6deg] font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,10vw,4.25rem)] leading-[0.92] text-[#ededed] opacity-35 select-none"
             aria-hidden
@@ -59,7 +62,21 @@ export function JourneyContinuesSection() {
         </div>
       </div>
 
-      <SiteFooter topHref="#home" mutedClassName="text-[#bbb]" />
+      <SiteFooter
+        topHref="#home"
+        mutedClassName="text-[#777]"
+        className="relative z-10 border-t-0 bg-transparent"
+      />
+
+      <Image
+        src="/images/background-image/17-Footer-Odisha-Hospitality-Panorama.webp"
+        alt=""
+        width={2172}
+        height={724}
+        className="pointer-events-none relative z-0 -mt-10 h-auto w-full object-cover object-bottom opacity-90 mix-blend-multiply select-none sm:-mt-16 lg:-mt-28"
+        sizes="100vw"
+        aria-hidden
+      />
     </section>
   );
 }

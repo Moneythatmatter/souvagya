@@ -20,14 +20,18 @@ export function PortraitFrame({
   if (isHero) {
     return (
       <div className={`relative w-full ${className}`}>
-        <div className="relative aspect-[717/877] w-full">
+        <div className="relative aspect-[1.12/1] w-full overflow-hidden">
           <Image
             src={src}
             alt={alt}
             fill
             priority={priority}
-            className="object-contain object-[50%_94%] [mask-image:linear-gradient(to_top,transparent_0%,rgba(0,0,0,0.18)_14%,rgba(0,0,0,0.75)_28%,#000_42%)] [-webkit-mask-image:linear-gradient(to_top,transparent_0%,rgba(0,0,0,0.18)_14%,rgba(0,0,0,0.75)_28%,#000_42%)]"
-            sizes="(max-width: 768px) 90vw, 580px"
+            className="object-cover object-[50%_2%]"
+            sizes="(max-width: 768px) 95vw, 760px"
+          />
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[16%] bg-gradient-to-t from-[#efefef] via-[#efefef]/70 to-transparent lg:hidden"
+            aria-hidden
           />
         </div>
       </div>
