@@ -29,13 +29,17 @@ export type TrailItem =
 // Phase 1: Clean full-bleed frames gliding in from the left edge below Beat 1 text.
 export const LEFT_TRAIL_ITEMS: TrailItem[] = [
   { kind: "img", src: "/images/trailing-images/1F2A9324.JPG", w: 6000, h: 4000, size: 265, laneY: 0.03 },
+  { kind: "img", src: "/images/recognition-cert-doctorate.png", w: 211, h: 281, size: 170, laneY: 0.09 },
   { kind: "img", src: "/images/trailing-images/hotelier-india-cover-lighting.webp", w: 1141, h: 1378, size: 175, laneY: 0.14 },
   { kind: "block", color: "#cc5500", size: 42, laneY: 0.12 },
-  { kind: "img", src: "/images/trailing-images/IMG-20191003-WA0278.jpg", w: 1280, h: 960, size: 250, laneY: 0.08 },
+  { kind: "img", src: "/images/trailing-images/IMG-20191003-WA0278.jpg", w: 1280, h: 960, size: 250, laneY: 0.06 },
+  { kind: "img", src: "/images/recognition-cert-hotelier.png", w: 270, h: 193, size: 225, laneY: 0.13 },
   { kind: "img", src: "/images/trailing-images/IMG-20191017-WA0239.jpg", w: 854, h: 1280, size: 165, laneY: 0.02 },
-  { kind: "img", src: "/images/trailing-images/20260123_145158.jpg", w: 4000, h: 3000, size: 245, laneY: 0.13 },
+  { kind: "img", src: "/images/trailing-images/20260123_145158.jpg", w: 4000, h: 3000, size: 245, laneY: 0.11 },
+  { kind: "img", src: "/images/recognition-cert-lifetime.png", w: 148, h: 276, size: 135, laneY: 0.04 },
   { kind: "img", src: "/images/trailing-images/group-selfie-lighting.webp", w: 941, h: 1672, size: 145, laneY: 0.05 },
   { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0175.jpg", w: 1280, h: 854, size: 255, laneY: 0.11 },
+  { kind: "img", src: "/images/recognition-cert-poets.png", w: 215, h: 300, size: 165, laneY: 0.08 },
   { kind: "img", src: "/images/trailing-images/IMG-20191014-WA0380.jpg", w: 1280, h: 959, size: 235, laneY: 0.04 },
   { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0179.jpg", w: 1280, h: 854, size: 245, laneY: 0.15 },
   { kind: "img", src: "/images/trailing-images/IMG_5957 - Copy.JPG", w: 6000, h: 4000, size: 255, laneY: 0.07 },
@@ -43,22 +47,22 @@ export const LEFT_TRAIL_ITEMS: TrailItem[] = [
 
 // Phase 2: Smaller circular frames popping sequentially around the center text.
 export const RING_ITEMS: TrailItem[] = [
-  { kind: "img", src: "/images/gallery-network.png", w: 439, h: 262, size: 118 },
+  { kind: "img", src: "/images/trailing-images/DSC_8107 - Copy.JPG", w: 6048, h: 4024, size: 118 },
   { kind: "block", color: "#d98a4e", size: 42 },
-  { kind: "img", src: "/images/about-poets.jpg", w: 270, h: 310, size: 88 },
-  { kind: "img", src: "/images/gallery-trophy.png", w: 325, h: 263, size: 110 },
-  { kind: "img", src: "/images/about-icfai.jpg", w: 255, h: 290, size: 86 },
+  { kind: "img", src: "/images/trailing-images/IMG-20200229-WA0290.jpg", w: 720, h: 960, size: 88 },
+  { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0182.jpg", w: 1280, h: 854, size: 110 },
+  { kind: "img", src: "/images/trailing-images/IMG-20260713-WA0166(1).jpg", w: 905, h: 989, size: 86 },
   { kind: "block", color: "#cc5500", size: 32 },
-  { kind: "img", src: "/images/about-standing.jpg", w: 204, h: 308, size: 82 },
-  { kind: "img", src: "/images/gallery-group.png", w: 788, h: 388, size: 124 },
-  { kind: "img", src: "/images/recognition-gown.png", w: 573, h: 550, size: 96 },
+  { kind: "img", src: "/images/trailing-images/three-person-selfie-lighting.webp", w: 940, h: 1673, size: 82 },
+  { kind: "img", src: "/images/trailing-images/IMG_6260.JPG", w: 6000, h: 4000, size: 124 },
+  { kind: "img", src: "/images/trailing-images/IMG-20260827-WA0228.jpg", w: 1202, h: 1600, size: 96 },
   { kind: "block", color: "#8c6d53", size: 38 },
-  { kind: "img", src: "/images/gallery-podium.png", w: 325, h: 263, size: 108 },
-  { kind: "img", src: "/images/about-desk-clean.jpg", w: 199, h: 119, size: 114 },
-  { kind: "img", src: "/images/recognition-podium.png", w: 541, h: 537, size: 94 },
+  { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0195.jpg", w: 1280, h: 854, size: 108 },
+  { kind: "img", src: "/images/trailing-images/IMG-20191017-WA0235.jpg", w: 1280, h: 854, size: 114 },
+  { kind: "img", src: "/images/trailing-images/hotelier-india-cover-lighting.webp", w: 1141, h: 1378, size: 94 },
   { kind: "block", color: "#a67c52", size: 34 },
-  { kind: "img", src: "/images/gallery-award-three.png", w: 439, h: 262, size: 116 },
-  { kind: "img", src: "/images/gallery-portrait.png", w: 324, h: 549, size: 82 },
+  { kind: "img", src: "/images/trailing-images/IMG-20210822-WA0252.jpg", w: 1024, h: 768, size: 116 },
+  { kind: "img", src: "/images/trailing-images/IMG-20191017-WA0239.jpg", w: 854, h: 1280, size: 82 },
 ];
 
 const itemWidth = (size: number) =>
@@ -214,7 +218,7 @@ export default function StoryScrollTrail() {
 
       const pop = (el: HTMLElement, p: number, x: number, y: number) => {
         const k = Math.sin(Math.PI * p); // 0 -> 1 -> 0
-        gsap.set(el, { x, y, scale: k, opacity: Math.min(1, k * 2.5) });
+        gsap.set(el, { x, y, scale: k, opacity: k > 0.04 ? 1 : k * 25 });
       };
 
       let currentBeat = 0;
@@ -306,11 +310,11 @@ export default function StoryScrollTrail() {
               const x = (-0.58 + 1.1 * p) * W;
               const y = (laneY + Math.sin(Math.PI * p) * 0.14) * H;
               const scale = 0.72 + 0.28 * Math.sin(Math.PI * p);
-              const opacity = Math.min(1, p * 4.5, (1 - p) * 3.2);
+              const opacity = Math.min(1, p * 20, (1 - p) * 20);
               gsap.set(el, { x, y, scale, opacity });
             },
           },
-          i * 0.21,
+          i * 0.15,
         );
       });
 
@@ -355,8 +359,8 @@ export default function StoryScrollTrail() {
           alt=""
           width={1200}
           height={1310}
-          className="pointer-events-none absolute bottom-0 left-0 z-0 w-[clamp(190px,49vw,380px)] opacity-100 mix-blend-multiply select-none"
-          sizes="(max-width: 768px) 160px, 280px"
+          className="pointer-events-none absolute bottom-0 left-0 z-0 w-[clamp(245px,50vw,500px)] opacity-100 mix-blend-multiply select-none"
+          sizes="(max-width: 768px) 250px, 500px"
           aria-hidden
         />
         <Image
@@ -364,8 +368,8 @@ export default function StoryScrollTrail() {
           alt=""
           width={1774}
           height={887}
-          className="pointer-events-none absolute right-0 bottom-0 z-0 w-[clamp(170px,28vw,420px)] opacity-100 mix-blend-multiply select-none"
-          sizes="(max-width: 768px) 220px, 420px"
+          className="pointer-events-none absolute right-0 bottom-0 z-0 w-[clamp(320px,52vw,740px)] opacity-100 mix-blend-multiply select-none"
+          sizes="(max-width: 768px) 340px, 740px"
           aria-hidden
         />
 
