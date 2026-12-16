@@ -14,7 +14,7 @@ export function JourneyContinuesSection() {
       id="connect"
       className="relative overflow-x-clip border-t border-[#f0f0f0] bg-white"
     >
-      <div className="relative mx-auto max-w-6xl overflow-hidden px-6 pt-20 pb-6 text-center sm:px-8 lg:pt-28 lg:pb-8">
+      <div className="relative z-10 mx-auto max-w-6xl overflow-hidden px-6 pt-16 pb-0 text-center sm:px-8 lg:pt-24">
         <div className="relative z-10 mx-auto w-fit max-w-full">
           <Image
             src="/images/hotel-keycard.png"
@@ -39,7 +39,7 @@ export function JourneyContinuesSection() {
           />
         </div>
 
-        <div className="relative z-10 mx-auto mt-14 max-w-[15rem] sm:mt-16">
+        <div className="relative z-10 mx-auto mt-10 max-w-[15rem] sm:mt-12">
           <ArrowLinkCTA
             href={linkedInUrl}
             label="Find Souvagya on LinkedIn"
@@ -48,7 +48,7 @@ export function JourneyContinuesSection() {
           />
         </div>
 
-        <div className="mx-auto mt-6 flex justify-center px-4 pt-8 pb-4 sm:pt-12">
+        <div className="mx-auto mt-4 flex justify-center px-4 pt-6 pb-0 sm:pt-8">
           <p
             className="pointer-events-none w-fit max-w-[min(94vw,34rem)] -rotate-[6deg] font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,10vw,4.25rem)] leading-[0.92] text-[#ededed] opacity-35 select-none"
             aria-hidden
@@ -62,21 +62,17 @@ export function JourneyContinuesSection() {
         </div>
       </div>
 
-      <SiteFooter
-        topHref="#home"
-        mutedClassName="text-[#777]"
-        className="relative z-10 border-t-0 bg-transparent"
-      />
-
       <Image
         src="/images/background-image/17-Footer-Odisha-Hospitality-Panorama.webp"
         alt=""
         width={2172}
         height={724}
-        className="pointer-events-none relative z-0 -mt-10 h-auto w-full object-cover object-bottom opacity-100 mix-blend-multiply select-none sm:-mt-16 lg:-mt-28"
+        className="pointer-events-none relative z-0 -mt-12 h-auto w-full object-cover object-bottom opacity-100 mix-blend-multiply select-none sm:-mt-20 lg:-mt-32 xl:-mt-36"
         sizes="100vw"
         aria-hidden
       />
+
+      <SiteFooter topHref="#home" mutedClassName="text-[#777]" />
     </section>
   );
 }

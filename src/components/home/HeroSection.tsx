@@ -94,7 +94,7 @@ export function HeroSection() {
       </div>
 
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-20 bg-gradient-to-b from-transparent via-[#ebebeb]/75 to-[#ebebeb] sm:h-24 lg:h-28 xl:h-32"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-28 bg-gradient-to-t from-[#ebebeb] from-24% via-[#ebebeb]/85 via-55% to-transparent sm:h-36 lg:h-44 xl:h-48"
         aria-hidden
       />
 

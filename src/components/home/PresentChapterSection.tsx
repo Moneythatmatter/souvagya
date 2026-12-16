@@ -112,7 +112,7 @@ export function PresentChapterSection() {
                 alt=""
                 width={1448}
                 height={1086}
-                className="pointer-events-none mx-auto mb-4 h-auto w-[135px] opacity-100 mix-blend-multiply select-none sm:w-[155px] lg:mx-0"
+                className="pointer-events-none mx-auto h-auto w-[135px] opacity-100 mix-blend-multiply select-none sm:w-[240px] lg:mx-0"
                 sizes="155px"
                 aria-hidden
               />
@@ -137,16 +137,16 @@ export function PresentChapterSection() {
             </div>
           </div>
 
-          <ul className="flex flex-col justify-between gap-12 sm:gap-14">
+          <ul className="flex flex-col justify-center gap-12 sm:gap-14">
             {achievements.map((item) => (
               <li
                 data-rise
                 key={item.title}
-                className="flex flex-col items-center gap-3.5 text-center sm:gap-4 lg:flex-row lg:items-center lg:gap-7 lg:text-left"
+                className="flex flex-col items-center gap-2.5 text-center sm:gap-4 lg:flex-row lg:items-center lg:gap-7 lg:text-left"
               >
                 <LaurelBadge label={item.badge} />
                 <div>
-                  <h3 className="text-[1.15rem] font-bold leading-snug text-[#1a1a1a] sm:text-[1.35rem]">
+                  <h3 className="text-[1.15rem] font-semibold! leading-snug text-[#1a1a1a] sm:text-[1.35rem]">
                     {item.title}
                   </h3>
                   <p className="mx-auto mt-1.5 max-w-[22rem] text-[15px] leading-relaxed text-[#8a8a8a] lg:mx-0 lg:max-w-md">

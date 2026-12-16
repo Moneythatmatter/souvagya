@@ -328,9 +328,8 @@ export function SpatialGallery({ photos }: SpatialGalleryProps) {
           onPointerUp={endPointerDrag}
           onPointerCancel={endPointerDrag}
           onWheel={handleWheel}
-          className={`relative mx-auto h-[460px] w-full overflow-hidden rounded-3xl select-none touch-pan-y sm:h-[540px] lg:h-[620px] ${
-            isDragging ? "cursor-grabbing" : "cursor-grab"
-          }`}
+          className={`relative mx-auto h-[460px] w-full overflow-hidden rounded-3xl select-none touch-pan-y sm:h-[540px] lg:h-[620px] ${isDragging ? "cursor-grabbing" : "cursor-grab"
+            }`}
         >
           {/* Orbiting outer spatial frames */}
           {slotConfigs.map((photo, index) => {
@@ -356,11 +355,10 @@ export function SpatialGallery({ photos }: SpatialGalleryProps) {
                 onFocus={() => setActiveIndex(index)}
                 onClick={() => handleTileActivate(index)}
                 style={{ width, height }}
-                className={`group absolute top-1/2 left-1/2 overflow-hidden rounded-xl bg-[#f3f3f3] shadow-[0_12px_28px_rgba(0,0,0,0.09)] transition-[box-shadow,ring] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#cc5500] ${
-                  isActive
-                    ? "ring-2 ring-[#cc5500] ring-offset-2 ring-offset-white shadow-[0_16px_36px_rgba(204,85,0,0.18)]"
-                    : "hover:ring-1 hover:ring-black/15"
-                }`}
+                className={`group absolute top-1/2 left-1/2 overflow-hidden rounded-xl bg-[#f3f3f3] shadow-[0_12px_28px_rgba(0,0,0,0.09)] transition-[box-shadow,ring] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#cc5500] ${isActive
+                  ? "ring-2 ring-[#cc5500] ring-offset-2 ring-offset-white shadow-[0_16px_36px_rgba(204,85,0,0.18)]"
+                  : "hover:ring-1 hover:ring-black/15"
+                  }`}
               >
                 <Image
                   src={photo.src}
@@ -432,9 +430,6 @@ export function SpatialGallery({ photos }: SpatialGalleryProps) {
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     sizes="(max-width: 640px) 200px, 320px"
                   />
-                  <span className="absolute right-2.5 bottom-2.5 flex size-7 items-center justify-center rounded-full bg-white/85 text-[#222] opacity-85 shadow-sm backdrop-blur-sm transition-all duration-200 group-hover:scale-105 group-hover:opacity-100">
-                    <Expand className="size-3.5" aria-hidden />
-                  </span>
                 </motion.button>
               </AnimatePresence>
             </div>

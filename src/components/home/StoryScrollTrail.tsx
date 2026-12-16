@@ -355,7 +355,7 @@ export default function StoryScrollTrail() {
           alt=""
           width={1200}
           height={1310}
-          className="pointer-events-none absolute bottom-0 left-0 z-0 w-[clamp(120px,19vw,280px)] opacity-100 mix-blend-multiply select-none"
+          className="pointer-events-none absolute bottom-0 left-0 z-0 w-[clamp(190px,49vw,380px)] opacity-100 mix-blend-multiply select-none"
           sizes="(max-width: 768px) 160px, 280px"
           aria-hidden
         />
