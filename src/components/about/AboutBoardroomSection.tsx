@@ -85,7 +85,18 @@ export function AboutBoardroomSection() {
         <div className="absolute bottom-8 left-1/4 size-48 rounded-full bg-white/70 blur-3xl" />
         <div className="absolute top-16 right-10 size-56 rounded-full bg-white/60 blur-3xl" />
       </div>
-      <BoardroomContent />
+      <Image
+        src="/images/new-background-images/06-Flowering-Coastal-Garden.png"
+        alt=""
+        width={2172}
+        height={724}
+        className="pointer-events-none absolute bottom-0 left-0 z-0 h-auto w-[85%] max-w-[680px] object-contain object-left-bottom mix-blend-multiply select-none sm:w-[62%] lg:w-[46%] xl:w-[44%]"
+        sizes="(max-width: 1024px) 85vw, 680px"
+        aria-hidden
+      />
+      <div className="relative z-10">
+        <BoardroomContent />
+      </div>
     </section>
   );
 }

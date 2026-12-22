@@ -90,7 +90,16 @@ export function AboutPage() {
               <div className="absolute top-8 left-10 size-56 rounded-full bg-white/70 blur-3xl" />
               <div className="absolute right-8 bottom-10 size-64 rounded-full bg-white/80 blur-3xl" />
             </div>
-            <div className="relative mx-auto grid w-full max-w-9xl items-center gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12">
+            <Image
+              src="/images/new-background-images/07-Recognition-Facade-and-Laurels.png"
+              alt=""
+              width={2172}
+              height={724}
+              className="pointer-events-none absolute bottom-0 left-1/2 z-0 h-auto w-[min(92vw,760px)] -translate-x-1/2 object-contain object-bottom mix-blend-multiply select-none"
+              sizes="(max-width: 768px) 92vw, 760px"
+              aria-hidden
+            />
+            <div className="relative z-10 mx-auto grid w-full max-w-9xl items-center gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12">
               <figure className="relative order-2 mx-auto mt-4 w-full max-w-[560px] lg:order-none lg:mt-0 lg:justify-self-start">
                 <Image
                   src="/images/about-recognition.png"

@@ -129,6 +129,8 @@ export function AboutGroundUpSection({
     const rightEls = Array.from(stage.querySelectorAll<HTMLElement>("[data-arc-right]"));
     const topBlend = stage.querySelector<HTMLElement>("[data-top-blend]");
     const beat = stage.querySelector<HTMLElement>("[data-groundup-beat]");
+    const beatBackdrop =
+      beat?.querySelector<HTMLElement>("[data-beat-backdrop]") ?? null;
     const chars = beat
       ? Array.from(beat.querySelectorAll<HTMLElement>("[data-char]"))
       : [];
@@ -331,9 +333,14 @@ export function AboutGroundUpSection({
         boardroomStage?.querySelector<HTMLElement>("[data-boardroom-copy]") ?? null;
       const boardroomFigure =
         boardroomStage?.querySelector<HTMLElement>("[data-boardroom-figure]") ?? null;
-      const boardroomParts = [boardroomCopy, boardroomFigure].filter(
-        (el): el is HTMLElement => el !== null,
-      );
+      const boardroomBackdrop =
+        boardroomStage?.querySelector<HTMLElement>("[data-boardroom-backdrop]") ??
+        null;
+      const boardroomParts = [
+        boardroomCopy,
+        boardroomFigure,
+        boardroomBackdrop,
+      ].filter((el): el is HTMLElement => el !== null);
 
       let boardroomShown = false;
       if (boardroomStage) {
@@ -423,7 +430,7 @@ export function AboutGroundUpSection({
         {
           enter: t(BEAT_ENTER_PROGRESS),
           exit: t(BEAT_EXIT_PROGRESS),
-          ctrl: createCharBeat(beat, chars),
+          ctrl: createCharBeat(beat, chars, beatBackdrop ? [beatBackdrop] : []),
         },
         {
           enter: t(CAREER_ENTER_PROGRESS),
@@ -859,7 +866,22 @@ export function AboutGroundUpSection({
           data-groundup-beat
           className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-6 opacity-0 motion-reduce:hidden"
         >
-          <p className="max-w-[30ch] text-center font-[family-name:var(--font-poppins)] text-[clamp(1.25rem,2.35vw,2.5rem)] leading-[1.24] font-medium tracking-tight text-[#1a1a1a] md:max-w-[34ch]">
+          <div
+            data-beat-backdrop
+            className="pointer-events-none absolute right-2 bottom-2 z-0 w-[68%] max-w-[540px] sm:right-6 sm:bottom-4 sm:w-[46%] lg:right-10 lg:bottom-6 lg:w-[36%] xl:w-[34%]"
+            aria-hidden
+          >
+            <Image
+              src="/images/new-background-images/05-Hotel-Key-and-Luggage-Tag.png"
+              alt=""
+              width={1536}
+              height={1024}
+              className="h-auto w-full object-contain object-right-bottom mix-blend-multiply select-none"
+              sizes="(max-width: 640px) 68vw, 540px"
+              aria-hidden
+            />
+          </div>
+          <p className="relative z-10 max-w-[30ch] text-center font-[family-name:var(--font-poppins)] text-[clamp(1.25rem,2.35vw,2.5rem)] leading-[1.24] font-medium tracking-tight text-[#1a1a1a] md:max-w-[34ch]">
             <SplitJumpText segments={GROUND_UP_STATEMENT} />
           </p>
         </div>
@@ -978,11 +1000,28 @@ export function AboutGroundUpSection({
           data-boardroom-stage
           className="pointer-events-none absolute inset-0 z-50 flex items-center justify-center px-6 py-8 opacity-0 motion-reduce:hidden lg:px-10"
         >
-          <BoardroomContent
-            signatureTrigger="manual"
-            signatureActive={boardroomActive}
-            compactForStage
-          />
+          <div
+            data-boardroom-backdrop
+            className="pointer-events-none absolute bottom-0 left-0 z-0 w-[85%] max-w-[680px] sm:w-[62%] lg:w-[46%] xl:w-[44%]"
+            aria-hidden
+          >
+            <Image
+              src="/images/new-background-images/06-Flowering-Coastal-Garden.png"
+              alt=""
+              width={2172}
+              height={724}
+              className="h-auto w-full object-contain object-left-bottom mix-blend-multiply select-none"
+              sizes="(max-width: 1024px) 85vw, 680px"
+              aria-hidden
+            />
+          </div>
+          <div className="relative z-10 w-full">
+            <BoardroomContent
+              signatureTrigger="manual"
+              signatureActive={boardroomActive}
+              compactForStage
+            />
+          </div>
         </div>
 
         {/* Reduced-motion fallback: static combined view */}
