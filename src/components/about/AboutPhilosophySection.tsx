@@ -2,6 +2,7 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import {
   LEFT_TRAIL_ITEMS,
@@ -71,6 +72,7 @@ type TrailBandProps = {
   as?: "h2" | "p";
   headingClassName: string;
   topPaddingClassName?: string;
+  backdropImage?: { src: string; width: number; height: number };
 };
 
 function PhilosophyTrailBand({
@@ -81,6 +83,7 @@ function PhilosophyTrailBand({
   as = "p",
   headingClassName,
   topPaddingClassName = "pt-[16svh] sm:pt-[15svh]",
+  backdropImage,
 }: TrailBandProps) {
   const bandRef = useRef<HTMLElement>(null);
 
@@ -237,6 +240,18 @@ function PhilosophyTrailBand({
         aria-hidden
       />
 
+      {backdropImage ? (
+        <Image
+          src={backdropImage.src}
+          alt=""
+          width={backdropImage.width}
+          height={backdropImage.height}
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-auto w-full object-cover object-bottom mix-blend-multiply select-none"
+          sizes="100vw"
+          aria-hidden
+        />
+      ) : null}
+
       <div className="relative h-full w-full overflow-hidden motion-reduce:hidden">
         {items.map((item, i) => (
           <TrailNode key={`trail-${direction}-${i}`} item={item} attr="data-arc" />
@@ -300,6 +315,11 @@ export function AboutPhilosophySection() {
         as="h2"
         segments={PHILOSOPHY_BEAT_1}
         headingClassName="max-w-[28ch] font-[family-name:var(--font-poppins)] text-[clamp(1.55rem,3.3vw,3rem)] font-semibold leading-[1.22] tracking-tight text-[#111]"
+        backdropImage={{
+          src: "/images/new-background-images/01-Beachfront-Resort-and-Palms.png",
+          width: 2146,
+          height: 732,
+        }}
       />
 
       {/* Reduced-motion fallback for Beat 2 (animated inside AboutGroundUpSection in normal motion) */}

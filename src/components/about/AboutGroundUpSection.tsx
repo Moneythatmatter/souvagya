@@ -720,7 +720,16 @@ export function AboutGroundUpSection({
           data-mobile-beat1
           className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-6 text-center opacity-0 sm:hidden motion-reduce:hidden"
         >
-          <h2 className="max-w-[26ch] font-[family-name:var(--font-poppins)] text-[clamp(1.55rem,3.3vw,3rem)] font-semibold leading-[1.22] tracking-tight text-[#111]">
+          <Image
+            src="/images/new-background-images/01-Beachfront-Resort-and-Palms.png"
+            alt=""
+            width={2146}
+            height={732}
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-auto w-full opacity-80 mix-blend-multiply select-none"
+            sizes="100vw"
+            aria-hidden
+          />
+          <h2 className="relative z-10 max-w-[26ch] font-[family-name:var(--font-poppins)] text-[clamp(1.55rem,3.3vw,3rem)] font-semibold leading-[1.22] tracking-tight text-[#111]">
             <SplitJumpText segments={PHILOSOPHY_BEAT_1} />
           </h2>
         </div>
