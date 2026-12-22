@@ -124,6 +124,7 @@ export function AboutGroundUpSection({
     const gridFigure = grid?.querySelector<HTMLElement>("[data-grid-figure]") ?? null;
     const mobileBeat1 = stage.querySelector<HTMLElement>("[data-mobile-beat1]");
     const introStage = stage.querySelector<HTMLElement>("[data-groundup-intro]");
+    const introBackdrop = stage.querySelector<HTMLElement>("[data-intro-backdrop]");
     const introSub = introStage?.querySelector<HTMLElement>("[data-intro-sub]") ?? null;
     const rightEls = Array.from(stage.querySelectorAll<HTMLElement>("[data-arc-right]"));
     const topBlend = stage.querySelector<HTMLElement>("[data-top-blend]");
@@ -401,6 +402,7 @@ export function AboutGroundUpSection({
 
       const mobileBeat1Ctrl = isMobile ? initCharBeat(mobileBeat1) : null;
       const introBeat = initCharBeat(introStage, introSub ? [introSub] : []);
+      if (introBackdrop) gsap.set(introBackdrop, { opacity: 0 });
       gsap.set(rightEls, {
         xPercent: -50,
         yPercent: -50,
@@ -448,6 +450,34 @@ export function AboutGroundUpSection({
       let mobileBeat1Active = false;
       let introActive = false;
 
+      const showIntro = () => {
+        if (!introBeat || introActive) return;
+        introActive = true;
+        introBeat.show();
+        if (introBackdrop) {
+          gsap.to(introBackdrop, {
+            opacity: 1,
+            duration: 0.45,
+            ease: "power2.out",
+            overwrite: true,
+          });
+        }
+      };
+
+      const hideIntro = (upward: boolean) => {
+        if (!introBeat || !introActive) return;
+        introActive = false;
+        introBeat.hide(upward);
+        if (introBackdrop) {
+          gsap.to(introBackdrop, {
+            opacity: 0,
+            duration: 0.22,
+            ease: "power2.out",
+            overwrite: true,
+          });
+        }
+      };
+
       const tl = gsap.timeline({
         defaults: { ease: "none" },
         onUpdate: () => {
@@ -473,16 +503,10 @@ export function AboutGroundUpSection({
             ? p >= offset && p < t(INTRO_EXIT_PROGRESS)
             : p < t(INTRO_EXIT_PROGRESS) &&
               rect.top <= window.innerHeight * 0.75;
-          if (introBeat) {
-            if (inIntroWindow) {
-              if (!introActive) {
-                introActive = true;
-                introBeat.show();
-              }
-            } else if (introActive) {
-              introActive = false;
-              introBeat.hide(p >= t(INTRO_EXIT_PROGRESS));
-            }
+          if (inIntroWindow) {
+            showIntro();
+          } else {
+            hideIntro(p >= t(INTRO_EXIT_PROGRESS));
           }
 
           beatSpecs.forEach(({ enter, exit, ctrl }) => {
@@ -649,11 +673,9 @@ export function AboutGroundUpSection({
             }
           } else if (
             introBeat &&
-            tl.progress() < t(INTRO_EXIT_PROGRESS) &&
-            !introActive
+            tl.progress() < t(INTRO_EXIT_PROGRESS)
           ) {
-            introActive = true;
-            introBeat.show();
+            showIntro();
           }
         },
         onLeaveBack: () => {
@@ -661,10 +683,7 @@ export function AboutGroundUpSection({
             mobileBeat1Active = false;
             mobileBeat1Ctrl.hide(false);
           }
-          if (introBeat && introActive) {
-            introActive = false;
-            introBeat.hide(false);
-          }
+          hideIntro(false);
         },
       });
 
@@ -735,6 +754,36 @@ export function AboutGroundUpSection({
         </div>
 
         {/* Stage 0: Philosophy beat 2 + right-sweeping trailing images transitioning straight into Stage 1 */}
+        <div
+          data-intro-backdrop
+          className="pointer-events-none absolute bottom-0 left-0 z-[2] w-[95%] max-w-[960px] opacity-0 sm:w-[78%] lg:w-[68%] xl:w-[64%] motion-reduce:hidden"
+          aria-hidden
+        >
+          <Image
+            src="/images/new-background-images/02-City-Hotel-and-Reflecting-Pool.png"
+            alt=""
+            width={1942}
+            height={809}
+            className="h-auto w-full object-contain object-left-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_right,#000_78%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_right,#000_78%,transparent_100%)]"
+            sizes="(max-width: 1024px) 95vw, 66vw"
+            aria-hidden
+          />
+        </div>
+        <div
+          data-intro-backdrop
+          className="pointer-events-none absolute bottom-0 left-0 z-[2] w-[95%] max-w-[960px] opacity-0 sm:w-[78%] lg:w-[68%] xl:w-[64%] motion-reduce:hidden"
+          aria-hidden
+        >
+          <Image
+            src="/images/new-background-images/02-City-Hotel-and-Reflecting-Pool.png"
+            alt=""
+            width={1942}
+            height={809}
+            className="h-auto w-full object-contain object-left-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_right,#000_78%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_right,#000_78%,transparent_100%)]"
+            sizes="(max-width: 1024px) 95vw, 66vw"
+            aria-hidden
+          />
+        </div>
         {RIGHT_TRAIL_ITEMS.map((item, i) => (
           <TrailNode key={`right-trail-${i}`} item={item} attr="data-arc-right" />
         ))}
@@ -742,7 +791,7 @@ export function AboutGroundUpSection({
           data-groundup-intro
           className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-start px-6 pt-[15svh] text-center opacity-0 sm:pt-[14svh] motion-reduce:hidden"
         >
-          <p className="max-w-[30ch] font-[family-name:var(--font-poppins)] text-[clamp(1.3rem,2.6vw,2.35rem)] font-medium leading-[1.3] tracking-tight text-[#444]">
+          <p className="max-w-[30ch] font-['Times_New_Roman',Times,serif] text-[clamp(1.3rem,2.6vw,2.35rem)] font-medium leading-[1.3] tracking-tight text-[#444]">
             <SplitJumpText segments={PHILOSOPHY_BEAT_2} />
           </p>
           <p

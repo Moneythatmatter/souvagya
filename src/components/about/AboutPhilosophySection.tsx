@@ -324,13 +324,22 @@ export function AboutPhilosophySection() {
 
       {/* Reduced-motion fallback for Beat 2 (animated inside AboutGroundUpSection in normal motion) */}
       <section
-        className="hidden bg-[#e5e5e5] bg-cover bg-center bg-no-repeat px-6 py-16 text-center motion-reduce:block"
+        className="relative hidden overflow-hidden bg-[#e5e5e5] bg-cover bg-center bg-no-repeat px-6 py-16 text-center motion-reduce:block"
         style={{
           backgroundImage: "url('/images/background-image/about-bg.png')",
         }}
       >
-        <div className="mx-auto max-w-3xl">
-          <p className="text-[clamp(1.35rem,2.7vw,2.5rem)] leading-snug text-[#444]">
+        <Image
+          src="/images/new-background-images/02-City-Hotel-and-Reflecting-Pool.png"
+          alt=""
+          width={1942}
+          height={809}
+          className="pointer-events-none absolute bottom-0 left-0 z-0 h-auto w-[95%] max-w-[960px] object-contain object-left-bottom opacity-70 mix-blend-multiply select-none [mask-image:linear-gradient(to_right,#000_78%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_right,#000_78%,transparent_100%)] sm:w-[78%] lg:w-[68%] xl:w-[64%]"
+          sizes="(max-width: 1024px) 95vw, 66vw"
+          aria-hidden
+        />
+        <div className="relative z-10 mx-auto max-w-3xl">
+          <p className="font-['Times_New_Roman',Times,serif] text-[clamp(1.35rem,2.7vw,2.5rem)] leading-snug text-[#444]">
             <SplitJumpText segments={PHILOSOPHY_BEAT_2} />
           </p>
           <p
