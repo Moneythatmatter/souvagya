@@ -17,37 +17,37 @@ const SPINE = 48;
 
 const chapters = [
   {
-    years: "1994",
+    years: "1994-1997",
     title: "The first chapter",
-    place: "MAYFAIR Puri",
+    place: "MAYFAIR ROULKELA",
     body: "Hotel operations laid the foundation: understanding the guest, supporting the team, and learning how a hotel works.",
     image: "/images/home-journey-1994.png",
-    imageAlt: "Coastal hotel in Puri",
+    imageAlt: "Coastal hotel in Rourkela",
     imageWidth: 553,
     imageHeight: 369,
   },
   {
-    years: "1995–1997",
+    years: "1997–1998",
     title: "Growing into responsibility",
-    place: "MAYFAIR Rourkela",
-    body: "Greater responsibility brought a closer understanding of people, service, and everyday hotel performance.",
+    place: "MAYFAIR Darjeeling",
+    body: "Management roles across Darjeeling to broaden his experience across destinations.",
     image: "/images/home-journey-1995.png",
     imageAlt: "Hotel reception desk",
     imageWidth: 528,
     imageHeight: 352,
   },
   {
-    years: "1997–2000",
-    title: "A wider perspective",
-    place: "MAYFAIR Hotels & Resorts",
-    body: "Management roles across Darjeeling, Rourkela, and Bhubaneswar broadened his experience across properties and destinations.",
+    years: "1998–1999",
+    title: "Nostalgic Atmosphere",
+    place: "MAYFAIR ROULKELA",
+    body: "Greater responsibility brought a closer understanding of people, service, and everyday hotel performance.",
     image: "/images/home-journey-1997.png",
     imageAlt: "Three destination hotels",
     imageWidth: 601,
     imageHeight: 240,
   },
   {
-    years: "2000–2005",
+    years: "1999-2005",
     title: "Leading a hotel",
     place: "MAYFAIR Lagoon",
     body: "As General Manager, he brought the whole picture together: teams, guest experiences, and business performance.",
@@ -67,7 +67,7 @@ const chapters = [
     imageHeight: 324,
   },
   {
-    years: "2010–2020",
+    years: "2010–2021",
     title: "Helping lead the group",
     place: "MAYFAIR Hotels & Resorts",
     body: "As Chief Operating Officer and later Executive Director, operational experience met broader business leadership.",
@@ -81,10 +81,13 @@ const chapters = [
     title: "Opening a regional chapter",
     place: "Atmosphere Core",
     body: "Leading the group’s business across India, Nepal, Bhutan, and Sri Lanka.",
-    image: "/images/home-journey-2021.png",
+    image: "/images/home-journey-21.webp",
     imageAlt: "Regional expansion across South Asia",
-    imageWidth: 628,
-    imageHeight: 314,
+    imageWidth: 1756,
+    imageHeight: 896,
+    imageClassName:
+      "mx-auto w-[min(86vw,620px)] shrink-0 lg:mx-0 lg:w-[min(46vw,620px)]",
+    imageBlendClassName: "mix-blend-multiply",
   },
 ];
 
@@ -216,23 +219,31 @@ function ChapterCopy({
   );
 }
 
+type Chapter = (typeof chapters)[number] & {
+  imageClassName?: string;
+  imageBlendClassName?: string;
+};
+
 function ChapterIllustration({
   chapter,
   imageRef,
 }: {
-  chapter: (typeof chapters)[number];
+  chapter: Chapter;
   imageRef: (node: HTMLDivElement | null) => void;
 }) {
   return (
-    <div ref={imageRef} className="mx-auto w-[min(72vw,490px)] lg:mx-0">
+    <div
+      ref={imageRef}
+      className={chapter.imageClassName ?? "mx-auto w-[min(72vw,490px)] lg:mx-0"}
+    >
       <div data-journey-reveal className="will-change-transform">
         <Image
           src={chapter.image}
           alt={chapter.imageAlt}
           width={chapter.imageWidth}
           height={chapter.imageHeight}
-          className="h-auto w-full object-contain"
-          sizes="420px"
+          className={`h-auto w-full object-contain ${chapter.imageBlendClassName ?? ""}`}
+          sizes={chapter.imageClassName ? "(max-width: 1024px) 86vw, 620px" : "420px"}
         />
       </div>
     </div>
