@@ -359,7 +359,7 @@ export function JourneyPage() {
       <main>
         <JourneyIntroSection />
 
-        <section className="relative z-20 -mt-[12svh] px-6 pb-20 sm:-mt-[15svh] lg:-mt-[17svh] lg:px-10 lg:pb-28 motion-reduce:mt-0">
+        <section className="relative z-20 px-6 pt-24 pb-20 sm:pt-28 lg:px-10 lg:pt-36 lg:pb-28">
           <div
             ref={timelineRef}
             className="relative mx-auto max-w-[1320px] overflow-visible pt-4 pb-20"

@@ -226,7 +226,7 @@ function AboutStyleClosingSection({
 
       <p
         data-close-item
-        className="mt-10 -rotate-[6deg] font-[family-name:var(--font-fasthand)] text-[clamp(1.85rem,8.8vw,4.2rem)] leading-none text-[#cc5500] sm:mt-12"
+        className="mt-10 -rotate-[3deg] font-[family-name:var(--font-fasthand)] text-[clamp(1.85rem,8.8vw,4.2rem)] leading-none text-[#cc5500] sm:mt-12"
       >
         <span className="sr-only">the journey continues...</span>
         <CalligraphySignature

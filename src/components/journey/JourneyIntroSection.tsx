@@ -256,22 +256,46 @@ export function JourneyIntroSection() {
       {/* Beat 2: In-place instant transition into The Early Chapters */}
       <div
         data-beat-2
-        className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center motion-reduce:static motion-reduce:pointer-events-auto motion-reduce:mt-16 motion-reduce:bg-white motion-reduce:py-10"
+        className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-6 pb-32 text-center sm:pb-40 lg:pb-48 motion-reduce:relative motion-reduce:pointer-events-auto motion-reduce:mt-16 motion-reduce:bg-white motion-reduce:pt-12 motion-reduce:pb-44 lg:motion-reduce:pb-64"
       >
-        <p
-          data-rise
-          className="font-[family-name:var(--font-fasthand)] text-[clamp(2rem,4vw,2.6rem)] leading-tight"
-          style={{ color: accent }}
-        >
-          the early chapters
-        </p>
+        <div className="relative z-10">
+          <p
+            data-rise
+            className="font-[family-name:var(--font-fasthand)] text-[clamp(2rem,4vw,2.6rem)] leading-tight"
+            style={{ color: accent }}
+          >
+            the early chapters
+          </p>
 
-        <h2
-          data-gsap-reveal
-          className="mt-2 font-[family-name:var(--font-poppins)] text-[clamp(2rem,4.75vw,4.25rem)] font-semibold leading-[1.05] tracking-tight text-[#111]"
-        >
-          <SplitJumpText segments={EARLY_CHAPTERS_SEGMENTS} />
-        </h2>
+          <h2
+            data-gsap-reveal
+            className="mt-2 font-[family-name:var(--font-poppins)] text-[clamp(2rem,4.75vw,4.25rem)] font-semibold leading-[1.05] tracking-tight text-[#111]"
+          >
+            <SplitJumpText segments={EARLY_CHAPTERS_SEGMENTS} />
+          </h2>
+        </div>
+
+        <Image
+          data-rise
+          src="/images/background-image/journey/03-Early-Chapters-Service-Bell-and-Key.png"
+          alt=""
+          width={1536}
+          height={1024}
+          className="pointer-events-none absolute bottom-4 left-2 z-0 h-auto w-[160px] object-contain mix-blend-multiply select-none sm:bottom-6 sm:left-6 sm:w-[250px] lg:bottom-6 lg:left-8 lg:w-[clamp(280px,30vw,460px)]"
+          sizes="(max-width: 640px) 160px, (max-width: 1024px) 250px, 30vw"
+          aria-hidden
+        />
+
+        <Image
+          data-rise
+          src="/images/background-image/journey/04-Early-Chapters-Garden-Veranda.png"
+          alt=""
+          width={1536}
+          height={1024}
+          className="pointer-events-none absolute right-0 bottom-2 z-0 h-auto w-[210px] object-contain mix-blend-multiply select-none sm:bottom-4 sm:w-[320px] lg:bottom-4 lg:w-[clamp(380px,42vw,640px)]"
+          sizes="(max-width: 640px) 210px, (max-width: 1024px) 320px, 42vw"
+          aria-hidden
+        />
       </div>
     </section>
   );

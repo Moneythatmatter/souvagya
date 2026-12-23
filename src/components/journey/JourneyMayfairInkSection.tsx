@@ -30,10 +30,10 @@ const FLOAT_DURATIONS = [2.4, 2.8, 2.6, 3.0];
 
 export function JourneyDoctorateContent() {
   return (
-    <div className="relative mx-auto grid w-full max-w-[1440px] items-center gap-6 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-10 lg:pl-12 xl:gap-12 xl:pl-20">
+    <div className="relative mx-auto grid w-full max-w-[1440px] items-center gap-6 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-start lg:gap-10 lg:pl-12 xl:gap-12 xl:pl-20">
       <figure
         data-stage-rise
-        className="relative mx-auto w-full max-w-[340px] sm:max-w-[460px] lg:mx-0 lg:w-fit lg:max-w-[500px]"
+        className="relative mx-auto w-full max-w-[340px] sm:max-w-[460px] lg:mx-0 lg:mt-3 lg:w-fit lg:max-w-[500px]"
       >
         <div className="relative bg-white p-2.5 shadow-[0_16px_40px_rgba(0,0,0,0.08)] sm:p-3.5">
           <Image
@@ -94,6 +94,20 @@ export function JourneyDoctorateContent() {
           Conferred a Doctorate in Philosophy in Hospitality and Tourism for his
           contributions to the industry.
         </p>
+        <div
+          data-stage-rise
+          className="mt-5 flex justify-center sm:mt-6 lg:mt-8 lg:justify-start"
+        >
+          <Image
+            src="/images/background-image/journey/05-Recognition-Facade-and-Laurels.png"
+            alt=""
+            width={2172}
+            height={724}
+            className="pointer-events-none h-auto max-h-[18svh] w-full max-w-[360px] object-contain mix-blend-multiply select-none sm:max-h-[21svh] sm:max-w-[500px] lg:max-h-[24svh] lg:max-w-[660px]"
+            sizes="(max-width: 640px) 360px, (max-width: 1024px) 500px, 660px"
+            aria-hidden
+          />
+        </div>
       </div>
     </div>
   );
