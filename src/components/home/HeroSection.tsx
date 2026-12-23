@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 import { MeltyText } from "@/components/shared/MeltyText";
-import { DecorativeScript } from "./DecorativeScript";
 import { HotelKeyTag } from "./HotelKeyTag";
 import { PortraitFrame } from "./PortraitFrame";
 
@@ -69,8 +68,8 @@ function BioCopy({
 
 export function HeroSection() {
   return (
-    <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_90%_60%_at_50%_28%,#fafafa_0%,transparent_58%),linear-gradient(to_bottom,#ffffff_0%,#f6f6f6_42%,#efefef_72%,#ebebeb_100%)] pt-24 sm:pt-28 lg:pt-28">
-      <div className="pointer-events-none absolute inset-0 z-[1]">
+    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[radial-gradient(ellipse_90%_60%_at_50%_28%,#fafafa_0%,transparent_58%),linear-gradient(to_bottom,#ffffff_0%,#f6f6f6_42%,#efefef_72%,#ebebeb_100%)] pt-20 sm:pt-24 lg:block lg:pt-28">
+      <div className="pointer-events-none absolute inset-0 z-[1] hidden lg:block">
         <div className="absolute right-0 bottom-16 w-[116%] max-w-[640px] sm:bottom-20 sm:w-[96%] sm:max-w-none lg:bottom-50 lg:w-[88%] xl:bottom-60 xl:w-[84%]">
           <Image
             src={heroBackdrop}
@@ -84,50 +83,38 @@ export function HeroSection() {
           />
         </div>
         <div
-          className="absolute inset-0 bg-gradient-to-b from-white/85 via-[#f6f6f6]/35 to-transparent lg:hidden"
-          aria-hidden
-        />
-        <div
-          className="absolute inset-y-0 left-0 hidden w-[48%] bg-gradient-to-r from-white/75 via-[#f6f6f6]/35 to-transparent lg:block"
+          className="absolute inset-y-0 left-0 w-[48%] bg-gradient-to-r from-white/75 via-[#f6f6f6]/35 to-transparent"
           aria-hidden
         />
       </div>
 
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-28 bg-gradient-to-t from-[#ebebeb] from-24% via-[#ebebeb]/85 via-55% to-transparent sm:h-36 lg:h-44 xl:h-48"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 hidden h-28 bg-gradient-to-t from-[#ebebeb] from-24% via-[#ebebeb]/85 via-55% to-transparent sm:h-36 lg:block lg:h-44 xl:h-48"
         aria-hidden
       />
 
-      <div className="relative mx-auto max-w-[1280px] px-5 pt-4 pb-10 sm:px-8 lg:px-10 lg:pt-6 lg:pb-0">
+      <div className="relative mx-auto flex w-full max-w-[1280px] flex-1 flex-col px-5 pt-2 pb-8 sm:px-8 lg:block lg:px-10 lg:pt-6 lg:pb-0">
         {/* Mobile & Tablet layout */}
-        <div className="relative z-40 flex flex-col items-center lg:hidden">
-          <div className="relative w-full max-w-[23rem] pt-10">
-            <DecorativeScript className="top-0 left-2 z-10 origin-left -rotate-[12deg] text-[clamp(2rem,8vw,2.75rem)] leading-[0.86] opacity-35">
-              <span className="block">
-                <CalligraphySignature
-                  text="Hospitality"
-                  trigger="mount"
-                  lineHeight={0.86}
-                  delay={0.15}
-                />
-              </span>
-              <span className="mt-1 block pl-8">
-                <CalligraphySignature
-                  text="People"
-                  trigger="mount"
-                  lineHeight={0.86}
-                  delay={0.72}
-                />
-              </span>
-            </DecorativeScript>
+        <div className="relative z-40 flex flex-1 flex-col items-center justify-evenly gap-4 lg:hidden">
+          <IntroBlock centered className="relative z-20 w-full max-w-[23rem]" />
 
-            <IntroBlock centered className="relative z-20 w-full" />
-          </div>
+          <div className="relative -mx-5 flex w-[calc(100%+2.5rem)] justify-center sm:-mx-8 sm:w-[calc(100%+4rem)]">
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 overflow-hidden"
+              aria-hidden
+            >
+              <Image
+                src={heroBackdrop}
+                alt=""
+                width={1774}
+                height={887}
+                priority
+                sizes="100vw"
+                className="-ml-[32%] h-auto w-[132%] max-w-none opacity-95 mix-blend-multiply select-none sm:-ml-[18%] sm:w-[118%]"
+              />
+            </div>
 
-          <div className="relative mt-2 mb-3 w-full max-w-[29rem]">
-            <HotelKeyTag className="absolute bottom-[16%] left-2 z-30 h-[5.25rem] w-[2.75rem] !mix-blend-normal" />
-
-            <div className="relative z-20 mx-auto w-[min(100vw,470px)]">
+            <div className="relative z-20 mx-auto w-[min(78vw,315px)] sm:w-[min(60vw,360px)]">
               <div className="hero-portrait-rise">
                 <PortraitFrame
                   src={heroImage}
@@ -138,33 +125,17 @@ export function HeroSection() {
               </div>
             </div>
 
-            <DecorativeScript className="right-1 bottom-[8%] z-30 origin-right -rotate-[14deg] text-right text-[clamp(1.95rem,7.8vw,2.65rem)] leading-[0.88] opacity-35">
-              <span className="mb-1.5 block">
-                <CalligraphySignature
-                  text="Honorary"
-                  trigger="mount"
-                  lineHeight={0.88}
-                  align="right"
-                  delay={0.25}
-                />
-              </span>
-              <span className="block pr-5">
-                <CalligraphySignature
-                  text="Doctorate"
-                  trigger="mount"
-                  lineHeight={0.88}
-                  align="right"
-                  delay={0.75}
-                />
-              </span>
-            </DecorativeScript>
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-14 bg-gradient-to-t from-[#efefef] via-[#efefef]/75 to-transparent"
+              aria-hidden
+            />
           </div>
 
-          <BioCopy centered className="mt-4" />
+          <BioCopy centered className="relative z-30 max-w-[22.5rem]" />
         </div>
 
         {/* Desktop layout */}
-        <div className="hidden lg:grid lg:min-h-[680px] lg:grid-cols-12 lg:items-end xl:min-h-[760px]">
+        <div className="hidden lg:grid lg:min-h-[calc(100svh-8.5rem)] lg:grid-cols-12 lg:items-end xl:min-h-[calc(100svh-8.5rem)]">
           <div className="relative z-40 col-span-6 self-center pt-14 pb-10 xl:pt-1 xl:pb-12">
             {/* <DecorativeScript className="top-1 left-6 z-10 origin-left -rotate-[12deg] text-[clamp(2.7rem,4.5vw,4rem)] leading-[0.86] opacity-35 xl:left-130">
               <span className="block">

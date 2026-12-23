@@ -29,10 +29,6 @@ export function PortraitFrame({
             className="object-cover object-[50%_2%]"
             sizes="(max-width: 768px) 100vw, 900px"
           />
-          <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-[16%] bg-gradient-to-t from-[#efefef] via-[#efefef]/70 to-transparent lg:hidden"
-            aria-hidden
-          />
         </div>
       </div>
     );
