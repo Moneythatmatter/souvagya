@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Image from "next/image";
 import {
   applySweepArcFrame,
   LEFT_TRAIL_ITEMS,
@@ -265,15 +266,25 @@ export function LeadershipIntroSection() {
   return (
     <section
       ref={stageRef}
-      className="relative flex min-h-[100svh] w-full flex-col items-center justify-start overflow-hidden bg-[#e5e5e5] bg-cover bg-center bg-no-repeat px-6 pt-[16svh] text-center sm:pt-[15svh] lg:h-[100svh] lg:px-10 motion-reduce:block motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:py-20"
+      className="relative flex min-h-[100svh] w-full flex-col items-center justify-start overflow-hidden bg-[#e5e5e5] bg-cover bg-center bg-no-repeat px-6 pt-[12svh] text-center sm:pt-[11svh] lg:h-[100svh] lg:px-10 motion-reduce:block motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:py-20"
       style={{
         backgroundImage: "url('/images/background-image/about-bg.png')",
       }}
     >
+      <Image
+        src="/images/background-image/leadership/03-OZEN-City-Hotel.png"
+        alt=""
+        width={1774}
+        height={887}
+        className="pointer-events-none absolute inset-x-0 bottom-[-14%] z-[2] h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)]"
+        sizes="90vw"
+        aria-hidden
+      />
+
       {/* Crossfade to pure white for Beat 2 so unpinning flows into the white section below */}
       <div
         data-white-finish
-        className="pointer-events-none absolute inset-0 bg-white opacity-0 motion-reduce:hidden"
+        className="pointer-events-none absolute inset-0 z-[5] bg-white opacity-0 motion-reduce:hidden"
         aria-hidden
       />
 
