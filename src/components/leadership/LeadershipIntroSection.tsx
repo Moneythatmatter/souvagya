@@ -284,9 +284,18 @@ export function LeadershipIntroSection() {
       {/* Crossfade to pure white for Beat 2 so unpinning flows into the white section below */}
       <div
         data-white-finish
-        className="pointer-events-none absolute inset-0 z-[5] bg-white opacity-0 motion-reduce:hidden"
+        className="pointer-events-none absolute inset-0 z-[5] overflow-hidden bg-white opacity-0 motion-reduce:hidden"
         aria-hidden
-      />
+      >
+        <Image
+          src="/images/background-image/leadership/04-Four-Destinations-Panorama.png"
+          alt=""
+          width={2172}
+          height={724}
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full object-cover object-bottom select-none"
+          sizes="100vw"
+        />
+      </div>
 
       {/* Trailing frames (Beat 1 left -> right, Beat 2 right -> left) */}
       <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden motion-reduce:hidden">
