@@ -139,9 +139,9 @@ export function AboutPage() {
           {/* Close */}
           <section
             data-close-panel
-            className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-transparent px-6 text-center opacity-0 motion-reduce:static motion-reduce:block motion-reduce:bg-white motion-reduce:pt-24 motion-reduce:pb-20 motion-reduce:opacity-100 lg:motion-reduce:pt-32 lg:motion-reduce:pb-28"
+            className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-transparent px-6 pb-28 text-center opacity-0 sm:pb-36 lg:pb-44 motion-reduce:static motion-reduce:relative motion-reduce:flex motion-reduce:bg-[#fcfaf9] motion-reduce:pt-24 motion-reduce:pb-44 motion-reduce:opacity-100 lg:motion-reduce:pt-32 lg:motion-reduce:pb-64"
           >
-            <div data-close-item className="mb-6 sm:mb-8">
+            <div data-close-item className="relative z-10 mb-4 sm:mb-6">
               <div data-close-keytag-float className="inline-block will-change-transform">
                 <Image
                   src="/images/hotel-keycard.png"
@@ -153,7 +153,7 @@ export function AboutPage() {
                 />
               </div>
             </div>
-            <div data-close-item>
+            <div data-close-item className="relative z-10">
               {/* Mobile 3-line calligraphy so "through every new" stays on one single line */}
               <div className="sm:hidden">
                 <p className="font-[family-name:var(--font-fasthand)] text-[clamp(2.35rem,11vw,3.4rem)] leading-[0.95] text-[#1a1a1a]">
@@ -219,7 +219,7 @@ export function AboutPage() {
             </div>
             <div
               data-close-item
-              className="mx-auto mt-10 flex w-[15.5rem] justify-center sm:mt-12"
+              className="relative z-10 mx-auto mt-7 flex w-[15.5rem] justify-center sm:mt-9"
             >
               <ArrowLinkCTA
                 href={linkedInUrl}
@@ -230,7 +230,7 @@ export function AboutPage() {
             </div>
             <p
               data-close-item
-              className="mt-10 -rotate-[6deg] font-[family-name:var(--font-fasthand)] text-[clamp(1.85rem,8.8vw,4.2rem)] leading-none text-[#cc5500] sm:mt-12"
+              className="relative z-10 mt-7 -rotate-[3deg] font-[family-name:var(--font-fasthand)] text-[clamp(1.85rem,8.8vw,4.2rem)] leading-none text-[#cc5500] sm:mt-9 mb-40"
             >
               <span className="sr-only">the journey continues...</span>
               <AboutCloseSignature
@@ -242,10 +242,27 @@ export function AboutPage() {
                 strokeDuration={0.34}
               />
             </p>
+            <div
+              data-close-item
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-0 select-none"
+              aria-hidden
+            >
+              <Image
+                src="/images/background-image/Footer-3.png"
+                alt=""
+                width={1774}
+                height={887}
+                className="h-auto w-full object-cover object-bottom opacity-100 [mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)]"
+                sizes="100vw"
+              />
+            </div>
           </section>
         </AboutGrayToWhiteTransition>
 
-        <SiteFooter />
+        <SiteFooter
+          mutedClassName="text-[#777]"
+          className="border-t border-[#ece7e4] bg-[#fcfaf9]"
+        />
       </main>
     </div>
   );

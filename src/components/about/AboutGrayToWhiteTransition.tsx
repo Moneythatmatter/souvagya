@@ -154,10 +154,10 @@ export function AboutGrayToWhiteTransition({
         tl.to(glow, { opacity: 0, duration: 0.32, ease: "sine.inOut" }, 0.16);
       }
 
-      // Smoothly interpolate shared background gray (#ececec) -> white (#ffffff) (0.18 -> 0.54)
+      // Smoothly interpolate shared background gray (#ececec) -> warm off-white (#fcfaf9) (0.18 -> 0.54)
       tl.to(
         wrap,
-        { backgroundColor: "#ffffff", duration: 0.36, ease: "sine.inOut" },
+        { backgroundColor: "#fcfaf9", duration: 0.36, ease: "sine.inOut" },
         0.18,
       );
 
