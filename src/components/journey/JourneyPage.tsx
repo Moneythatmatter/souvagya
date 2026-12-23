@@ -304,43 +304,57 @@ export function JourneyPage() {
     <div className="overflow-x-clip bg-white text-[#222]">
       <Navbar backgroundClassName="bg-[#ebebeb]" />
 
-      <section className="relative flex w-full flex-col items-center justify-center overflow-hidden bg-[#ebebeb] px-6 pt-6 pb-8 sm:pt-8 sm:pb-10 lg:px-10 lg:pt-8 lg:pb-10">
-        <div className="mx-auto flex w-full max-w-[1400px] flex-col items-center text-center">
-          <p
-            className="pointer-events-none mt-4 mb-10 -rotate-[6deg] font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,4vw,3.5rem)] leading-none text-[#a3a3a3] opacity-60 sm:mt-6"
-            aria-hidden
-          >
-            <CalligraphySignature
-              text="My Journey"
-              align="center"
-              trigger="mount"
-              delay={0.15}
-            />
-          </p>
-          <MeltyText
-            as="h1"
-            className="text-center font-[family-name:var(--font-inter)] text-[clamp(1.65rem,5.5vw,77px)] font-semibold tracking-[-0.023em] text-[#111]"
-            lineClassName="leading-[0.96] whitespace-nowrap"
-            initialScaleX={1}
-            initialScaleY={1.12}
-            text={[
-              "A career isn't built in a",
-              [{ text: "single moment.", style: { color: accent } }],
-            ]}
-          />
-          <p className="hero-copy-rise mx-auto mt-5 max-w-[44rem] text-balance text-center font-[family-name:var(--font-open-sans)] text-[clamp(0.95rem,1.8vw,22px)] leading-[1.38] text-[#555] lg:leading-[33px]">
-            It&apos;s shaped by every responsibility taken, every challenge
-            encountered, and every opportunity to grow.
-          </p>
-        </div>
-      </section>
+      <div className="relative bg-[#ebebeb]">
+        <Image
+          src="/images/background-image/journey/01-Journey-Hero-Coconut-Palm.png"
+          alt=""
+          width={1194}
+          height={1317}
+          priority
+          className="pointer-events-none absolute top-4 -right-6 z-[1] h-auto w-[170px] opacity-85 mix-blend-multiply select-none sm:top-6 sm:right-0 sm:w-[260px] sm:opacity-100 lg:top-6 lg:w-[clamp(300px,29vw,450px)]"
+          sizes="(max-width: 640px) 170px, (max-width: 1024px) 260px, 29vw"
+          aria-hidden
+        />
 
-      <ExpandingHeroPhoto
-        src="/images/_C9A8418.JPG"
-        alt="Souvagya Mohapatra"
-        frameClassName="relative aspect-[8192/5464] w-[min(95vw,calc(72svh*1.499),1120px)] origin-center overflow-hidden will-change-transform motion-reduce:w-[min(95vw,calc(60svh*1.499),960px)]"
-        refreshPriority={2}
-      />
+        <section className="relative z-10 flex w-full flex-col items-center justify-center bg-transparent px-6 pt-6 pb-8 sm:pt-8 sm:pb-10 lg:px-10 lg:pt-8 lg:pb-10">
+          <div className="mx-auto flex w-full max-w-[1400px] flex-col items-center text-center">
+            <p
+              className="pointer-events-none mt-4 mb-10 -rotate-[6deg] font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,4vw,3.5rem)] leading-none text-[#a3a3a3] opacity-60 sm:mt-6"
+              aria-hidden
+            >
+              <CalligraphySignature
+                text="My Journey"
+                align="center"
+                trigger="mount"
+                delay={0.15}
+              />
+            </p>
+            <MeltyText
+              as="h1"
+              className="text-center font-[family-name:var(--font-inter)] text-[clamp(1.65rem,5.5vw,77px)] font-semibold tracking-[-0.023em] text-[#111]"
+              lineClassName="leading-[0.96] whitespace-nowrap"
+              initialScaleX={1}
+              initialScaleY={1.12}
+              text={[
+                "A career isn't built in a",
+                [{ text: "single moment.", style: { color: accent } }],
+              ]}
+            />
+            <p className="hero-copy-rise mx-auto mt-5 max-w-[44rem] text-balance text-center font-[family-name:var(--font-open-sans)] text-[clamp(0.95rem,1.8vw,22px)] leading-[1.38] text-[#555] lg:leading-[33px]">
+              It&apos;s shaped by every responsibility taken, every challenge
+              encountered, and every opportunity to grow.
+            </p>
+          </div>
+        </section>
+
+        <ExpandingHeroPhoto
+          src="/images/_C9A8418.JPG"
+          alt="Souvagya Mohapatra"
+          stageClassName="z-[2] bg-transparent"
+          frameClassName="relative aspect-[8192/5464] w-[min(95vw,calc(72svh*1.499),1120px)] origin-center overflow-hidden will-change-transform motion-reduce:w-[min(95vw,calc(60svh*1.499),960px)]"
+          refreshPriority={2}
+        />
+      </div>
 
       <main>
         <JourneyIntroSection />
