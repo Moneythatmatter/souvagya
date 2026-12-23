@@ -115,8 +115,17 @@ export function LeadershipPage() {
         </section>
 
         {/* Odisha continuation */}
-        <section className="bg-white px-6 pt-0 pb-16 lg:px-10 lg:pt-2 lg:pb-24 motion-reduce:py-16 lg:motion-reduce:py-24">
-          <div className="mx-auto grid max-w-[1160px] items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <section className="relative overflow-hidden bg-white px-6 pt-0 pb-28 sm:pb-36 lg:px-10 lg:pt-2 lg:pb-44 motion-reduce:py-16 lg:motion-reduce:pb-44">
+          <Image
+            src="/images/background-image/leadership/08-Odisha-Lion-and-Jagannath-Temple.png"
+            alt=""
+            width={2167}
+            height={726}
+            className="pointer-events-none absolute inset-x-0 bottom-[-3%] sm:bottom-[-20%] z-0 h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)]"
+            sizes="100vw"
+            aria-hidden
+          />
+          <div className="relative z-10 mx-auto grid max-w-[1160px] items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <figure className="relative justify-self-center lg:justify-self-start">
               <Image
                 src="/images/leadership-chariot.png"

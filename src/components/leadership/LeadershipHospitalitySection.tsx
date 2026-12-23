@@ -641,9 +641,21 @@ export function LeadershipHospitalitySection({
       {/* Beat 5: In-place transition into Odisha */}
       <div
         data-guest-beat-5
-        className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-6 py-8 opacity-0 motion-reduce:hidden lg:px-10"
+        className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-6 pt-8 pb-20 opacity-0 sm:pb-28 lg:px-10 lg:pb-36 motion-reduce:hidden"
       >
-        <LeadershipOdishaBeatContent />
+        <Image
+          data-rise
+          src="/images/background-image/leadership/07-Odisha-Konark-Wheel-and-Coast.png"
+          alt=""
+          width={2172}
+          height={724}
+          className="pointer-events-none absolute inset-x-0 bottom-0 sm:bottom-[-10%] z-0 h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)]"
+          sizes="100vw"
+          aria-hidden
+        />
+        <div className="relative z-10 w-full">
+          <LeadershipOdishaBeatContent />
+        </div>
       </div>
     </section>
   );
