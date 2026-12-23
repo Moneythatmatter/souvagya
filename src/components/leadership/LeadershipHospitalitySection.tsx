@@ -621,9 +621,21 @@ export function LeadershipHospitalitySection({
       {/* Beat 4: In-place transition into Regional Vision statement */}
       <div
         data-guest-beat-4
-        className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center opacity-0 motion-reduce:hidden lg:px-10"
+        className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-start px-6 pt-[14svh] text-center opacity-0 sm:pt-[8svh] lg:px-10 lg:pt-[9svh] motion-reduce:hidden"
       >
-        <LeadershipVisionBeatContent />
+        <Image
+          data-rise
+          src="/images/background-image/leadership/06-Dining-Room-and-Botanical-Edges.png"
+          alt=""
+          width={1752}
+          height={897}
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] sm:-bottom-[12%]"
+          sizes="100vw"
+          aria-hidden
+        />
+        <div className="relative z-10 w-full">
+          <LeadershipVisionBeatContent />
+        </div>
       </div>
 
       {/* Beat 5: In-place transition into Odisha */}
