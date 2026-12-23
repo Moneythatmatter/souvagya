@@ -311,6 +311,7 @@ export function LeadershipHospitalitySection({
 
     const ctx = gsap.context(() => {
       const beat1El = stage.querySelector<HTMLElement>("[data-guest-beat-1]");
+      const beat1BgEl = stage.querySelector<HTMLElement>("[data-guest-beat-1-bg]");
       const beat2El = stage.querySelector<HTMLElement>("[data-guest-beat-2]");
       const beat3El = stage.querySelector<HTMLElement>("[data-guest-beat-3]");
       const beat4El = stage.querySelector<HTMLElement>("[data-guest-beat-4]");
@@ -344,6 +345,7 @@ export function LeadershipHospitalitySection({
       };
 
       gsap.set(stage, { backgroundColor: "#ffffff" });
+      if (beat1BgEl) gsap.set(beat1BgEl, { opacity: 0, y: 28 });
       if (glowEl) gsap.set(glowEl, { opacity: 0 });
       gsap.set(ringEls, {
         xPercent: -50,
@@ -381,6 +383,42 @@ export function LeadershipHospitalitySection({
 
       let beat1Active = false;
 
+      const setBeat1Active = (active: boolean, upward = false) => {
+        if (active === beat1Active) return;
+        beat1Active = active;
+        if (active) {
+          beat1.show();
+          if (beat1BgEl) {
+            gsap.killTweensOf(beat1BgEl);
+            gsap.fromTo(
+              beat1BgEl,
+              { y: 28, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.56,
+                ease: "power2.out",
+                overwrite: true,
+              },
+            );
+          }
+        } else {
+          beat1.hide(upward);
+          if (beat1BgEl) {
+            gsap.killTweensOf(beat1BgEl);
+            gsap.to(beat1BgEl, {
+              opacity: 0,
+              y: upward ? -24 : 0,
+              duration: 0.22,
+              ease: "power2.out",
+              onComplete: () => {
+                if (!beat1Active) gsap.set(beat1BgEl, { y: 28 });
+              },
+            });
+          }
+        }
+      };
+
       const tl = gsap.timeline({
         defaults: { ease: "none" },
         onUpdate: () => {
@@ -390,13 +428,9 @@ export function LeadershipHospitalitySection({
           const inBeat1Window =
             p < BEAT_2_PROGRESS && rect.top <= window.innerHeight * 0.75;
           if (inBeat1Window) {
-            if (!beat1Active) {
-              beat1Active = true;
-              beat1.show();
-            }
-          } else if (beat1Active) {
-            beat1Active = false;
-            beat1.hide(p >= BEAT_2_PROGRESS);
+            setBeat1Active(true);
+          } else {
+            setBeat1Active(false, p >= BEAT_2_PROGRESS);
           }
 
           if (p >= BEAT_2_PROGRESS && p < BEAT_3_PROGRESS) {
@@ -491,22 +525,13 @@ export function LeadershipHospitalitySection({
         invalidateOnRefresh: true,
         refreshPriority: 0,
         onEnter: () => {
-          if (tl.progress() < BEAT_2_PROGRESS && !beat1Active) {
-            beat1Active = true;
-            beat1.show();
-          }
+          if (tl.progress() < BEAT_2_PROGRESS) setBeat1Active(true);
         },
         onEnterBack: () => {
-          if (tl.progress() < BEAT_2_PROGRESS && !beat1Active) {
-            beat1Active = true;
-            beat1.show();
-          }
+          if (tl.progress() < BEAT_2_PROGRESS) setBeat1Active(true);
         },
         onLeaveBack: () => {
-          if (beat1Active) {
-            beat1Active = false;
-            beat1.hide(false);
-          }
+          setBeat1Active(false, false);
         },
       });
 
@@ -529,6 +554,22 @@ export function LeadershipHospitalitySection({
         <LeadershipCountriesGlow />
       </div>
 
+      {/* Beat 1 background artwork (behind circular photo ring) */}
+      <div
+        data-guest-beat-1-bg
+        className="pointer-events-none absolute inset-0 z-[5] overflow-hidden opacity-0 motion-reduce:hidden"
+        aria-hidden
+      >
+        <Image
+          src="/images/background-image/leadership/05-Hospitality-Pavilion-and-Catamaran.png"
+          alt=""
+          width={2172}
+          height={724}
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)]"
+          sizes="100vw"
+        />
+      </div>
+
       {/* Homepage-style circular orbital photo ring */}
       <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden motion-reduce:hidden">
         {RING_ITEMS.map((item, i) => (
@@ -539,7 +580,7 @@ export function LeadershipHospitalitySection({
       {/* Beat 1: Great hospitality headline + script */}
       <div
         data-guest-beat-1
-        className="relative z-20 flex w-full max-w-4xl flex-col items-center justify-center px-4 motion-reduce:opacity-100"
+        className="relative z-20 flex w-full max-w-4xl flex-col items-center justify-center px-4 pb-28 sm:pb-40 lg:pb-52 motion-reduce:opacity-100 motion-reduce:pb-0"
       >
         <h2
           data-gsap-reveal
