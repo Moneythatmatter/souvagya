@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Image from "next/image";
 import {
   SplitJumpText,
   type TextSegment,
@@ -206,17 +207,27 @@ export function JourneyIntroSection() {
         backgroundImage: "url('/images/background-image/about-bg.png')",
       }}
     >
+      <Image
+        src="/images/background-image/journey/02-Journey-Hospitality-Resort-Panorama.png"
+        alt=""
+        width={2172}
+        height={724}
+        className="pointer-events-none absolute inset-x-0 bottom-[-6%] z-[1] h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)]"
+        sizes="100vw"
+        aria-hidden
+      />
+
       {/* Crossfade to pure white for Beat 2 so unpinning flows straight into the white timeline */}
       <div
         data-white-finish
-        className="pointer-events-none absolute inset-0 bg-white opacity-0 motion-reduce:hidden"
+        className="pointer-events-none absolute inset-0 z-[2] bg-white opacity-0 motion-reduce:hidden"
         aria-hidden
       />
 
       {/* Beat 1: Journey intro */}
       <div
         data-beat-1
-        className="relative z-10 flex w-full max-w-5xl flex-col items-center justify-center px-2 motion-reduce:opacity-100"
+        className="relative z-10 flex w-full max-w-5xl flex-col items-center justify-center px-2 pb-32 sm:pb-44 lg:pb-52 xl:pb-56 motion-reduce:opacity-100 motion-reduce:pb-12"
       >
         <p
           data-rise
