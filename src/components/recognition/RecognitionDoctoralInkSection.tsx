@@ -622,6 +622,15 @@ export function RecognitionDoctoralInkSection() {
               >
                 every milestone has a story.
               </p>
+              <Image
+                src="/images/background-image/recognition/04-Recognition-Diploma-Laurel.png"
+                alt=""
+                width={2172}
+                height={724}
+                className="pointer-events-none mx-auto mt-3 h-auto w-full max-w-[340px] object-contain mix-blend-multiply select-none sm:mt-4 sm:max-w-[460px] lg:max-w-[540px]"
+                sizes="(max-width: 640px) 340px, (max-width: 1024px) 460px, 540px"
+                aria-hidden
+              />
             </li>
           </ul>
 
