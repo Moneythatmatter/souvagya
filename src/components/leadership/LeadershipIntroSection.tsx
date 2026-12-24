@@ -276,7 +276,7 @@ export function LeadershipIntroSection() {
         alt=""
         width={1774}
         height={887}
-        className="pointer-events-none absolute inset-x-0 bottom-[-14%] z-[2] h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 sm:bottom-[-14%] z-[2] h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)]"
         sizes="90vw"
         aria-hidden
       />
