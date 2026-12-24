@@ -2,9 +2,8 @@ import { BlogsComingSoonSection } from "@/components/blogs/BlogsComingSoonSectio
 import { HotelKeyTag } from "@/components/home/HotelKeyTag";
 import { Navbar } from "@/components/home/Navbar";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
-import { JourneyClosingSection } from "@/components/shared/JourneyClosingSection";
 import { MeltyText } from "@/components/shared/MeltyText";
-import { SiteFooter } from "@/components/shared/SiteFooter";
+import { PageFooter } from "@/components/shared/PageFooter";
 
 const accent = "#cc5500";
 
@@ -47,15 +46,17 @@ export function BlogsPage() {
 
         <BlogsComingSoonSection />
 
-        <JourneyClosingSection
-          variant="about"
-          lineOne="More ideas to share."
-          lineTwo="More stories ahead."
-          className="border-t border-[#efefef]"
-        />
       </main>
 
-      <SiteFooter />
+      <PageFooter
+        lineOne="More ideas to share."
+        lineTwo="More stories ahead."
+        showBackgroundImage={false}
+        wrapperClassName="bg-white"
+        closingClassName="border-t border-[#efefef]"
+        mutedClassName="text-[#c4c4c4]"
+        footerClassName="border-t border-[#ebebeb] bg-white"
+      />
     </div>
   );
 }

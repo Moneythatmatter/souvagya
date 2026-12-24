@@ -6,9 +6,8 @@ import { AboutCountriesSection } from "@/components/about/AboutCountriesSection"
 import { Navbar } from "@/components/home/Navbar";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 import { ExpandingHeroPhoto } from "@/components/shared/ExpandingHeroPhoto";
-import { JourneyClosingSection } from "@/components/shared/JourneyClosingSection";
 import { MeltyText } from "@/components/shared/MeltyText";
-import { SiteFooter } from "@/components/shared/SiteFooter";
+import { PageFooter } from "@/components/shared/PageFooter";
 import { TimelineScrollCurve } from "@/components/shared/TimelineScrollCurve";
 import { JourneyIntroSection } from "@/components/journey/JourneyIntroSection";
 import {
@@ -414,35 +413,17 @@ export function JourneyPage() {
           <JourneyNextChapterContent />
         </section>
 
-        <div className="relative overflow-x-clip bg-[#fcfaf9]">
-          <JourneyClosingSection
-            variant="about"
-            lineOne="Over three decades behind him."
-            lineTwo="New horizons still ahead."
-            mobileLines={[
-              "Over three decades",
-              "behind him.",
-              "New horizons",
-              "still ahead.",
-            ]}
-            className="relative z-10 min-h-0! bg-transparent! pt-16! pb-0! sm:min-h-0! lg:pt-24! lg:pb-0!"
-          />
-
-          <Image
-            src="/images/background-image/Footer-3.png"
-            alt=""
-            width={1774}
-            height={887}
-            className="pointer-events-none relative z-0 -mt-20 h-auto w-full object-cover object-bottom opacity-100 select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)] sm:-mt-32 lg:-mt-48 xl:-mt-60"
-            sizes="100vw"
-            aria-hidden
-          />
-        </div>
       </main>
 
-      <SiteFooter
-        mutedClassName="text-[#777]"
-        className="border-t border-[#ece7e4] bg-[#fcfaf9]"
+      <PageFooter
+        lineOne="Over three decades behind him."
+        lineTwo="New horizons still ahead."
+        mobileLines={[
+          "Over three decades",
+          "behind him.",
+          "New horizons",
+          "still ahead.",
+        ]}
       />
     </div>
   );

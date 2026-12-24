@@ -1,6 +1,5 @@
 import { Navbar } from "@/components/home/Navbar";
-import { JourneyClosingSection } from "@/components/shared/JourneyClosingSection";
-import { SiteFooter } from "@/components/shared/SiteFooter";
+import { PageFooter } from "@/components/shared/PageFooter";
 import { ContactForm } from "@/components/contact/ContactForm";
 
 const accent = "#cc5500";
@@ -43,10 +42,15 @@ export function ContactPage() {
           </div>
         </section>
 
-        <JourneyClosingSection />
       </main>
 
-      <SiteFooter />
+      <PageFooter
+        variant="default"
+        showBackgroundImage={false}
+        wrapperClassName="bg-white"
+        mutedClassName="text-[#c4c4c4]"
+        footerClassName="border-t border-[#ebebeb] bg-white"
+      />
     </div>
   );
 }
