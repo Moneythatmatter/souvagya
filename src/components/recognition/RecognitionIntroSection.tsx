@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Image from "next/image";
 import {
   applySweepArcFrame,
   LEFT_TRAIL_ITEMS,
@@ -271,10 +272,20 @@ export function RecognitionIntroSection() {
         backgroundImage: "url('/images/background-image/about-bg.png')",
       }}
     >
+      <Image
+        src="/images/background-image/recognition/03-Coastal-Hospitality-Panorama.png"
+        alt=""
+        width={2167}
+        height={726}
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)]"
+        sizes="100vw"
+        aria-hidden
+      />
+
       {/* Crossfade to pure white for Beat 2 */}
       <div
         data-white-finish
-        className="pointer-events-none absolute inset-0 bg-white opacity-0 motion-reduce:hidden"
+        className="pointer-events-none absolute inset-0 z-[5] bg-white opacity-0 motion-reduce:hidden"
         aria-hidden
       />
 
