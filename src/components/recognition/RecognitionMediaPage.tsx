@@ -85,12 +85,34 @@ export function RecognitionMediaPage() {
         <RecognitionDoctoralInkSection />
 
         {/* Media */}
-        <section className="bg-white px-6 py-16 lg:px-10 lg:py-24">
-          <h2 className="text-center text-2xl font-semibold tracking-tight text-[#111] sm:text-3xl">
-            In conversation with the industry.
-          </h2>
-          <div className="mt-10">
-            <MediaStoriesGrid />
+        <section className="relative overflow-hidden bg-white px-6 pt-16 pb-32 sm:pb-44 lg:px-10 lg:pt-24 lg:pb-56">
+          <Image
+            src="/images/background-image/recognition/05-Media-Press-Newspaper.png"
+            alt=""
+            width={2172}
+            height={724}
+            className="pointer-events-none absolute bottom-0 -left-14 z-0 h-auto w-[280px] object-contain opacity-90 mix-blend-multiply select-none sm:-left-20 sm:w-[440px] sm:opacity-100 lg:-left-[9%] lg:w-[clamp(440px,46vw,660px)]"
+            sizes="(max-width: 640px) 280px, (max-width: 1024px) 440px, 46vw"
+            aria-hidden
+          />
+
+          <Image
+            src="/images/background-image/recognition/06-Media-Notebook-Microphone.png"
+            alt=""
+            width={1983}
+            height={793}
+            className="pointer-events-none absolute -right-10 bottom-0 z-0 h-auto w-[290px] object-contain opacity-90 mix-blend-multiply select-none sm:-right-12 sm:w-[460px] sm:opacity-100 lg:-right-[5.5%] lg:w-[clamp(460px,48vw,700px)]"
+            sizes="(max-width: 640px) 290px, (max-width: 1024px) 460px, 48vw"
+            aria-hidden
+          />
+
+          <div className="relative z-10">
+            <h2 className="text-center text-2xl font-semibold tracking-tight text-[#111] sm:text-3xl">
+              In conversation with the industry.
+            </h2>
+            <div className="mt-10">
+              <MediaStoriesGrid />
+            </div>
           </div>
         </section>
 
