@@ -100,11 +100,7 @@ export function BlogsPage() {
       <PageFooter
         lineOne="More ideas to share."
         lineTwo="More stories ahead."
-        showBackgroundImage={false}
-        wrapperClassName="bg-white"
-        closingClassName="border-t border-[#efefef]"
-        mutedClassName="text-[#c4c4c4]"
-        footerClassName="border-t border-[#ebebeb] bg-white"
+        wrapperClassName="border-t border-[#e3e0dc]"
       />
     </div>
   );
