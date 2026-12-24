@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { BlogsComingSoonSection } from "@/components/blogs/BlogsComingSoonSection";
+import { BlogsInTheNewsSection } from "@/components/blogs/BlogsInTheNewsSection";
 import { Navbar } from "@/components/home/Navbar";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 import { MeltyText } from "@/components/shared/MeltyText";
@@ -69,7 +70,7 @@ export function BlogsPage() {
                 ]}
               />
 
-              <p className="hero-copy-rise mt-5 max-w-[29rem] font-['Times_New_Roman',Times,serif] text-[clamp(1rem,1.35vw,1.25rem)] leading-[1.45] text-[#2b2b2b] sm:mt-6">
+              <p className="hero-copy-rise mt-5 max-w-[29rem] font-[family-name:var(--font-open-sans)] text-[clamp(1rem,1.35vw,1.25rem)] leading-[1.45] text-[#2b2b2b] sm:mt-6">
                 Notes, essays, and observations drawn from more than three
                 decades across hotel operations, regional growth, and
                 destination building.
@@ -91,6 +92,8 @@ export function BlogsPage() {
         </section>
 
         <BlogsComingSoonSection />
+
+        <BlogsInTheNewsSection />
 
       </main>
 
