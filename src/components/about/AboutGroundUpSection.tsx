@@ -938,7 +938,7 @@ export function AboutGroundUpSection({
           data-career-beat
           className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center px-6 text-center text-white/95 opacity-0 motion-reduce:hidden"
         >
-          <p className="mx-auto max-w-[92vw] text-center text-[clamp(1.05rem,4.4vw,35px)] leading-[1.45] font-medium">
+          <p className="mx-auto max-w-[92vw] text-center font-['Times_New_Roman',Times,serif] text-[1.45rem] leading-[1.4] font-medium sm:text-[clamp(1.05rem,4.4vw,35px)] sm:leading-[1.45]">
             <SplitLines lines={CAREER_LINES} />
           </p>
         </div>
@@ -948,7 +948,7 @@ export function AboutGroundUpSection({
           data-atmosphere-beat
           className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center px-6 text-center text-white/95 opacity-0 motion-reduce:hidden"
         >
-          <p className="mx-auto max-w-[92vw] text-center text-[clamp(1.05rem,4.4vw,35px)] leading-[1.45] font-medium">
+          <p className="mx-auto max-w-[92vw] text-center font-['Times_New_Roman',Times,serif] text-[1.45rem] leading-[1.4] font-medium sm:text-[clamp(1.05rem,4.4vw,35px)] sm:leading-[1.45]">
             <SplitLines lines={ATMOSPHERE_LINES} />
           </p>
         </div>
@@ -963,7 +963,7 @@ export function AboutGroundUpSection({
             className="mx-auto flex w-full max-w-[92vw] flex-col items-center text-center"
           >
             <div data-today-heading className="will-change-transform">
-              <p className="text-center text-[clamp(1.35rem,5.2vw,50px)] leading-[1.2] font-bold text-white">
+              <p className="text-center font-['Times_New_Roman',Times,serif] text-[clamp(1.35rem,5.2vw,50px)] leading-[1.2] font-bold text-white">
                 <SplitLines lines={TODAY_LINES} desktopOnlyBreaks={false} />
               </p>
             </div>

@@ -28,7 +28,7 @@ export function ThirtyYearsSection() {
             className="mx-auto mt-12 h-auto w-[min(86vw,529px)] shadow-[0_12px_40px_rgba(0,0,0,0.28)]"
             sizes="529px"
           />
-          <p className="mt-14 text-[clamp(1.05rem,4.4vw,35px)] leading-[1.45] font-medium text-white/95 lg:relative lg:left-1/2 lg:w-max lg:max-w-[92vw] lg:-translate-x-1/2">
+          <p className="mt-14 font-['Times_New_Roman',Times,serif] text-[1.45rem] leading-[1.4] font-medium text-white/95 sm:text-[clamp(1.05rem,4.4vw,35px)] sm:leading-[1.45] lg:relative lg:left-1/2 lg:w-max lg:max-w-[92vw] lg:-translate-x-1/2">
             Souvagya Mohapatra began his career with The Oberoi Group
             <br className="hidden lg:block" />
             before joining MAYFAIR Hotels &amp; Resorts in 1994. Over 26 years, he
@@ -37,7 +37,7 @@ export function ThirtyYearsSection() {
             <br className="hidden lg:block" />
             a single property to twelve luxury hotels and resorts.
           </p>
-          <p className="mt-16 text-[clamp(1.05rem,4.4vw,35px)] leading-[1.45] font-medium text-white/95 lg:relative lg:left-1/2 lg:mt-24 lg:w-max lg:max-w-[92vw] lg:-translate-x-1/2">
+          <p className="mt-16 font-['Times_New_Roman',Times,serif] text-[1.45rem] leading-[1.4] font-medium text-white/95 sm:text-[clamp(1.05rem,4.4vw,35px)] sm:leading-[1.45] lg:relative lg:left-1/2 lg:mt-24 lg:w-max lg:max-w-[92vw] lg:-translate-x-1/2">
             In 2021, he began a new chapter as Managing Director – South Asia at
             <br className="hidden lg:block" />
             Atmosphere Hotels &amp; Resorts, leading its expansion across India,
