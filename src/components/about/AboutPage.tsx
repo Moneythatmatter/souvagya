@@ -80,7 +80,7 @@ export function AboutPage() {
           {/* Recognition */}
           <section
             data-recognition-panel
-            className="relative flex h-full w-full items-center overflow-hidden bg-transparent px-6 py-0 lg:px-10 lg:py-12 motion-reduce:block motion-reduce:h-auto motion-reduce:bg-[#ececec] motion-reduce:py-16 lg:motion-reduce:pt-24 lg:motion-reduce:pb-28"
+            className="relative flex h-full w-full items-start overflow-hidden bg-transparent px-6 pt-10 pb-8 sm:pt-12 lg:items-center lg:px-10 lg:py-12 motion-reduce:block motion-reduce:h-auto motion-reduce:bg-[#ececec] motion-reduce:py-16 lg:motion-reduce:pt-24 lg:motion-reduce:pb-28"
           >
             <div
               data-recognition-glow
@@ -100,7 +100,7 @@ export function AboutPage() {
               aria-hidden
             />
             <div className="relative z-10 mx-auto grid w-full max-w-9xl items-center gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12">
-              <figure className="relative order-2 mx-auto mt-4 w-full max-w-[560px] lg:order-none lg:mt-0 lg:justify-self-start">
+              <figure className="relative order-2 mx-auto mt-2 w-full max-w-[560px] lg:order-none lg:mt-0 lg:justify-self-start">
                 <Image
                   src="/images/about-recognition.webp"
                   alt="Souvagya Mohapatra receiving a doctorate at ICFAI University, Gangtok"
