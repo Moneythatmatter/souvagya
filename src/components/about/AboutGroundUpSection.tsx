@@ -864,11 +864,23 @@ export function AboutGroundUpSection({
         {/* Stage 2: Centered letter-jump statement inside the same section */}
         <div
           data-groundup-beat
-          className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-6 opacity-0 motion-reduce:hidden"
+          className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 px-6 pb-[18svh] opacity-0 motion-reduce:hidden sm:gap-6 lg:pb-0"
         >
+          <Image
+            src="/images/new-background-images/03-Hospitality-Service-Bell.webp"
+            alt=""
+            width={1536}
+            height={1024}
+            className="pointer-events-none h-auto w-[62%] max-w-[240px] object-contain mix-blend-multiply select-none sm:w-[42%] sm:max-w-[300px] lg:absolute lg:top-6 lg:left-8 lg:w-[26%] lg:max-w-[340px]"
+            sizes="(max-width: 640px) 62vw, (max-width: 1024px) 42vw, 340px"
+            aria-hidden
+          />
+          <p className="relative z-10 max-w-[30ch] text-center font-['Times_New_Roman',Times,serif] text-[1.75rem] leading-[1.22] font-medium tracking-tight text-[#1a1a1a] sm:text-[clamp(1.75rem,3vw,2.9rem)] md:max-w-[34ch]">
+            <SplitJumpText segments={GROUND_UP_STATEMENT} />
+          </p>
           <div
             data-beat-backdrop
-            className="pointer-events-none absolute right-2 bottom-2 z-0 w-[68%] max-w-[540px] sm:right-6 sm:bottom-4 sm:w-[46%] lg:right-10 lg:bottom-6 lg:w-[36%] xl:w-[34%]"
+            className="pointer-events-none absolute right-0 bottom-0 z-0 w-[90%] max-w-[420px] sm:right-4 sm:bottom-2 sm:w-[54%] sm:max-w-[580px] lg:right-8 lg:bottom-4 lg:w-[42%] lg:max-w-[620px]"
             aria-hidden
           >
             <Image
@@ -877,13 +889,10 @@ export function AboutGroundUpSection({
               width={1536}
               height={1024}
               className="h-auto w-full object-contain object-right-bottom mix-blend-multiply select-none"
-              sizes="(max-width: 640px) 68vw, 540px"
+              sizes="(max-width: 640px) 90vw, (max-width: 1024px) 54vw, 620px"
               aria-hidden
             />
           </div>
-          <p className="relative z-10 max-w-[30ch] text-center font-[family-name:var(--font-poppins)] text-[clamp(1.25rem,2.35vw,2.5rem)] leading-[1.24] font-medium tracking-tight text-[#1a1a1a] md:max-w-[34ch]">
-            <SplitJumpText segments={GROUND_UP_STATEMENT} />
-          </p>
         </div>
 
         {/* Stage 3: Next section ("30 YEARS") revealed only once the orange ink covers the screen */}
