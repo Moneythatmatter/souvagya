@@ -309,9 +309,6 @@ export function AboutGroundUpSection({
           : null;
       };
 
-      const todayHeading = todayBeat?.querySelector<HTMLElement>("[data-today-heading]") ?? null;
-      const todayImage = todayBeat?.querySelector<HTMLElement>("[data-today-image]") ?? null;
-      const todayExpand = todayBeat?.querySelector<HTMLElement>("[data-today-expand]") ?? null;
       const countryCards = countriesStage
         ? Array.from(countriesStage.querySelectorAll<HTMLElement>("[data-country-card]"))
         : [];
@@ -323,8 +320,6 @@ export function AboutGroundUpSection({
       gsap.set(thirtyWrap, { opacity: 0, y: 22 });
       if (thirtyPortrait) gsap.set(thirtyPortrait, { y: 68, opacity: 0, scale: 0.94 });
       if (thirtyParallax) gsap.set(thirtyParallax, { y: 0, scale: 1 });
-      if (todayHeading) gsap.set(todayHeading, { y: 0, opacity: 1 });
-      if (todayExpand) gsap.set(todayExpand, { y: 0, scale: 1 });
       if (countriesBg) {
         gsap.set(countriesBg, { opacity: 0, backgroundColor: "#f4f4f4" });
       }
@@ -445,7 +440,7 @@ export function AboutGroundUpSection({
         {
           enter: t(TODAY_ENTER_PROGRESS),
           exit: t(TODAY_EXIT_PROGRESS),
-          ctrl: initCharBeat(todayBeat, todayImage ? [todayImage] : []),
+          ctrl: initCharBeat(todayBeat),
         },
         {
           enter: t(COUNTRIES_ENTER_PROGRESS),
@@ -606,52 +601,7 @@ export function AboutGroundUpSection({
         );
       }
 
-      // Stage 6 expansion: Lift headline cleanly while the meeting photo expands edge-to-edge
-      if (todayHeading) {
-        tl.to(
-          todayHeading,
-          { y: -56, opacity: 0, duration: d(0.03), ease: "power2.inOut" },
-          t(0.77),
-        );
-      }
-      if (todayExpand && todayBeat) {
-        const measureTodayTarget = () => {
-          const beatW = todayBeat.offsetWidth;
-          const beatH = todayBeat.offsetHeight;
-          const imgW = Math.max(1, todayExpand.offsetWidth);
-          const imgH = Math.max(1, todayExpand.offsetHeight);
-
-          let topWithinBeat = 0;
-          let el: HTMLElement | null = todayExpand;
-          while (el && el !== todayBeat) {
-            topWithinBeat += el.offsetTop;
-            el = el.offsetParent as HTMLElement | null;
-          }
-
-          const scale = Math.max(beatW / imgW, beatH / imgH) * 1.02;
-          const scaledH = imgH * scale;
-          const extraH = Math.max(0, scaledH - beatH);
-          const imgCenterY = topWithinBeat + imgH / 2;
-          // Center vertically, then nudge down by 30% of excess height to keep top framing intact with zero bottom residue
-          const y = beatH / 2 - imgCenterY + extraH * 0.3;
-
-          return { scale, y };
-        };
-
-        tl.to(
-          todayExpand,
-          {
-            scale: () => measureTodayTarget().scale,
-            y: () => measureTodayTarget().y,
-            force3D: true,
-            duration: d(0.05),
-            ease: "sine.inOut",
-          },
-          t(0.77),
-        );
-      }
-
-      // Crossfade seamlessly from full-width meeting photo into #f4f4f4,
+      // Crossfade seamlessly from Stage 6 into #f4f4f4,
       // then shift backgroundColor from #f4f4f4 -> #ececec for Outside the boardroom
       if (countriesBg) {
         tl.to(countriesBg, { opacity: 1, duration: d(0.035), ease: "sine.inOut" }, t(0.82))
@@ -953,7 +903,7 @@ export function AboutGroundUpSection({
           </p>
         </div>
 
-        {/* Stage 6: Letter-jump Atmosphere Core headline + meeting image appearing together, then expanding full width */}
+        {/* Stage 6: Atmosphere Core headline + static meeting image */}
         <div
           data-today-beat
           className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center px-6 py-6 text-center text-white opacity-0 motion-reduce:hidden"
@@ -962,22 +912,20 @@ export function AboutGroundUpSection({
             data-today-col
             className="mx-auto flex w-full max-w-[92vw] flex-col items-center text-center"
           >
-            <div data-today-heading className="will-change-transform">
+            <div>
               <p className="text-center font-['Times_New_Roman',Times,serif] text-[clamp(1.35rem,5.2vw,50px)] leading-[1.2] font-bold text-white">
                 <SplitLines lines={TODAY_LINES} desktopOnlyBreaks={false} />
               </p>
             </div>
-            <div data-today-image className="mt-8 will-change-transform sm:mt-10">
-              <div data-today-expand className="origin-center will-change-transform">
-                <Image
-                  src="/images/about-30-meeting.webp"
-                  alt="Souvagya Mohapatra at a meeting"
-                  width={615}
-                  height={410}
-                  className="mx-auto h-auto w-[min(90vw,63svh,615px)]"
-                  sizes="100vw"
-                />
-              </div>
+            <div className="mt-8 sm:mt-10">
+              <Image
+                src="/images/about-30-meeting.webp"
+                alt="Souvagya Mohapatra at a meeting"
+                width={615}
+                height={410}
+                className="mx-auto h-auto w-[min(90vw,63svh,615px)]"
+                sizes="100vw"
+              />
             </div>
           </div>
         </div>
