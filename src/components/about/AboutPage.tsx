@@ -244,7 +244,7 @@ export function AboutPage() {
             </p>
             <div
               data-close-item
-              className="pointer-events-none absolute inset-x-0 bottom-0 z-0 select-none"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-0 overflow-hidden select-none"
               aria-hidden
             >
               <Image
@@ -252,8 +252,8 @@ export function AboutPage() {
                 alt=""
                 width={1774}
                 height={887}
-                className="h-auto w-full object-cover object-bottom opacity-100 [mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)]"
-                sizes="100vw"
+                className="relative left-1/2 h-auto w-[155%] max-w-none -translate-x-1/2 object-cover object-bottom opacity-100 [mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)] sm:left-0 sm:w-full sm:translate-x-0"
+                sizes="(max-width: 640px) 155vw, 100vw"
               />
             </div>
           </section>
