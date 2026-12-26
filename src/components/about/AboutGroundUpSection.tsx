@@ -763,7 +763,7 @@ export function AboutGroundUpSection({
         {/* Stage 0: Philosophy beat 2 + right-sweeping trailing images transitioning straight into Stage 1 */}
         <div
           data-intro-backdrop
-          className="pointer-events-none absolute bottom-0 left-0 z-[2] w-[95%] max-w-[960px] opacity-0 sm:w-[78%] lg:w-[68%] xl:w-[64%] motion-reduce:hidden"
+          className="pointer-events-none absolute bottom-0 -left-[8%] z-[2] w-[138%] max-w-none opacity-0 sm:left-0 sm:w-[78%] sm:max-w-[960px] lg:w-[68%] xl:w-[64%] motion-reduce:hidden"
           aria-hidden
         >
           <Image
@@ -771,14 +771,14 @@ export function AboutGroundUpSection({
             alt=""
             width={1942}
             height={809}
-            className="h-auto w-full object-contain object-left-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_right,#000_78%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_right,#000_78%,transparent_100%)]"
-            sizes="(max-width: 1024px) 95vw, 66vw"
+            className="h-auto w-full object-contain object-left-bottom mix-blend-multiply select-none sm:[mask-image:linear-gradient(to_right,#000_78%,transparent_100%)] sm:[-webkit-mask-image:linear-gradient(to_right,#000_78%,transparent_100%)]"
+            sizes="(max-width: 640px) 138vw, (max-width: 1024px) 95vw, 66vw"
             aria-hidden
           />
         </div>
         <div
           data-intro-backdrop
-          className="pointer-events-none absolute bottom-0 left-0 z-[2] w-[95%] max-w-[960px] opacity-0 sm:w-[78%] lg:w-[68%] xl:w-[64%] motion-reduce:hidden"
+          className="pointer-events-none absolute bottom-0 -left-[8%] z-[2] w-[138%] max-w-none opacity-0 sm:left-0 sm:w-[78%] sm:max-w-[960px] lg:w-[68%] xl:w-[64%] motion-reduce:hidden"
           aria-hidden
         >
           <Image
@@ -786,8 +786,8 @@ export function AboutGroundUpSection({
             alt=""
             width={1942}
             height={809}
-            className="h-auto w-full object-contain object-left-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_right,#000_78%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_right,#000_78%,transparent_100%)]"
-            sizes="(max-width: 1024px) 95vw, 66vw"
+            className="h-auto w-full object-contain object-left-bottom mix-blend-multiply select-none sm:[mask-image:linear-gradient(to_right,#000_78%,transparent_100%)] sm:[-webkit-mask-image:linear-gradient(to_right,#000_78%,transparent_100%)]"
+            sizes="(max-width: 640px) 138vw, (max-width: 1024px) 95vw, 66vw"
             aria-hidden
           />
         </div>
@@ -798,12 +798,12 @@ export function AboutGroundUpSection({
           data-groundup-intro
           className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-start px-6 pt-[15svh] text-center opacity-0 sm:pt-[14svh] motion-reduce:hidden"
         >
-          <p className="max-w-[30ch] font-['Times_New_Roman',Times,serif] text-[clamp(1.3rem,2.6vw,2.35rem)] font-medium leading-[1.3] tracking-tight text-[#444]">
+          <p className="max-w-[30ch] font-['Times_New_Roman',Times,serif] text-[1.65rem] font-medium leading-[1.28] tracking-tight text-[#444] sm:text-[clamp(1.3rem,2.6vw,2.35rem)] sm:leading-[1.3]">
             <SplitJumpText segments={PHILOSOPHY_BEAT_2} />
           </p>
           <p
             data-intro-sub
-            className="mt-4 font-[family-name:var(--font-fasthand)] text-[clamp(2rem,6vw,3.1rem)] leading-tight"
+            className="mt-4 font-[family-name:var(--font-fasthand)] text-[2.4rem] leading-tight sm:text-[clamp(2rem,6vw,3.1rem)]"
             style={{ color: accent }}
           >
             People, Places And Hospitality.
