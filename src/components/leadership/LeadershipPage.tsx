@@ -68,7 +68,7 @@ export function LeadershipPage() {
               </p>
               <MeltyText
                 as="h1"
-                className="text-center font-[family-name:var(--font-inter)] text-[clamp(1.75rem,5.5vw,77px)] font-semibold tracking-[-0.023em] text-[#111]"
+                className="text-center font-[family-name:var(--font-inter)] text-[clamp(1.75rem,5.5vw,77px)] font-normal tracking-[-0.023em] text-[#111]"
                 lineClassName="leading-[0.96] whitespace-nowrap"
                 initialScaleX={1}
                 initialScaleY={1.12}
@@ -143,7 +143,7 @@ export function LeadershipPage() {
               </figcaption>
             </figure>
             <div className="max-w-[42rem]">
-              <h2 className="font-[family-name:var(--font-poppins)] text-[clamp(1.45rem,3vw,46px)] leading-[1.08] font-semibold tracking-tight text-[#111]">
+              <h2 className="font-[family-name:var(--font-poppins)] text-[clamp(1.45rem,3vw,46px)] leading-[1.08] font-normal tracking-tight text-[#111]">
                 <span className="block sm:whitespace-nowrap">
                   Every <span style={{ color: accent }}>destination</span> has
                 </span>

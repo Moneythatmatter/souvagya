@@ -509,7 +509,7 @@ export function AboutGroundUpSection({
           const inIntroWindow = isMobile
             ? p >= offset && p < t(INTRO_EXIT_PROGRESS)
             : p < t(INTRO_EXIT_PROGRESS) &&
-              rect.top <= window.innerHeight * 0.75;
+            rect.top <= window.innerHeight * 0.75;
           if (inIntroWindow) {
             showIntro();
           } else {
@@ -816,7 +816,7 @@ export function AboutGroundUpSection({
           className="relative z-20 mx-auto grid w-full max-w-6xl items-center gap-6 opacity-0 will-change-transform sm:gap-10 lg:grid-cols-2 lg:gap-20 xl:gap-24 motion-reduce:hidden"
         >
           <div className="max-w-9xl lg:pt-4">
-            <h2 className="text-[1.75rem] font-semibold leading-[1.15] tracking-tight text-[#111] sm:text-4xl lg:text-[2.65rem]">
+            <h2 className="text-[1.75rem] font-normal leading-[1.15] tracking-tight text-[#111] sm:text-4xl lg:text-[2.65rem]">
               <SplitJumpText segments={[{ text: "A career built from the ground up." }]} />
 
             </h2>

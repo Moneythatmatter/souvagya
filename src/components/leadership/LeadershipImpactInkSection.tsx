@@ -591,7 +591,7 @@ export function LeadershipImpactInkSection() {
       >
         <h2
           data-gsap-reveal
-          className="mx-auto max-w-4xl font-[family-name:var(--font-poppins)] text-[clamp(1.45rem,3.3vw,52px)] leading-[1.08] font-bold tracking-tight text-white"
+          className="mx-auto max-w-4xl font-[family-name:var(--font-poppins)] text-[clamp(1.45rem,3.3vw,52px)] leading-[1.08] font-normal tracking-tight text-white"
         >
           <span className="block">
             <SplitJumpText segments={IMPACT_LINE_1} />
@@ -641,7 +641,7 @@ export function LeadershipImpactInkSection() {
           </p>
           <h2
             data-gsap-reveal
-            className="mx-auto mt-3 max-w-3xl font-[family-name:var(--font-poppins)] text-[clamp(1.5rem,3.6vw,56px)] leading-[1.05] font-bold tracking-tight text-white sm:mt-5"
+            className="mx-auto mt-3 max-w-2xl font-[family-name:var(--font-poppins)] text-[clamp(1.5rem,3.6vw,56px)] leading-[1.05] font-normal tracking-tight text-white sm:mt-5"
           >
             <SplitJumpText segments={COLLECTIVE_SEGMENTS} />
           </h2>
@@ -740,7 +740,7 @@ export function LeadershipImpactInkSection() {
                 </p>
                 <h3
                   data-gsap-reveal
-                  className="text-[clamp(1.2rem,2.1vw,30px)] leading-tight font-bold tracking-tight text-[#111]"
+                  className="text-[clamp(1.2rem,2.1vw,30px)] leading-tight font-normal tracking-tight text-[#111]"
                 >
                   {item.title}
                 </h3>

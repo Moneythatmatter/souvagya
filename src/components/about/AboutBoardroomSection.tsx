@@ -24,7 +24,7 @@ export function BoardroomContent({
               active={signatureActive}
             />
           </p>
-          <h2 className="mt-2 text-[clamp(2.15rem,6vw,58px)] font-bold leading-[1.05] tracking-tight text-[#111] lg:mt-0 lg:text-[58px]">
+          <h2 className="mt-2 text-[clamp(2.15rem,6vw,58px)] font-normal leading-[1.05] tracking-tight text-[#111] lg:mt-0 lg:text-[58px]">
             There&apos;s another
             <br />
             side to the story.

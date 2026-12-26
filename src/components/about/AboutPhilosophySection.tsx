@@ -314,7 +314,7 @@ export function AboutPhilosophySection() {
         direction={1}
         as="h2"
         segments={PHILOSOPHY_BEAT_1}
-        headingClassName="max-w-[28ch] font-[family-name:var(--font-poppins)] text-[clamp(1.55rem,3.3vw,3rem)] font-semibold leading-[1.22] tracking-tight text-[#111]"
+        headingClassName="max-w-[28ch] font-[family-name:var(--font-poppins)] text-[clamp(1.55rem,3.3vw,3rem)] font-normal! leading-[1.22] tracking-tight text-[#111]"
         backdropImage={{
           src: "/images/new-background-images/01-Beachfront-Resort-and-Palms.png",
           width: 2146,

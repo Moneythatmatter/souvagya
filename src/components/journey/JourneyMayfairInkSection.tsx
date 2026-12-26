@@ -71,7 +71,7 @@ export function JourneyDoctorateContent() {
         </p>
         <h2
           data-gsap-reveal
-          className="mt-2 font-[family-name:var(--font-poppins)] text-[clamp(1.35rem,3.45vw,56px)] leading-[1.04] font-bold tracking-tight text-[#111] sm:mt-4"
+          className="mt-2 font-[family-name:var(--font-poppins)] text-[clamp(1.35rem,3.45vw,56px)] leading-[1.04] font-normal tracking-tight text-[#111] sm:mt-4"
         >
           <span className="block sm:whitespace-nowrap">
             <SplitJumpText segments={[{ text: "A recognition of the" }]} />
@@ -119,7 +119,7 @@ export function JourneyNextChapterContent() {
       <div>
         <h2
           data-gsap-reveal
-          className="font-[family-name:var(--font-poppins)] text-[clamp(1.85rem,4.45vw,64px)] leading-[1.02] font-bold tracking-tight text-white"
+          className="font-[family-name:var(--font-poppins)] text-[clamp(1.85rem,4.45vw,64px)] leading-[1.02] font-normal tracking-tight text-white"
         >
           <span className="block">
             <SplitJumpText segments={[{ text: "The next chapter" }]} />
@@ -359,8 +359,8 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
 
       const countryFloats = countriesStage
         ? Array.from(
-            countriesStage.querySelectorAll<HTMLElement>("[data-country-float]"),
-          )
+          countriesStage.querySelectorAll<HTMLElement>("[data-country-float]"),
+        )
         : [];
 
       if (orangeFinish) gsap.set(orangeFinish, { opacity: 0 });
@@ -583,7 +583,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
           <h2
             data-gsap-reveal
             data-mayfair-copy-item
-            className="mt-3 text-[clamp(2rem,4.9vw,84px)] leading-[1.05] font-bold tracking-tight opacity-0 sm:mt-5 motion-reduce:opacity-100 motion-reduce:translate-y-0"
+            className="mt-3 text-[clamp(2rem,4.9vw,84px)] leading-[1.05] font-normal tracking-tight opacity-0 sm:mt-5 motion-reduce:opacity-100 motion-reduce:translate-y-0"
           >
             Twenty-six years. From operations to executive leadership.
           </h2>

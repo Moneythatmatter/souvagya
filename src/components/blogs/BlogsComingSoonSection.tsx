@@ -53,7 +53,7 @@ export function BlogsComingSoonSection() {
               Journal &amp; Articles
             </p>
 
-            <h2 className="mt-3 font-['Times_New_Roman',Times,serif] text-[clamp(2rem,3.6vw,3.15rem)] leading-[1.08] font-bold tracking-[-0.015em] text-[#111]">
+            <h2 className="mt-3 font-['Times_New_Roman',Times,serif] text-[clamp(2rem,3.6vw,3.15rem)] leading-[1.08] font-normal tracking-[-0.015em] text-[#111]">
               New stories are on the way.
             </h2>
 
@@ -95,7 +95,7 @@ export function BlogsComingSoonSection() {
       <section className="relative overflow-hidden bg-[#ebebeb] px-6 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-20 xl:px-16">
         <div className="mx-auto max-w-[1400px]">
           <div className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:gap-5">
-            <h2 className="font-['Times_New_Roman',Times,serif] text-[clamp(2rem,3.2vw,2.75rem)] leading-[1.08] font-bold tracking-[-0.015em] text-[#111]">
+            <h2 className="font-['Times_New_Roman',Times,serif] text-[clamp(2rem,3.2vw,2.75rem)] leading-[1.08] font-normal tracking-[-0.015em] text-[#111]">
               From the journal
             </h2>
             <p className="font-['Times_New_Roman',Times,serif] text-[clamp(1rem,1.3vw,1.15rem)] text-[#333] italic">

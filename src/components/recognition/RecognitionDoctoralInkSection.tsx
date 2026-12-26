@@ -269,8 +269,8 @@ export function RecognitionDoctoralInkSection() {
 
       const polaroidFloats = beat1El
         ? Array.from(
-            beat1El.querySelectorAll<HTMLElement>("[data-polaroid-float]"),
-          )
+          beat1El.querySelectorAll<HTMLElement>("[data-polaroid-float]"),
+        )
         : [];
       const portraitHeading =
         beat3El?.querySelector<HTMLElement>("[data-portrait-heading]") ?? null;
@@ -471,7 +471,7 @@ export function RecognitionDoctoralInkSection() {
         </p>
         <h2
           data-gsap-reveal
-          className="mt-3 font-[family-name:var(--font-poppins)] text-[clamp(1.45rem,3.3vw,52px)] leading-[1.06] font-bold tracking-tight text-white sm:mt-4"
+          className="mt-3 font-[family-name:var(--font-poppins)] text-[clamp(1.45rem,3.3vw,52px)] leading-[1.06] font-normal tracking-tight text-white sm:mt-4"
         >
           <span className="block">
             <SplitJumpText segments={MOMENT_LINE_1} />
@@ -486,9 +486,8 @@ export function RecognitionDoctoralInkSection() {
             <div
               key={item.src}
               data-polaroid-card
-              className={`relative will-change-transform ${
-                index === 1 ? "z-20 -ml-[12vw] sm:-ml-24 lg:-ml-32" : ""
-              } ${index === 2 ? "-ml-[12vw] sm:-ml-24 lg:-ml-32" : ""}`}
+              className={`relative will-change-transform ${index === 1 ? "z-20 -ml-[12vw] sm:-ml-24 lg:-ml-32" : ""
+                } ${index === 2 ? "-ml-[12vw] sm:-ml-24 lg:-ml-32" : ""}`}
             >
               <div data-polaroid-float className="will-change-transform">
                 <Image
@@ -519,7 +518,7 @@ export function RecognitionDoctoralInkSection() {
           </p>
           <h2
             data-gsap-reveal
-            className="mx-auto mt-4 max-w-[30ch] font-[family-name:var(--font-poppins)] text-[clamp(1.25rem,2.4vw,30px)] leading-[1.32] font-bold text-white"
+            className="mx-auto mt-4 max-w-[30ch] font-[family-name:var(--font-poppins)] text-[clamp(1.25rem,2.4vw,30px)] leading-[1.32] font-normal text-white"
           >
             <SplitJumpText segments={CONFERRED_SEGMENTS} />
           </h2>
@@ -551,7 +550,7 @@ export function RecognitionDoctoralInkSection() {
           </p>
           <h2
             data-gsap-reveal
-            className="mt-3 font-[family-name:var(--font-poppins)] text-[clamp(1.35rem,3vw,46px)] leading-[1.1] font-bold text-white"
+            className="mt-3 font-[family-name:var(--font-poppins)] text-[clamp(1.35rem,3vw,46px)] leading-[1.1] font-normal text-white"
           >
             <span className="block lg:whitespace-nowrap">
               <SplitJumpText segments={DEGREE_LINE_1} />
@@ -597,9 +596,8 @@ export function RecognitionDoctoralInkSection() {
               <li
                 key={item.title}
                 data-achieve-rise
-                className={`flex gap-4 border-t border-[#d0d0d0] py-4 sm:gap-6 sm:py-6 ${
-                  index === 0 ? "border-t-0 pt-0" : ""
-                }`}
+                className={`flex gap-4 border-t border-[#d0d0d0] py-4 sm:gap-6 sm:py-6 ${index === 0 ? "border-t-0 pt-0" : ""
+                  }`}
               >
                 <LaurelBadge label={item.badge} />
                 <div className="pt-0.5">

@@ -59,7 +59,7 @@ export function BlogsPage() {
 
               <MeltyText
                 as="h1"
-                className="text-left font-['Times_New_Roman',Times,serif] text-[clamp(2.4rem,5.4vw,4.9rem)] font-bold tracking-[-0.02em] text-[#111]"
+                className="text-left font-['Times_New_Roman',Times,serif] text-[clamp(2.4rem,5.4vw,4.9rem)] font-normal tracking-[-0.02em] text-[#111]"
                 lineClassName="leading-[0.98] whitespace-nowrap"
                 initialScaleX={1}
                 initialScaleY={1.12}

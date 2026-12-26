@@ -44,7 +44,7 @@ export function AboutPage() {
           </p>
           <MeltyText
             as="h1"
-            className="text-center font-[family-name:var(--font-inter)] text-[clamp(2rem,6vw,77px)] font-semibold tracking-[-0.023em] text-[#111]"
+            className="text-center font-[family-name:var(--font-inter)] text-[clamp(2rem,6vw,77px)] font-normal tracking-[-0.023em] text-[#111]"
             lineClassName="leading-[0.96] whitespace-nowrap"
             initialScaleX={1}
             initialScaleY={1.12}
@@ -117,7 +117,7 @@ export function AboutPage() {
                 <p className="text-[15px] font-medium text-[#222] lg:text-[18px]">
                   2025 / ICFAI University, Gangtok
                 </p>
-                <h2 className="mt-2 text-[clamp(1.75rem,4.5vw,58px)] font-bold leading-[1.05] tracking-tight text-[#111] lg:mt-4 lg:text-[58px]">
+                <h2 className="mt-2 text-[clamp(1.75rem,4.5vw,58px)] font-normal leading-[1.05] tracking-tight text-[#111] lg:mt-4 lg:text-[58px]">
                   A recognition
                   of the journey.
                   Not the end of it.

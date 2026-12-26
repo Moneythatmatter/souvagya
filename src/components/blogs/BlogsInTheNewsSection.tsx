@@ -51,7 +51,7 @@ export function BlogsInTheNewsSection() {
       <section className="relative overflow-hidden border-y border-[#e3e0dc] bg-[#f5f4f2] px-6 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-20 xl:px-16">
         <div className="mx-auto max-w-[1400px]">
           <div className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:gap-5">
-            <h2 className="font-['Times_New_Roman',Times,serif] text-[clamp(2rem,3.2vw,2.75rem)] leading-[1.08] font-bold tracking-[-0.015em] text-[#111]">
+            <h2 className="font-['Times_New_Roman',Times,serif] text-[clamp(2rem,3.2vw,2.75rem)] leading-[1.08] font-normal tracking-[-0.015em] text-[#111]">
               In the news
             </h2>
             <p className="font-['Times_New_Roman',Times,serif] text-[clamp(1rem,1.3vw,1.15rem)] text-[#333] italic">
@@ -89,7 +89,7 @@ export function BlogsInTheNewsSection() {
                   style={{ backgroundColor: accent }}
                   aria-hidden
                 />
-                <h3 className="mt-4 font-['Times_New_Roman',Times,serif] text-[clamp(1.85rem,2.7vw,2.55rem)] leading-[1.05] font-bold tracking-[-0.015em] text-[#111] transition-colors duration-300 group-hover:text-[#cc5500]">
+                <h3 className="mt-4 font-['Times_New_Roman',Times,serif] text-[clamp(1.85rem,2.7vw,2.55rem)] leading-[1.05] font-normal tracking-[-0.015em] text-[#111] transition-colors duration-300 group-hover:text-[#cc5500]">
                   Odisha&apos;s
                   <br />
                   Global
@@ -122,7 +122,7 @@ export function BlogsInTheNewsSection() {
                   </div>
 
                   <div className="flex flex-col items-start pt-0.5 text-left">
-                    <h3 className="font-['Times_New_Roman',Times,serif] text-[clamp(1.2rem,1.65vw,1.5rem)] leading-[1.15] font-bold tracking-[-0.01em] text-[#111] transition-colors duration-300 group-hover:text-[#cc5500]">
+                    <h3 className="font-['Times_New_Roman',Times,serif] text-[clamp(1.2rem,1.65vw,1.5rem)] leading-[1.15] font-normal tracking-[-0.01em] text-[#111] transition-colors duration-300 group-hover:text-[#cc5500]">
                       {story.title}
                     </h3>
                     <span

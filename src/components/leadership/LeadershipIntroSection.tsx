@@ -322,7 +322,7 @@ export function LeadershipIntroSection() {
 
         <h2
           data-gsap-reveal
-          className="mt-3 max-w-[24ch] font-[family-name:var(--font-poppins)] text-[clamp(1.4rem,2.9vw,2.75rem)] font-semibold leading-[1.2] tracking-tight text-[#111]"
+          className="mt-3 max-w-[24ch] font-[family-name:var(--font-poppins)] text-[clamp(1.4rem,2.9vw,2.75rem)] font-normal leading-[1.2] tracking-tight text-[#111]"
         >
           <SplitJumpText segments={ROLE_SEGMENTS} />
         </h2>
@@ -335,7 +335,7 @@ export function LeadershipIntroSection() {
       >
         <h2
           data-gsap-reveal
-          className="max-w-[28ch] font-[family-name:var(--font-poppins)] text-[clamp(1.35rem,2.7vw,2.55rem)] font-semibold leading-[1.22] tracking-tight text-[#1a1a1a]"
+          className="max-w-[28ch] font-[family-name:var(--font-poppins)] text-[clamp(1.35rem,2.7vw,2.55rem)] font-normal leading-[1.22] tracking-tight text-[#1a1a1a]"
         >
           <SplitJumpText segments={LANDSCAPE_SEGMENTS} />
         </h2>

@@ -167,7 +167,7 @@ function ChapterCopy({
       >
         {marker}
       </p>
-      <h3 className="mt-3 text-[42px] leading-[1.05] font-bold tracking-tight text-[#161616]">
+      <h3 className="mt-3 text-[42px] leading-[1.05] font-normal tracking-tight text-[#161616]">
         {lines.map((line) => (
           <span key={line} className="block">
             {line}
@@ -330,7 +330,7 @@ export function JourneyPage() {
             </p>
             <MeltyText
               as="h1"
-              className="text-center font-[family-name:var(--font-inter)] text-[clamp(1.65rem,5.5vw,77px)] font-semibold tracking-[-0.023em] text-[#111]"
+              className="text-center font-[family-name:var(--font-inter)] text-[clamp(1.65rem,5.5vw,77px)] font-normal tracking-[-0.023em] text-[#111]"
               lineClassName="leading-[0.96] whitespace-nowrap"
               initialScaleX={1}
               initialScaleY={1.12}

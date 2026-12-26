@@ -306,7 +306,7 @@ export function RecognitionIntroSection() {
       >
         <h2
           data-gsap-reveal
-          className="max-w-[28ch] font-[family-name:var(--font-poppins)] text-[clamp(1.35rem,2.7vw,2.55rem)] font-semibold leading-[1.22] tracking-tight text-[#1a1a1a]"
+          className="max-w-[28ch] font-[family-name:var(--font-poppins)] text-[clamp(1.35rem,2.7vw,2.55rem)] font-normal leading-[1.22] tracking-tight text-[#1a1a1a]"
         >
           <SplitJumpText segments={HERO_SUB_SEGMENTS} />
         </h2>
@@ -327,7 +327,7 @@ export function RecognitionIntroSection() {
 
         <h2
           data-gsap-reveal
-          className="mt-3 max-w-[30ch] font-[family-name:var(--font-poppins)] text-[clamp(1.35rem,2.65vw,2.5rem)] font-bold leading-[1.15] tracking-tight text-[#111] sm:mt-4"
+          className="mt-3 max-w-[30ch] font-[family-name:var(--font-poppins)] text-[clamp(1.35rem,2.65vw,2.5rem)] font-normal leading-[1.15] tracking-tight text-[#111] sm:mt-4"
         >
           <SplitJumpText segments={JOURNEY_MOMENTS_SEGMENTS} />
         </h2>

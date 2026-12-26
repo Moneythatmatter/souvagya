@@ -74,7 +74,7 @@ export function LeadershipCountriesBeatContent({
     <div className="mx-auto flex w-full max-w-6xl flex-col items-center text-center">
       <h2
         data-gsap-reveal
-        className="font-[family-name:var(--font-poppins)] text-[clamp(1.65rem,3.6vw,54px)] leading-[1.06] font-bold tracking-tight text-[#111]"
+        className="font-[family-name:var(--font-poppins)] text-[clamp(1.65rem,3.6vw,54px)] leading-[1.06] font-normal tracking-tight text-[#111]"
       >
         <span className="block">
           <SplitJumpText segments={FOUR_COUNTRIES_LINE_1} />
@@ -136,7 +136,7 @@ export function LeadershipVisionBeatContent() {
       </p>
       <h2
         data-gsap-reveal
-        className="mx-auto mt-5 font-[family-name:var(--font-poppins)] text-[clamp(1.45rem,3.3vw,48px)] leading-[1.15] font-bold tracking-tight"
+        className="mx-auto mt-5 font-[family-name:var(--font-poppins)] text-[clamp(1.45rem,3.3vw,48px)] leading-[1.15] font-normal tracking-tight"
       >
         <span className="block">
           <SplitJumpText segments={REFLECT_LINE_1} />
@@ -162,7 +162,7 @@ export function LeadershipOdishaBeatContent() {
         </p>
         <h2
           data-gsap-reveal
-          className="relative font-[family-name:var(--font-poppins)] text-[clamp(1.5rem,3.1vw,46px)] leading-[1.08] font-semibold tracking-tight text-[#111]"
+          className="relative font-[family-name:var(--font-poppins)] text-[clamp(1.5rem,3.1vw,46px)] leading-[1.08] font-normal tracking-tight text-[#111]"
         >
           <span className="block sm:whitespace-nowrap">
             <SplitJumpText segments={ODISHA_LINE_1} />
@@ -584,7 +584,7 @@ export function LeadershipHospitalitySection({
       >
         <h2
           data-gsap-reveal
-          className="max-w-[22ch] font-[family-name:var(--font-poppins)] text-[clamp(1.4rem,2.9vw,2.75rem)] font-semibold leading-[1.2] tracking-tight text-[#111]"
+          className="max-w-[22ch] font-[family-name:var(--font-poppins)] text-[clamp(1.4rem,2.9vw,2.75rem)] font-normal leading-[1.2] tracking-tight text-[#111]"
         >
           <SplitJumpText segments={GUEST_ARRIVES_SEGMENTS} />
         </h2>
@@ -604,7 +604,7 @@ export function LeadershipHospitalitySection({
       >
         <h2
           data-gsap-reveal
-          className="max-w-[28ch] font-[family-name:var(--font-poppins)] text-[clamp(1.25rem,2.4vw,2.2rem)] font-semibold leading-[1.25] tracking-tight text-[#1a1a1a]"
+          className="max-w-[28ch] font-[family-name:var(--font-poppins)] text-[clamp(1.25rem,2.4vw,2.2rem)] font-normal leading-[1.25] tracking-tight text-[#1a1a1a]"
         >
           <SplitJumpText segments={PLACE_STORY_SEGMENTS} />
         </h2>
