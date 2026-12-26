@@ -813,7 +813,7 @@ export function AboutGroundUpSection({
         {/* Stage 1: Two-column narrative and image */}
         <div
           data-groundup-grid
-          className="relative z-20 mx-auto grid w-full max-w-6xl items-center gap-6 opacity-0 will-change-transform sm:gap-10 lg:grid-cols-2 lg:gap-20 xl:gap-24 motion-reduce:hidden"
+          className="relative z-20 mx-auto grid w-full max-w-6xl items-center gap-6 self-start pt-12 opacity-0 will-change-transform sm:gap-10 sm:pt-14 lg:grid-cols-2 lg:gap-20 lg:self-center lg:pt-0 xl:gap-24 motion-reduce:hidden"
         >
           <div className="max-w-9xl lg:pt-4">
             <h2 className="text-[1.75rem] font-normal leading-[1.15] tracking-tight text-[#111] sm:text-3xl lg:text-[2.55rem]">
