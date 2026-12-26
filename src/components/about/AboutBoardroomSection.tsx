@@ -79,7 +79,7 @@ export function BoardroomContent({
 
 export function AboutBoardroomSection() {
   return (
-    <section className="relative hidden overflow-hidden bg-[#ececec] px-6 py-16 lg:px-10 lg:py-24 motion-reduce:block">
+    <section className="relative hidden overflow-hidden bg-[#ececec] px-6 pt-10 pb-16 lg:px-10 lg:pt-16 lg:pb-24 motion-reduce:block">
       <div className="pointer-events-none absolute inset-0" aria-hidden>
         <div className="absolute top-10 left-8 size-64 rounded-full bg-white/80 blur-3xl" />
         <div className="absolute bottom-8 left-1/4 size-48 rounded-full bg-white/70 blur-3xl" />

@@ -998,7 +998,7 @@ export function AboutGroundUpSection({
         {/* Stage 8: Outside the boardroom over smoothly interpolated #ececec backdrop */}
         <div
           data-boardroom-stage
-          className="pointer-events-none absolute inset-0 z-50 flex items-center justify-center px-6 py-8 opacity-0 motion-reduce:hidden lg:px-10"
+          className="pointer-events-none absolute inset-0 z-50 flex items-start justify-center px-6 pt-8 pb-8 opacity-0 motion-reduce:hidden sm:pt-10 lg:px-10 lg:pt-[13svh] lg:pb-8"
         >
           <div
             data-boardroom-backdrop
