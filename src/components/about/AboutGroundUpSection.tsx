@@ -875,7 +875,7 @@ export function AboutGroundUpSection({
             sizes="(max-width: 640px) 62vw, (max-width: 1024px) 42vw, 340px"
             aria-hidden
           />
-          <p className="relative z-10 max-w-[30ch] text-center font-['Times_New_Roman',Times,serif] text-[1.75rem] leading-[1.22] font-medium tracking-tight text-[#1a1a1a] sm:text-[clamp(1.75rem,3vw,2.9rem)] md:max-w-[34ch]">
+          <p className="relative z-10 max-w-[34ch] text-center font-['Times_New_Roman',Times,serif] text-[1.75rem] leading-[1.22] font-medium tracking-tight text-[#1a1a1a] sm:text-[clamp(1.75rem,3vw,2.9rem)] md:max-w-[34ch]">
             <SplitJumpText segments={GROUND_UP_STATEMENT} />
           </p>
           <div
