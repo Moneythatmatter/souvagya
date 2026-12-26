@@ -31,10 +31,10 @@ const INTRO_EXIT_PROGRESS = 0.165;
 const GRID_ENTER_PROGRESS = 0.185;
 const GRID_EXIT_PROGRESS = 0.275;
 const BEAT_ENTER_PROGRESS = 0.29;
-const BEAT_EXIT_PROGRESS = 0.365;
-const INK_START_PROGRESS = 0.38;
+const BEAT_EXIT_PROGRESS = 0.375;
+const INK_START_PROGRESS = 0.37;
 const INK_SPAN_PROGRESS = 0.07;
-const CAREER_ENTER_PROGRESS = 0.575;
+const CAREER_ENTER_PROGRESS = 0.555;
 const CAREER_EXIT_PROGRESS = 0.64;
 const ATMOSPHERE_ENTER_PROGRESS = 0.655;
 const ATMOSPHERE_EXIT_PROGRESS = 0.72;
@@ -574,22 +574,22 @@ export function AboutGroundUpSection({
         tl.to(topBlend, { opacity: 0, duration: d(0.06), ease: "sine.inOut" }, t(0.36));
       }
 
-      // Blend smoothly into sharp about-orange-bg.webp only after the cloud front sweeps over the top
+      // Blend smoothly into sharp about-orange-bg.webp as the cloud front reaches the top
       if (orangeFinish) {
-        tl.to(orangeFinish, { opacity: 1, duration: d(0.025), ease: "sine.inOut" }, t(0.43));
+        tl.to(orangeFinish, { opacity: 1, duration: d(0.03), ease: "sine.inOut" }, t(0.415));
       }
 
-      // Stage 3: Reveal 30+ Years text & portrait, then lift completely out
+      // Stage 3: Reveal 30+ Years text & portrait as the orange ink rises (no empty orange screen)
       tl.to(
         thirtyWrap,
         { opacity: 1, y: 0, duration: d(0.035), ease: "power2.out" },
-        t(0.465),
+        t(0.395),
       );
       if (thirtyPortrait) {
         tl.to(
           thirtyPortrait,
           { y: 0, opacity: 1, scale: 1, duration: d(0.035), ease: "power2.out" },
-          t(0.465),
+          t(0.395),
         );
       }
 
