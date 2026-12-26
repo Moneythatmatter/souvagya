@@ -744,20 +744,20 @@ export function AboutGroundUpSection({
         {/* Mobile-only Beat 1 (no image trail); fades cleanly into Beat 2 right-sweep in place */}
         <div
           data-mobile-beat1
-          className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-6 text-center opacity-0 sm:hidden motion-reduce:hidden"
+          className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center gap-8 px-6 text-center opacity-0 sm:hidden motion-reduce:hidden"
         >
+          <h2 className="relative z-10 max-w-[22ch] font-[family-name:var(--font-poppins)] text-[clamp(1.65rem,6.5vw,2.1rem)] font-semibold leading-[1.14] tracking-tight text-[#111]">
+            <SplitJumpText segments={PHILOSOPHY_BEAT_1} />
+          </h2>
           <Image
             src="/images/new-background-images/01-Beachfront-Resort-and-Palms.webp"
             alt=""
             width={2146}
             height={732}
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-auto w-full opacity-80 mix-blend-multiply select-none"
+            className="pointer-events-none relative z-0 h-auto w-[112%] max-w-none opacity-85 mix-blend-multiply select-none"
             sizes="100vw"
             aria-hidden
           />
-          <h2 className="relative z-10 max-w-[26ch] font-[family-name:var(--font-poppins)] text-[clamp(1.55rem,3.3vw,3rem)] font-semibold leading-[1.22] tracking-tight text-[#111]">
-            <SplitJumpText segments={PHILOSOPHY_BEAT_1} />
-          </h2>
         </div>
 
         {/* Stage 0: Philosophy beat 2 + right-sweeping trailing images transitioning straight into Stage 1 */}
