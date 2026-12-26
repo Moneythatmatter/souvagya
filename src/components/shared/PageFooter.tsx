@@ -28,7 +28,7 @@ export function PageFooter({
   variant = "about",
   topHref = "/",
   showBackgroundImage = true,
-  backgroundImageSrc = "/images/background-image/Footer-3.png",
+  backgroundImageSrc = "/images/background-image/Footer-3.webp",
   wrapperClassName,
   closingClassName,
   imageClassName,

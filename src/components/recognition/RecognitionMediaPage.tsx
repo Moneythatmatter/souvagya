@@ -19,7 +19,7 @@ export function RecognitionMediaPage() {
         {/* Hero */}
         <div className="relative bg-[#ebebeb]">
           <Image
-            src="/images/background-image/recognition/01-Hero-Left-Botanical-Service-Bell.png"
+            src="/images/background-image/recognition/01-Hero-Left-Botanical-Service-Bell.webp"
             alt=""
             width={1122}
             height={1402}
@@ -30,7 +30,7 @@ export function RecognitionMediaPage() {
           />
 
           <Image
-            src="/images/background-image/recognition/02-Hero-Right-Botanical-Cloche.png"
+            src="/images/background-image/recognition/02-Hero-Right-Botanical-Cloche.webp"
             alt=""
             width={1024}
             height={1536}
@@ -69,7 +69,7 @@ export function RecognitionMediaPage() {
           </section>
 
           <ExpandingHeroPhoto
-            src="/images/recognition-hero.png"
+            src="/images/recognition-hero.webp"
             alt="Dr. Souvagya Mohapatra receiving an award on stage"
             stageClassName="z-[2] bg-transparent"
             frameClassName="relative aspect-[571/738] w-[min(86vw,calc(70svh*0.774),460px)] origin-center overflow-hidden will-change-transform motion-reduce:w-[min(86vw,calc(60svh*0.774),400px)]"
@@ -86,7 +86,7 @@ export function RecognitionMediaPage() {
         {/* Media */}
         <section className="relative overflow-hidden bg-white px-6 pt-16 pb-32 sm:pb-44 lg:px-10 lg:pt-24 lg:pb-56">
           <Image
-            src="/images/background-image/recognition/05-Media-Press-Newspaper.png"
+            src="/images/background-image/recognition/05-Media-Press-Newspaper.webp"
             alt=""
             width={2172}
             height={724}
@@ -96,7 +96,7 @@ export function RecognitionMediaPage() {
           />
 
           <Image
-            src="/images/background-image/recognition/06-Media-Notebook-Microphone.png"
+            src="/images/background-image/recognition/06-Media-Notebook-Microphone.webp"
             alt=""
             width={1983}
             height={793}

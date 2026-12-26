@@ -43,19 +43,19 @@ const FOCUS_AREAS = [
 
 const STORY_POLAROIDS = [
   {
-    src: "/images/leadership-polaroid-dinner.png",
+    src: "/images/leadership-polaroid-dinner.webp",
     alt: "Dinner with colleagues at a resort",
     width: 542,
     height: 537,
   },
   {
-    src: "/images/leadership-polaroid-zen.png",
+    src: "/images/leadership-polaroid-zen.webp",
     alt: "Team beside the ZEN sign at a resort",
     width: 572,
     height: 490,
   },
   {
-    src: "/images/leadership-polaroid-garden.png",
+    src: "/images/leadership-polaroid-garden.webp",
     alt: "Dr. Mohapatra in a resort garden",
     width: 571,
     height: 550,
@@ -63,16 +63,16 @@ const STORY_POLAROIDS = [
 ] as const;
 
 const CURSOR_TRAIL_IMAGES = [
-  { src: "/images/trailing-images/1F2A9324.JPG", width: 6000, height: 4000 },
-  { src: "/images/trailing-images/IMG-20191003-WA0278.jpg", width: 1280, height: 960 },
-  { src: "/images/trailing-images/20260123_145158.jpg", width: 4000, height: 3000 },
-  { src: "/images/trailing-images/IMG-20191015-WA0175.jpg", width: 1280, height: 854 },
-  { src: "/images/trailing-images/IMG-20191014-WA0380.jpg", width: 1280, height: 959 },
-  { src: "/images/trailing-images/IMG-20191015-WA0179.jpg", width: 1280, height: 854 },
-  { src: "/images/trailing-images/IMG-20191015-WA0182.jpg", width: 1280, height: 854 },
-  { src: "/images/trailing-images/IMG-20191015-WA0195.jpg", width: 1280, height: 854 },
-  { src: "/images/trailing-images/IMG-20191017-WA0235.jpg", width: 1280, height: 854 },
-  { src: "/images/trailing-images/IMG-20210822-WA0252.jpg", width: 1024, height: 768 },
+  { src: "/images/trailing-images/1F2A9324.webp", width: 6000, height: 4000 },
+  { src: "/images/trailing-images/IMG-20191003-WA0278.webp", width: 1280, height: 960 },
+  { src: "/images/trailing-images/20260123_145158.webp", width: 4000, height: 3000 },
+  { src: "/images/trailing-images/IMG-20191015-WA0175.webp", width: 1280, height: 854 },
+  { src: "/images/trailing-images/IMG-20191014-WA0380.webp", width: 1280, height: 959 },
+  { src: "/images/trailing-images/IMG-20191015-WA0179.webp", width: 1280, height: 854 },
+  { src: "/images/trailing-images/IMG-20191015-WA0182.webp", width: 1280, height: 854 },
+  { src: "/images/trailing-images/IMG-20191015-WA0195.webp", width: 1280, height: 854 },
+  { src: "/images/trailing-images/IMG-20191017-WA0235.webp", width: 1280, height: 854 },
+  { src: "/images/trailing-images/IMG-20210822-WA0252.webp", width: 1024, height: 768 },
 ] as const;
 
 const IMPACT_LINE_1: TextSegment[] = [{ text: "A stronger industry creates" }];
@@ -653,7 +653,7 @@ export function LeadershipImpactInkSection() {
             className="relative mx-auto origin-center will-change-transform"
           >
             <Image
-              src="/images/leadership-jury.png"
+              src="/images/leadership-jury.webp"
               alt="Hotelier India Awards 2024 Grand Jury Meet"
               width={844}
               height={563}
@@ -684,7 +684,7 @@ export function LeadershipImpactInkSection() {
       >
         <Image
           data-focus-rise
-          src="/images/background-image/leadership/09-Sunset-Pier.png"
+          src="/images/background-image/leadership/09-Sunset-Pier.webp"
           alt=""
           width={2172}
           height={724}

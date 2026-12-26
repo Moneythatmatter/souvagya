@@ -80,7 +80,7 @@ const earlyChapters = [
     body: "His introduction to luxury hospitality began with The Oberoi Group, where he developed his early professional experience in the industry.",
     caption: "the foundations",
     tilt: "left" as const,
-    image: "/images/journey-foundations.png",
+    image: "/images/journey-foundations.webp",
     imageAlt: "Wooden resort and pool deck at sunset",
     imageWidth: 693,
     imageHeight: 604,
@@ -93,7 +93,7 @@ const earlyChapters = [
     body: "Joining MAYFAIR as Manager — Operations marked the beginning of a professional relationship that would span more than two decades.",
     caption: "a lasting association",
     tilt: "right" as const,
-    image: "/images/journey-association.png",
+    image: "/images/journey-association.webp",
     imageAlt: "White resort hotel and pool at dusk",
     imageWidth: 686,
     imageHeight: 595,
@@ -106,7 +106,7 @@ const earlyChapters = [
     body: "Taking responsibility for an entire property brought a new perspective on people, guest experience, operations, and business performance.",
     caption: "taking the lead",
     tilt: "left" as const,
-    image: "/images/journey-lead.png",
+    image: "/images/journey-lead.webp",
     imageAlt: "Infinity pool overlooking the ocean",
     imageWidth: 686,
     imageHeight: 595,
@@ -120,7 +120,7 @@ const earlyChapters = [
     body: "His responsibilities moved into sales, marketing, business planning, and development, connecting the operational side of hospitality with wider commercial strategy.",
     caption: "a wider perspective",
     tilt: "left" as const,
-    image: "/images/journey-perspective.png",
+    image: "/images/journey-perspective.webp",
     imageAlt: "Meeting room prepared for planning",
     imageWidth: 693,
     imageHeight: 604,
@@ -133,7 +133,7 @@ const earlyChapters = [
     body: "Years of experience across hotels and business functions led to a broader executive role overseeing group operations.",
     caption: "moving forward",
     tilt: "right" as const,
-    image: "/images/journey-forward.png",
+    image: "/images/journey-forward.webp",
     imageAlt: "Team working together around laptops",
     imageWidth: 686,
     imageHeight: 595,
@@ -142,10 +142,10 @@ const earlyChapters = [
 ];
 
 const regions = [
-  { name: "India", image: "/images/leadership-india.png", width: 324, height: 266 },
-  { name: "Nepal", image: "/images/leadership-nepal-art.png", width: 337, height: 266 },
-  { name: "Bhutan", image: "/images/leadership-bhutan-art.png", width: 331, height: 266 },
-  { name: "Sri Lanka", image: "/images/leadership-sri-lanka-art.png", width: 331, height: 266 },
+  { name: "India", image: "/images/leadership-india.webp", width: 324, height: 266 },
+  { name: "Nepal", image: "/images/leadership-nepal-art.webp", width: 337, height: 266 },
+  { name: "Bhutan", image: "/images/leadership-bhutan-art.webp", width: 331, height: 266 },
+  { name: "Sri Lanka", image: "/images/leadership-sri-lanka-art.webp", width: 331, height: 266 },
 ];
 
 function ChapterCopy({
@@ -305,7 +305,7 @@ export function JourneyPage() {
 
       <div className="relative bg-[#ebebeb]">
         <Image
-          src="/images/background-image/journey/01-Journey-Hero-Coconut-Palm.png"
+          src="/images/background-image/journey/01-Journey-Hero-Coconut-Palm.webp"
           alt=""
           width={1194}
           height={1317}
@@ -347,7 +347,7 @@ export function JourneyPage() {
         </section>
 
         <ExpandingHeroPhoto
-          src="/images/_C9A8418.JPG"
+          src="/images/_C9A8418.webp"
           alt="Souvagya Mohapatra"
           stageClassName="z-[2] bg-transparent"
           frameClassName="relative aspect-[8192/5464] w-[min(95vw,calc(72svh*1.499),1120px)] origin-center overflow-hidden will-change-transform motion-reduce:w-[min(95vw,calc(60svh*1.499),960px)]"

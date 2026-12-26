@@ -17,10 +17,10 @@ import { PageFooter } from "@/components/shared/PageFooter";
 const accent = "#cc5500";
 
 const regions = [
-  { name: "India", image: "/images/leadership-india.png", width: 324, height: 266 },
-  { name: "Nepal", image: "/images/leadership-nepal-art.png", width: 337, height: 266 },
-  { name: "Bhutan", image: "/images/leadership-bhutan-art.png", width: 331, height: 266 },
-  { name: "Sri Lanka", image: "/images/leadership-sri-lanka-art.png", width: 331, height: 266 },
+  { name: "India", image: "/images/leadership-india.webp", width: 324, height: 266 },
+  { name: "Nepal", image: "/images/leadership-nepal-art.webp", width: 337, height: 266 },
+  { name: "Bhutan", image: "/images/leadership-bhutan-art.webp", width: 331, height: 266 },
+  { name: "Sri Lanka", image: "/images/leadership-sri-lanka-art.webp", width: 331, height: 266 },
 ];
 
 export function LeadershipPage() {
@@ -32,7 +32,7 @@ export function LeadershipPage() {
         {/* Hero */}
         <div className="relative bg-[#ebebeb]">
           <Image
-            src="/images/background-image/leadership/01-Hero-Mountain-and-Grove.png"
+            src="/images/background-image/leadership/01-Hero-Mountain-and-Grove.webp"
             alt=""
             width={1536}
             height={1024}
@@ -43,7 +43,7 @@ export function LeadershipPage() {
           />
 
           <Image
-            src="/images/background-image/leadership/02-Hero-Coastal-Palms.png"
+            src="/images/background-image/leadership/02-Hero-Coastal-Palms.webp"
             alt=""
             width={1234}
             height={1275}
@@ -86,7 +86,7 @@ export function LeadershipPage() {
           </section>
 
           <ExpandingHeroPhoto
-            src="/images/hero-main.png"
+            src="/images/hero-main.webp"
             alt="Dr. Souvagya Mohapatra"
             stageClassName="z-[2] bg-transparent"
             frameClassName="relative aspect-[717/877] w-[min(86vw,calc(70svh*0.817),480px)] origin-center overflow-hidden will-change-transform motion-reduce:w-[min(86vw,calc(60svh*0.817),420px)]"
@@ -116,7 +116,7 @@ export function LeadershipPage() {
         {/* Odisha continuation */}
         <section className="relative overflow-hidden bg-white px-6 pt-0 pb-28 sm:pb-36 lg:px-10 lg:pt-2 lg:pb-44 motion-reduce:py-16 lg:motion-reduce:pb-44">
           <Image
-            src="/images/background-image/leadership/08-Odisha-Lion-and-Jagannath-Temple.png"
+            src="/images/background-image/leadership/08-Odisha-Lion-and-Jagannath-Temple.webp"
             alt=""
             width={2167}
             height={726}
@@ -127,7 +127,7 @@ export function LeadershipPage() {
           <div className="relative z-10 mx-auto grid max-w-[1160px] items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <figure className="relative justify-self-center lg:justify-self-start">
               <Image
-                src="/images/leadership-chariot.png"
+                src="/images/leadership-chariot.webp"
                 alt="Festival chariots in Odisha"
                 width={686}
                 height={594}

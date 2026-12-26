@@ -8,10 +8,10 @@ import { RiseSequence } from "./RiseSequence";
 const accent = "#cc5500";
 
 const regions = [
-  { name: "India", image: "/images/leadership-india.png", width: 324, height: 266 },
-  { name: "Nepal", image: "/images/leadership-nepal-art.png", width: 337, height: 266 },
-  { name: "Bhutan", image: "/images/leadership-bhutan-art.png", width: 331, height: 266 },
-  { name: "Sri Lanka", image: "/images/leadership-sri-lanka-art.png", width: 331, height: 266 },
+  { name: "India", image: "/images/leadership-india.webp", width: 324, height: 266 },
+  { name: "Nepal", image: "/images/leadership-nepal-art.webp", width: 337, height: 266 },
+  { name: "Bhutan", image: "/images/leadership-bhutan-art.webp", width: 331, height: 266 },
+  { name: "Sri Lanka", image: "/images/leadership-sri-lanka-art.webp", width: 331, height: 266 },
 ];
 
 const achievements = [
@@ -62,7 +62,7 @@ export function PresentChapterSection() {
         className="relative overflow-hidden bg-[#ededed] bg-cover bg-[position:center_78%] bg-no-repeat"
         style={{
           backgroundImage:
-            "url('/images/background-image/country-background.png')",
+            "url('/images/background-image/country-background.webp')",
         }}
       >
         <div className="relative z-10 mx-auto max-w-[1400px] px-6 pt-12 pb-16 lg:px-10 lg:pt-20 lg:pb-24">

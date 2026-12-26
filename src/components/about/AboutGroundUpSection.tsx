@@ -574,7 +574,7 @@ export function AboutGroundUpSection({
         tl.to(topBlend, { opacity: 0, duration: d(0.06), ease: "sine.inOut" }, t(0.36));
       }
 
-      // Blend smoothly into sharp about-orange-bg.png only after the cloud front sweeps over the top
+      // Blend smoothly into sharp about-orange-bg.webp only after the cloud front sweeps over the top
       if (orangeFinish) {
         tl.to(orangeFinish, { opacity: 1, duration: d(0.025), ease: "sine.inOut" }, t(0.43));
       }
@@ -714,7 +714,7 @@ export function AboutGroundUpSection({
         ref={stageRef}
         className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-[#e5e5e5] bg-cover bg-center bg-no-repeat px-6 py-0 lg:h-[100svh] lg:px-10 lg:py-0"
         style={{
-          backgroundImage: "url('/images/background-image/about-bg.png')",
+          backgroundImage: "url('/images/background-image/about-bg.webp')",
         }}
       >
         {/* Hardware-blurred 2D fractal orange cloud ink canvas */}
@@ -729,7 +729,7 @@ export function AboutGroundUpSection({
           data-orange-finish
           className="pointer-events-none absolute inset-0 bg-[#cc5503] bg-cover bg-center bg-no-repeat opacity-0 motion-reduce:hidden"
           style={{
-            backgroundImage: "url('/images/background-image/about-orange-bg.png')",
+            backgroundImage: "url('/images/background-image/about-orange-bg.webp')",
           }}
           aria-hidden
         />
@@ -747,7 +747,7 @@ export function AboutGroundUpSection({
           className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-6 text-center opacity-0 sm:hidden motion-reduce:hidden"
         >
           <Image
-            src="/images/new-background-images/01-Beachfront-Resort-and-Palms.png"
+            src="/images/new-background-images/01-Beachfront-Resort-and-Palms.webp"
             alt=""
             width={2146}
             height={732}
@@ -767,7 +767,7 @@ export function AboutGroundUpSection({
           aria-hidden
         >
           <Image
-            src="/images/new-background-images/02-City-Hotel-and-Reflecting-Pool.png"
+            src="/images/new-background-images/02-City-Hotel-and-Reflecting-Pool.webp"
             alt=""
             width={1942}
             height={809}
@@ -782,7 +782,7 @@ export function AboutGroundUpSection({
           aria-hidden
         >
           <Image
-            src="/images/new-background-images/02-City-Hotel-and-Reflecting-Pool.png"
+            src="/images/new-background-images/02-City-Hotel-and-Reflecting-Pool.webp"
             alt=""
             width={1942}
             height={809}
@@ -845,7 +845,7 @@ export function AboutGroundUpSection({
             className="mx-auto flex w-full max-w-[260px] flex-col items-end will-change-transform sm:max-w-[380px] lg:mx-0 lg:max-w-[520px] lg:justify-self-end"
           >
             <Image
-              src="/images/about-ozen-card.png"
+              src="/images/about-ozen-card.webp"
               alt="Team at OZEN Reserve Bolifushi"
               width={754}
               height={493}
@@ -872,7 +872,7 @@ export function AboutGroundUpSection({
             aria-hidden
           >
             <Image
-              src="/images/new-background-images/05-Hotel-Key-and-Luggage-Tag.png"
+              src="/images/new-background-images/05-Hotel-Key-and-Luggage-Tag.webp"
               alt=""
               width={1536}
               height={1024}
@@ -912,7 +912,7 @@ export function AboutGroundUpSection({
             >
               <div data-thirty-parallax className="will-change-transform">
                 <Image
-                  src="/images/about-30-portrait.png"
+                  src="/images/about-30-portrait.webp"
                   alt="Souvagya Mohapatra"
                   width={529}
                   height={794}
@@ -961,7 +961,7 @@ export function AboutGroundUpSection({
             <div data-today-image className="mt-8 will-change-transform sm:mt-10">
               <div data-today-expand className="origin-center will-change-transform">
                 <Image
-                  src="/images/about-30-meeting.png"
+                  src="/images/about-30-meeting.webp"
                   alt="Souvagya Mohapatra at a meeting"
                   width={615}
                   height={410}
@@ -1006,7 +1006,7 @@ export function AboutGroundUpSection({
             aria-hidden
           >
             <Image
-              src="/images/new-background-images/06-Flowering-Coastal-Garden.png"
+              src="/images/new-background-images/06-Flowering-Coastal-Garden.webp"
               alt=""
               width={2172}
               height={724}
@@ -1053,7 +1053,7 @@ export function AboutGroundUpSection({
           </div>
           <figure className="mx-auto flex w-full max-w-[520px] flex-col items-end lg:mx-0 lg:justify-self-end">
             <Image
-              src="/images/about-ozen-card.png"
+              src="/images/about-ozen-card.webp"
               alt="Team at OZEN Reserve Bolifushi"
               width={754}
               height={493}

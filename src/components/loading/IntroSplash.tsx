@@ -18,7 +18,7 @@ export function IntroSplash() {
       transition={{ duration: 1.2, ease: [0.4, 0, 0.2, 1] }}
     >
       <Image
-        src="/images/loading-bg.jpg"
+        src="/images/loading-bg.webp"
         alt=""
         fill
         priority

@@ -269,11 +269,11 @@ export function RecognitionIntroSection() {
       ref={stageRef}
       className="relative flex min-h-[100svh] w-full flex-col items-center justify-start overflow-hidden bg-[#e5e5e5] bg-cover bg-center bg-no-repeat px-6 pt-[15svh] text-center sm:pt-[14svh] lg:h-[100svh] lg:px-10 motion-reduce:block motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:py-20"
       style={{
-        backgroundImage: "url('/images/background-image/about-bg.png')",
+        backgroundImage: "url('/images/background-image/about-bg.webp')",
       }}
     >
       <Image
-        src="/images/background-image/recognition/03-Coastal-Hospitality-Panorama.png"
+        src="/images/background-image/recognition/03-Coastal-Hospitality-Panorama.webp"
         alt=""
         width={2167}
         height={726}

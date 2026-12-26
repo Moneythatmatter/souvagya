@@ -30,13 +30,13 @@ const photos: GalleryPhoto[] = [
   },
   {
     id: "portrait-chair",
-    src: "/images/new-images/IMG_3185 (1).JPG.jpeg",
+    src: "/images/new-images/IMG_3185 (1).JPG.webp",
     alt: "Portrait of Dr. Souvagya Mohapatra",
     aspect: 3840 / 5760,
   },
   {
     id: "iihm-fellow",
-    src: "/images/new-images/IMG-20210711-WA0229.jpg.jpeg",
+    src: "/images/new-images/IMG-20210711-WA0229.jpg.webp",
     alt: "Fellow of the International Institute of Hotel Management recognition",
     aspect: 1024 / 1280,
   },

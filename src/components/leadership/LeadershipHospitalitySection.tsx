@@ -192,7 +192,7 @@ export function LeadershipOdishaBeatContent() {
         className="relative justify-self-center lg:justify-self-end"
       >
         <Image
-          src="/images/leadership-konark.png"
+          src="/images/leadership-konark.webp"
           alt="The Konark Sun Temple in Odisha"
           width={693}
           height={604}
@@ -561,7 +561,7 @@ export function LeadershipHospitalitySection({
         aria-hidden
       >
         <Image
-          src="/images/background-image/leadership/05-Hospitality-Pavilion-and-Catamaran.png"
+          src="/images/background-image/leadership/05-Hospitality-Pavilion-and-Catamaran.webp"
           alt=""
           width={2172}
           height={724}
@@ -625,7 +625,7 @@ export function LeadershipHospitalitySection({
       >
         <Image
           data-rise
-          src="/images/background-image/leadership/06-Dining-Room-and-Botanical-Edges.png"
+          src="/images/background-image/leadership/06-Dining-Room-and-Botanical-Edges.webp"
           alt=""
           width={1752}
           height={897}
@@ -645,7 +645,7 @@ export function LeadershipHospitalitySection({
       >
         <Image
           data-rise
-          src="/images/background-image/leadership/07-Odisha-Konark-Wheel-and-Coast.png"
+          src="/images/background-image/leadership/07-Odisha-Konark-Wheel-and-Coast.webp"
           alt=""
           width={2172}
           height={724}

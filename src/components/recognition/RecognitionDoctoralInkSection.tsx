@@ -38,19 +38,19 @@ const ACHIEVEMENTS = [
 
 const DOCTORATE_POLAROIDS = [
   {
-    src: "/images/recognition-podium.png",
+    src: "/images/recognition-podium.webp",
     alt: "Doctoral ceremony at ICFAI University",
     width: 541,
     height: 537,
   },
   {
-    src: "/images/recognition-certificate.png",
+    src: "/images/recognition-certificate.webp",
     alt: "Receiving the doctoral certificate",
     width: 572,
     height: 490,
   },
   {
-    src: "/images/recognition-gown.png",
+    src: "/images/recognition-gown.webp",
     alt: "Dr. Souvagya Mohapatra in academic regalia",
     width: 573,
     height: 550,
@@ -567,7 +567,7 @@ export function RecognitionDoctoralInkSection() {
             className="relative mx-auto origin-center will-change-transform"
           >
             <Image
-              src="/images/recognition-portrait.jpg"
+              src="/images/recognition-portrait.webp"
               alt="Dr. Souvagya Mohapatra"
               width={622}
               height={933}
@@ -621,7 +621,7 @@ export function RecognitionDoctoralInkSection() {
                 every milestone has a story.
               </p>
               <Image
-                src="/images/background-image/recognition/04-Recognition-Diploma-Laurel.png"
+                src="/images/background-image/recognition/04-Recognition-Diploma-Laurel.webp"
                 alt=""
                 width={2172}
                 height={724}
@@ -637,28 +637,28 @@ export function RecognitionDoctoralInkSection() {
             className="relative mx-auto hidden h-[520px] w-full max-w-[380px] origin-center sm:block sm:scale-90 lg:h-[580px] lg:scale-95 xl:scale-100"
           >
             <Image
-              src="/images/recognition-cert-doctorate.png"
+              src="/images/recognition-cert-doctorate.webp"
               alt="ICFAI University doctorate certificate"
               width={211}
               height={281}
               className="absolute top-2 left-4 h-auto w-[166px] shadow-[0_12px_28px_rgba(0,0,0,0.14)]"
             />
             <Image
-              src="/images/recognition-cert-lifetime.png"
+              src="/images/recognition-cert-lifetime.webp"
               alt="ICFAI lifetime achievement award"
               width={148}
               height={276}
               className="absolute top-0 left-[180px] z-10 h-auto w-[132px] rotate-[2deg] shadow-[0_12px_28px_rgba(0,0,0,0.16)]"
             />
             <Image
-              src="/images/recognition-cert-poets.png"
+              src="/images/recognition-cert-poets.webp"
               alt="39th World Congress of Poets honorary diploma"
               width={215}
               height={300}
               className="absolute top-[198px] left-1/2 z-20 h-auto w-[178px] -translate-x-1/2 shadow-[0_14px_30px_rgba(0,0,0,0.14)]"
             />
             <Image
-              src="/images/recognition-cert-hotelier.png"
+              src="/images/recognition-cert-hotelier.webp"
               alt="Hotelier India certificate of appreciation, 2018"
               width={270}
               height={193}

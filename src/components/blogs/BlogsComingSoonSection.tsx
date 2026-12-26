@@ -7,7 +7,7 @@ const PLANNED_ARTICLES = [
   {
     number: "01",
     image:
-      "/images/background-image/blogs/Illustrations/03-People-Behind-Hospitality.png",
+      "/images/background-image/blogs/Illustrations/03-People-Behind-Hospitality.webp",
     width: 1774,
     height: 887,
     alt: "Hand ringing a classic hotel service bell beside a potted flower",
@@ -18,7 +18,7 @@ const PLANNED_ARTICLES = [
   {
     number: "02",
     image:
-      "/images/background-image/blogs/Illustrations/04-Building-Destinations.png",
+      "/images/background-image/blogs/Illustrations/04-Building-Destinations.webp",
     width: 1774,
     height: 887,
     alt: "Coastal resort veranda overlooking waves and distant temple shoreline",
@@ -29,7 +29,7 @@ const PLANNED_ARTICLES = [
   {
     number: "03",
     image:
-      "/images/background-image/blogs/Illustrations/05-Leadership-Across-Borders.png",
+      "/images/background-image/blogs/Illustrations/05-Leadership-Across-Borders.webp",
     width: 1752,
     height: 897,
     alt: "Montage of Himalayan peaks, heritage architecture, and coastal gateway across South Asia",
@@ -79,7 +79,7 @@ export function BlogsComingSoonSection() {
 
           <div className="relative flex justify-center md:justify-end">
             <Image
-              src="/images/background-image/blogs/Illustrations/02-Journal-Stack-Orange-Bookmark.png"
+              src="/images/background-image/blogs/Illustrations/02-Journal-Stack-Orange-Bookmark.webp"
               alt=""
               width={1774}
               height={887}

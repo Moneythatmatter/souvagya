@@ -58,7 +58,7 @@ export function BoardroomContent({
         className="relative mx-auto mt-4 w-full max-w-[560px] will-change-transform lg:mt-0 lg:justify-self-end"
       >
         <Image
-          src="/images/about-boardroom.png"
+          src="/images/about-boardroom.webp"
           alt="Souvagya Mohapatra with family at the 39th World Congress of Poets"
           width={642}
           height={507}
@@ -86,7 +86,7 @@ export function AboutBoardroomSection() {
         <div className="absolute top-16 right-10 size-56 rounded-full bg-white/60 blur-3xl" />
       </div>
       <Image
-        src="/images/new-background-images/06-Flowering-Coastal-Garden.png"
+        src="/images/new-background-images/06-Flowering-Coastal-Garden.webp"
         alt=""
         width={2172}
         height={724}

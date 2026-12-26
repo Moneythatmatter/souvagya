@@ -18,10 +18,10 @@ const accent = "#cc5500";
 const linkedInUrl = "https://www.linkedin.com/";
 
 const regions = [
-  { name: "India", image: "/images/leadership-india.png", width: 324, height: 266 },
-  { name: "Nepal", image: "/images/leadership-nepal-art.png", width: 337, height: 266 },
-  { name: "Bhutan", image: "/images/leadership-bhutan-art.png", width: 331, height: 266 },
-  { name: "Sri Lanka", image: "/images/leadership-sri-lanka-art.png", width: 331, height: 266 },
+  { name: "India", image: "/images/leadership-india.webp", width: 324, height: 266 },
+  { name: "Nepal", image: "/images/leadership-nepal-art.webp", width: 337, height: 266 },
+  { name: "Bhutan", image: "/images/leadership-bhutan-art.webp", width: 331, height: 266 },
+  { name: "Sri Lanka", image: "/images/leadership-sri-lanka-art.webp", width: 331, height: 266 },
 ];
 
 export function AboutPage() {
@@ -91,7 +91,7 @@ export function AboutPage() {
               <div className="absolute right-8 bottom-10 size-64 rounded-full bg-white/80 blur-3xl" />
             </div>
             <Image
-              src="/images/new-background-images/07-Recognition-Facade-and-Laurels.png"
+              src="/images/new-background-images/07-Recognition-Facade-and-Laurels.webp"
               alt=""
               width={2172}
               height={724}
@@ -102,7 +102,7 @@ export function AboutPage() {
             <div className="relative z-10 mx-auto grid w-full max-w-9xl items-center gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12">
               <figure className="relative order-2 mx-auto mt-4 w-full max-w-[560px] lg:order-none lg:mt-0 lg:justify-self-start">
                 <Image
-                  src="/images/about-recognition.png"
+                  src="/images/about-recognition.webp"
                   alt="Souvagya Mohapatra receiving a doctorate at ICFAI University, Gangtok"
                   width={656}
                   height={483}
@@ -144,7 +144,7 @@ export function AboutPage() {
             <div data-close-item className="relative z-10 mb-4 sm:mb-6">
               <div data-close-keytag-float className="inline-block will-change-transform">
                 <Image
-                  src="/images/hotel-keycard.png"
+                  src="/images/hotel-keycard.webp"
                   alt=""
                   width={120}
                   height={120}
@@ -248,7 +248,7 @@ export function AboutPage() {
               aria-hidden
             >
               <Image
-                src="/images/background-image/Footer-3.png"
+                src="/images/background-image/Footer-3.webp"
                 alt=""
                 width={1774}
                 height={887}

@@ -9,7 +9,7 @@ const SIDE_STORIES = [
     title: "Recognition",
     href: "/recognition",
     image:
-      "/images/background-image/blogs/news-Images/07-Recognition-Service-Bell.png",
+      "/images/background-image/blogs/news-Images/07-Recognition-Service-Bell.webp",
     width: 1672,
     height: 941,
     alt: "Polished hotel service bell on a marble reception desk",
@@ -19,7 +19,7 @@ const SIDE_STORIES = [
     title: "Conversations",
     href: "/recognition",
     image:
-      "/images/background-image/blogs/news-Images/08-Conversations-Hotel-Lounge.png",
+      "/images/background-image/blogs/news-Images/08-Conversations-Hotel-Lounge.webp",
     width: 1536,
     height: 1024,
     alt: "Two armchairs beside a table with coffee and white hydrangeas in a hotel lounge",
@@ -68,7 +68,7 @@ export function BlogsInTheNewsSection() {
             >
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#e5e5e5] lg:aspect-[16/11]">
                 <Image
-                  src="/images/background-image/blogs/news-Images/06-Featured-Hotel-Veranda.png"
+                  src="/images/background-image/blogs/news-Images/06-Featured-Hotel-Veranda.webp"
                   alt="Colonnaded hotel veranda overlooking tropical palms"
                   width={1672}
                   height={941}

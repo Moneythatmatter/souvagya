@@ -37,7 +37,7 @@ export function JourneyDoctorateContent() {
       >
         <div className="relative bg-white p-2.5 shadow-[0_16px_40px_rgba(0,0,0,0.08)] sm:p-3.5">
           <Image
-            src="/images/journey-doctorate.png"
+            src="/images/journey-doctorate.webp"
             alt="Doctorate ceremony at ICFAI University, Gangtok"
             width={660}
             height={445}
@@ -99,7 +99,7 @@ export function JourneyDoctorateContent() {
           className="mt-5 flex justify-center sm:mt-6 lg:mt-8 lg:justify-start"
         >
           <Image
-            src="/images/background-image/journey/05-Recognition-Facade-and-Laurels.png"
+            src="/images/background-image/journey/05-Recognition-Facade-and-Laurels.webp"
             alt=""
             width={2172}
             height={724}
@@ -151,7 +151,7 @@ export function JourneyNextChapterContent() {
       </div>
       <div data-stage-rise className="flex justify-center lg:justify-end">
         <Image
-          src="/images/journey-next-chapter.png"
+          src="/images/journey-next-chapter.webp"
           alt="Souvagya Mohapatra with the team at OZEN Reserve Bolifushi"
           width={518}
           height={343}
@@ -608,7 +608,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
           className="flex justify-center opacity-0 lg:justify-end motion-reduce:opacity-100 motion-reduce:translate-y-0 motion-reduce:scale-100"
         >
           <Image
-            src="/images/journey-mayfair-2012.png"
+            src="/images/journey-mayfair-2012.webp"
             alt="Souvagya Mohapatra with Mayfair colleagues"
             width={535}
             height={714}

@@ -148,7 +148,7 @@ function AboutStyleClosingSection({
           className="inline-block will-change-transform"
         >
           <Image
-            src="/images/hotel-keycard.png"
+            src="/images/hotel-keycard.webp"
             alt=""
             width={120}
             height={120}
@@ -283,7 +283,7 @@ export function JourneyClosingSection({
       </div>
       <div className="mt-10 flex items-center justify-center gap-2 sm:mt-12">
         <Image
-          src="/images/hotel-keycard.png"
+          src="/images/hotel-keycard.webp"
           alt=""
           width={120}
           height={120}

@@ -268,11 +268,11 @@ export function LeadershipIntroSection() {
       ref={stageRef}
       className="relative flex min-h-[100svh] w-full flex-col items-center justify-start overflow-hidden bg-[#e5e5e5] bg-cover bg-center bg-no-repeat px-6 pt-[12svh] text-center sm:pt-[11svh] lg:h-[100svh] lg:px-10 motion-reduce:block motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:py-20"
       style={{
-        backgroundImage: "url('/images/background-image/about-bg.png')",
+        backgroundImage: "url('/images/background-image/about-bg.webp')",
       }}
     >
       <Image
-        src="/images/background-image/leadership/03-OZEN-City-Hotel.png"
+        src="/images/background-image/leadership/03-OZEN-City-Hotel.webp"
         alt=""
         width={1774}
         height={887}
@@ -288,7 +288,7 @@ export function LeadershipIntroSection() {
         aria-hidden
       >
         <Image
-          src="/images/background-image/leadership/04-Four-Destinations-Panorama.png"
+          src="/images/background-image/leadership/04-Four-Destinations-Panorama.webp"
           alt=""
           width={2172}
           height={724}

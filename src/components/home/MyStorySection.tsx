@@ -6,7 +6,7 @@ import {
 import { StoryPortraitReveal } from "./StoryPortraitReveal";
 import StoryScrollTrail from "./StoryScrollTrail";
 
-const storyImage = "/images/story-portrait.jpg";
+const storyImage = "/images/story-portrait.webp";
 const quoteAccent = "#cc5500";
 
 export function MyStorySection() {

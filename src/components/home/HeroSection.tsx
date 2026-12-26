@@ -5,7 +5,7 @@ import { HotelKeyTag } from "./HotelKeyTag";
 import { PortraitFrame } from "./PortraitFrame";
 
 const accent = "#cc5500";
-const heroImage = "/images/hero/souvagya-mohapatra.png";
+const heroImage = "/images/hero/souvagya-mohapatra.webp";
 const heroBackdrop =
   "/images/background-image/01-Hero-Odisha-Hotel-Backdrop.webp";
 

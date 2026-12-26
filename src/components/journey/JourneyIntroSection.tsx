@@ -204,11 +204,11 @@ export function JourneyIntroSection() {
       ref={stageRef}
       className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-[#e5e5e5] bg-cover bg-center bg-no-repeat px-6 py-0 text-center lg:h-[100svh] lg:px-10 motion-reduce:block motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:py-20"
       style={{
-        backgroundImage: "url('/images/background-image/about-bg.png')",
+        backgroundImage: "url('/images/background-image/about-bg.webp')",
       }}
     >
       <Image
-        src="/images/background-image/journey/02-Journey-Hospitality-Resort-Panorama.png"
+        src="/images/background-image/journey/02-Journey-Hospitality-Resort-Panorama.webp"
         alt=""
         width={2172}
         height={724}
@@ -277,7 +277,7 @@ export function JourneyIntroSection() {
 
         <Image
           data-rise
-          src="/images/background-image/journey/03-Early-Chapters-Service-Bell-and-Key.png"
+          src="/images/background-image/journey/03-Early-Chapters-Service-Bell-and-Key.webp"
           alt=""
           width={1536}
           height={1024}
@@ -288,7 +288,7 @@ export function JourneyIntroSection() {
 
         <Image
           data-rise
-          src="/images/background-image/journey/04-Early-Chapters-Garden-Veranda.png"
+          src="/images/background-image/journey/04-Early-Chapters-Garden-Veranda.webp"
           alt=""
           width={1536}
           height={1024}

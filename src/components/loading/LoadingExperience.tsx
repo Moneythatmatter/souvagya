@@ -63,7 +63,7 @@ export function LoadingExperience() {
             transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
           >
             <Image
-              src={showSketch ? "/hero-final.jpg" : "/hero-necklace.jpg"}
+              src={showSketch ? "/hero-final.webp" : "/hero-necklace.webp"}
               alt="High jewelry necklace"
               fill
               priority

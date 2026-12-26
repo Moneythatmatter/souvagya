@@ -32,17 +32,17 @@ export const PHILOSOPHY_BEAT_2: TextSegment[] = [
 
 // Beat 2 trail: images entering from the right edge and sweeping left
 export const RIGHT_TRAIL_ITEMS: TrailItem[] = [
-  { kind: "img", src: "/images/trailing-images/DSC_8107 - Copy.JPG", w: 6048, h: 4024, size: 265, laneY: 0.04 },
+  { kind: "img", src: "/images/trailing-images/DSC_8107 - Copy.webp", w: 6048, h: 4024, size: 265, laneY: 0.04 },
   { kind: "img", src: "/images/trailing-images/three-person-selfie-lighting.webp", w: 940, h: 1673, size: 145, laneY: 0.14 },
   { kind: "block", color: "#cc5500", size: 42, laneY: 0.11 },
-  { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0182.jpg", w: 1280, h: 854, size: 245, laneY: 0.07 },
-  { kind: "img", src: "/images/trailing-images/IMG-20200229-WA0290.jpg", w: 720, h: 960, size: 170, laneY: 0.02 },
-  { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0195.jpg", w: 1280, h: 854, size: 250, laneY: 0.13 },
-  { kind: "img", src: "/images/trailing-images/IMG-20260713-WA0166(1).jpg", w: 905, h: 989, size: 195, laneY: 0.05 },
-  { kind: "img", src: "/images/trailing-images/IMG-20191017-WA0235.jpg", w: 1280, h: 854, size: 245, laneY: 0.12 },
-  { kind: "img", src: "/images/trailing-images/IMG-20260827-WA0228.jpg", w: 1202, h: 1600, size: 165, laneY: 0.04 },
-  { kind: "img", src: "/images/trailing-images/IMG-20210822-WA0252.jpg", w: 1024, h: 768, size: 240, laneY: 0.14 },
-  { kind: "img", src: "/images/trailing-images/IMG_6260.JPG", w: 6000, h: 4000, size: 260, laneY: 0.08 },
+  { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0182.webp", w: 1280, h: 854, size: 245, laneY: 0.07 },
+  { kind: "img", src: "/images/trailing-images/IMG-20200229-WA0290.webp", w: 720, h: 960, size: 170, laneY: 0.02 },
+  { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0195.webp", w: 1280, h: 854, size: 250, laneY: 0.13 },
+  { kind: "img", src: "/images/trailing-images/IMG-20260713-WA0166(1).webp", w: 905, h: 989, size: 195, laneY: 0.05 },
+  { kind: "img", src: "/images/trailing-images/IMG-20191017-WA0235.webp", w: 1280, h: 854, size: 245, laneY: 0.12 },
+  { kind: "img", src: "/images/trailing-images/IMG-20260827-WA0228.webp", w: 1202, h: 1600, size: 165, laneY: 0.04 },
+  { kind: "img", src: "/images/trailing-images/IMG-20210822-WA0252.webp", w: 1024, h: 768, size: 240, laneY: 0.14 },
+  { kind: "img", src: "/images/trailing-images/IMG_6260.webp", w: 6000, h: 4000, size: 260, laneY: 0.08 },
 ];
 
 export function applySweepArcFrame(
@@ -232,7 +232,7 @@ function PhilosophyTrailBand({
       ref={bandRef}
       className="relative isolate hidden h-[100svh] overflow-hidden bg-[#e5e5e5] bg-cover bg-center bg-no-repeat sm:block motion-reduce:block motion-reduce:h-auto motion-reduce:py-24"
       style={{
-        backgroundImage: "url('/images/background-image/about-bg.png')",
+        backgroundImage: "url('/images/background-image/about-bg.webp')",
       }}
     >
       <div
@@ -303,7 +303,7 @@ export function AboutPhilosophySection() {
   return (
     <>
       <ExpandingHeroPhoto
-        src="/images/about/awardImage.JPG"
+        src="/images/about/awardImage.webp"
         alt="Souvagya Mohapatra at a FICCI event in Odisha"
         refreshPriority={3}
       />
@@ -316,7 +316,7 @@ export function AboutPhilosophySection() {
         segments={PHILOSOPHY_BEAT_1}
         headingClassName="max-w-[28ch] font-[family-name:var(--font-poppins)] text-[clamp(1.55rem,3.3vw,3rem)] font-normal! leading-[1.22] tracking-tight text-[#111]"
         backdropImage={{
-          src: "/images/new-background-images/01-Beachfront-Resort-and-Palms.png",
+          src: "/images/new-background-images/01-Beachfront-Resort-and-Palms.webp",
           width: 2146,
           height: 732,
         }}
@@ -326,11 +326,11 @@ export function AboutPhilosophySection() {
       <section
         className="relative hidden overflow-hidden bg-[#e5e5e5] bg-cover bg-center bg-no-repeat px-6 py-16 text-center motion-reduce:block"
         style={{
-          backgroundImage: "url('/images/background-image/about-bg.png')",
+          backgroundImage: "url('/images/background-image/about-bg.webp')",
         }}
       >
         <Image
-          src="/images/new-background-images/02-City-Hotel-and-Reflecting-Pool.png"
+          src="/images/new-background-images/02-City-Hotel-and-Reflecting-Pool.webp"
           alt=""
           width={1942}
           height={809}

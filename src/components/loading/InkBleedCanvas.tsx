@@ -294,7 +294,7 @@ export function InkBleedCanvas({ onComplete }: { onComplete?: () => void }) {
     startRef.current = null;
 
     const photo = new Image();
-    photo.src = "/images/loading-bg.jpg";
+    photo.src = "/images/loading-bg.webp";
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);

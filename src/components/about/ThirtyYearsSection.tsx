@@ -3,7 +3,7 @@ import Image from "next/image";
 export function ThirtyYearsSection() {
   return (
     <section
-      className="relative isolate hidden overflow-x-clip bg-[#cc5503] bg-[url('/images/background-image/about-orange-bg.png')] bg-cover bg-center bg-no-repeat text-white motion-reduce:block"
+      className="relative isolate hidden overflow-x-clip bg-[#cc5503] bg-[url('/images/background-image/about-orange-bg.webp')] bg-cover bg-center bg-no-repeat text-white motion-reduce:block"
     >
       <div className="relative z-10 mx-auto max-w-[760px] px-6 py-16 text-center lg:py-24">
         {/* Reduced-motion fallback (normal motion animates inside AboutGroundUpSection) */}
@@ -21,7 +21,7 @@ export function ThirtyYearsSection() {
             one defining chapter.
           </p>
           <Image
-            src="/images/about-30-portrait.png"
+            src="/images/about-30-portrait.webp"
             alt="Souvagya Mohapatra"
             width={529}
             height={794}
@@ -54,7 +54,7 @@ export function ThirtyYearsSection() {
             – South Asia at Atmosphere Core.
           </p>
           <Image
-            src="/images/about-30-meeting.png"
+            src="/images/about-30-meeting.webp"
             alt="Souvagya Mohapatra at a meeting"
             width={615}
             height={410}

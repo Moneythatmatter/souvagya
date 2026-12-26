@@ -18,7 +18,7 @@ export function BlogsPage() {
         <section className="relative overflow-hidden bg-[#ebebeb] px-6 pt-8 pb-0 sm:px-8 sm:pt-12 lg:flex lg:min-h-[calc(100svh-5rem)] lg:items-center lg:px-12 lg:pt-10 lg:pb-14 xl:px-16">
           {/* Desktop full-bleed coastal veranda illustration */}
           <Image
-            src="/images/background-image/blogs/Illustrations/01-Hero-Journal-Veranda-Coast.png"
+            src="/images/background-image/blogs/Illustrations/01-Hero-Journal-Veranda-Coast.webp"
             alt=""
             width={1536}
             height={1024}
@@ -80,7 +80,7 @@ export function BlogsPage() {
 
           {/* Mobile & tablet coastal veranda illustration */}
           <Image
-            src="/images/background-image/blogs/Illustrations/01-Hero-Journal-Veranda-Coast.png"
+            src="/images/background-image/blogs/Illustrations/01-Hero-Journal-Veranda-Coast.webp"
             alt=""
             width={1536}
             height={1024}
