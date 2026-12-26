@@ -901,7 +901,7 @@ export function AboutGroundUpSection({
           className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center px-6 py-6 text-center text-white opacity-0 will-change-transform motion-reduce:hidden"
         >
           <div className="mx-auto flex max-w-[760px] flex-col items-center">
-            <p className="whitespace-nowrap font-[family-name:var(--font-inter)] text-[clamp(3.25rem,8.5vw,118px)] font-semibold leading-none tracking-tight text-white">
+            <p className="whitespace-nowrap font-[family-name:var(--font-inter)] text-[clamp(3.75rem,16.5vw,4.35rem)] font-semibold leading-none tracking-tight text-white sm:text-[clamp(3.25rem,8.5vw,118px)]">
               <span className="relative inline-block">
                 30
                 <sup className="pointer-events-none absolute top-[0.22em] left-full ml-[0.03em] text-[0.4em] font-semibold leading-none">
@@ -911,13 +911,13 @@ export function AboutGroundUpSection({
               <span className="ml-[0.38em]">Years</span>
             </p>
 
-            <p className="mt-3 font-[family-name:var(--font-fasthand)] text-[clamp(1.75rem,5.2vw,3.15rem)] leading-none text-white/95">
+            <p className="mt-3 font-[family-name:var(--font-fasthand)] text-[2.35rem] leading-none text-white/95 sm:text-[clamp(1.75rem,5.2vw,3.15rem)]">
               one defining chapter.
             </p>
 
             <div
               data-thirty-portrait
-              className="mt-10 will-change-transform sm:mt-12"
+              className="mt-7 will-change-transform sm:mt-12"
             >
               <div data-thirty-parallax className="will-change-transform">
                 <Image

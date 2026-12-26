@@ -8,7 +8,7 @@ export function ThirtyYearsSection() {
       <div className="relative z-10 mx-auto max-w-[760px] px-6 py-16 text-center lg:py-24">
         {/* Reduced-motion fallback (normal motion animates inside AboutGroundUpSection) */}
         <div className="flex flex-col items-center">
-          <p className="whitespace-nowrap font-[family-name:var(--font-inter)] text-[clamp(3.25rem,8.5vw,118px)] font-semibold leading-none tracking-tight text-white">
+          <p className="whitespace-nowrap font-[family-name:var(--font-inter)] text-[clamp(3.75rem,16.5vw,4.35rem)] font-semibold leading-none tracking-tight text-white sm:text-[clamp(3.25rem,8.5vw,118px)]">
             <span className="relative inline-block">
               30
               <sup className="pointer-events-none absolute -top-[0.22em] left-full ml-[0.03em] text-[0.4em] font-semibold leading-none">
@@ -17,7 +17,7 @@ export function ThirtyYearsSection() {
             </span>
             <span className="ml-[0.38em]">Years</span>
           </p>
-          <p className="mt-3 font-[family-name:var(--font-fasthand)] text-[clamp(1.75rem,5.2vw,3.15rem)] leading-none text-white/95">
+          <p className="mt-3 font-[family-name:var(--font-fasthand)] text-[2.35rem] leading-none text-white/95 sm:text-[clamp(1.75rem,5.2vw,3.15rem)]">
             one defining chapter.
           </p>
           <Image

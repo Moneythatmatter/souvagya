@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { HomePage } from "@/components/home/HomePage";
 import { InkBleedCanvas } from "@/components/loading/InkBleedCanvas";
-import { LoadingAudio } from "@/components/loading/LoadingAudio";
 
 export function AppEntry() {
   const [introDone, setIntroDone] = useState(false);
