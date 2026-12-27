@@ -459,27 +459,27 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
       // Dummy span mapping 0 -> 1 cleanly across the full pinned scroll range
       tl.to({}, { duration: 1 }, 0);
 
-      // Lock in solid #cc5503 finish once cloud ink sweeps bottom-to-top
+      // Lock in solid #cc5503 finish as cloud ink sweeps bottom-to-top
       if (orangeFinish) {
         tl.to(
           orangeFinish,
-          { opacity: 1, duration: 0.04, ease: "sine.inOut" },
-          0.155,
+          { opacity: 1, duration: 0.05, ease: "sine.inOut" },
+          0.09,
         );
       }
 
-      // Reveal MAYFAIR copy & portrait strictly after ink is filled and solid #cc5503 is locked
+      // Reveal MAYFAIR copy & portrait immediately as the orange ink rises
       if (copyEls.length > 0) {
         tl.to(
           copyEls,
           {
             y: 0,
             opacity: 1,
-            duration: 0.07,
-            stagger: 0.01,
+            duration: 0.045,
+            stagger: 0.004,
             ease: "power2.out",
           },
-          0.21,
+          0.025,
         );
       }
       if (imageEl) {
@@ -489,10 +489,10 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
             y: 0,
             opacity: 1,
             scale: 1,
-            duration: 0.08,
+            duration: 0.05,
             ease: "power2.out",
           },
-          0.21,
+          0.025,
         );
       }
 
