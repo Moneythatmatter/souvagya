@@ -571,7 +571,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
       {/* Stage 1: MAYFAIR copy + photo */}
       <div
         data-mayfair-stage
-        className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-6 will-change-transform lg:grid-cols-2 lg:gap-16 motion-reduce:opacity-100"
+        className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 self-start pt-10 will-change-transform sm:gap-14 sm:pt-14 lg:grid-cols-2 lg:gap-16 lg:self-center lg:pt-0 motion-reduce:opacity-100"
       >
         <div>
           <p
