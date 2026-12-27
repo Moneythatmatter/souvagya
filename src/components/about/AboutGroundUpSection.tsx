@@ -942,7 +942,7 @@ export function AboutGroundUpSection({
         {/* Stage 7: Centered Four Countries text + floating illustrations appearing together */}
         <div
           data-countries-stage
-          className="pointer-events-none absolute inset-0 z-50 flex flex-col items-center justify-center px-6 py-10 opacity-0 motion-reduce:hidden lg:px-10"
+          className="pointer-events-none absolute inset-0 z-50 flex flex-col items-center justify-start px-6 pt-14 pb-10 opacity-0 motion-reduce:hidden sm:pt-16 lg:justify-center lg:px-10 lg:py-10"
         >
           <div className="mx-auto flex w-full max-w-6xl flex-col items-center">
             <p className="mx-auto max-w-[50rem] text-center font-['Times_New_Roman',Times,serif] text-[clamp(1.35rem,2.4vw,1.95rem)] font-medium leading-[1.45] text-[#3a3a3a]">
