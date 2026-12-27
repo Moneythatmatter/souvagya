@@ -317,9 +317,9 @@ export function JourneyPage() {
 
         <Navbar backgroundClassName="bg-transparent" />
 
-        <section className="relative z-10 w-full bg-transparent px-6 pt-4 pb-6 sm:pt-6 sm:pb-8 lg:px-10 lg:pt-6 lg:pb-8">
-          <div className="relative z-10 mx-auto grid w-full max-w-[1200px] items-center gap-6 md:grid-cols-[minmax(0,1.38fr)_minmax(0,0.68fr)] md:gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,0.72fr)] lg:gap-6">
-            {/* Left column: script eyebrow with curved accent underline, editorial serif heading, barred subtitle */}
+        <section className="relative z-10 w-full bg-transparent px-6 pt-4 pb-6 sm:pt-6 sm:pb-8 lg:px-10 lg:pt-8 lg:pb-10">
+          <div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col items-start">
+            {/* Hero copy: script eyebrow with curved accent underline, editorial serif heading, barred subtitle */}
             <div className="flex flex-col items-start text-left">
               <div className="relative mb-4 inline-block origin-left -rotate-[5deg] sm:mb-5">
                 <p
@@ -391,20 +391,6 @@ export function JourneyPage() {
                   challenge encountered, and every opportunity to grow.
                 </p>
               </div>
-            </div>
-
-            {/* Right column: pencil coconut palm illustration */}
-            <div className="relative mx-auto flex w-full max-w-[320px] items-end justify-center md:mx-0 md:max-w-none md:justify-end">
-              <Image
-                src="/images/background-image/journey/01-Journey-Hero-Coconut-Palm.webp"
-                alt=""
-                width={1194}
-                height={1317}
-                priority
-                className="relative z-10 h-auto w-full max-w-[320px] object-contain mix-blend-multiply select-none md:max-w-[340px] lg:max-w-[400px]"
-                sizes="(max-width: 768px) 320px, (max-width: 1024px) 340px, 400px"
-                aria-hidden
-              />
             </div>
           </div>
         </section>
