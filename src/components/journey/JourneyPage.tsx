@@ -159,29 +159,89 @@ function ChapterCopy({
   "marker" | "title" | "place" | "body"
 >) {
   const lines = title.split("\n");
+  const compactMarker = marker.length <= 4;
 
   return (
     <div className="w-full max-w-[40rem] text-left">
-      <p
-        className="text-[67px] leading-none font-extrabold tracking-tight max-[767px]:!text-[3.25rem]"
-        style={{ color: accent }}
+      {compactMarker ? (
+        <div className="flex items-stretch gap-4 sm:gap-5">
+          <p
+            className="shrink-0 self-center font-['Georgia','Times_New_Roman',Times,serif] text-[3.1rem] leading-none font-bold tracking-tight sm:text-[3.75rem] lg:text-[4.25rem]"
+            style={{ color: accent }}
+          >
+            {marker}
+          </p>
+          <span
+            className="my-1 w-[1.5px] shrink-0 rounded-full opacity-65"
+            style={{ backgroundColor: accent }}
+            aria-hidden
+          />
+          <h3 className="self-center font-['Georgia','Times_New_Roman',Times,serif] text-[1.65rem] leading-[1.12] font-normal tracking-tight text-[#221f1c] sm:text-[2.15rem] lg:text-[2.5rem]">
+            {lines.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
+          </h3>
+        </div>
+      ) : (
+        <div>
+          <div className="flex items-center gap-4">
+            <p
+              className="shrink-0 font-['Georgia','Times_New_Roman',Times,serif] text-[2.85rem] leading-none font-bold tracking-tight sm:text-[3.5rem] lg:text-[4rem]"
+              style={{ color: accent }}
+            >
+              {marker}
+            </p>
+            <span
+              className="h-[1px] flex-1 opacity-45"
+              style={{ backgroundColor: accent }}
+              aria-hidden
+            />
+          </div>
+          <h3 className="mt-3 font-['Georgia','Times_New_Roman',Times,serif] text-[1.65rem] leading-[1.12] font-normal tracking-tight text-[#221f1c] sm:text-[2.15rem] lg:text-[2.5rem]">
+            {lines.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
+          </h3>
+        </div>
+      )}
+
+      {/* Delicate burnt-orange accent arc below the heading */}
+      <svg
+        viewBox="0 0 180 12"
+        fill="none"
+        className="pointer-events-none mt-3 h-2.5 w-[130px] sm:w-[155px]"
+        aria-hidden
       >
-        {marker}
-      </p>
-      <h3 className="mt-3 text-[42px] leading-[1.05] font-normal tracking-tight text-[#161616]">
-        {lines.map((line) => (
-          <span key={line} className="block">
-            {line}
-          </span>
-        ))}
-      </h3>
+        <path
+          d="M2 10C48 2 126 2 178 8"
+          stroke={accent}
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeOpacity="0.82"
+        />
+      </svg>
+
       <p
-        className="mt-4 text-[16px] font-semibold tracking-[0.08em] uppercase"
+        className="mt-4 text-[13.5px] font-semibold tracking-[0.09em] uppercase sm:text-[15px]"
         style={{ color: accent }}
       >
         {place}
       </p>
-      <p className="mt-4 text-[16px] leading-[1.65] text-[#8a8a8a]">{body}</p>
+
+      <div className="mt-4 flex items-stretch gap-3.5 sm:gap-4">
+        <span
+          className="w-[2px] shrink-0 rounded-full opacity-80"
+          style={{ backgroundColor: accent }}
+          aria-hidden
+        />
+        <p className="font-[family-name:var(--font-open-sans)] text-[15.5px] leading-[1.62] text-[#4a433d] sm:text-[16.5px]">
+          {body}
+        </p>
+      </div>
     </div>
   );
 }
@@ -189,14 +249,16 @@ function ChapterCopy({
 function ChapterRow({
   chapter,
   imageOnLeft,
+  showDivider,
   frameRef,
 }: {
   chapter: (typeof earlyChapters)[number];
   imageOnLeft: boolean;
+  showDivider: boolean;
   frameRef: (node: HTMLDivElement | null) => void;
 }) {
   const photo = (
-    <figure className="flex flex-col items-center">
+    <figure className="relative flex flex-col items-center">
       <div ref={frameRef}>
         <Image
           src={chapter.image}
@@ -208,32 +270,58 @@ function ChapterRow({
           sizes="546px"
         />
       </div>
-      <figcaption
-        className="-mt-10 text-center font-[family-name:var(--font-fasthand)] text-[40px] leading-none"
-        style={{ color: accent, rotate: `${chapter.captionRotate}deg` }}
+      <div
+        className="-mt-3 flex flex-col items-center sm:-mt-5"
+        style={{ rotate: `${chapter.captionRotate}deg` }}
       >
-        {chapter.caption}
-      </figcaption>
+        <figcaption className="text-center font-[family-name:var(--font-fasthand)] text-[32px] leading-none text-[#3a332d] sm:text-[38px]">
+          {chapter.caption}
+        </figcaption>
+        <svg
+          viewBox="0 0 140 10"
+          fill="none"
+          className="pointer-events-none mt-1 h-2 w-[108px] sm:w-[130px]"
+          aria-hidden
+        >
+          <path
+            d="M2 8C40 2 98 2 138 7"
+            stroke={accent}
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeOpacity="0.82"
+          />
+        </svg>
+      </div>
     </figure>
   );
 
   return (
-    <article className="relative z-10 grid items-start gap-8 py-8 lg:grid-cols-2 lg:gap-x-36 lg:py-7">
-      {imageOnLeft ? (
-        <>
-          <div className="flex justify-center lg:justify-end">{photo}</div>
-          <div className="flex justify-center lg:justify-start lg:pt-10 lg:ps-6">
-            <ChapterCopy {...chapter} />
-          </div>
-        </>
-      ) : (
-        <>
-          <div className="flex justify-center lg:justify-end lg:pt-12 lg:pe-2">
-            <ChapterCopy {...chapter} />
-          </div>
-          <div className="flex justify-center lg:justify-start">{photo}</div>
-        </>
-      )}
+    <article className="relative z-10 py-9 lg:py-8">
+      <div className="grid items-start gap-7 lg:grid-cols-2 lg:gap-x-36">
+        {imageOnLeft ? (
+          <>
+            <div className="order-2 flex justify-center lg:order-1 lg:justify-end">
+              {photo}
+            </div>
+            <div className="order-1 flex justify-center lg:order-2 lg:justify-start lg:pt-10 lg:ps-6">
+              <ChapterCopy {...chapter} />
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="flex justify-center lg:justify-end lg:pt-12 lg:pe-2">
+              <ChapterCopy {...chapter} />
+            </div>
+            <div className="flex justify-center lg:justify-start">{photo}</div>
+          </>
+        )}
+      </div>
+      {showDivider ? (
+        <div
+          className="mt-10 h-px w-full bg-[#cc5500]/20 lg:hidden"
+          aria-hidden
+        />
+      ) : null}
     </article>
   );
 }
@@ -408,10 +496,20 @@ export function JourneyPage() {
       <main>
         <JourneyIntroSection />
 
-        <section className="relative z-20 px-6 pt-24 pb-20 sm:pt-28 lg:px-10 lg:pt-36 lg:pb-28">
+        <section className="relative z-20 overflow-x-clip bg-[linear-gradient(180deg,#fcf9f4_0%,#faf4ec_55%,#f8f0e6_100%)] px-6 pt-16 pb-20 sm:pt-24 lg:px-10 lg:pt-32 lg:pb-28">
+          <Image
+            src="/images/background-image/journey/02-Journey-Hospitality-Resort-Panorama.webp"
+            alt=""
+            width={2172}
+            height={724}
+            className="pointer-events-none absolute top-[18rem] right-0 z-0 h-auto w-[78%] max-w-[680px] opacity-[0.18] mix-blend-multiply select-none lg:top-[10rem]"
+            sizes="(max-width: 1024px) 78vw, 680px"
+            aria-hidden
+          />
+
           <div
             ref={timelineRef}
-            className="relative mx-auto max-w-[1320px] overflow-visible pt-4 pb-20"
+            className="relative z-10 mx-auto max-w-[1320px] overflow-visible pt-4 pb-16 lg:pb-20"
           >
             <TimelineScrollCurve
               containerRef={timelineRef}
@@ -431,6 +529,7 @@ export function JourneyPage() {
                   key={chapter.marker}
                   chapter={chapter}
                   imageOnLeft={index % 2 === 1}
+                  showDivider={index < earlyChapters.length - 1}
                   frameRef={(node) => {
                     frameRefs.current[index] = node;
                   }}
