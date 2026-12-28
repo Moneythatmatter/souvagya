@@ -410,7 +410,7 @@ export function JourneyPage() {
             <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
               <div className="mb-4 inline-flex flex-col items-center -rotate-[3deg] sm:mb-5 lg:items-start">
                 <p
-                  className="pointer-events-none font-[family-name:var(--font-fasthand)] text-[clamp(2.55rem,6.4vw,3.85rem)] leading-none text-[#4a4642]"
+                  className="pointer-events-none font-[family-name:var(--font-fasthand)] text-[clamp(2.15rem,5.4vw,3.25rem)] leading-none text-[#4a4642]"
                   aria-hidden
                 >
                   <span className="sr-only">My Journey</span>
@@ -426,7 +426,7 @@ export function JourneyPage() {
                 <svg
                   viewBox="0 0 220 20"
                   fill="none"
-                  className="pointer-events-none -mt-0.5 h-3.5 w-[180px] overflow-visible sm:h-4 sm:w-[225px]"
+                  className="pointer-events-none -mt-0.5 h-3 w-[155px] overflow-visible sm:h-3.5 sm:w-[195px]"
                   aria-hidden
                 >
                   <motion.path
