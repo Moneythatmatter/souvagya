@@ -90,8 +90,8 @@ export function AboutBoardroomSection() {
         alt=""
         width={2172}
         height={724}
-        className="pointer-events-none absolute bottom-0 left-0 z-0 h-auto w-[85%] max-w-[680px] object-contain object-left-bottom mix-blend-multiply select-none sm:w-[62%] lg:w-[46%] xl:w-[44%]"
-        sizes="(max-width: 1024px) 85vw, 680px"
+        className="pointer-events-none absolute bottom-0 left-0 z-0 h-auto w-[105%] max-w-[1050px] object-contain object-left-bottom mix-blend-multiply select-none sm:w-[82%] lg:w-[68%] xl:w-[66%]"
+        sizes="(max-width: 1024px) 105vw, 1050px"
         aria-hidden
       />
       <div className="relative z-10">

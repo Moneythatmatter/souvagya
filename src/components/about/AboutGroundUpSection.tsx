@@ -959,7 +959,7 @@ export function AboutGroundUpSection({
         >
           <div
             data-boardroom-backdrop
-            className="pointer-events-none absolute bottom-0 left-0 z-0 w-[85%] max-w-[680px] sm:w-[62%] lg:w-[46%] xl:w-[44%]"
+            className="pointer-events-none absolute bottom-0 left-0 z-0 w-[105%] max-w-[1050px] sm:w-[82%] lg:w-[68%] xl:w-[66%]"
             aria-hidden
           >
             <Image
@@ -968,7 +968,7 @@ export function AboutGroundUpSection({
               width={2172}
               height={724}
               className="h-auto w-full object-contain object-left-bottom mix-blend-multiply select-none"
-              sizes="(max-width: 1024px) 85vw, 680px"
+              sizes="(max-width: 1024px) 105vw, 1050px"
               aria-hidden
             />
           </div>
