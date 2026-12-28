@@ -173,9 +173,9 @@ export function RecognitionIntroSection() {
         scrollTrigger: {
           trigger: stage,
           start: "top top",
-          end: () => `+=${Math.round(window.innerHeight * 3.8)}`,
+          end: () => `+=${Math.round(window.innerHeight * 2.5)}`,
           pin: true,
-          scrub: 0.65,
+          scrub: 0.5,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           refreshPriority: 1,
@@ -212,7 +212,7 @@ export function RecognitionIntroSection() {
         );
       }
 
-      // Beat 2 trail: right-to-left sweep across lower half after Beat 2 enters
+      // Beat 2 trail: right-to-left sweep across lower half running cleanly until unpin
       rightEls.forEach((el, i) => {
         const laneY = RIGHT_TRAIL_ITEMS[i]?.laneY ?? 0.08;
         const proxy = { p: 0 };
@@ -225,7 +225,7 @@ export function RecognitionIntroSection() {
               applySweepArcFrame(el, proxy.p, laneY, -1, W, H);
             },
           },
-          0.5 + i * 0.028,
+          0.5 + i * 0.036,
         );
       });
 

@@ -65,7 +65,7 @@ const STORY_POLAROIDS = [
 const CURSOR_TRAIL_IMAGES = [
   { src: "/images/trailing-images/1F2A9324.webp", width: 6000, height: 4000 },
   { src: "/images/trailing-images/IMG-20191003-WA0278.webp", width: 1280, height: 960 },
-  { src: "/images/trailing-images/20260123_145158.jpg", width: 4000, height: 3000 },
+  { src: "/images/trailing-images/20260123_145158.webp", width: 3000, height: 4000 },
   { src: "/images/trailing-images/IMG-20191015-WA0175.webp", width: 1280, height: 854 },
   { src: "/images/trailing-images/IMG-20191014-WA0380.webp", width: 1280, height: 959 },
   { src: "/images/trailing-images/IMG-20191015-WA0179.webp", width: 1280, height: 854 },

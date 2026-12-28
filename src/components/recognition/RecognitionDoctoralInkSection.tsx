@@ -69,8 +69,8 @@ const DEGREE_LINE_1: TextSegment[] = [
 ];
 const DEGREE_LINE_2: TextSegment[] = [{ text: "and Tourism" }];
 
-const INK_END_PROGRESS = 0.16;
-const BEAT_1_ENTER_PROGRESS = 0.19;
+const INK_END_PROGRESS = 0.12;
+const BEAT_1_ENTER_PROGRESS = 0.03;
 const BEAT_1_EXIT_PROGRESS = 0.4;
 const BEAT_2_ENTER_PROGRESS = 0.41;
 const BEAT_2_EXIT_PROGRESS = 0.58;
@@ -79,26 +79,6 @@ const BEAT_3_EXIT_PROGRESS = 0.84;
 const BEAT_4_ENTER_PROGRESS = 0.84;
 const FLOAT_PHASES = [0, 0.34, 0.68];
 const FLOAT_DURATIONS = [2.5, 2.85, 2.65];
-
-function OrangeBokehLayers() {
-  return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-      <div className="absolute inset-0 bg-[#cc5503]" />
-      {[12, 28, 44, 60, 76].map((left, i) => (
-        <span
-          key={left}
-          className="absolute rounded-full bg-white/15 blur-3xl"
-          style={{
-            width: 120 + i * 40,
-            height: 120 + i * 40,
-            left: `${left}%`,
-            top: `${8 + i * 14}%`,
-          }}
-        />
-      ))}
-    </div>
-  );
-}
 
 function createStageBeat(
   container: HTMLElement | null,
@@ -360,12 +340,12 @@ export function RecognitionDoctoralInkSection() {
 
       tl.to({}, { duration: 1 }, 0);
 
-      // Lock in solid #cc5503 bokeh finish once ink cloud sweep fills viewport
+      // Lock in solid #cc5503 bokeh finish as ink cloud sweep fills viewport
       if (orangeFinish) {
         tl.to(
           orangeFinish,
-          { opacity: 1, duration: 0.045, ease: "sine.inOut" },
-          0.135,
+          { opacity: 1, duration: 0.05, ease: "sine.inOut" },
+          0.085,
         );
       }
 
@@ -438,9 +418,13 @@ export function RecognitionDoctoralInkSection() {
       className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-white px-6 py-0 text-center text-white lg:h-[100svh] lg:px-10 motion-reduce:block motion-reduce:h-auto motion-reduce:py-20"
     >
       {/* Reduced-motion orange bokeh backdrop */}
-      <div className="hidden motion-reduce:block">
-        <OrangeBokehLayers />
-      </div>
+      <div
+        className="pointer-events-none absolute inset-0 hidden bg-[#cc5503] bg-cover bg-center bg-no-repeat motion-reduce:block"
+        style={{
+          backgroundImage: "url('/images/background-image/about-orange-bg.webp')",
+        }}
+        aria-hidden
+      />
 
       {/* Hardware-blurred 2D fractal orange cloud ink canvas */}
       <canvas
@@ -449,14 +433,15 @@ export function RecognitionDoctoralInkSection() {
         aria-hidden
       />
 
-      {/* Solid #cc5503 bokeh finish layer locked in once ink fills viewport */}
+      {/* Crisp bokeh finish layer locked in once ink fills viewport */}
       <div
         data-orange-finish
-        className="pointer-events-none absolute inset-0 opacity-0 motion-reduce:hidden"
+        className="pointer-events-none absolute inset-0 bg-[#cc5503] bg-cover bg-center bg-no-repeat opacity-0 motion-reduce:hidden"
+        style={{
+          backgroundImage: "url('/images/background-image/about-orange-bg.webp')",
+        }}
         aria-hidden
-      >
-        <OrangeBokehLayers />
-      </div>
+      />
 
       {/* Beat 1: The moment + three floating doctorate polaroids */}
       <div
