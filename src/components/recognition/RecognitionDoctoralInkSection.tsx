@@ -1,7 +1,8 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -40,16 +41,43 @@ const ACHIEVEMENTS = [
     badge: "HON.",
     title: "Honorary Doctorate",
     body: "ICFAI University, Sikkim. Recognising contributions to hospitality and tourism.",
+    images: [
+      {
+        src: "/images/recognition-cert-doctorate.webp",
+        alt: "ICFAI University doctorate certificate",
+        width: 211,
+        height: 281,
+        className: "h-auto w-[280px] shadow-[0_18px_40px_rgba(0,0,0,0.18)]",
+      },
+    ],
   },
   {
     badge: "2019",
     title: "Excellence in Tourism & Hospitality",
     body: "Honorary Diploma presented at the 39th World Congress of Poets.",
+    images: [
+      {
+        src: "/images/recognition-cert-poets.webp",
+        alt: "39th World Congress of Poets honorary diploma",
+        width: 215,
+        height: 300,
+        className: "h-auto w-[250px] shadow-[0_20px_44px_rgba(0,0,0,0.18)]",
+      },
+    ],
   },
   {
     badge: "HON.",
     title: "Hotelier India Power List",
     body: "Recognized among influential professionals in the hospitality industry.",
+    images: [
+      {
+        src: "/images/recognition-cert-hotelier.webp",
+        alt: "Hotelier India certificate of appreciation, 2018",
+        width: 270,
+        height: 193,
+        className: "h-auto w-[420px] shadow-[0_20px_44px_rgba(0,0,0,0.18)]",
+      },
+    ],
   },
 ] as const;
 
@@ -181,6 +209,7 @@ function createStageBeat(
 export function RecognitionDoctoralInkSection() {
   const stageRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [hoveredAchievement, setHoveredAchievement] = useState<number | null>(null);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -272,8 +301,8 @@ export function RecognitionDoctoralInkSection() {
       );
       const polaroidFloats = beat1El
         ? Array.from(
-            beat1El.querySelectorAll<HTMLElement>("[data-polaroid-float]"),
-          )
+          beat1El.querySelectorAll<HTMLElement>("[data-polaroid-float]"),
+        )
         : [];
 
       let W = stage.offsetWidth;
@@ -364,8 +393,10 @@ export function RecognitionDoctoralInkSection() {
           }
 
           if (p >= BEAT_4_ENTER) {
+            if (beat4El) beat4El.style.pointerEvents = "auto";
             beat4.show();
           } else {
+            if (beat4El) beat4El.style.pointerEvents = "none";
             beat4.hide(false);
           }
         },
@@ -618,9 +649,8 @@ export function RecognitionDoctoralInkSection() {
             <div
               key={item.src}
               data-polaroid-card
-              className={`relative will-change-transform ${
-                index === 1 ? "z-20 -ml-[12vw] sm:-ml-24 lg:-ml-32" : ""
-              } ${index === 2 ? "-ml-[12vw] sm:-ml-24 lg:-ml-32" : ""}`}
+              className={`relative will-change-transform ${index === 1 ? "z-20 -ml-[12vw] sm:-ml-24 lg:-ml-32" : ""
+                } ${index === 2 ? "-ml-[12vw] sm:-ml-24 lg:-ml-32" : ""}`}
             >
               <div data-polaroid-float className="will-change-transform">
                 <Image
@@ -673,36 +703,46 @@ export function RecognitionDoctoralInkSection() {
         aria-hidden
       />
 
-      {/* Beat 4: In-place Achievements + Certificate collage */}
+      {/* Beat 4: In-place Achievements with hover-revealed certificates */}
       <div
         data-rec-beat-4
-        className="pointer-events-none absolute inset-0 z-40 flex items-center justify-center px-6 py-6 text-left text-[#222] opacity-0 motion-reduce:static motion-reduce:mt-20 motion-reduce:bg-[#ebebeb] motion-reduce:py-16 motion-reduce:opacity-100 lg:px-10"
+        className="pointer-events-none absolute inset-0 z-40 flex items-center justify-center px-6 py-6 text-left text-[#222] opacity-0 motion-reduce:static motion-reduce:pointer-events-auto motion-reduce:mt-20 motion-reduce:bg-[#ebebeb] motion-reduce:py-16 motion-reduce:opacity-100 lg:px-10"
       >
-        <div className="mx-auto grid w-full max-w-6xl items-center gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-12">
-          <ul className="flex flex-col">
-            {ACHIEVEMENTS.map((item, index) => (
-              <li
-                key={item.title}
-                data-achieve-rise
-                className={`flex gap-4 border-t border-[#d0d0d0] py-4 sm:gap-6 sm:py-6 ${
-                  index === 0 ? "border-t-0 pt-0" : ""
-                }`}
-              >
-                <LaurelBadge label={item.badge} />
-                <div className="pt-0.5">
-                  <h3
-                    data-gsap-reveal
-                    className="text-[17px] font-semibold text-[#111] sm:text-xl"
-                  >
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-[14px] leading-relaxed text-[#777] sm:mt-2 sm:text-[15px]">
-                    {item.body}
-                  </p>
-                </div>
-              </li>
-            ))}
-            <li data-achieve-rise className="pt-4 sm:pt-8">
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-8 lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-12">
+          <ul
+            className="flex flex-col"
+            onMouseLeave={() => setHoveredAchievement(null)}
+          >
+            {ACHIEVEMENTS.map((item, index) => {
+              const isActive = hoveredAchievement === index;
+              return (
+                <li
+                  key={item.title}
+                  data-achieve-rise
+                  onMouseEnter={() => setHoveredAchievement(index)}
+                  onFocus={() => setHoveredAchievement(index)}
+                  onBlur={() => setHoveredAchievement(null)}
+                  tabIndex={0}
+                  className={`flex cursor-pointer gap-4 rounded-xl border-t border-[#d0d0d0] px-3 py-4 transition-colors duration-200 focus:outline-none sm:gap-6 sm:px-4 sm:py-6 ${index === 0 ? "border-t-0" : ""
+                    } ${isActive ? "bg-white/65" : "hover:bg-white/50"}`}
+                >
+                  <LaurelBadge label={item.badge} />
+                  <div className="pt-0.5">
+                    <h3
+                      data-gsap-reveal
+                      className={`text-[17px] font-semibold transition-colors duration-200 sm:text-xl ${isActive ? "text-[#cc5500]" : "text-[#111]"
+                        }`}
+                    >
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-[14px] leading-relaxed text-[#777] sm:mt-2 sm:text-[15px]">
+                      {item.body}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+            <li data-achieve-rise className="px-3 pt-4 sm:px-4 sm:pt-8">
               <p
                 className="font-[family-name:var(--font-fasthand)] text-2xl sm:text-3xl"
                 style={{ color: accent }}
@@ -723,36 +763,31 @@ export function RecognitionDoctoralInkSection() {
 
           <div
             data-achieve-rise
-            className="relative mx-auto hidden h-[520px] w-full max-w-[380px] origin-center sm:block sm:scale-90 lg:h-[580px] lg:scale-95 xl:scale-100"
+            className="pointer-events-none relative mx-auto hidden h-full min-h-[420px] w-full max-w-[440px] items-center justify-center self-center sm:flex"
           >
-            <Image
-              src="/images/recognition-cert-doctorate.webp"
-              alt="ICFAI University doctorate certificate"
-              width={211}
-              height={281}
-              className="absolute top-2 left-4 h-auto w-[166px] shadow-[0_12px_28px_rgba(0,0,0,0.14)]"
-            />
-            <Image
-              src="/images/recognition-cert-lifetime.webp"
-              alt="ICFAI lifetime achievement award"
-              width={177}
-              height={262}
-              className="absolute top-0 left-[180px] z-10 h-auto w-[132px] rotate-[2deg] shadow-[0_12px_28px_rgba(0,0,0,0.16)]"
-            />
-            <Image
-              src="/images/recognition-cert-poets.webp"
-              alt="39th World Congress of Poets honorary diploma"
-              width={215}
-              height={300}
-              className="absolute top-[198px] left-1/2 z-20 h-auto w-[178px] -translate-x-1/2 shadow-[0_14px_30px_rgba(0,0,0,0.14)]"
-            />
-            <Image
-              src="/images/recognition-cert-hotelier.webp"
-              alt="Hotelier India certificate of appreciation, 2018"
-              width={270}
-              height={193}
-              className="absolute bottom-0 left-1/2 z-30 h-auto w-[278px] -translate-x-1/2 shadow-[0_16px_34px_rgba(0,0,0,0.16)]"
-            />
+            <AnimatePresence mode="wait">
+              {hoveredAchievement !== null ? (
+                <motion.div
+                  key={hoveredAchievement}
+                  initial={{ opacity: 0, y: 18, scale: 0.94 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -12, scale: 0.96 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  className="flex items-center justify-center gap-4"
+                >
+                  {ACHIEVEMENTS[hoveredAchievement].images.map((img) => (
+                    <Image
+                      key={img.src}
+                      src={img.src}
+                      alt={img.alt}
+                      width={img.width}
+                      height={img.height}
+                      className={img.className}
+                    />
+                  ))}
+                </motion.div>
+              ) : null}
+            </AnimatePresence>
           </div>
         </div>
       </div>
