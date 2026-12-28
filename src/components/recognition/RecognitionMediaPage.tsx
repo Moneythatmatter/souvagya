@@ -78,7 +78,8 @@ export function RecognitionMediaPage() {
         <RecognitionDoctoralInkSection />
 
         {/* Media */}
-        <section className="relative overflow-hidden bg-white px-6 pt-16 pb-32 sm:pb-44 lg:px-10 lg:pt-24 lg:pb-56">
+        {/* commented out for now, needs to be redesigned  */}
+        {/* <section className="relative overflow-hidden bg-white px-6 pt-16 pb-32 sm:pb-44 lg:px-10 lg:pt-24 lg:pb-56">
           <Image
             src="/images/background-image/recognition/05-Media-Press-Newspaper.webp"
             alt=""
@@ -107,7 +108,7 @@ export function RecognitionMediaPage() {
               <MediaStoriesGrid />
             </div>
           </div>
-        </section>
+        </section> */}
 
       </main>
 
