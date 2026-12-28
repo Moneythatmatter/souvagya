@@ -26,19 +26,30 @@ const regions = [
 export function LeadershipPage() {
   return (
     <div className="overflow-x-clip text-[#222]">
-      <Navbar backgroundClassName="bg-[#ebebeb]" />
-
       <main>
         {/* Hero */}
-        <div className="relative bg-[#ebebeb]">
+        <div className="relative overflow-x-clip bg-[radial-gradient(ellipse_60%_50%_at_50%_30%,rgba(255,253,249,0.92)_0%,transparent_70%),linear-gradient(180deg,#fcf9f4_0%,#faf5ee_58%,#f5ebe0_100%)]">
+          {/* Subtle warm grain overlay */}
+          <div
+            className="pointer-events-none absolute inset-0 z-0 opacity-[0.3]"
+            style={{
+              backgroundImage:
+                "radial-gradient(rgba(160,130,100,0.08) 0.75px, transparent 0.75px)",
+              backgroundSize: "14px 14px",
+            }}
+            aria-hidden
+          />
+
+          <Navbar backgroundClassName="bg-transparent" />
+
           <Image
             src="/images/background-image/leadership/01-Hero-Mountain-and-Grove.webp"
             alt=""
             width={1536}
             height={1024}
             priority
-            className="pointer-events-none absolute top-[150px] -left-6 z-[1] h-auto w-[250px] object-contain opacity-85 mix-blend-multiply select-none sm:top-[190px] sm:left-0 sm:w-[440px] sm:opacity-100 lg:top-[220px] lg:w-[clamp(480px,50vw,740px)]"
-            sizes="(max-width: 640px) 250px, (max-width: 1024px) 440px, 50vw"
+            className="pointer-events-none absolute top-[320px] -left-8 z-[1] h-auto w-[280px] object-contain opacity-75 mix-blend-multiply select-none sm:top-[260px] sm:left-0 sm:w-[440px] sm:opacity-90 lg:top-[240px] lg:w-[clamp(480px,48vw,720px)]"
+            sizes="(max-width: 640px) 280px, (max-width: 1024px) 440px, 48vw"
             aria-hidden
           />
 
@@ -48,30 +59,49 @@ export function LeadershipPage() {
             width={1234}
             height={1275}
             priority
-            className="pointer-events-none absolute top-[140px] -right-6 z-[1] h-auto w-[230px] object-contain opacity-85 mix-blend-multiply select-none sm:top-[170px] sm:right-0 sm:w-[360px] sm:opacity-100 lg:top-[175px] lg:w-[clamp(360px,41vw,600px)]"
-            sizes="(max-width: 640px) 230px, (max-width: 1024px) 360px, 41vw"
+            className="pointer-events-none absolute top-[290px] -right-8 z-[1] h-auto w-[240px] object-contain opacity-75 mix-blend-multiply select-none sm:top-[230px] sm:right-0 sm:w-[360px] sm:opacity-90 lg:top-[200px] lg:w-[clamp(360px,40vw,580px)]"
+            sizes="(max-width: 640px) 240px, (max-width: 1024px) 360px, 40vw"
             aria-hidden
           />
 
-          <section className="relative z-10 flex w-full flex-col items-center justify-center bg-transparent px-6 pt-6 pb-8 sm:pt-8 sm:pb-10 lg:px-10 lg:pt-8 lg:pb-10">
+          <section className="relative z-10 flex w-full flex-col items-center justify-center bg-transparent px-6 pt-6 pb-4 sm:pt-8 sm:pb-6 lg:px-10 lg:pt-8 lg:pb-8">
             <div className="mx-auto flex w-full max-w-[1400px] flex-col items-center text-center">
-              <p
-                className="pointer-events-none mt-4 mb-3 -rotate-[6deg] font-[family-name:var(--font-fasthand)] text-[clamp(2.25rem,4vw,3.5rem)] leading-none text-[#a3a3a3] opacity-60 sm:mt-6 sm:mb-5"
-                aria-hidden
-              >
-                <CalligraphySignature
-                  text="Leadership & Impact"
-                  align="center"
-                  trigger="mount"
-                  delay={0.15}
-                />
-              </p>
+              <div className="relative mb-5 inline-flex flex-col items-center -rotate-[5deg] sm:mb-6">
+                <p
+                  className="pointer-events-none font-[family-name:var(--font-fasthand)] text-[clamp(2rem,4vw,3.15rem)] leading-none text-[#6e645b]"
+                  aria-hidden
+                >
+                  <span className="sr-only">Leadership &amp; Impact</span>
+                  <CalligraphySignature
+                    text="Leadership & Impact"
+                    color="#6e645b"
+                    align="center"
+                    trigger="mount"
+                    delay={0.12}
+                  />
+                </p>
+                <svg
+                  viewBox="0 0 260 18"
+                  fill="none"
+                  className="pointer-events-none -mt-0.5 h-3.5 w-[210px] sm:h-4 sm:w-[260px]"
+                  aria-hidden
+                >
+                  <path
+                    d="M6 15C74 4 176 3 254 11"
+                    stroke={accent}
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeOpacity="0.9"
+                  />
+                </svg>
+              </div>
+
               <MeltyText
                 as="h1"
-                className="text-center font-[family-name:var(--font-inter)] text-[clamp(1.75rem,5.5vw,77px)] font-normal tracking-[-0.023em] text-[#111]"
-                lineClassName="leading-[0.96] whitespace-nowrap"
+                className="text-center font-['Georgia','Times_New_Roman',Times,serif] text-[clamp(2.25rem,5.4vw,4.75rem)] font-normal tracking-[-0.025em] text-[#221f1c]"
+                lineClassName="leading-[1.06] whitespace-nowrap"
                 initialScaleX={1}
-                initialScaleY={1.12}
+                initialScaleY={1.1}
                 text={[
                   "Hospitality knows",
                   [
@@ -88,9 +118,9 @@ export function LeadershipPage() {
           <ExpandingHeroPhoto
             src="/images/hero-main.webp"
             alt="Dr. Souvagya Mohapatra"
-            stageClassName="z-[2] bg-transparent"
-            frameClassName="relative aspect-[717/877] w-[min(86vw,calc(70svh*0.817),480px)] origin-center overflow-hidden will-change-transform motion-reduce:w-[min(86vw,calc(60svh*0.817),420px)]"
-            imageClassName="object-contain object-top"
+            stageClassName="z-[2] bg-transparent !pt-0 sm:!pt-2"
+            frameClassName="relative aspect-[717/877] w-[min(88vw,calc(70svh*0.817),490px)] origin-center overflow-hidden will-change-transform motion-reduce:w-[min(88vw,calc(60svh*0.817),430px)]"
+            imageClassName="object-contain object-top [mask-image:linear-gradient(to_bottom,#000_78%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,#000_78%,transparent_100%)]"
             topBiasRatio={0.36}
             refreshPriority={2}
           />
