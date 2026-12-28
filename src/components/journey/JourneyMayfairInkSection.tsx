@@ -155,7 +155,7 @@ export function JourneyNextChapterContent() {
       <div>
         <h2
           data-gsap-reveal
-          className="font-[family-name:var(--font-poppins)] text-[clamp(1.85rem,4.45vw,64px)] leading-[1.02] font-normal tracking-tight text-white"
+          className="font-[family-name:var(--font-poppins)] text-[2.45rem] leading-[1.04] font-normal tracking-tight text-white sm:text-[clamp(1.85rem,4.45vw,64px)] sm:leading-[1.02]"
         >
           <span className="block">
             <SplitJumpText segments={[{ text: "The next chapter" }]} />
@@ -171,7 +171,7 @@ export function JourneyNextChapterContent() {
         </h2>
         <p
           data-stage-rise
-          className="mt-4 max-w-xl text-[15px] leading-[1.65] text-white/90 sm:mt-6 sm:text-[16px]"
+          className="mt-5 max-w-xl text-[17.5px] leading-[1.6] text-white/90 sm:mt-6 sm:text-[16px] sm:leading-[1.65]"
         >
           With four South Asian markets under his regional leadership, the
           focus remains on new destinations, partnerships, and the continued
@@ -179,7 +179,7 @@ export function JourneyNextChapterContent() {
         </p>
         <p
           data-stage-rise
-          className="mt-4 font-[family-name:var(--font-fasthand)] text-[28px] sm:mt-6 sm:text-[32px]"
+          className="mt-5 font-[family-name:var(--font-fasthand)] text-[36px] sm:mt-6 sm:text-[32px]"
           style={{ color: accent }}
         >
           still unfolding...
@@ -191,8 +191,8 @@ export function JourneyNextChapterContent() {
           alt="Souvagya Mohapatra with the team at OZEN Reserve Bolifushi"
           width={518}
           height={343}
-          className="h-auto max-h-[32svh] w-auto max-w-[520px] object-contain sm:max-h-[40svh] lg:max-h-none lg:w-full"
-          sizes="(max-width: 1024px) 90vw, 520px"
+          className="h-auto w-full max-w-[520px] object-contain sm:max-h-[40svh] sm:w-auto lg:max-h-none lg:w-full"
+          sizes="(max-width: 1024px) 92vw, 520px"
         />
       </div>
     </div>
@@ -697,7 +697,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
       {/* Stage 4: In-place Next Chapter (#1c1c1c) */}
       <div
         data-next-chapter-stage
-        className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center px-6 py-8 opacity-0 motion-reduce:hidden lg:px-10"
+        className="pointer-events-none absolute inset-0 z-30 flex items-start justify-center px-6 pt-14 pb-8 opacity-0 motion-reduce:hidden sm:pt-16 lg:items-center lg:px-10 lg:py-8"
       >
         <JourneyNextChapterContent />
       </div>
