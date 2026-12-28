@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { AboutCountriesSection } from "@/components/about/AboutCountriesSection";
 import { Navbar } from "@/components/home/Navbar";
@@ -325,6 +326,7 @@ function ChapterRow({
 }
 
 export function JourneyPage() {
+  const reducedMotion = useReducedMotion();
   const timelineRef = useRef<HTMLDivElement>(null);
   const frameRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [curve, setCurve] = useState<{
@@ -406,20 +408,53 @@ export function JourneyPage() {
           <div className="relative z-10 mx-auto grid w-full max-w-[1280px] items-center gap-8 px-6 pt-8 pb-4 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] lg:gap-12 lg:px-10 lg:pt-14 lg:pb-2">
             {/* Copy column: centered on mobile, left-aligned on desktop */}
             <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
-              <p
-                className="pointer-events-none mb-4 -rotate-[3deg] font-[family-name:var(--font-fasthand)] text-[clamp(2.55rem,6.4vw,3.85rem)] leading-none text-[#4a4642] sm:mb-5"
-                aria-hidden
-              >
-                <span className="sr-only">My Journey</span>
-                <CalligraphySignature
-                  text="My Journey"
-                  color="#4a4642"
-                  align="center"
-                  trigger="mount"
-                  delay={0.1}
-                  className="lg:mx-0"
-                />
-              </p>
+              <div className="mb-4 inline-flex flex-col items-center -rotate-[3deg] sm:mb-5 lg:items-start">
+                <p
+                  className="pointer-events-none font-[family-name:var(--font-fasthand)] text-[clamp(2.55rem,6.4vw,3.85rem)] leading-none text-[#4a4642]"
+                  aria-hidden
+                >
+                  <span className="sr-only">My Journey</span>
+                  <CalligraphySignature
+                    text="My Journey"
+                    color="#4a4642"
+                    align="center"
+                    trigger="mount"
+                    delay={0.1}
+                    className="lg:mx-0"
+                  />
+                </p>
+                <svg
+                  viewBox="0 0 220 20"
+                  fill="none"
+                  className="pointer-events-none -mt-0.5 h-3.5 w-[180px] overflow-visible sm:h-4 sm:w-[225px]"
+                  aria-hidden
+                >
+                  <motion.path
+                    d="M4 15C58 5 128 3 216 9"
+                    stroke={accent}
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                    initial={
+                      reducedMotion
+                        ? { pathLength: 1, opacity: 0.92 }
+                        : { pathLength: 0, opacity: 0 }
+                    }
+                    animate={{ pathLength: 1, opacity: 0.92 }}
+                    transition={
+                      reducedMotion
+                        ? { duration: 0 }
+                        : {
+                          pathLength: {
+                            duration: 0.65,
+                            delay: 0.6,
+                            ease: [0.22, 1, 0.36, 1],
+                          },
+                          opacity: { duration: 0.15, delay: 0.55 },
+                        }
+                    }
+                  />
+                </svg>
+              </div>
 
               <MeltyText
                 as="h1"
@@ -428,12 +463,12 @@ export function JourneyPage() {
                 initialScaleX={1}
                 initialScaleY={1.08}
                 text={[
-                  "A career isn\u2019t built in a",
-                  [{ text: "single moment.", style: { color: accent } }],
+                  "A career isn\u2019t built in",
+                  [{ text: "a single moment.", style: { color: accent } }],
                 ]}
               />
 
-              <p className="hero-copy-rise mt-4 max-w-[26rem] font-['Georgia','Times_New_Roman',Times,serif] text-[clamp(1.05rem,1.55vw,1.3rem)] leading-[1.55] text-[#3d3a36] sm:mt-5 lg:max-w-[33rem]">
+              <p className="hero-copy-rise mt-4 max-w-[29rem] font-[family-name:var(--font-open-sans)] text-[clamp(1.05rem,1.55vw,1.3rem)] leading-[1.55] text-[#3d3a36] sm:mt-5 lg:max-w-[35rem]">
                 It&apos;s shaped by every responsibility taken, every challenge
                 encountered, and every opportunity to grow.
               </p>
