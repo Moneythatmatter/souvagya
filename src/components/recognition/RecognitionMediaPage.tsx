@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { Navbar } from "@/components/home/Navbar";
+import { StoryPortraitReveal } from "@/components/home/StoryPortraitReveal";
 import { MediaStoriesGrid } from "@/components/recognition/MediaStoriesGrid";
 import { RecognitionDoctoralInkSection } from "@/components/recognition/RecognitionDoctoralInkSection";
+import { RecognitionHeroEyebrow } from "@/components/recognition/RecognitionHeroEyebrow";
 import { RecognitionIntroSection } from "@/components/recognition/RecognitionIntroSection";
-import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
-import { ExpandingHeroPhoto } from "@/components/shared/ExpandingHeroPhoto";
 import { MeltyText } from "@/components/shared/MeltyText";
 import { PageFooter } from "@/components/shared/PageFooter";
 
@@ -42,17 +42,9 @@ export function RecognitionMediaPage() {
 
           <section className="relative z-10 flex w-full flex-col items-center justify-center bg-transparent px-6 pt-6 pb-8 sm:pt-8 sm:pb-10 lg:px-10 lg:pt-8 lg:pb-10">
             <div className="mx-auto flex w-full max-w-[1400px] flex-col items-center text-center">
-              <p
-                className="pointer-events-none mt-4 mb-3 -rotate-[6deg] font-[family-name:var(--font-fasthand)] text-[clamp(2.25rem,4vw,3.5rem)] leading-none text-[#a3a3a3] opacity-60 sm:mt-6 sm:mb-5"
-                aria-hidden
-              >
-                <CalligraphySignature
-                  text="moments"
-                  align="center"
-                  trigger="mount"
-                  delay={0.15}
-                />
-              </p>
+              <div className="mt-4 sm:mt-6">
+                <RecognitionHeroEyebrow />
+              </div>
               <MeltyText
                 as="h1"
                 className="text-center font-[family-name:var(--font-inter)] text-[clamp(1.75rem,5.5vw,77px)] font-normal tracking-[-0.023em] text-[#111]"
@@ -68,15 +60,20 @@ export function RecognitionMediaPage() {
             </div>
           </section>
 
-          <ExpandingHeroPhoto
-            src="/images/recognition-hero.webp"
-            alt="Dr. Souvagya Mohapatra receiving an award on stage"
-            stageClassName="z-[2] bg-transparent"
-            frameClassName="relative aspect-[571/738] w-[min(86vw,calc(70svh*0.774),460px)] origin-center overflow-hidden will-change-transform motion-reduce:w-[min(86vw,calc(60svh*0.774),400px)]"
-            imageClassName="object-contain object-top"
-            topBiasRatio={0.36}
-            refreshPriority={2}
-          />
+          <section className="relative z-[2] flex justify-center bg-transparent px-4 pt-6 pb-12 sm:px-6 lg:px-10 lg:pt-8 lg:pb-16">
+            <StoryPortraitReveal>
+              <div className="relative aspect-[571/738] w-[min(86vw,calc(70svh*0.774),460px)] overflow-hidden">
+                <Image
+                  src="/images/recognition-hero.webp"
+                  alt="Dr. Souvagya Mohapatra receiving an award on stage"
+                  fill
+                  priority
+                  className="object-contain object-top"
+                  sizes="(max-width: 640px) 86vw, 460px"
+                />
+              </div>
+            </StoryPortraitReveal>
+          </section>
         </div>
 
         <RecognitionIntroSection />
