@@ -754,8 +754,8 @@ export function RecognitionDoctoralInkSection() {
                 alt=""
                 width={2172}
                 height={724}
-                className="pointer-events-none mx-auto mt-3 h-auto w-full max-w-[340px] object-contain mix-blend-multiply select-none sm:mt-4 sm:max-w-[460px] lg:max-w-[540px]"
-                sizes="(max-width: 640px) 340px, (max-width: 1024px) 460px, 540px"
+                className="pointer-events-none mx-auto mt-3 h-auto w-full max-w-[340px] object-contain mix-blend-multiply select-none sm:hidden"
+                sizes="340px"
                 aria-hidden
               />
             </li>
@@ -765,6 +765,19 @@ export function RecognitionDoctoralInkSection() {
             data-achieve-rise
             className="pointer-events-none relative mx-auto hidden h-full min-h-[420px] w-full max-w-[440px] items-center justify-center self-center sm:flex"
           >
+            {/* Always-visible enlarged laurel illustration behind hover certificates */}
+            <Image
+              src="/images/background-image/recognition/04-Recognition-Diploma-Laurel.webp"
+              alt=""
+              width={2172}
+              height={724}
+              className={`pointer-events-none absolute top-1/2 left-1/2 z-0 h-auto w-[135%] max-w-[620px] -translate-x-1/2 -translate-y-1/2 object-contain mix-blend-multiply transition-opacity duration-300 select-none ${
+                hoveredAchievement !== null ? "opacity-35" : "opacity-100"
+              }`}
+              sizes="620px"
+              aria-hidden
+            />
+
             <AnimatePresence mode="wait">
               {hoveredAchievement !== null ? (
                 <motion.div
@@ -773,7 +786,7 @@ export function RecognitionDoctoralInkSection() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -12, scale: 0.96 }}
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                  className="flex items-center justify-center gap-4"
+                  className="relative z-10 flex items-center justify-center gap-4"
                 >
                   {ACHIEVEMENTS[hoveredAchievement].images.map((img) => (
                     <Image
