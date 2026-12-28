@@ -30,84 +30,120 @@ const FLOAT_DURATIONS = [2.4, 2.8, 2.6, 3.0];
 
 export function JourneyDoctorateContent() {
   return (
-    <div className="relative mx-auto grid w-full max-w-[1440px] items-center gap-6 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-start lg:gap-10 lg:pl-12 xl:gap-12 xl:pl-20">
-      <figure
-        data-stage-rise
-        className="relative mx-auto w-full max-w-[340px] sm:max-w-[460px] lg:mx-0 lg:mt-3 lg:w-fit lg:max-w-[500px]"
-      >
-        <div className="relative bg-white p-2.5 shadow-[0_16px_40px_rgba(0,0,0,0.08)] sm:p-3.5">
-          <Image
-            src="/images/journey-doctorate.webp"
-            alt="Doctorate ceremony at ICFAI University, Gangtok"
-            width={660}
-            height={445}
-            className="h-auto max-h-[28svh] w-full object-cover sm:max-h-[35svh] lg:max-h-[48svh] lg:w-[min(34vw,500px)]"
-            sizes="(max-width: 1023px) 90vw, 500px"
-          />
-          <span
-            className="absolute -bottom-3 -left-2 flex size-[64px] items-center justify-center rounded-full text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(0,0,0,0.16)] sm:-bottom-4 sm:-left-3 sm:size-[84px] sm:text-[18px] lg:-bottom-5 lg:size-[98px] lg:text-[20px]"
-            style={{
-              background:
-                "radial-gradient(circle at 35% 30%, #f8e7b0 0%, #e4bc58 42%, #c9962e 100%)",
-            }}
-          >
-            2025
-          </span>
-        </div>
-        <figcaption
-          className="mt-4 ml-5 inline-block -rotate-6 font-[family-name:var(--font-fasthand)] text-[1.65rem] leading-none sm:mt-5 sm:ml-8 sm:text-[2.1rem] lg:pointer-events-none lg:absolute lg:top-full lg:left-6 lg:mt-5 lg:ml-0 lg:text-[40px]"
-          style={{ color: accent }}
-        >
-          a moment to remember
-        </figcaption>
-      </figure>
+    <div className="relative mx-auto w-full max-w-[1240px]">
+      <div className="relative z-10 grid w-full items-center gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12">
+        <div className="text-left">
+          {/* 2025 badge + vertical rule + script tagline */}
+          <div data-stage-rise className="flex items-center gap-4 sm:gap-5">
+            <span
+              className="flex size-[64px] shrink-0 items-center justify-center rounded-full text-[16px] font-semibold text-white shadow-[0_8px_22px_rgba(204,85,0,0.22)] sm:size-[74px] sm:text-[18px]"
+              style={{ backgroundColor: accent }}
+            >
+              2025
+            </span>
+            <span
+              className="h-10 w-[1.5px] shrink-0 rounded-full opacity-70 sm:h-12"
+              style={{ backgroundColor: accent }}
+              aria-hidden
+            />
+            <div className="flex flex-col items-start">
+              <p className="font-[family-name:var(--font-fasthand)] text-[30px] leading-none text-[#333] sm:text-[40px]">
+                A moment to remember
+              </p>
+              <svg
+                viewBox="0 0 180 12"
+                fill="none"
+                className="pointer-events-none mt-1 h-2.5 w-[145px] sm:w-[180px]"
+                aria-hidden
+              >
+                <path
+                  d="M2 10C54 2 126 2 178 8"
+                  stroke={accent}
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeOpacity="0.88"
+                />
+              </svg>
+            </div>
+          </div>
 
-      <div className="text-left">
-        <p
-          data-stage-rise
-          className="text-[14px] font-medium text-[#2a2a2a] sm:text-[16px]"
-        >
-          2025 / ICFAI University, Gangtok
-        </p>
-        <h2
-          data-gsap-reveal
-          className="mt-2 font-[family-name:var(--font-poppins)] text-[clamp(1.35rem,3.45vw,56px)] leading-[1.04] font-normal tracking-tight text-[#111] sm:mt-4"
-        >
-          <span className="block sm:whitespace-nowrap">
-            <SplitJumpText segments={[{ text: "A recognition of the" }]} />
-          </span>
-          <span className="block sm:whitespace-nowrap">
-            <SplitJumpText segments={[{ text: "journey. Not the end of it." }]} />
-          </span>
-        </h2>
-        <p
-          data-stage-rise
-          className="mt-3 text-[15px] font-semibold sm:mt-5 sm:text-[18px]"
-          style={{ color: accent }}
-        >
-          Doctorate in Philosophy in Hospitality and Tourism
-        </p>
-        <p
-          data-stage-rise
-          className="mt-2 max-w-9xl text-[14px] leading-[1.55] text-[#6a6a6a] sm:mt-4 sm:text-[18px]"
-        >
-          Conferred a Doctorate in Philosophy in Hospitality and Tourism for his
-          contributions to the industry.
-        </p>
-        <div
-          data-stage-rise
-          className="mt-5 flex justify-center sm:mt-6 lg:mt-8 lg:justify-start"
-        >
-          <Image
-            src="/images/background-image/journey/05-Recognition-Facade-and-Laurels.webp"
-            alt=""
-            width={2172}
-            height={724}
-            className="pointer-events-none h-auto max-h-[18svh] w-full max-w-[360px] object-contain mix-blend-multiply select-none sm:max-h-[21svh] sm:max-w-[500px] lg:max-h-[24svh] lg:max-w-[660px]"
-            sizes="(max-width: 640px) 360px, (max-width: 1024px) 500px, 660px"
-            aria-hidden
-          />
+          <p
+            data-stage-rise
+            className="mt-5 text-[14.5px] font-medium text-[#2a2622] sm:mt-6 sm:text-[16px]"
+          >
+            2025 / ICFAI University, Gangtok
+          </p>
+
+          <h2
+            data-gsap-reveal
+            className="mt-2 font-['Georgia','Times_New_Roman',Times,serif] text-[clamp(2rem,4.3vw,3.75rem)] leading-[1.08] font-normal tracking-[-0.02em] text-[#221f1c] sm:mt-3"
+          >
+            <span className="block">
+              <SplitJumpText segments={[{ text: "A recognition of the" }]} />
+            </span>
+            <span className="block">
+              <SplitJumpText
+                segments={[
+                  { text: "journey. " },
+                  { text: "Not the end of it.", accent: true },
+                ]}
+              />
+            </span>
+          </h2>
+
+          <p
+            data-stage-rise
+            className="mt-3 text-[15px] font-semibold sm:mt-4 sm:text-[17px]"
+            style={{ color: accent }}
+          >
+            Doctorate in Philosophy in Hospitality and Tourism
+          </p>
+
+          <div
+            data-stage-rise
+            className="mt-3 flex max-w-[34rem] items-stretch gap-3.5 sm:mt-4 sm:gap-4"
+          >
+            <span
+              className="w-[2px] shrink-0 rounded-full opacity-80"
+              style={{ backgroundColor: accent }}
+              aria-hidden
+            />
+            <p className="font-[family-name:var(--font-open-sans)] text-[14.5px] leading-[1.6] text-[#4a433d] sm:text-[16.5px]">
+              Conferred a Doctorate in Philosophy in Hospitality and Tourism for
+              his contributions to the industry.
+            </p>
+          </div>
         </div>
+
+        <figure
+          data-stage-rise
+          className="relative mx-auto w-full max-w-[440px] lg:mx-0 lg:max-w-[540px] lg:justify-self-end"
+        >
+          <div className="bg-white p-2.5 shadow-[0_18px_45px_rgba(80,55,35,0.12)] sm:p-3.5">
+            <Image
+              src="/images/journey-doctorate.webp"
+              alt="Doctorate ceremony at ICFAI University, Gangtok"
+              width={660}
+              height={445}
+              className="h-auto max-h-[34svh] w-full object-cover sm:max-h-[42svh] lg:max-h-[54svh]"
+              sizes="(max-width: 1023px) 92vw, 540px"
+            />
+          </div>
+        </figure>
+      </div>
+
+      {/* Building sketch below the content */}
+      <div className="mt-10 flex justify-center sm:mt-12 lg:mt-10">
+        <Image
+          data-stage-rise
+          src="/images/background-image/journey/05-Recognition-Facade-and-Laurels.webp"
+          alt=""
+          width={2172}
+          height={724}
+          className="pointer-events-none h-auto w-[105%] max-w-[460px] object-contain opacity-85 mix-blend-multiply select-none sm:w-[76%] sm:max-w-[580px] lg:w-[62%] lg:max-w-[700px]"
+          sizes="(max-width: 640px) 105vw, (max-width: 1024px) 76vw, 700px"
+          aria-hidden
+        />
       </div>
     </div>
   );
@@ -510,13 +546,13 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
           { opacity: 1, duration: 0.06, ease: "sine.inOut" },
           0.37,
         );
-        // Stage 2 -> Stage 3: Smooth background shift (#f4f4f4 -> #e4e4e4) for Doctorate
+        // Stage 2 -> Stage 3: Smooth background shift (#f4f4f4 -> #faf5ee) for Doctorate
         tl.to(
           countriesBg,
-          { backgroundColor: "#e4e4e4", duration: 0.07, ease: "sine.inOut" },
+          { backgroundColor: "#faf5ee", duration: 0.07, ease: "sine.inOut" },
           0.56,
         );
-        // Stage 3 -> Stage 4: Smooth background transition (#e4e4e4 -> #1c1c1c) for Next Chapter
+        // Stage 3 -> Stage 4: Smooth background transition (#faf5ee -> #1c1c1c) for Next Chapter
         tl.to(
           countriesBg,
           { backgroundColor: "#1c1c1c", duration: 0.075, ease: "sine.inOut" },
@@ -653,7 +689,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
       {/* Stage 3: In-place Doctorate Recognition */}
       <div
         data-doctorate-stage
-        className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center px-6 py-8 opacity-0 motion-reduce:hidden lg:px-10"
+        className="pointer-events-none absolute inset-0 z-30 flex items-start justify-center overflow-hidden px-6 pt-12 pb-8 opacity-0 motion-reduce:hidden sm:pt-14 lg:items-center lg:px-10 lg:py-10"
       >
         <JourneyDoctorateContent />
       </div>
