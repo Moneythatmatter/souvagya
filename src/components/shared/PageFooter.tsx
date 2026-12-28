@@ -47,7 +47,7 @@ export function PageFooter({
         mobileLines={mobileLines}
         className={cn(
           showBackgroundImage
-            ? "relative z-10 min-h-0! bg-transparent! pt-16! pb-0! sm:min-h-0! lg:pt-24! lg:pb-0!"
+            ? "relative z-10 min-h-0! bg-transparent! pt-8! pb-0! sm:min-h-0! sm:pt-14! lg:pt-24! lg:pb-0!"
             : "relative z-10",
           closingClassName,
         )}
@@ -60,7 +60,7 @@ export function PageFooter({
           width={1774}
           height={887}
           className={cn(
-            "pointer-events-none relative z-0 -mt-20 h-auto w-full object-cover object-bottom opacity-100 select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)] sm:-mt-32 lg:-mt-48 xl:-mt-60",
+            "pointer-events-none relative z-0 mt-6 h-auto w-full object-cover object-bottom opacity-100 select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)] sm:-mt-32 lg:-mt-48 xl:-mt-60",
             imageClassName,
           )}
           sizes="100vw"
