@@ -254,6 +254,11 @@ export const SIGNATURE_LINES = {
     width: 746.68,
     glyphs: [{ id: 3, x: 0, y: 0 }, { id: 44, x: 51.6, y: 0 }, { id: 31, x: 89.6, y: 0 }, { id: 27, x: 122, y: 0 }, { id: 46, x: 163.4, y: 0 }, { id: 35, x: 193.1, y: 0 }, { id: 40, x: 219.1, y: 0 }, { id: 33, x: 261.8, y: 0 }, { id: 42, x: 337.7, y: 0 }, { id: 41, x: 376.1, y: 0 }, { id: 45, x: 413.3, y: 0 }, { id: 45, x: 443.8, y: 0 }, { id: 35, x: 474.2, y: 0 }, { id: 28, x: 500.3, y: 0 }, { id: 35, x: 536.2, y: 0 }, { id: 38, x: 562.3, y: 0 }, { id: 35, x: 588.5, y: 0 }, { id: 46, x: 614.6, y: 0 }, { id: 35, x: 644.2, y: 0 }, { id: 31, x: 670.3, y: 0 }, { id: 45, x: 702.6, y: 0 }, { id: 63, x: 733.1, y: 0 }],
   },
+  "recognition": {
+    text: "recognition",
+    width: 387.10,
+    glyphs: [{ id: 44, x: 0, y: 0 }, { id: 31, x: 38.1, y: 0 }, { id: 29, x: 70.4, y: 0 }, { id: 41, x: 103.9, y: 0 }, { id: 33, x: 141.1, y: 0 }, { id: 40, x: 182.8, y: 0 }, { id: 35, x: 225.5, y: 0 }, { id: 46, x: 251.5, y: 0 }, { id: 35, x: 281.2, y: 0 }, { id: 41, x: 307.2, y: 0 }, { id: 40, x: 344.4, y: 0 }],
+  },
 } as const satisfies Record<string, SignatureLineData>;
 
 export type SignatureText = keyof typeof SIGNATURE_LINES;

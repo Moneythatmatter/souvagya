@@ -76,6 +76,7 @@ let labels = [
     "outside the boardroom",
     "My Journey",
     "moments",
+    "recognition",
     "Leadership & Impact",
     "roots",
     "perspectives",
