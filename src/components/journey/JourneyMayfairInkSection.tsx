@@ -588,7 +588,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
   return (
     <section
       ref={stageRef}
-      className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-white px-6 py-8 text-white lg:h-[100svh] lg:px-10 lg:py-0 motion-reduce:h-auto motion-reduce:bg-[#cc5503] motion-reduce:py-16 lg:motion-reduce:py-24"
+      className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-white px-6 py-8 text-white lg:h-[100svh] lg:px-10 lg:py-0 motion-reduce:h-auto motion-reduce:bg-[#cc5503] motion-reduce:bg-[url('/images/background-image/about-orange-bg.webp')] motion-reduce:bg-cover motion-reduce:bg-center motion-reduce:bg-no-repeat motion-reduce:py-16 lg:motion-reduce:py-24"
     >
       {/* Hardware-blurred 2D fractal orange cloud ink canvas */}
       <canvas
@@ -597,10 +597,13 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
         aria-hidden
       />
 
-      {/* Solid #cc5503 finish layer locked in once ink sweep fills viewport */}
+      {/* Orange bokeh finish layer locked in once ink sweep fills viewport */}
       <div
         data-orange-finish
-        className="pointer-events-none absolute inset-0 bg-[#cc5503] opacity-0 motion-reduce:hidden"
+        className="pointer-events-none absolute inset-0 bg-[#cc5503] bg-cover bg-center bg-no-repeat opacity-0 motion-reduce:hidden"
+        style={{
+          backgroundImage: "url('/images/background-image/about-orange-bg.webp')",
+        }}
         aria-hidden
       />
 
