@@ -1,12 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { AboutCountriesSection } from "@/components/about/AboutCountriesSection";
 import { Navbar } from "@/components/home/Navbar";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
-import { ExpandingHeroPhoto } from "@/components/shared/ExpandingHeroPhoto";
 import { MeltyText } from "@/components/shared/MeltyText";
 import { PageFooter } from "@/components/shared/PageFooter";
 import { TimelineScrollCurve } from "@/components/shared/TimelineScrollCurve";
@@ -327,7 +325,6 @@ function ChapterRow({
 }
 
 export function JourneyPage() {
-  const reducedMotion = useReducedMotion();
   const timelineRef = useRef<HTMLDivElement>(null);
   const frameRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [curve, setCurve] = useState<{
@@ -391,13 +388,13 @@ export function JourneyPage() {
 
   return (
     <div className="overflow-x-clip bg-white text-[#222]">
-      <div className="relative overflow-x-clip bg-[radial-gradient(ellipse_60%_50%_at_78%_30%,rgba(255,253,249,0.92)_0%,transparent_70%),linear-gradient(180deg,#fcf9f4_0%,#faf5ee_55%,#f6efe5_100%)]">
+      <div className="relative flex min-h-[100svh] flex-col overflow-x-clip bg-[linear-gradient(180deg,#f8f6f2_0%,#f5f2ed_100%)]">
         {/* Soft warm grain overlay for tactile paper feel */}
         <div
-          className="pointer-events-none absolute inset-0 z-0 opacity-[0.3]"
+          className="pointer-events-none absolute inset-0 z-0 opacity-[0.28]"
           style={{
             backgroundImage:
-              "radial-gradient(rgba(160,130,100,0.08) 0.75px, transparent 0.75px)",
+              "radial-gradient(rgba(140,120,100,0.08) 0.75px, transparent 0.75px)",
             backgroundSize: "14px 14px",
           }}
           aria-hidden
@@ -405,92 +402,72 @@ export function JourneyPage() {
 
         <Navbar backgroundClassName="bg-transparent" />
 
-        <section className="relative z-10 w-full bg-transparent px-6 pt-4 pb-6 sm:pt-6 sm:pb-8 lg:px-10 lg:pt-8 lg:pb-10">
-          <div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col items-start">
-            {/* Hero copy: script eyebrow with curved accent underline, editorial serif heading, barred subtitle */}
-            <div className="flex flex-col items-start text-left">
-              <div className="relative mb-4 inline-block origin-left -rotate-[5deg] sm:mb-5">
-                <p
-                  className="pointer-events-none font-[family-name:var(--font-fasthand)] text-[clamp(2.25rem,4vw,3.35rem)] leading-none text-[#6e645b]"
-                  aria-hidden
-                >
-                  <span className="sr-only">My Journey</span>
-                  <CalligraphySignature
-                    text="My Journey"
-                    color="#6e645b"
-                    align="left"
-                    trigger="mount"
-                    delay={0.1}
-                  />
-                </p>
-                <svg
-                  viewBox="0 0 220 24"
-                  fill="none"
-                  className="pointer-events-none -mt-1 h-4 w-[170px] overflow-visible sm:h-5 sm:w-[215px]"
-                  aria-hidden
-                >
-                  <motion.path
-                    d="M4 17C54 8 118 4 214 9"
-                    stroke={accent}
-                    strokeWidth="2.8"
-                    strokeLinecap="round"
-                    initial={
-                      reducedMotion
-                        ? { pathLength: 1, opacity: 0.92 }
-                        : { pathLength: 0, opacity: 0 }
-                    }
-                    animate={{ pathLength: 1, opacity: 0.92 }}
-                    transition={
-                      reducedMotion
-                        ? { duration: 0 }
-                        : {
-                            pathLength: {
-                              duration: 0.65,
-                              delay: 0.55,
-                              ease: [0.22, 1, 0.36, 1],
-                            },
-                            opacity: { duration: 0.2, delay: 0.5 },
-                          }
-                    }
-                  />
-                </svg>
-              </div>
+        <section className="relative z-10 flex flex-1 flex-col justify-between bg-transparent">
+          <div className="relative z-10 mx-auto grid w-full max-w-[1280px] items-center gap-8 px-6 pt-8 pb-4 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] lg:gap-12 lg:px-10 lg:pt-14 lg:pb-2">
+            {/* Copy column: centered on mobile, left-aligned on desktop */}
+            <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+              <p
+                className="pointer-events-none mb-4 -rotate-[3deg] font-[family-name:var(--font-fasthand)] text-[clamp(2.55rem,6.4vw,3.85rem)] leading-none text-[#4a4642] sm:mb-5"
+                aria-hidden
+              >
+                <span className="sr-only">My Journey</span>
+                <CalligraphySignature
+                  text="My Journey"
+                  color="#4a4642"
+                  align="center"
+                  trigger="mount"
+                  delay={0.1}
+                  className="lg:mx-0"
+                />
+              </p>
 
               <MeltyText
                 as="h1"
-                className="text-left font-['Georgia','Times_New_Roman',Times,serif] text-[clamp(2.15rem,4.5vw,4.15rem)] font-normal tracking-[-0.025em] text-[#221f1c]"
-                lineClassName="leading-[1.06] md:whitespace-nowrap"
+                className="text-center font-['Georgia','Times_New_Roman',Times,serif] text-[clamp(2.45rem,4.9vw,4.55rem)] font-normal tracking-[-0.025em] text-[#1e1d1b] lg:text-left"
+                lineClassName="leading-[1.08] sm:whitespace-nowrap"
                 initialScaleX={1}
-                initialScaleY={1.1}
+                initialScaleY={1.08}
                 text={[
                   "A career isn\u2019t built in a",
                   [{ text: "single moment.", style: { color: accent } }],
                 ]}
               />
 
-              <div className="hero-copy-rise mt-6 flex max-w-[33rem] items-stretch gap-4 sm:mt-7">
-                <span
-                  className="w-[2.5px] shrink-0 rounded-full"
-                  style={{ backgroundColor: accent }}
-                  aria-hidden
+              <p className="hero-copy-rise mt-4 max-w-[26rem] font-['Georgia','Times_New_Roman',Times,serif] text-[clamp(1.05rem,1.55vw,1.3rem)] leading-[1.55] text-[#3d3a36] sm:mt-5 lg:max-w-[33rem]">
+                It&apos;s shaped by every responsibility taken, every challenge
+                encountered, and every opportunity to grow.
+              </p>
+            </div>
+
+            {/* Rounded group photo card */}
+            <div className="relative mx-auto w-full max-w-[560px] lg:mx-0 lg:translate-x-6 lg:justify-self-end xl:translate-x-10">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px] shadow-[0_14px_38px_rgba(40,32,24,0.12)] sm:rounded-[18px]">
+                <Image
+                  src="/images/_C9A8418.webp"
+                  alt="Souvagya Mohapatra"
+                  fill
+                  priority
+                  className="object-cover object-[50%_28%]"
+                  sizes="(max-width: 1024px) 92vw, 560px"
                 />
-                <p className="font-[family-name:var(--font-open-sans)] text-[clamp(0.95rem,1.35vw,1.18rem)] leading-[1.6] font-normal text-[#3f3934]">
-                  It&apos;s shaped by every responsibility taken, every
-                  challenge encountered, and every opportunity to grow.
-                </p>
               </div>
             </div>
           </div>
-        </section>
 
-        <ExpandingHeroPhoto
-          src="/images/_C9A8418.webp"
-          alt="Souvagya Mohapatra"
-          stageClassName="z-[2] bg-transparent !pt-2 lg:!pt-3"
-          frameClassName="relative aspect-[8192/5464] w-[min(92vw,calc(74svh*1.499),1140px)] origin-center overflow-hidden rounded-[24px] shadow-[0_18px_50px_rgba(80,55,35,0.12)] will-change-transform sm:rounded-[28px] motion-reduce:w-[min(92vw,calc(62svh*1.499),960px)]"
-          imageClassName="object-cover object-[50%_28%]"
-          refreshPriority={2}
-        />
+          {/* Hospitality pavilion & catamaran illustration spanning the bottom */}
+          <div className="relative z-0 mt-6 w-full overflow-hidden sm:mt-6 lg:-mt-2 xl:-mt-4">
+            <Image
+              src="/images/background-image/journey/Journey-Catamaran-Palms-Engraving-HD.webp"
+              alt=""
+              width={2172}
+              height={724}
+              priority
+              className="pointer-events-none relative left-1/2 h-auto w-[138%] max-w-none -translate-x-1/2 object-contain object-bottom mix-blend-multiply select-none sm:left-0 sm:w-full sm:translate-x-0"
+              sizes="(max-width: 640px) 138vw, 100vw"
+              aria-hidden
+            />
+          </div>
+        </section>
       </div>
 
       <main>
