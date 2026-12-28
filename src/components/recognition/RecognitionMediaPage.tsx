@@ -4,7 +4,6 @@ import { StoryPortraitReveal } from "@/components/home/StoryPortraitReveal";
 import { MediaStoriesGrid } from "@/components/recognition/MediaStoriesGrid";
 import { RecognitionDoctoralInkSection } from "@/components/recognition/RecognitionDoctoralInkSection";
 import { RecognitionHeroEyebrow } from "@/components/recognition/RecognitionHeroEyebrow";
-import { RecognitionIntroSection } from "@/components/recognition/RecognitionIntroSection";
 import { MeltyText } from "@/components/shared/MeltyText";
 import { PageFooter } from "@/components/shared/PageFooter";
 
@@ -75,8 +74,6 @@ export function RecognitionMediaPage() {
             </StoryPortraitReveal>
           </section>
         </div>
-
-        <RecognitionIntroSection />
 
         <RecognitionDoctoralInkSection />
 
