@@ -28,40 +28,109 @@ const regions = [
 export function AboutPage() {
   return (
     <div className="overflow-x-clip text-[#222]">
-      <Navbar backgroundClassName="bg-[#ebebeb]" />
+      <div className="relative overflow-x-clip bg-[radial-gradient(ellipse_60%_50%_at_75%_30%,rgba(255,253,249,0.92)_0%,transparent_70%),linear-gradient(180deg,#fcf9f4_0%,#faf5ee_58%,#f5ebe0_100%)]">
+        {/* Subtle warm grain overlay */}
+        <div
+          className="pointer-events-none absolute inset-0 z-0 opacity-[0.3]"
+          style={{
+            backgroundImage:
+              "radial-gradient(rgba(160,130,100,0.08) 0.75px, transparent 0.75px)",
+            backgroundSize: "14px 14px",
+          }}
+          aria-hidden
+        />
 
-      <section className="relative flex w-full flex-col items-center justify-center overflow-hidden bg-[#ebebeb] px-6 pt-6 pb-8 sm:pt-8 sm:pb-10 lg:px-10 lg:pt-8 lg:pb-10">
-        <div className="mx-auto flex w-full max-w-[1400px] flex-col items-center text-center">
-          <p
-            className="pointer-events-none mt-4 mb-3 -rotate-[6deg] font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,4vw,3.5rem)] leading-none text-[#a3a3a3] opacity-60 sm:mb-6"
-            aria-hidden
-          >
-            <CalligraphySignature
-              text="My story"
-              align="center"
-              trigger="mount"
-              delay={0.15}
+        <Navbar backgroundClassName="bg-transparent" />
+
+        <section className="relative z-10 w-full bg-transparent px-6 pt-6 pb-4 sm:pt-8 lg:px-10 lg:pt-10 lg:pb-6">
+          <div className="mx-auto grid w-full max-w-[1280px] items-center gap-10 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-12">
+            {/* Left column: script eyebrow + serif heading + short accent rule */}
+            <div className="flex flex-col items-start text-left">
+              <div className="relative mb-5 inline-flex flex-col items-start origin-left -rotate-[5deg] sm:mb-6">
+                <p
+                  className="pointer-events-none font-[family-name:var(--font-fasthand)] text-[clamp(2.25rem,4vw,3.2rem)] leading-none text-[#6e645b]"
+                  aria-hidden
+                >
+                  <span className="sr-only">My Story</span>
+                  <CalligraphySignature
+                    text="My story"
+                    color="#6e645b"
+                    align="left"
+                    trigger="mount"
+                    delay={0.12}
+                  />
+                </p>
+                <svg
+                  viewBox="0 0 180 16"
+                  fill="none"
+                  className="pointer-events-none -mt-0.5 h-3 w-[135px] sm:h-3.5 sm:w-[165px]"
+                  aria-hidden
+                >
+                  <path
+                    d="M4 13C52 4 118 3 176 9"
+                    stroke={accent}
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeOpacity="0.9"
+                  />
+                </svg>
+              </div>
+
+              <MeltyText
+                as="h1"
+                className="text-left font-['Georgia','Times_New_Roman',Times,serif] text-[clamp(2.35rem,4.6vw,4.25rem)] font-normal tracking-[-0.025em] text-[#221f1c]"
+                lineClassName="leading-[1.06]"
+                initialScaleX={1}
+                initialScaleY={1.1}
+                text={[
+                  "Behind the title",
+                  "there is a story",
+                  [{ text: "worth knowing.", style: { color: accent } }],
+                ]}
+              />
+
+              <span
+                className="hero-copy-rise mt-6 block h-[1.5px] w-24 rounded-full opacity-75 sm:mt-7"
+                style={{ backgroundColor: accent }}
+                aria-hidden
+              />
+            </div>
+
+            {/* Right column: static framed award photo with offset orange backing card */}
+            <div className="relative mx-auto w-full max-w-[660px] py-3 lg:mx-0 lg:max-w-none lg:justify-self-end">
+              <div
+                className="pointer-events-none absolute inset-2 -rotate-[2.4deg] rounded-[2px] bg-[#cc5500]/90 shadow-[0_14px_32px_rgba(204,85,0,0.18)] sm:inset-3"
+                aria-hidden
+              />
+              <div className="relative z-10 rotate-[1.2deg] bg-white p-2 shadow-[0_20px_50px_rgba(80,55,35,0.16)] sm:p-2.5">
+                <Image
+                  src="/images/about/awardImage.webp"
+                  alt="Souvagya Mohapatra at a FICCI event in Odisha"
+                  width={6048}
+                  height={4024}
+                  priority
+                  className="block h-auto w-full object-cover"
+                  sizes="(max-width: 1024px) 92vw, 660px"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Odisha lion & Jagannath temple illustration along the bottom */}
+          <div className="mx-auto mt-6 w-full max-w-[1280px] sm:mt-8 lg:mt-4">
+            <Image
+              src="/images/background-image/leadership/08-Odisha-Lion-and-Jagannath-Temple.webp"
+              alt=""
+              width={2167}
+              height={726}
+              priority
+              className="pointer-events-none h-auto w-full object-contain object-bottom opacity-85 mix-blend-multiply select-none"
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              aria-hidden
             />
-          </p>
-          <MeltyText
-            as="h1"
-            className="text-center font-[family-name:var(--font-inter)] text-[clamp(2rem,6vw,77px)] font-normal tracking-[-0.023em] text-[#111]"
-            lineClassName="leading-[0.96] whitespace-nowrap"
-            initialScaleX={1}
-            initialScaleY={1.12}
-            text={[
-              "Behind the title there is a ",
-              [
-                { text: "story worth knowing.", style: { color: accent } },
-              ]
-            ]}
-          />
-          {/* <p className="hero-copy-rise mx-auto mt-5 max-w-[40rem] text-center text-[clamp(1rem,2vw,21px)] leading-[1.38] text-[#555] lg:leading-[25.6px]">
-            A career shaped by people, places, and more than three decades of
-            experience in hospitality.
-          </p> */}
-        </div>
-      </section>
+          </div>
+        </section>
+      </div>
 
       <main>
         {/* Philosophy */}

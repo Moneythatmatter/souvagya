@@ -12,7 +12,6 @@ import {
   TrailNode,
 } from "@/components/home/StoryScrollTrail";
 export { LEFT_TRAIL_ITEMS };
-import { ExpandingHeroPhoto } from "@/components/shared/ExpandingHeroPhoto";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -302,12 +301,6 @@ function PhilosophyTrailBand({
 export function AboutPhilosophySection() {
   return (
     <>
-      <ExpandingHeroPhoto
-        src="/images/about/awardImage.webp"
-        alt="Souvagya Mohapatra at a FICCI event in Odisha"
-        refreshPriority={3}
-      />
-
       {/* Section 1: Images sweep from left edge to right; unpins into Section 2 (AboutGroundUpSection) */}
       <PhilosophyTrailBand
         items={LEFT_TRAIL_ITEMS}
