@@ -35,7 +35,7 @@ export const LEFT_TRAIL_ITEMS: TrailItem[] = [
   { kind: "img", src: "/images/trailing-images/IMG-20191003-WA0278.webp", w: 1280, h: 960, size: 250, laneY: 0.06 },
   { kind: "img", src: "/images/recognition-cert-hotelier.webp", w: 270, h: 193, size: 225, laneY: 0.13 },
   { kind: "img", src: "/images/trailing-images/IMG-20191017-WA0239.webp", w: 854, h: 1280, size: 165, laneY: 0.02 },
-  { kind: "img", src: "/images/trailing-images/20260123_145158.webp", w: 4000, h: 3000, size: 245, laneY: 0.11 },
+  { kind: "img", src: "/images/trailing-images/20260123_145158.jpg", w: 4000, h: 3000, size: 245, laneY: 0.11 },
   { kind: "img", src: "/images/recognition-cert-lifetime.webp", w: 148, h: 276, size: 135, laneY: 0.04 },
   { kind: "img", src: "/images/trailing-images/group-selfie-lighting.webp", w: 941, h: 1672, size: 145, laneY: 0.05 },
   { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0175.webp", w: 1280, h: 854, size: 255, laneY: 0.11 },
