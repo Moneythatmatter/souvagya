@@ -3,6 +3,7 @@ import { AboutBoardroomSection } from "@/components/about/AboutBoardroomSection"
 import { AboutCountriesSection } from "@/components/about/AboutCountriesSection";
 import {
   AboutCloseSignature,
+  AboutCloseUnderline,
   AboutGrayToWhiteTransition,
 } from "@/components/about/AboutGrayToWhiteTransition";
 import { AboutGroundUpSection } from "@/components/about/AboutGroundUpSection";
@@ -141,9 +142,9 @@ export function AboutPage() {
           {/* Close */}
           <section
             data-close-panel
-            className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-transparent px-6 pb-28 text-center opacity-0 sm:pb-36 lg:pb-44 motion-reduce:static motion-reduce:relative motion-reduce:flex motion-reduce:bg-[#fcfaf9] motion-reduce:pt-24 motion-reduce:pb-44 motion-reduce:opacity-100 lg:motion-reduce:pt-32 lg:motion-reduce:pb-64"
+            className="absolute inset-0 z-10 flex flex-col items-center justify-start bg-transparent px-6 pt-10 pb-0 text-center opacity-0 sm:pt-12 lg:pt-12 motion-reduce:static motion-reduce:relative motion-reduce:flex motion-reduce:bg-[#fcfaf9] motion-reduce:pt-20 motion-reduce:opacity-100 lg:motion-reduce:pt-24"
           >
-            <div data-close-item className="relative z-10 mb-4 sm:mb-6">
+            <div data-close-item className="relative z-10 mb-4 sm:mb-5">
               <div data-close-keytag-float className="inline-block will-change-transform">
                 <Image
                   src="/images/hotel-keycard.webp"
@@ -195,7 +196,7 @@ export function AboutPage() {
 
               {/* Desktop / tablet 2-line calligraphy */}
               <div className="hidden sm:block">
-                <p className="font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,7.3vw,5.85rem)] leading-[0.92] text-[#1a1a1a]">
+                <p className="font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,6vw,4.95rem)] leading-[0.92] text-[#1a1a1a]">
                   <span className="sr-only">The story continues through</span>
                   <AboutCloseSignature
                     text="The story continues through"
@@ -206,7 +207,7 @@ export function AboutPage() {
                     strokeDuration={0.36}
                   />
                 </p>
-                <p className="font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,7.3vw,5.85rem)] leading-[0.92] text-[#1a1a1a]">
+                <p className="font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,6vw,4.95rem)] leading-[0.92] text-[#1a1a1a]">
                   <span className="sr-only">every new responsibility</span>
                   <AboutCloseSignature
                     text="every new responsibility"
@@ -221,7 +222,7 @@ export function AboutPage() {
             </div>
             <div
               data-close-item
-              className="relative z-10 mx-auto mt-7 flex w-[15.5rem] justify-center sm:mt-9"
+              className="relative z-10 mx-auto mt-5 flex w-[15.5rem] justify-center sm:mt-6"
             >
               <ArrowLinkCTA
                 href={linkedInUrl}
@@ -230,23 +231,29 @@ export function AboutPage() {
                 external
               />
             </div>
-            <p
-              data-close-item
-              className="relative z-10 mt-7 -rotate-[3deg] font-[family-name:var(--font-fasthand)] text-[clamp(1.85rem,8.8vw,4.2rem)] leading-none text-[#cc5500] sm:mt-9 mb-40"
-            >
-              <span className="sr-only">the journey continues...</span>
-              <AboutCloseSignature
-                text="the journey continues..."
-                align="center"
-                lineHeight={1}
-                delay={1.45}
-                stagger={0.032}
-                strokeDuration={0.34}
-              />
-            </p>
             <div
               data-close-item
-              className="pointer-events-none absolute inset-x-0 bottom-0 z-0 overflow-hidden select-none"
+              className="relative z-10 mt-5 inline-flex flex-col items-center -rotate-[3deg] sm:mt-6"
+            >
+              <p className="font-[family-name:var(--font-fasthand)] text-[clamp(1.85rem,6.5vw,3.35rem)] leading-none text-[#cc5500]">
+                <span className="sr-only">the journey continues...</span>
+                <AboutCloseSignature
+                  text="the journey continues..."
+                  align="center"
+                  lineHeight={1}
+                  delay={1.45}
+                  stagger={0.032}
+                  strokeDuration={0.34}
+                />
+              </p>
+              <AboutCloseUnderline
+                delay={2.15}
+                className="mt-1.5 h-3.5 w-[min(64vw,210px)] sm:mt-2 sm:h-4 sm:w-[250px] lg:w-[290px]"
+              />
+            </div>
+            <div
+              data-close-item
+              className="pointer-events-none relative z-0 mt-auto -mx-6 w-[calc(100%+3rem)] overflow-hidden select-none"
               aria-hidden
             >
               <Image
@@ -254,7 +261,7 @@ export function AboutPage() {
                 alt=""
                 width={1774}
                 height={887}
-                className="relative left-1/2 h-auto w-[155%] max-w-none -translate-x-1/2 object-cover object-bottom opacity-100 [mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)] sm:left-0 sm:w-full sm:translate-x-0"
+                className="relative left-1/2 h-[36svh] w-[155%] max-w-none -translate-x-1/2 object-cover object-bottom opacity-100 [mask-image:linear-gradient(to_bottom,transparent_0%,#000_22%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_22%)] sm:left-0 sm:h-[42svh] sm:w-full sm:translate-x-0 lg:h-[46svh]"
                 sizes="(max-width: 640px) 155vw, 100vw"
               />
             </div>
