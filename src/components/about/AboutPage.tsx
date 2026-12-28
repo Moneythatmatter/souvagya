@@ -80,7 +80,7 @@ export function AboutPage() {
           {/* Recognition */}
           <section
             data-recognition-panel
-            className="relative flex h-full w-full items-start overflow-hidden bg-transparent px-6 pt-10 pb-8 sm:pt-12 lg:items-center lg:px-10 lg:py-12 motion-reduce:block motion-reduce:h-auto motion-reduce:bg-[#ececec] motion-reduce:py-16 lg:motion-reduce:pt-24 lg:motion-reduce:pb-28"
+            className="relative flex h-full w-full flex-col items-center justify-between overflow-hidden bg-transparent px-6 pt-10 pb-0 sm:pt-12 lg:px-10 lg:pt-16 motion-reduce:block motion-reduce:h-auto motion-reduce:bg-[#ececec] motion-reduce:pt-16 lg:motion-reduce:pt-24"
           >
             <div
               data-recognition-glow
@@ -90,23 +90,14 @@ export function AboutPage() {
               <div className="absolute top-8 left-10 size-56 rounded-full bg-white/70 blur-3xl" />
               <div className="absolute right-8 bottom-10 size-64 rounded-full bg-white/80 blur-3xl" />
             </div>
-            <Image
-              src="/images/new-background-images/07-Recognition-Facade-and-Laurels.webp"
-              alt=""
-              width={2172}
-              height={724}
-              className="pointer-events-none absolute bottom-0 left-1/2 z-0 h-auto w-[min(92vw,760px)] -translate-x-1/2 object-contain object-bottom mix-blend-multiply select-none"
-              sizes="(max-width: 768px) 92vw, 760px"
-              aria-hidden
-            />
-            <div className="relative z-10 mx-auto grid w-full max-w-9xl items-center gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12">
+            <div className="relative z-10 mx-auto grid w-full max-w-9xl items-center gap-6 lg:my-auto lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12">
               <figure className="relative order-2 mx-auto mt-2 w-full max-w-[560px] lg:order-none lg:mt-0 lg:justify-self-start">
                 <Image
                   src="/images/about-recognition.webp"
                   alt="Souvagya Mohapatra receiving a doctorate at ICFAI University, Gangtok"
                   width={656}
                   height={483}
-                  className="mx-auto h-auto max-h-[34svh] w-[min(88vw,400px)] object-contain sm:max-h-[38svh] lg:max-h-[58svh] lg:w-full"
+                  className="mx-auto h-auto max-h-[34svh] w-[min(88vw,400px)] object-contain sm:max-h-[38svh] lg:max-h-[48svh] lg:w-full"
                   sizes="(max-width: 1024px) 90vw, 560px"
                 />
                 <figcaption className="mt-2 pl-2 font-[family-name:var(--font-fasthand)] text-[2rem] text-[#cc5500] sm:pl-8 sm:text-[2.25rem] lg:pointer-events-none lg:absolute lg:top-full lg:left-0 lg:mt-2 lg:text-[2.4rem]">
@@ -133,6 +124,17 @@ export function AboutPage() {
                   </p>
                 </div>
               </div>
+            </div>
+            <div className="relative z-0 mt-8 flex w-full justify-center sm:mt-10 lg:mt-14">
+              <Image
+                src="/images/new-background-images/07-Recognition-Facade-and-Laurels.webp"
+                alt=""
+                width={2172}
+                height={724}
+                className="pointer-events-none h-auto w-[min(98vw,1000px)] object-contain object-bottom mix-blend-multiply select-none"
+                sizes="(max-width: 768px) 98vw, 1000px"
+                aria-hidden
+              />
             </div>
           </section>
 
