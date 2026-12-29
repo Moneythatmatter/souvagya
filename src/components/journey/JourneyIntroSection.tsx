@@ -209,7 +209,7 @@ export function JourneyIntroSection() {
         alt=""
         width={2172}
         height={724}
-        className="pointer-events-none absolute bottom-0 left-1/2 z-[1] h-auto w-[155%] max-w-none -translate-x-1/2 object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] sm:inset-x-0 sm:left-0 sm:w-full sm:translate-x-0"
+        className="pointer-events-none absolute bottom-0 left-1/2 z-[1] h-auto w-[155%] max-w-none -translate-x-1/2 object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] sm:bottom-[-2%] sm:max-h-[60svh] sm:w-full sm:object-contain sm:object-bottom lg:bottom-[-3%] lg:max-h-[59svh]"
         sizes="(max-width: 640px) 155vw, 100vw"
         aria-hidden
       />
@@ -224,7 +224,7 @@ export function JourneyIntroSection() {
       {/* Beat 1: Journey intro */}
       <div
         data-beat-1
-        className="relative z-10 flex w-full max-w-5xl flex-col items-center justify-center self-start px-2 pt-[14svh] sm:self-center sm:pt-0 sm:pb-44 lg:pb-52 xl:pb-56 motion-reduce:opacity-100 motion-reduce:pb-12"
+        className="relative z-10 flex w-full max-w-5xl flex-col items-center justify-center self-start px-2 pt-[14svh] sm:pt-[7svh] lg:pt-[6svh] xl:pt-[7svh] motion-reduce:opacity-100 motion-reduce:pb-12"
       >
         <p
           data-rise
@@ -236,14 +236,14 @@ export function JourneyIntroSection() {
 
         <h2
           data-gsap-reveal
-          className="mt-6 max-w-[27ch] font-[family-name:var(--font-poppins)] text-[clamp(1.65rem,3.6vw,3.5rem)] font-normal leading-[1.18] tracking-tight text-[#111]"
+          className="mt-6 max-w-[27ch] font-[family-name:var(--font-poppins)] text-[clamp(1.65rem,3.6vw,3.5rem)] font-normal leading-[1.18] tracking-tight text-[#111] sm:mt-4"
         >
           <SplitJumpText segments={JOURNEY_INTRO_SEGMENTS} />
         </h2>
 
         <p
           data-rise
-          className="mt-8 font-[family-name:var(--font-fasthand)] text-[clamp(2rem,4vw,2.6rem)] leading-tight"
+          className="mt-8 font-[family-name:var(--font-fasthand)] text-[clamp(2rem,4vw,2.6rem)] leading-tight sm:mt-5"
           style={{ color: accent }}
         >
           the beginning...

@@ -556,10 +556,7 @@ export function RecognitionDoctoralInkSection() {
 
       {/* Reduced-motion orange bokeh backdrop */}
       <div
-        className="pointer-events-none absolute inset-0 z-[11] hidden bg-[#cc5503] bg-cover bg-center bg-no-repeat motion-reduce:block"
-        style={{
-          backgroundImage: "url('/images/background-image/about-orange-bg.webp')",
-        }}
+        className="pointer-events-none absolute inset-0 z-[11] hidden bg-[#cc5503] bg-[url('/images/background-image/about-orange-bg-mobile.webp')] bg-cover bg-center bg-no-repeat sm:bg-[url('/images/background-image/about-orange-bg.webp')] motion-reduce:block"
         aria-hidden
       />
 
@@ -573,10 +570,7 @@ export function RecognitionDoctoralInkSection() {
       {/* Crisp bokeh finish layer locked in once ink fills viewport */}
       <div
         data-orange-finish
-        className="pointer-events-none absolute inset-0 z-[16] bg-[#cc5503] bg-cover bg-center bg-no-repeat opacity-0 motion-reduce:hidden"
-        style={{
-          backgroundImage: "url('/images/background-image/about-orange-bg.webp')",
-        }}
+        className="pointer-events-none absolute inset-0 z-[16] bg-[#cc5503] bg-[url('/images/background-image/about-orange-bg-mobile.webp')] bg-cover bg-center bg-no-repeat opacity-0 sm:bg-[url('/images/background-image/about-orange-bg.webp')] motion-reduce:hidden"
         aria-hidden
       />
 
