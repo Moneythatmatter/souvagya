@@ -77,7 +77,7 @@ const earlyChapters = [
     marker: "1994-1997",
     title: "The first chapter",
     place: "MAYFAIR ROULKELA",
-    body: "Hotel operations laid the foundation: understanding the guest, supporting the team, and learning how a hotel works.",
+    body: "Hotel operations laid the foundation: understanding the guest, supporting the team, and\u00a0learning how a hotel works.",
     caption: "the first chapter",
     tilt: "left" as const,
     image: "/images/journey-foundations.webp",
@@ -563,7 +563,7 @@ export function JourneyPage() {
 
         <section
           id="early-chapters-section"
-          className="relative z-20 overflow-x-clip bg-[linear-gradient(180deg,#fcf9f4_0%,#faf4ec_55%,#f8f0e6_100%)] px-6 pt-8 pb-6 sm:pt-12 lg:-mt-28 lg:px-10 lg:pt-2 lg:pb-8"
+          className="relative z-20 overflow-x-clip bg-[linear-gradient(180deg,#fcf9f4_0%,#faf4ec_55%,#f8f0e6_100%)] px-6 pt-6 pb-6 sm:pt-12 lg:-mt-28 lg:px-10 lg:pt-2 lg:pb-8 motion-reduce:mt-0"
         >
           <Image
             src="/images/background-image/journey/02-Journey-Hospitality-Resort-Panorama.webp"
