@@ -611,7 +611,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
       {/* Stage 1: MAYFAIR copy + photo */}
       <div
         data-mayfair-stage
-        className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 self-start pt-10 will-change-transform sm:gap-14 sm:pt-14 lg:max-w-[1220px] lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] lg:gap-12 lg:self-center lg:pt-0 motion-reduce:opacity-100"
+        className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-8 self-start pt-8 will-change-transform sm:gap-14 sm:pt-14 lg:max-w-[1220px] lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] lg:gap-12 lg:self-center lg:pt-0 motion-reduce:opacity-100"
       >
         <div>
           <p
@@ -656,8 +656,8 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
             alt="Souvagya Mohapatra with Mayfair colleagues"
             width={535}
             height={714}
-            className="h-auto max-h-[34svh] w-auto max-w-full object-contain sm:max-h-[42svh] lg:max-h-[78svh] lg:w-[min(100%,535px)]"
-            sizes="(max-width: 1023px) 85vw, 535px"
+            className="block h-auto w-[78vw] max-w-[360px] object-contain sm:w-[68vw] sm:max-w-[420px] lg:max-h-[78svh] lg:w-[min(100%,535px)] lg:max-w-none"
+            sizes="(max-width: 639px) 78vw, (max-width: 1023px) 68vw, 535px"
           />
         </div>
       </div>
