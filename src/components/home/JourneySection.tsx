@@ -8,11 +8,6 @@ import type { CSSProperties } from "react";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 import { MeltyText } from "@/components/shared/MeltyText";
 import { TimelineScrollCurve } from "@/components/shared/TimelineScrollCurve";
-import {
-  FIGMA_CURVE_POINTS,
-  FIGMA_CURVE_VIEWBOX,
-  sampleFigmaCurveX,
-} from "./journeyCurveData";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,41 +17,41 @@ const SPINE = 48;
 
 const chapters = [
   {
-    years: "1994",
+    years: "1994-1997",
     title: "The first chapter",
-    place: "MAYFAIR Puri",
+    place: "MAYFAIR ROULKELA",
     body: "Hotel operations laid the foundation: understanding the guest, supporting the team, and learning how a hotel works.",
-    image: "/images/home-journey-1994.png",
-    imageAlt: "Coastal hotel in Puri",
+    image: "/images/home-journey-1994.webp",
+    imageAlt: "Coastal hotel in Rourkela",
     imageWidth: 553,
     imageHeight: 369,
   },
   {
-    years: "1995–1997",
+    years: "1997–1998",
     title: "Growing into responsibility",
-    place: "MAYFAIR Rourkela",
-    body: "Greater responsibility brought a closer understanding of people, service, and everyday hotel performance.",
-    image: "/images/home-journey-1995.png",
+    place: "MAYFAIR Darjeeling",
+    body: "Management roles across Darjeeling to broaden his experience across destinations.",
+    image: "/images/home-journey-1995.webp",
     imageAlt: "Hotel reception desk",
     imageWidth: 528,
     imageHeight: 352,
   },
   {
-    years: "1997–2000",
-    title: "A wider perspective",
-    place: "MAYFAIR Hotels & Resorts",
-    body: "Management roles across Darjeeling, Rourkela, and Bhubaneswar broadened his experience across properties and destinations.",
-    image: "/images/home-journey-1997.png",
+    years: "1998–1999",
+    title: "Nostalgic Atmosphere",
+    place: "MAYFAIR ROULKELA",
+    body: "Greater responsibility brought a closer understanding of people, service, and everyday hotel performance.",
+    image: "/images/home-journey-1997.webp",
     imageAlt: "Three destination hotels",
     imageWidth: 601,
     imageHeight: 240,
   },
   {
-    years: "2000–2005",
+    years: "1999-2005",
     title: "Leading a hotel",
     place: "MAYFAIR Lagoon",
     body: "As General Manager, he brought the whole picture together: teams, guest experiences, and business performance.",
-    image: "/images/home-journey-2000.png",
+    image: "/images/home-journey-2000.webp",
     imageAlt: "Lagoon resort with a pool",
     imageWidth: 646,
     imageHeight: 323,
@@ -66,17 +61,17 @@ const chapters = [
     title: "Thinking beyond one property",
     place: "MAYFAIR Hotels & Resorts",
     body: "Advanced from Vice President — Sales & Marketing to Executive Vice President — Business Planning & Development, driving growth and strategy.",
-    image: "/images/home-journey-2005.png",
+    image: "/images/home-journey-2005.webp",
     imageAlt: "Hotel growth planning",
     imageWidth: 648,
     imageHeight: 324,
   },
   {
-    years: "2010–2020",
+    years: "2010–2021",
     title: "Helping lead the group",
     place: "MAYFAIR Hotels & Resorts",
     body: "As Chief Operating Officer and later Executive Director, operational experience met broader business leadership.",
-    image: "/images/home-journey-2010.png",
+    image: "/images/home-journey-2010.webp",
     imageAlt: "Leadership meeting",
     imageWidth: 667,
     imageHeight: 257,
@@ -86,16 +81,20 @@ const chapters = [
     title: "Opening a regional chapter",
     place: "Atmosphere Core",
     body: "Leading the group’s business across India, Nepal, Bhutan, and Sri Lanka.",
-    image: "/images/home-journey-2021.png",
+    image: "/images/home-journey-21.webp",
     imageAlt: "Regional expansion across South Asia",
-    imageWidth: 628,
-    imageHeight: 314,
+    imageWidth: 1756,
+    imageHeight: 896,
+    imageClassName:
+      "mx-auto w-[min(86vw,620px)] shrink-0 lg:mx-0 lg:w-[min(46vw,620px)]",
+    imageBlendClassName: "mix-blend-multiply",
   },
 ];
 
 type Point = { x: number; y: number };
 
-type Anchor = Point & { left: number; right: number; top: number; bottom: number };
+/** How far each arc leans inside the center gutter without touching columns. */
+const DESKTOP_CURVE_REACH = [22, 16, 26, 14, 20];
 
 /** Smooth curve through every point, so the bends have no corner. */
 function smoothSpline(knots: Point[]) {
@@ -118,38 +117,24 @@ function smoothSpline(knots: Point[]) {
   return d;
 }
 
-function buildFigmaDesktopCurve(anchors: Anchor[], width: number) {
-  if (anchors.length === 0) return { d: "", dots: [] as Point[] };
+function buildDesktopSpineCurve(dots: Point[]) {
+  if (dots.length === 0) return "";
 
-  const startY = anchors[0].y;
-  const endY = anchors[anchors.length - 1].y;
-  const spanY = Math.max(1, endY - startY);
+  const knots: Point[] = [];
 
-  const figmaStartY = FIGMA_CURVE_POINTS[0].y;
-  const figmaSpanY =
-    FIGMA_CURVE_POINTS[FIGMA_CURVE_POINTS.length - 1].y - figmaStartY;
+  for (let i = 0; i < dots.length; i++) {
+    knots.push(dots[i]);
+    const next = dots[i + 1];
+    if (!next) continue;
+    const sign = next.x < dots[i].x ? -1 : 1;
+    const reach = DESKTOP_CURVE_REACH[i % DESKTOP_CURVE_REACH.length];
+    knots.push({
+      x: (dots[i].x + next.x) / 2 + sign * reach,
+      y: (dots[i].y + next.y) / 2,
+    });
+  }
 
-  const scaleX = Math.min(width * 0.74, 840) / FIGMA_CURVE_VIEWBOX.width;
-  const scaleY = spanY / figmaSpanY;
-  const offsetX = (width - FIGMA_CURVE_VIEWBOX.width * scaleX) / 2;
-
-  const d = smoothSpline(
-    FIGMA_CURVE_POINTS.map((pt) => ({
-      x: offsetX + pt.x * scaleX,
-      y: startY + (pt.y - figmaStartY) * scaleY,
-    })),
-  );
-
-  // Place each milestone dot directly on the Figma curve at that row's illustration height.
-  const dots = anchors.map((anchor) => {
-    const figmaY = figmaStartY + (anchor.y - startY) / scaleY;
-    return {
-      x: offsetX + sampleFigmaCurveX(figmaY) * scaleX,
-      y: anchor.y,
-    };
-  });
-
-  return { d, dots };
+  return smoothSpline(knots);
 }
 
 type Box = { top: number; bottom: number };
@@ -234,23 +219,31 @@ function ChapterCopy({
   );
 }
 
+type Chapter = (typeof chapters)[number] & {
+  imageClassName?: string;
+  imageBlendClassName?: string;
+};
+
 function ChapterIllustration({
   chapter,
   imageRef,
 }: {
-  chapter: (typeof chapters)[number];
+  chapter: Chapter;
   imageRef: (node: HTMLDivElement | null) => void;
 }) {
   return (
-    <div ref={imageRef} className="mx-auto w-[min(72vw,490px)] lg:mx-0">
+    <div
+      ref={imageRef}
+      className={chapter.imageClassName ?? "mx-auto w-[min(72vw,490px)] lg:mx-0"}
+    >
       <div data-journey-reveal className="will-change-transform">
         <Image
           src={chapter.image}
           alt={chapter.imageAlt}
           width={chapter.imageWidth}
           height={chapter.imageHeight}
-          className="h-auto w-full object-contain"
-          sizes="420px"
+          className={`h-auto w-full object-contain ${chapter.imageBlendClassName ?? ""}`}
+          sizes={chapter.imageClassName ? "(max-width: 1024px) 86vw, 620px" : "420px"}
         />
       </div>
     </div>
@@ -366,31 +359,23 @@ export function JourneySection() {
       return;
     }
 
-    const anchors: Anchor[] = [];
+    const centerX = bounds.width / 2;
+    const dots: Point[] = [];
 
     chapters.forEach((_, index) => {
+      const copy = copyRefs.current[index];
       const image = imageRefs.current[index];
-      if (!image) return;
-      const rect = image.getBoundingClientRect();
+      if (!copy && !image) return;
+      const copyRect = (copy ?? image)!.getBoundingClientRect();
       const imageOnLeft = index % 2 === 0;
-      const x = imageOnLeft
-        ? rect.left + rect.width * 0.62 - bounds.left
-        : rect.left + rect.width * 0.38 - bounds.left;
-      const y = rect.bottom - bounds.top + 10;
-      anchors.push({
-        x,
-        y,
-        left: rect.left - bounds.left,
-        right: rect.right - bounds.left,
-        top: rect.top - bounds.top,
-        bottom: rect.bottom - bounds.top,
+      dots.push({
+        x: centerX + (imageOnLeft ? 26 : -26),
+        y: copyRect.top - bounds.top + 22,
       });
     });
 
-    const { d, dots } = buildFigmaDesktopCurve(anchors, bounds.width);
-
     setCurve({
-      d,
+      d: buildDesktopSpineCurve(dots),
       dots,
       width: bounds.width,
       height: bounds.height,
@@ -462,9 +447,10 @@ export function JourneySection() {
   return (
     <section
       id="my-journey"
-      className="border-t border-[#efefef] bg-[#FAF9F9] px-6 py-16 lg:px-10 lg:py-20"
+      className="relative overflow-x-clip border-t border-[#efefef] bg-[#FAF9F9] px-6 py-16 lg:px-10 lg:py-20"
     >
-      <header className="mx-auto mb-14 max-w-[1400px] text-center lg:mb-20">
+
+      <header className="relative z-10 mx-auto mb-10 max-w-[1400px] text-center lg:mb-14">
         <p
           className="mb-6 font-[family-name:var(--font-fasthand)] text-[clamp(3rem,12vw,76px)] leading-none text-[#e4e4e4] opacity-35 lg:mb-10"
           aria-hidden
@@ -473,9 +459,21 @@ export function JourneySection() {
         </p>
         <MeltyText
           text="A career. Chapter by chapter."
-          className="-mt-4 text-[58px] leading-[1.05] font-semibold tracking-tight text-[#111]"
+          className="-mt-4 text-[58px] leading-[1.05] font-medium tracking-tight text-[#111]"
         />
       </header>
+
+      <div className="relative z-10 mx-auto mb-12 max-w-4xl lg:mb-16">
+        <Image
+          src="/images/background-image/06-Journey-Hospitality-Panorama.webp"
+          alt=""
+          width={1983}
+          height={793}
+          className="pointer-events-none h-auto w-full opacity-100 mix-blend-multiply select-none"
+          sizes="(max-width: 768px) 92vw, 896px"
+          aria-hidden
+        />
+      </div>
 
       <div
         ref={timelineRef}

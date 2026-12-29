@@ -6,7 +6,7 @@ export function LaurelBadge({ label }: { label: string }) {
   return (
     <div className="flex shrink-0 items-center" aria-hidden>
       <Image
-        src="/images/laurel-left.png"
+        src="/images/laurel-left.webp"
         alt=""
         width={17}
         height={39}
@@ -19,7 +19,7 @@ export function LaurelBadge({ label }: { label: string }) {
         {label}
       </span>
       <Image
-        src="/images/laurel-right.png"
+        src="/images/laurel-right.webp"
         alt=""
         width={17}
         height={39}

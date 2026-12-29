@@ -10,6 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 export function ExpandingHeroPhoto({
   src,
   alt,
+  stageClassName = "bg-[#ebebeb]",
   frameClassName = "relative h-[min(72svh,640px)] w-[min(95vw,1320px)] origin-center overflow-hidden will-change-transform motion-reduce:h-[min(60svh,520px)]",
   imageClassName = "object-cover object-top",
   topBiasRatio = 0,
@@ -18,6 +19,7 @@ export function ExpandingHeroPhoto({
 }: {
   src: string;
   alt: string;
+  stageClassName?: string;
   frameClassName?: string;
   imageClassName?: string;
   /** Fraction of excess scaled height pushed downward to preserve top framing on tall portrait photos. */
@@ -94,7 +96,7 @@ export function ExpandingHeroPhoto({
   return (
     <section
       ref={stageRef}
-      className="relative isolate flex min-h-[100svh] flex-col items-center justify-start overflow-hidden bg-[#ebebeb] pt-6 lg:h-[100svh] lg:pt-8 motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:pb-12"
+      className={`relative isolate flex min-h-[100svh] flex-col items-center justify-start overflow-hidden pt-6 lg:h-[100svh] lg:pt-8 motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:pb-12 ${stageClassName}`}
     >
       <div className="relative z-10 flex w-full flex-1 items-start justify-center px-4 sm:px-6 lg:px-10 motion-reduce:flex-none">
         <div data-hero-expand className={frameClassName}>

@@ -7,7 +7,7 @@ type HotelKeyTagProps = {
 export function HotelKeyTag({ className = "" }: HotelKeyTagProps) {
   return (
     <Image
-      src="/images/hotel-key-tag.png"
+      src="/images/hotel-key-tag.webp"
       alt=""
       width={172}
       height={268}

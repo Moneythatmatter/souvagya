@@ -30,7 +30,7 @@ const stories: Story[] = [
     year: "2023",
     category: "Interviews",
     outlet: "INTERVIEW TIMES",
-    href: "https://www.linkedin.com/",
+    href: "https://www.linkedin.com/in/iamsouvagyamohapatra",
   },
   {
     title: "Odisha's Global Hotelier",
@@ -38,7 +38,7 @@ const stories: Story[] = [
     year: "2023",
     category: "Interviews",
     outlet: "INTERVIEW TIMES",
-    href: "https://www.linkedin.com/",
+    href: "https://www.linkedin.com/in/iamsouvagyamohapatra",
   },
   {
     title: "Odisha's Global Hotelier",
@@ -46,7 +46,7 @@ const stories: Story[] = [
     year: "2023",
     category: "Recognition",
     outlet: "INTERVIEW TIMES",
-    href: "https://www.linkedin.com/",
+    href: "https://www.linkedin.com/in/iamsouvagyamohapatra",
   },
   {
     title: "Odisha's Global Hotelier",
@@ -54,7 +54,7 @@ const stories: Story[] = [
     year: "2023",
     category: "Perspectives",
     outlet: "INTERVIEW TIMES",
-    href: "https://www.linkedin.com/",
+    href: "https://www.linkedin.com/in/iamsouvagyamohapatra",
   },
   {
     title: "Odisha's Global Hotelier",
@@ -62,7 +62,7 @@ const stories: Story[] = [
     year: "2023",
     category: "Interviews",
     outlet: "INTERVIEW TIMES",
-    href: "https://www.linkedin.com/",
+    href: "https://www.linkedin.com/in/iamsouvagyamohapatra",
   },
   {
     title: "Odisha's Global Hotelier",
@@ -70,7 +70,7 @@ const stories: Story[] = [
     year: "2023",
     category: "Recognition",
     outlet: "INTERVIEW TIMES",
-    href: "https://www.linkedin.com/",
+    href: "https://www.linkedin.com/in/iamsouvagyamohapatra",
   },
 ];
 

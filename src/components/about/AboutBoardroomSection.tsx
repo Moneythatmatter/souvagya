@@ -24,7 +24,7 @@ export function BoardroomContent({
               active={signatureActive}
             />
           </p>
-          <h2 className="mt-2 text-[clamp(2.15rem,6vw,58px)] font-bold leading-[1.05] tracking-tight text-[#111] lg:mt-0 lg:text-[58px]">
+          <h2 className="mt-2 text-[clamp(2.15rem,6vw,58px)] font-normal leading-[1.05] tracking-tight text-[#111] lg:mt-0 lg:text-[58px]">
             There&apos;s another
             <br />
             side to the story.
@@ -58,7 +58,7 @@ export function BoardroomContent({
         className="relative mx-auto mt-4 w-full max-w-[560px] will-change-transform lg:mt-0 lg:justify-self-end"
       >
         <Image
-          src="/images/about-boardroom.png"
+          src="/images/about-boardroom.webp"
           alt="Souvagya Mohapatra with family at the 39th World Congress of Poets"
           width={642}
           height={507}
@@ -79,13 +79,24 @@ export function BoardroomContent({
 
 export function AboutBoardroomSection() {
   return (
-    <section className="relative hidden overflow-hidden bg-[#ececec] px-6 py-16 lg:px-10 lg:py-24 motion-reduce:block">
+    <section className="relative hidden overflow-hidden bg-[#ececec] px-6 pt-10 pb-16 lg:px-10 lg:pt-16 lg:pb-24 motion-reduce:block">
       <div className="pointer-events-none absolute inset-0" aria-hidden>
         <div className="absolute top-10 left-8 size-64 rounded-full bg-white/80 blur-3xl" />
         <div className="absolute bottom-8 left-1/4 size-48 rounded-full bg-white/70 blur-3xl" />
         <div className="absolute top-16 right-10 size-56 rounded-full bg-white/60 blur-3xl" />
       </div>
-      <BoardroomContent />
+      <Image
+        src="/images/new-background-images/06-Flowering-Coastal-Garden.webp"
+        alt=""
+        width={2172}
+        height={724}
+        className="pointer-events-none absolute bottom-0 left-0 z-0 h-auto w-[105%] max-w-[1050px] object-contain object-left-bottom mix-blend-multiply select-none sm:w-[82%] lg:w-[68%] xl:w-[66%]"
+        sizes="(max-width: 1024px) 105vw, 1050px"
+        aria-hidden
+      />
+      <div className="relative z-10">
+        <BoardroomContent />
+      </div>
     </section>
   );
 }

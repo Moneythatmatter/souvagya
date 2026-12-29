@@ -20,8 +20,10 @@ const links = [
 
 export function Navbar({
   backgroundClassName = "bg-white/30 backdrop-blur-xs",
+  className = "relative",
 }: {
   backgroundClassName?: string;
+  className?: string;
 }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -56,7 +58,7 @@ export function Navbar({
   }, [open]);
 
   return (
-    <header className="relative z-50">
+    <header className={`z-50 ${className}`}>
       <div
         className={`pointer-events-none absolute inset-0 ${backgroundClassName}`}
         aria-hidden="true"

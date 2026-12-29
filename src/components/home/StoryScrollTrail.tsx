@@ -26,35 +26,43 @@ export type TrailItem =
   | { kind: "img"; src: string; w: number; h: number; size: number; laneY?: number }
   | { kind: "block"; color: string; size: number; laneY?: number };
 
-// Phase 1: Larger frames gliding in from the left edge below Beat 1 text.
-const ARC_ITEMS: TrailItem[] = [
-  { kind: "img", src: "/images/gallery-podium.png", w: 325, h: 263, size: 285, laneY: 0.02 },
-  { kind: "img", src: "/images/about-icfai.jpg", w: 255, h: 290, size: 155, laneY: 0.16 },
-  { kind: "block", color: "#cc5500", size: 42, laneY: 0.14 },
-  { kind: "img", src: "/images/gallery-award-three.png", w: 439, h: 262, size: 270, laneY: 0.09 },
-  { kind: "img", src: "/images/recognition-gown.png", w: 573, h: 550, size: 165, laneY: 0.01 },
-  { kind: "img", src: "/images/about-desk-clean.jpg", w: 199, h: 119, size: 235, laneY: 0.13 },
-  { kind: "img", src: "/images/recognition-podium.png", w: 541, h: 537, size: 190, laneY: 0.06 },
+// Phase 1: Clean full-bleed frames gliding in from the left edge below Beat 1 text.
+export const LEFT_TRAIL_ITEMS: TrailItem[] = [
+  { kind: "img", src: "/images/trailing-images/1F2A9324.webp", w: 6000, h: 4000, size: 265, laneY: 0.03 },
+  { kind: "img", src: "/images/recognition-cert-doctorate.webp", w: 211, h: 281, size: 170, laneY: 0.09 },
+  { kind: "img", src: "/images/trailing-images/hotelier-india-cover-lighting.webp", w: 1141, h: 1378, size: 175, laneY: 0.14 },
+  { kind: "block", color: "#cc5500", size: 42, laneY: 0.12 },
+  { kind: "img", src: "/images/trailing-images/IMG-20191003-WA0278.webp", w: 1280, h: 960, size: 250, laneY: 0.06 },
+  { kind: "img", src: "/images/recognition-cert-hotelier.webp", w: 270, h: 193, size: 225, laneY: 0.13 },
+  { kind: "img", src: "/images/trailing-images/IMG-20191017-WA0239.webp", w: 854, h: 1280, size: 165, laneY: 0.02 },
+  { kind: "img", src: "/images/trailing-images/20260123_145158.webp", w: 3000, h: 4000, size: 170, laneY: 0.11 },
+  { kind: "img", src: "/images/recognition-cert-lifetime.webp", w: 177, h: 262, size: 135, laneY: 0.04 },
+  { kind: "img", src: "/images/trailing-images/group-selfie-lighting.webp", w: 941, h: 1672, size: 145, laneY: 0.05 },
+  { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0175.webp", w: 1280, h: 854, size: 255, laneY: 0.11 },
+  { kind: "img", src: "/images/recognition-cert-poets.webp", w: 215, h: 300, size: 165, laneY: 0.08 },
+  { kind: "img", src: "/images/trailing-images/IMG-20191014-WA0380.webp", w: 1280, h: 959, size: 235, laneY: 0.04 },
+  { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0179.webp", w: 1280, h: 854, size: 245, laneY: 0.15 },
+  { kind: "img", src: "/images/trailing-images/IMG_5957 - Copy.webp", w: 6000, h: 4000, size: 255, laneY: 0.07 },
 ];
 
 // Phase 2: Smaller circular frames popping sequentially around the center text.
 export const RING_ITEMS: TrailItem[] = [
-  { kind: "img", src: "/images/gallery-network.png", w: 439, h: 262, size: 118 },
+  { kind: "img", src: "/images/trailing-images/DSC_8107 - Copy.webp", w: 6048, h: 4024, size: 118 },
   { kind: "block", color: "#d98a4e", size: 42 },
-  { kind: "img", src: "/images/about-poets.jpg", w: 270, h: 310, size: 88 },
-  { kind: "img", src: "/images/gallery-trophy.png", w: 325, h: 263, size: 110 },
-  { kind: "img", src: "/images/about-icfai.jpg", w: 255, h: 290, size: 86 },
+  { kind: "img", src: "/images/trailing-images/IMG-20200229-WA0290.webp", w: 720, h: 960, size: 88 },
+  { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0182.webp", w: 1280, h: 854, size: 110 },
+  { kind: "img", src: "/images/trailing-images/IMG-20260713-WA0166(1).webp", w: 905, h: 989, size: 86 },
   { kind: "block", color: "#cc5500", size: 32 },
-  { kind: "img", src: "/images/about-standing.jpg", w: 204, h: 308, size: 82 },
-  { kind: "img", src: "/images/gallery-group.png", w: 788, h: 388, size: 124 },
-  { kind: "img", src: "/images/recognition-gown.png", w: 573, h: 550, size: 96 },
+  { kind: "img", src: "/images/trailing-images/three-person-selfie-lighting.webp", w: 940, h: 1673, size: 82 },
+  { kind: "img", src: "/images/trailing-images/IMG_6260.webp", w: 6000, h: 4000, size: 124 },
+  { kind: "img", src: "/images/trailing-images/IMG-20260827-WA0228.webp", w: 1202, h: 1600, size: 96 },
   { kind: "block", color: "#8c6d53", size: 38 },
-  { kind: "img", src: "/images/gallery-podium.png", w: 325, h: 263, size: 108 },
-  { kind: "img", src: "/images/about-desk-clean.jpg", w: 199, h: 119, size: 114 },
-  { kind: "img", src: "/images/recognition-podium.png", w: 541, h: 537, size: 94 },
+  { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0195.webp", w: 1280, h: 854, size: 108 },
+  { kind: "img", src: "/images/trailing-images/IMG-20191017-WA0235.webp", w: 1280, h: 854, size: 114 },
+  { kind: "img", src: "/images/trailing-images/hotelier-india-cover-lighting.webp", w: 1141, h: 1378, size: 94 },
   { kind: "block", color: "#a67c52", size: 34 },
-  { kind: "img", src: "/images/gallery-award-three.png", w: 439, h: 262, size: 116 },
-  { kind: "img", src: "/images/gallery-portrait.png", w: 324, h: 549, size: 82 },
+  { kind: "img", src: "/images/trailing-images/IMG-20210822-WA0252.webp", w: 1024, h: 768, size: 116 },
+  { kind: "img", src: "/images/trailing-images/IMG-20191017-WA0239.webp", w: 854, h: 1280, size: 82 },
 ];
 
 const itemWidth = (size: number) =>
@@ -86,7 +94,7 @@ export function TrailNode({ item, attr }: { item: TrailItem; attr: string }) {
 }
 
 const textBase =
-  "font-[family-name:var(--font-poppins)] text-[#1a1a1a] text-center font-medium leading-[1.18] tracking-tight text-[clamp(1.45rem,2.8vw,3.25rem)]";
+  "font-['Times_New_Roman',Times,serif] text-[#1a1a1a] text-center font-medium leading-[1.18] tracking-tight text-[clamp(1.45rem,2.8vw,3.25rem)]";
 
 export type TextSegment = {
   text: string;
@@ -210,7 +218,7 @@ export default function StoryScrollTrail() {
 
       const pop = (el: HTMLElement, p: number, x: number, y: number) => {
         const k = Math.sin(Math.PI * p); // 0 -> 1 -> 0
-        gsap.set(el, { x, y, scale: k, opacity: Math.min(1, k * 2.5) });
+        gsap.set(el, { x, y, scale: k, opacity: k > 0.04 ? 1 : k * 25 });
       };
 
       let currentBeat = 0;
@@ -290,23 +298,23 @@ export default function StoryScrollTrail() {
 
       // Phase 1: Bigger frames enter from the left edge below Beat 1 text and sweep across
       arcEls.forEach((el, i) => {
-        const laneY = ARC_ITEMS[i]?.laneY ?? 0.08;
+        const laneY = LEFT_TRAIL_ITEMS[i]?.laneY ?? 0.08;
         const proxy = { p: 0 };
         tl.to(
           proxy,
           {
             p: 1,
-            duration: 2.1,
+            duration: 2.0,
             onUpdate: () => {
               const p = proxy.p;
               const x = (-0.58 + 1.1 * p) * W;
               const y = (laneY + Math.sin(Math.PI * p) * 0.14) * H;
               const scale = 0.72 + 0.28 * Math.sin(Math.PI * p);
-              const opacity = Math.min(1, p * 4.5, (1 - p) * 3.2);
+              const opacity = Math.min(1, p * 20, (1 - p) * 20);
               gsap.set(el, { x, y, scale, opacity });
             },
           },
-          i * 0.34,
+          i * 0.15,
         );
       });
 
@@ -346,7 +354,26 @@ export default function StoryScrollTrail() {
         data-stage
         className="relative h-[100svh] w-full overflow-hidden motion-reduce:hidden"
       >
-        {ARC_ITEMS.map((item, i) => (
+        <Image
+          src="/images/background-image/04-Story-Heritage-Hotel.webp"
+          alt=""
+          width={1200}
+          height={1310}
+          className="pointer-events-none absolute bottom-0 left-0 z-0 w-[clamp(245px,50vw,500px)] opacity-100 mix-blend-multiply select-none"
+          sizes="(max-width: 768px) 250px, 500px"
+          aria-hidden
+        />
+        <Image
+          src="/images/background-image/01-Hero-Odisha-Hotel-Backdrop.webp"
+          alt=""
+          width={1774}
+          height={887}
+          className="pointer-events-none absolute right-0 bottom-0 z-0 w-[clamp(320px,52vw,740px)] opacity-100 mix-blend-multiply select-none"
+          sizes="(max-width: 768px) 340px, 740px"
+          aria-hidden
+        />
+
+        {LEFT_TRAIL_ITEMS.map((item, i) => (
           <TrailNode key={`arc-${i}`} item={item} attr="data-arc" />
         ))}
         {RING_ITEMS.map((item, i) => (

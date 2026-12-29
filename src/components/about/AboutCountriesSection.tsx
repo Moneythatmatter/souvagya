@@ -62,7 +62,7 @@ export function AboutCountriesSection({ regions }: { regions: AboutRegion[] }) {
     <section className="relative hidden flex-col items-center justify-center overflow-hidden bg-[#f4f4f4] px-6 py-24 lg:px-10 motion-reduce:flex">
       <CountriesBackdropGlow />
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center">
-        <p className="mx-auto max-w-[44rem] text-center text-[clamp(1.35rem,2.4vw,1.95rem)] font-medium leading-[1.45] text-[#3a3a3a]">
+        <p className="mx-auto max-w-[50rem] text-center font-['Times_New_Roman',Times,serif] text-[clamp(1.35rem,2.4vw,1.95rem)] font-medium leading-[1.45] text-[#3a3a3a]">
           <SplitJumpText segments={COUNTRIES_STATEMENT} />
         </p>
         <CountriesGrid regions={regions} />

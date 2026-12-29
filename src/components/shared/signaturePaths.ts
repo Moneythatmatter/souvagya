@@ -74,6 +74,11 @@ export const SIGNATURE_LINES = {
     width: 769.92,
     glyphs: [{ id: 13, x: 0, y: 0 }, { id: 41, x: 88.3, y: 0 }, { id: 44, x: 125.5, y: 0 }, { id: 31, x: 163.6, y: 0 }, { id: 42, x: 230.1, y: 0 }, { id: 38, x: 268.5, y: 0 }, { id: 27, x: 294.6, y: 0 }, { id: 29, x: 336, y: 0 }, { id: 31, x: 369.5, y: 0 }, { id: 45, x: 401.9, y: 0 }, { id: 46, x: 466.5, y: 0 }, { id: 41, x: 496.2, y: 0 }, { id: 45, x: 567.6, y: 0 }, { id: 34, x: 598, y: 0 }, { id: 27, x: 644.2, y: 0 }, { id: 42, x: 685.6, y: 0 }, { id: 31, x: 724, y: 0 }, { id: 63, x: 756.3, y: 0 }],
   },
+  "More ideas to share.": {
+    text: "More ideas to share.",
+    width: 741.31,
+    glyphs: [{ id: 13, x: 0, y: 0 }, { id: 41, x: 88.3, y: 0 }, { id: 44, x: 125.5, y: 0 }, { id: 31, x: 163.6, y: 0 }, { id: 35, x: 230.1, y: 0 }, { id: 30, x: 256.2, y: 0 }, { id: 31, x: 299.8, y: 0 }, { id: 27, x: 332.1, y: 0 }, { id: 45, x: 373.5, y: 0 }, { id: 46, x: 438.2, y: 0 }, { id: 41, x: 467.9, y: 0 }, { id: 45, x: 539.3, y: 0 }, { id: 34, x: 569.7, y: 0 }, { id: 27, x: 615.9, y: 0 }, { id: 44, x: 657.3, y: 0 }, { id: 31, x: 695.4, y: 0 }, { id: 63, x: 727.7, y: 0 }],
+  },
   "More stories ahead.": {
     text: "More stories ahead.",
     width: 707.13,
@@ -248,6 +253,11 @@ export const SIGNATURE_LINES = {
     text: "Creating possibilities.",
     width: 746.68,
     glyphs: [{ id: 3, x: 0, y: 0 }, { id: 44, x: 51.6, y: 0 }, { id: 31, x: 89.6, y: 0 }, { id: 27, x: 122, y: 0 }, { id: 46, x: 163.4, y: 0 }, { id: 35, x: 193.1, y: 0 }, { id: 40, x: 219.1, y: 0 }, { id: 33, x: 261.8, y: 0 }, { id: 42, x: 337.7, y: 0 }, { id: 41, x: 376.1, y: 0 }, { id: 45, x: 413.3, y: 0 }, { id: 45, x: 443.8, y: 0 }, { id: 35, x: 474.2, y: 0 }, { id: 28, x: 500.3, y: 0 }, { id: 35, x: 536.2, y: 0 }, { id: 38, x: 562.3, y: 0 }, { id: 35, x: 588.5, y: 0 }, { id: 46, x: 614.6, y: 0 }, { id: 35, x: 644.2, y: 0 }, { id: 31, x: 670.3, y: 0 }, { id: 45, x: 702.6, y: 0 }, { id: 63, x: 733.1, y: 0 }],
+  },
+  "recognition": {
+    text: "recognition",
+    width: 387.10,
+    glyphs: [{ id: 44, x: 0, y: 0 }, { id: 31, x: 38.1, y: 0 }, { id: 29, x: 70.4, y: 0 }, { id: 41, x: 103.9, y: 0 }, { id: 33, x: 141.1, y: 0 }, { id: 40, x: 182.8, y: 0 }, { id: 35, x: 225.5, y: 0 }, { id: 46, x: 251.5, y: 0 }, { id: 35, x: 281.2, y: 0 }, { id: 41, x: 307.2, y: 0 }, { id: 40, x: 344.4, y: 0 }],
   },
 } as const satisfies Record<string, SignatureLineData>;
 

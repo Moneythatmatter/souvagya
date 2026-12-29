@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Image from "next/image";
 import {
   applySweepArcFrame,
   LEFT_TRAIL_ITEMS,
@@ -172,9 +173,9 @@ export function RecognitionIntroSection() {
         scrollTrigger: {
           trigger: stage,
           start: "top top",
-          end: () => `+=${Math.round(window.innerHeight * 3.8)}`,
+          end: () => `+=${Math.round(window.innerHeight * 2.5)}`,
           pin: true,
-          scrub: 0.65,
+          scrub: 0.5,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           refreshPriority: 1,
@@ -211,7 +212,7 @@ export function RecognitionIntroSection() {
         );
       }
 
-      // Beat 2 trail: right-to-left sweep across lower half after Beat 2 enters
+      // Beat 2 trail: right-to-left sweep across lower half running cleanly until unpin
       rightEls.forEach((el, i) => {
         const laneY = RIGHT_TRAIL_ITEMS[i]?.laneY ?? 0.08;
         const proxy = { p: 0 };
@@ -224,7 +225,7 @@ export function RecognitionIntroSection() {
               applySweepArcFrame(el, proxy.p, laneY, -1, W, H);
             },
           },
-          0.5 + i * 0.028,
+          0.5 + i * 0.036,
         );
       });
 
@@ -268,13 +269,23 @@ export function RecognitionIntroSection() {
       ref={stageRef}
       className="relative flex min-h-[100svh] w-full flex-col items-center justify-start overflow-hidden bg-[#e5e5e5] bg-cover bg-center bg-no-repeat px-6 pt-[15svh] text-center sm:pt-[14svh] lg:h-[100svh] lg:px-10 motion-reduce:block motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:py-20"
       style={{
-        backgroundImage: "url('/images/background-image/about-bg.png')",
+        backgroundImage: "url('/images/background-image/about-bg.webp')",
       }}
     >
+      <Image
+        src="/images/background-image/recognition/03-Coastal-Hospitality-Panorama.webp"
+        alt=""
+        width={2167}
+        height={726}
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)]"
+        sizes="100vw"
+        aria-hidden
+      />
+
       {/* Crossfade to pure white for Beat 2 */}
       <div
         data-white-finish
-        className="pointer-events-none absolute inset-0 bg-white opacity-0 motion-reduce:hidden"
+        className="pointer-events-none absolute inset-0 z-[5] bg-white opacity-0 motion-reduce:hidden"
         aria-hidden
       />
 
@@ -295,7 +306,7 @@ export function RecognitionIntroSection() {
       >
         <h2
           data-gsap-reveal
-          className="max-w-[28ch] font-[family-name:var(--font-poppins)] text-[clamp(1.35rem,2.7vw,2.55rem)] font-semibold leading-[1.22] tracking-tight text-[#1a1a1a]"
+          className="max-w-[28ch] font-[family-name:var(--font-poppins)] text-[clamp(1.35rem,2.7vw,2.55rem)] font-normal leading-[1.22] tracking-tight text-[#1a1a1a]"
         >
           <SplitJumpText segments={HERO_SUB_SEGMENTS} />
         </h2>
@@ -316,7 +327,7 @@ export function RecognitionIntroSection() {
 
         <h2
           data-gsap-reveal
-          className="mt-3 max-w-[30ch] font-[family-name:var(--font-poppins)] text-[clamp(1.35rem,2.65vw,2.5rem)] font-bold leading-[1.15] tracking-tight text-[#111] sm:mt-4"
+          className="mt-3 max-w-[30ch] font-[family-name:var(--font-poppins)] text-[clamp(1.35rem,2.65vw,2.5rem)] font-normal leading-[1.15] tracking-tight text-[#111] sm:mt-4"
         >
           <SplitJumpText segments={JOURNEY_MOMENTS_SEGMENTS} />
         </h2>

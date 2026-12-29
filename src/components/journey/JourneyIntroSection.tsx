@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Image from "next/image";
 import {
   SplitJumpText,
   type TextSegment,
@@ -201,22 +202,29 @@ export function JourneyIntroSection() {
   return (
     <section
       ref={stageRef}
-      className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-[#e5e5e5] bg-cover bg-center bg-no-repeat px-6 py-0 text-center lg:h-[100svh] lg:px-10 motion-reduce:block motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:py-20"
-      style={{
-        backgroundImage: "url('/images/background-image/about-bg.png')",
-      }}
+      className="relative  flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-[linear-gradient(180deg,#fcf9f4_0%,#faf4ec_55%,#f8f0e6_100%)]! bg-cover bg-center bg-no-repeat px-6 py-0 text-center lg:h-[100svh] lg:px-10 motion-reduce:block motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:py-20"
     >
-      {/* Crossfade to pure white for Beat 2 so unpinning flows straight into the white timeline */}
+      <Image
+        src="/images/background-image/journey/02-Journey-Hospitality-Resort-Panorama.webp"
+        alt=""
+        width={2172}
+        height={724}
+        className="pointer-events-none absolute bottom-0 left-1/2 z-[1] h-auto w-[155%] max-w-none -translate-x-1/2 object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] sm:inset-x-0 sm:left-0 sm:w-full sm:translate-x-0"
+        sizes="(max-width: 640px) 155vw, 100vw"
+        aria-hidden
+      />
+
+      {/* Crossfade to warm ivory (#fcf9f4) for Beat 2 so unpinning flows seamlessly into the timeline */}
       <div
         data-white-finish
-        className="pointer-events-none absolute inset-0 bg-white opacity-0 motion-reduce:hidden"
+        className="pointer-events-none absolute inset-0 z-[2] bg-[#fcf9f4] opacity-0 motion-reduce:hidden"
         aria-hidden
       />
 
       {/* Beat 1: Journey intro */}
       <div
         data-beat-1
-        className="relative z-10 flex w-full max-w-5xl flex-col items-center justify-center px-2 motion-reduce:opacity-100"
+        className="relative z-10 flex w-full max-w-5xl flex-col items-center justify-center self-start px-2 pt-[14svh] sm:self-center sm:pt-0 sm:pb-44 lg:pb-52 xl:pb-56 motion-reduce:opacity-100 motion-reduce:pb-12"
       >
         <p
           data-rise
@@ -228,7 +236,7 @@ export function JourneyIntroSection() {
 
         <h2
           data-gsap-reveal
-          className="mt-6 max-w-[26ch] font-[family-name:var(--font-poppins)] text-[clamp(1.65rem,3.6vw,3.5rem)] font-semibold leading-[1.18] tracking-tight text-[#111]"
+          className="mt-6 max-w-[27ch] font-[family-name:var(--font-poppins)] text-[clamp(1.65rem,3.6vw,3.5rem)] font-normal leading-[1.18] tracking-tight text-[#111]"
         >
           <SplitJumpText segments={JOURNEY_INTRO_SEGMENTS} />
         </h2>
@@ -245,22 +253,46 @@ export function JourneyIntroSection() {
       {/* Beat 2: In-place instant transition into The Early Chapters */}
       <div
         data-beat-2
-        className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center motion-reduce:static motion-reduce:pointer-events-auto motion-reduce:mt-16 motion-reduce:bg-white motion-reduce:py-10"
+        className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 px-6 pb-[22svh] text-center sm:gap-0 sm:pb-40 lg:pb-48 motion-reduce:relative motion-reduce:pointer-events-auto motion-reduce:mt-16 motion-reduce:bg-[#fcf9f4] motion-reduce:pt-12 motion-reduce:pb-44 lg:motion-reduce:pb-64"
       >
-        <p
+        <Image
           data-rise
-          className="font-[family-name:var(--font-fasthand)] text-[clamp(2rem,4vw,2.6rem)] leading-tight"
-          style={{ color: accent }}
-        >
-          the early chapters
-        </p>
+          src="/images/background-image/journey/03-Early-Chapters-Service-Bell-and-Key.webp"
+          alt=""
+          width={1536}
+          height={1024}
+          className="pointer-events-none relative z-0 h-auto w-[72%] max-w-[270px] object-contain mix-blend-multiply select-none sm:absolute sm:bottom-6 sm:left-6 sm:w-[250px] sm:max-w-none lg:bottom-6 lg:left-8 lg:w-[clamp(280px,30vw,460px)]"
+          sizes="(max-width: 640px) 72vw, (max-width: 1024px) 250px, 30vw"
+          aria-hidden
+        />
 
-        <h2
-          data-gsap-reveal
-          className="mt-2 font-[family-name:var(--font-poppins)] text-[clamp(2rem,4.75vw,4.25rem)] font-semibold leading-[1.05] tracking-tight text-[#111]"
-        >
-          <SplitJumpText segments={EARLY_CHAPTERS_SEGMENTS} />
-        </h2>
+        <div className="relative z-10">
+          <p
+            data-rise
+            className="font-[family-name:var(--font-fasthand)] text-[2.5rem] leading-tight sm:text-[clamp(2rem,4vw,2.6rem)]"
+            style={{ color: accent }}
+          >
+            the early chapters
+          </p>
+
+          <h2
+            data-gsap-reveal
+            className="mt-2 font-[family-name:var(--font-poppins)] text-[2.8rem] font-normal leading-[1.05] tracking-tight text-[#111] sm:text-[clamp(2rem,4.75vw,4.25rem)]"
+          >
+            <SplitJumpText segments={EARLY_CHAPTERS_SEGMENTS} />
+          </h2>
+        </div>
+
+        <Image
+          data-rise
+          src="/images/background-image/journey/04-Early-Chapters-Garden-Veranda.webp"
+          alt=""
+          width={1536}
+          height={1024}
+          className="pointer-events-none absolute right-0 bottom-0 z-0 h-auto w-[92%] max-w-[360px] object-contain mix-blend-multiply select-none sm:bottom-4 sm:w-[320px] sm:max-w-none lg:bottom-4 lg:w-[clamp(380px,42vw,640px)]"
+          sizes="(max-width: 640px) 92vw, (max-width: 1024px) 320px, 42vw"
+          aria-hidden
+        />
       </div>
     </section>
   );

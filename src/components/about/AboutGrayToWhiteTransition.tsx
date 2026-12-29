@@ -1,5 +1,6 @@
 "use client";
 
+import { motion, useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -26,6 +27,55 @@ export function AboutCloseSignature(
 ) {
   const active = useContext(CloseActiveContext);
   return <CalligraphySignature {...props} trigger="manual" active={active} />;
+}
+
+export function AboutCloseUnderline({
+  delay = 2.15,
+  className = "",
+}: {
+  delay?: number;
+  className?: string;
+}) {
+  const active = useContext(CloseActiveContext);
+  const reducedMotion = useReducedMotion();
+
+  return (
+    <svg
+      viewBox="0 0 280 20"
+      fill="none"
+      className={`pointer-events-none ${className}`}
+      aria-hidden
+    >
+      <motion.path
+        d="M6 16C84 4 196 3 274 9"
+        stroke="#cc5500"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        initial={
+          reducedMotion
+            ? { pathLength: 1, opacity: 0.9 }
+            : { pathLength: 0, opacity: 0 }
+        }
+        animate={
+          reducedMotion || active
+            ? { pathLength: 1, opacity: 0.9 }
+            : { pathLength: 0, opacity: 0 }
+        }
+        transition={
+          reducedMotion
+            ? { duration: 0 }
+            : {
+                pathLength: {
+                  duration: 0.65,
+                  delay,
+                  ease: [0.22, 1, 0.36, 1],
+                },
+                opacity: { duration: 0.15, delay: Math.max(0, delay - 0.05) },
+              }
+        }
+      />
+    </svg>
+  );
 }
 
 export function AboutGrayToWhiteTransition({
@@ -154,10 +204,10 @@ export function AboutGrayToWhiteTransition({
         tl.to(glow, { opacity: 0, duration: 0.32, ease: "sine.inOut" }, 0.16);
       }
 
-      // Smoothly interpolate shared background gray (#ececec) -> white (#ffffff) (0.18 -> 0.54)
+      // Smoothly interpolate shared background gray (#ececec) -> warm off-white (#fcfaf9) (0.18 -> 0.54)
       tl.to(
         wrap,
-        { backgroundColor: "#ffffff", duration: 0.36, ease: "sine.inOut" },
+        { backgroundColor: "#fcfaf9", duration: 0.36, ease: "sine.inOut" },
         0.18,
       );
 

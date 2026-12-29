@@ -1,11 +1,13 @@
+import Image from "next/image";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 import { MeltyText } from "@/components/shared/MeltyText";
-import { DecorativeScript } from "./DecorativeScript";
 import { HotelKeyTag } from "./HotelKeyTag";
 import { PortraitFrame } from "./PortraitFrame";
 
 const accent = "#cc5500";
-const heroImage = "/images/hero-main.png";
+const heroImage = "/images/hero/souvagya-mohapatra.webp";
+const heroBackdrop =
+  "/images/background-image/01-Hero-Odisha-Hotel-Backdrop.webp";
 
 function IntroBlock({
   className = "",
@@ -20,7 +22,7 @@ function IntroBlock({
         } ${className}`}
     >
       <p
-        className={`text-[18px] font-semibold leading-none text-[#222] ${centered ? "mt-2" : "mt-8"
+        className={`text-[18px] font-semibold leading-none text-[#222] lg:text-[19px] ${centered ? "mt-2" : ""
           }`}
       >
         Hello, I&apos;m
@@ -28,13 +30,13 @@ function IntroBlock({
       <MeltyText
         as="h1"
         text={["Dr. Souvagya", "Mohapatra"]}
-        className="mt-2 w-full font-[family-name:var(--font-inter)] text-[clamp(2.35rem,4.85vw,5.75rem)] font-semibold tracking-[-0.023em] text-[#111]"
-        lineClassName="leading-[1.02] lg:leading-[clamp(2.35rem,4.6vw,5.4rem)] lg:whitespace-nowrap"
+        className="mt-2.5 w-full font-['Times_New_Roman',Times,serif] text-[clamp(3.438rem,6.7vw,6.75rem)] tracking-[-0.025em] text-[#111]"
+        lineClassName="leading-[0.98] lg:leading-[0.98] lg:whitespace-nowrap"
         initialScaleX={1}
         initialScaleY={1.12}
       />
       <p
-        className={`hero-copy-rise w-full text-[15px] font-medium leading-[1.5] lg:mt-4.5 lg:text-[18.5px] lg:leading-[1.55] ${centered ? "mt-3" : "mt-7"
+        className={`hero-copy-rise w-full text-[15px] font-medium leading-[1.5] lg:mt-4 lg:text-[18.5px] lg:leading-[1.5] ${centered ? "mt-3" : ""
           }`}
         style={{ color: accent }}
       >
@@ -46,97 +48,73 @@ function IntroBlock({
   );
 }
 
-function BioBlock({ className = "" }: { className?: string }) {
+function BioCopy({
+  className = "",
+  centered = false,
+}: {
+  className?: string;
+  centered?: boolean;
+}) {
   return (
-    <div className={` ${className} flex justify-center items-center flex-col`}>
-      <p className="hero-copy-rise box-border w-full max-w-[25.5rem] pr-6 text-left font-[family-name:var(--font-open-sans)] text-[18px] font-normal leading-[29px] tracking-normal text-[#363535] sm:pr-8 lg:max-w-[24rem] lg:pr-14 xl:pr-20">
-        <span className="block sm:whitespace-nowrap">
-          From hotel operations to regional leadership.
-        </span>
-        <span className="block sm:whitespace-nowrap">
-          A journey shaped by people, places, and
-        </span>
-        <span className="block sm:whitespace-nowrap">
-          more than three decades of experience.
-        </span>
-
-      </p>
-      <HotelKeyTag className="mt-7 h-[10rem] w-[5.25rem] sm:h-[10.5rem] sm:w-[5.5rem]" />
-    </div>
+    <p
+      className={`hero-copy-rise font-[family-name:var(--font-open-sans)] text-[17px] leading-[1.62] font-normal text-[#363535] lg:text-[18px] lg:leading-[1.68] ${centered ? "max-w-[23rem] text-center" : "max-w-[27.5rem] text-left"
+        } ${className}`}
+    >
+      From hotel operations to regional leadership. A journey shaped by people,
+      places, and more than three decades of experience.
+    </p>
   );
 }
 
 export function HeroSection() {
   return (
-    <section className="relative isolate overflow-hidden bg-[radial-gradient(ellipse_90%_60%_at_50%_28%,#fafafa_0%,transparent_58%),linear-gradient(to_bottom,#ffffff_0%,#f6f6f6_42%,#efefef_72%,#ebebeb_100%)] pt-6 sm:pt-10 lg:pt-12">
-      <div className="pointer-events-none absolute inset-0 z-[1]">
-        <DecorativeScript className="top-[19%] left-[10%] origin-left -rotate-[15deg] text-[clamp(3.25rem,11vw,118px)] leading-[0.86] opacity-35 max-lg:hidden">
-          <span className="block">
-            <CalligraphySignature
-              text="Hospitality"
-              trigger="mount"
-              lineHeight={0.86}
-              delay={0.15}
-            />
-          </span>
-          <span className="mt-1 block pl-10 md:pl-14">
-            <CalligraphySignature
-              text="People"
-              trigger="mount"
-              lineHeight={0.86}
-              delay={0.72}
-            />
-          </span>
-        </DecorativeScript>
-        <DecorativeScript className="right-[2%] bottom-[24%] left-[69%] origin-right -rotate-[15deg] text-right text-[clamp(2.6rem,8vw,100px)] leading-[0.88] opacity-35 max-lg:hidden lg:right-[8%]">
-          <span className="mb-3 block lg:mb-5">
-            <CalligraphySignature
-              text="Honorary"
-              trigger="mount"
-              lineHeight={0.88}
-              align="right"
-              delay={0.25}
-            />
-          </span>
-          <span className="block pr-10 md:pr-14">
-            <CalligraphySignature
-              text="Doctorate"
-              trigger="mount"
-              lineHeight={0.88}
-              align="right"
-              delay={0.75}
-            />
-          </span>
-        </DecorativeScript>
+    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[radial-gradient(ellipse_90%_60%_at_50%_28%,#fafafa_0%,transparent_58%),linear-gradient(to_bottom,#ffffff_0%,#f6f6f6_42%,#efefef_72%,#ebebeb_100%)] pt-20 sm:pt-24 lg:block lg:pt-28">
+      <div className="pointer-events-none absolute inset-0 z-[1] hidden lg:block">
+        <div className="absolute right-0 bottom-16 w-[116%] max-w-[640px] sm:bottom-20 sm:w-[96%] sm:max-w-none lg:bottom-50 lg:w-[88%] xl:bottom-60 xl:w-[84%]">
+          <Image
+            src={heroBackdrop}
+            alt=""
+            width={1774}
+            height={887}
+            priority
+            sizes="(max-width: 1024px) 100vw, 86vw"
+            className="h-auto w-full mix-blend-multiply select-none [mask-image:linear-gradient(to_top,transparent_0%,rgba(0,0,0,0.65)_12%,#000_26%)] [-webkit-mask-image:linear-gradient(to_top,transparent_0%,rgba(0,0,0,0.65)_12%,#000_26%)]"
+            aria-hidden
+          />
+        </div>
+        <div
+          className="absolute inset-y-0 left-0 w-[48%] bg-gradient-to-r from-white/75 via-[#f6f6f6]/35 to-transparent"
+          aria-hidden
+        />
       </div>
 
-      <div className="relative z-10 mx-auto min-h-0 max-w-[1240px] px-5 pt-4 pb-9 sm:px-8 lg:min-h-[680px] lg:px-10 lg:pt-6 lg:pb-19">
-        <div className="relative z-30 flex flex-col items-center lg:hidden">
-          <IntroBlock centered className="relative z-30 w-full max-w-[22rem]" />
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-30 hidden h-28 bg-gradient-to-t from-[#ebebeb] from-24% via-[#ebebeb]/85 via-55% to-transparent sm:h-36 lg:block lg:h-44 xl:h-48"
+        aria-hidden
+      />
 
-          <div className="relative mt-6 w-full max-w-[23rem]">
-            <DecorativeScript className="top-[2%] left-1 z-10 origin-left -rotate-[15deg] text-[clamp(2.15rem,8.5vw,3rem)] leading-[0.86] opacity-35">
-              <span className="block">
-                <CalligraphySignature
-                  text="Hospitality"
-                  trigger="mount"
-                  lineHeight={0.86}
-                  delay={0.15}
-                />
-              </span>
-              <span className="mt-1 block pl-8">
-                <CalligraphySignature
-                  text="People"
-                  trigger="mount"
-                  lineHeight={0.86}
-                  delay={0.72}
-                />
-              </span>
-            </DecorativeScript>
+      <div className="relative mx-auto flex w-full max-w-[1280px] flex-1 flex-col px-5 pt-2 pb-8 sm:px-8 lg:block lg:px-10 lg:pt-6 lg:pb-0">
+        {/* Mobile & Tablet layout */}
+        <div className="relative z-40 flex flex-1 flex-col items-center justify-evenly gap-4 lg:hidden">
+          <IntroBlock centered className="relative z-20 w-full max-w-[23rem]" />
 
-            <HotelKeyTag className="absolute top-[38%] left-2 z-30 h-[5.25rem] w-[2.75rem] !mix-blend-normal" />
+          <div className="relative -mx-5 flex w-[calc(100%+2.5rem)] justify-center sm:-mx-8 sm:w-[calc(100%+4rem)]">
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 overflow-hidden"
+              aria-hidden
+            >
+              <Image
+                src={heroBackdrop}
+                alt=""
+                width={1774}
+                height={887}
+                priority
+                sizes="100vw"
+                className="-ml-[32%] h-auto w-[132%] max-w-none opacity-95 mix-blend-multiply select-none sm:-ml-[18%] sm:w-[118%]"
+              />
+            </div>
 
-            <div className="relative z-20 mx-auto w-[min(78vw,320px)]">
+            <div className="relative z-20 mx-auto w-[min(78vw,315px)] sm:w-[min(60vw,360px)]">
               <div className="hero-portrait-rise">
                 <PortraitFrame
                   src={heroImage}
@@ -147,48 +125,80 @@ export function HeroSection() {
               </div>
             </div>
 
-            <DecorativeScript className="right-1 bottom-[8%] z-30 origin-right -rotate-[15deg] text-right text-[clamp(1.95rem,7.8vw,2.75rem)] leading-[0.88] opacity-35">
-              <span className="mb-1.5 block">
-                <CalligraphySignature
-                  text="Honorary"
-                  trigger="mount"
-                  lineHeight={0.88}
-                  align="right"
-                  delay={0.25}
-                />
-              </span>
-              <span className="block pr-5">
-                <CalligraphySignature
-                  text="Doctorate"
-                  trigger="mount"
-                  lineHeight={0.88}
-                  align="right"
-                  delay={0.75}
-                />
-              </span>
-            </DecorativeScript>
-          </div>
-
-          <p className="hero-copy-rise mt-4 max-w-[22rem] text-center font-[family-name:var(--font-open-sans)] text-[17px] leading-[1.55] font-normal text-[#363535]">
-            From hotel operations to regional leadership. A journey shaped by
-            people, places, and more than three decades of experience.
-          </p>
-        </div>
-
-        <div className="pointer-events-none absolute bottom-14 left-1/2 z-20 hidden w-[min(46vw,562px)] -translate-x-[52%] lg:block">
-          <div className="hero-portrait-rise">
-            <PortraitFrame
-              src={heroImage}
-              alt="Dr. Souvagya Mohapatra"
-              variant="hero"
-              priority
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-14 bg-gradient-to-t from-[#efefef] via-[#efefef]/75 to-transparent"
+              aria-hidden
             />
           </div>
+
+          <BioCopy centered className="relative z-30 max-w-[22.5rem]" />
         </div>
 
-        <div className="relative z-30 hidden min-h-[inherit] lg:block">
-          <BioBlock className="absolute top-[46%] left-[5%] xl:left-[2%]" />
-          <IntroBlock className="absolute top-[11%] left-[56%] z-40 w-[min(42vw,32.5rem)] pl-6 xl:left-[57%] xl:top-[10.5%] xl:pl-8" />
+        {/* Desktop layout */}
+        <div className="hidden lg:grid lg:min-h-[calc(100svh-8.5rem)] lg:grid-cols-12 lg:items-end xl:min-h-[calc(100svh-8.5rem)]">
+          <div className="relative z-40 col-span-6 self-center pt-14 pb-10 xl:pt-1 xl:pb-12">
+            {/* <DecorativeScript className="top-1 left-6 z-10 origin-left -rotate-[12deg] text-[clamp(2.7rem,4.5vw,4rem)] leading-[0.86] opacity-35 xl:left-130">
+              <span className="block">
+                <CalligraphySignature
+                  text="Hospitality"
+                  trigger="mount"
+                  lineHeight={0.86}
+                  delay={0.15}
+                />
+              </span>
+              <span className="mt-1 block pl-10 xl:pl-12">
+                <CalligraphySignature
+                  text="People"
+                  trigger="mount"
+                  lineHeight={0.86}
+                  delay={0.72}
+                />
+              </span>
+            </DecorativeScript> */}
+
+            <IntroBlock className="relative z-20" />
+
+            <BioCopy className="mt-5 xl:mt-6" />
+
+            <div className="mt-6 flex items-center gap-8 xl:mt-7 xl:gap-12">
+              <HotelKeyTag className="h-[6.5rem] w-[3.6rem] shrink-0 !mix-blend-normal xl:h-[7.25rem] xl:w-[4rem]" />
+
+              <p
+                className="pointer-events-none origin-left -rotate-[12deg] font-[family-name:var(--font-fasthand)] text-[clamp(2.35rem,3.8vw,3.45rem)] leading-[0.88] text-[#c8c8c8] opacity-35 select-none"
+                aria-hidden
+              >
+                <span className="mb-1.5 block">
+                  <CalligraphySignature
+                    text="Honorary"
+                    trigger="mount"
+                    lineHeight={0.88}
+                    delay={0.25}
+                  />
+                </span>
+                <span className="block pl-8 xl:pl-10">
+                  <CalligraphySignature
+                    text="Doctorate"
+                    trigger="mount"
+                    lineHeight={0.88}
+                    delay={0.75}
+                  />
+                </span>
+              </p>
+            </div>
+          </div>
+
+          <div className="pointer-events-none relative z-20 col-span-6 flex justify-start self-end lg:pb-8 xl:pb-10">
+            <div className="w-[min(58vw,780px)] shrink-0 lg:-ml-24 xl:w-[min(60vw,800px)] xl:-ml-28">
+              <div className="hero-portrait-rise">
+                <PortraitFrame
+                  src={heroImage}
+                  alt="Dr. Souvagya Mohapatra"
+                  variant="hero"
+                  priority
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

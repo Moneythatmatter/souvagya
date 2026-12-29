@@ -15,7 +15,7 @@ import {
 gsap.registerPlugin(ScrollTrigger);
 
 const accent = "#cc5500";
-const linkedInUrl = "https://www.linkedin.com/";
+const linkedInUrl = "https://www.linkedin.com/in/iamsouvagyamohapatra";
 
 function isSignatureText(text: string): text is SignatureText {
   return text in SIGNATURE_LINES;
@@ -148,7 +148,7 @@ function AboutStyleClosingSection({
           className="inline-block will-change-transform"
         >
           <Image
-            src="/images/hotel-keycard.png"
+            src="/images/hotel-keycard.webp"
             alt=""
             width={120}
             height={120}
@@ -226,7 +226,7 @@ function AboutStyleClosingSection({
 
       <p
         data-close-item
-        className="mt-10 -rotate-[6deg] font-[family-name:var(--font-fasthand)] text-[clamp(1.85rem,8.8vw,4.2rem)] leading-none text-[#cc5500] sm:mt-12"
+        className="mt-10 -rotate-[3deg] font-[family-name:var(--font-fasthand)] text-[clamp(1.85rem,8.8vw,4.2rem)] leading-none text-[#cc5500] sm:mt-12"
       >
         <span className="sr-only">the journey continues...</span>
         <CalligraphySignature
@@ -283,7 +283,7 @@ export function JourneyClosingSection({
       </div>
       <div className="mt-10 flex items-center justify-center gap-2 sm:mt-12">
         <Image
-          src="/images/hotel-keycard.png"
+          src="/images/hotel-keycard.webp"
           alt=""
           width={120}
           height={120}

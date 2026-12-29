@@ -43,19 +43,19 @@ const FOCUS_AREAS = [
 
 const STORY_POLAROIDS = [
   {
-    src: "/images/leadership-polaroid-dinner.png",
+    src: "/images/leadership-polaroid-dinner.webp",
     alt: "Dinner with colleagues at a resort",
     width: 542,
     height: 537,
   },
   {
-    src: "/images/leadership-polaroid-zen.png",
+    src: "/images/leadership-polaroid-zen.webp",
     alt: "Team beside the ZEN sign at a resort",
     width: 572,
     height: 490,
   },
   {
-    src: "/images/leadership-polaroid-garden.png",
+    src: "/images/leadership-polaroid-garden.webp",
     alt: "Dr. Mohapatra in a resort garden",
     width: 571,
     height: 550,
@@ -63,16 +63,16 @@ const STORY_POLAROIDS = [
 ] as const;
 
 const CURSOR_TRAIL_IMAGES = [
-  { src: "/images/trailing-images/1F2A9324.JPG", width: 6000, height: 4000 },
-  { src: "/images/trailing-images/IMG-20191003-WA0278.jpg", width: 1280, height: 960 },
-  { src: "/images/trailing-images/20260123_145158.jpg", width: 4000, height: 3000 },
-  { src: "/images/trailing-images/IMG-20191015-WA0175.jpg", width: 1280, height: 854 },
-  { src: "/images/trailing-images/IMG-20191014-WA0380.jpg", width: 1280, height: 959 },
-  { src: "/images/trailing-images/IMG-20191015-WA0179.jpg", width: 1280, height: 854 },
-  { src: "/images/trailing-images/IMG-20191015-WA0182.jpg", width: 1280, height: 854 },
-  { src: "/images/trailing-images/IMG-20191015-WA0195.jpg", width: 1280, height: 854 },
-  { src: "/images/trailing-images/IMG-20191017-WA0235.jpg", width: 1280, height: 854 },
-  { src: "/images/trailing-images/IMG-20210822-WA0252.jpg", width: 1024, height: 768 },
+  { src: "/images/trailing-images/1F2A9324.webp", width: 6000, height: 4000 },
+  { src: "/images/trailing-images/IMG-20191003-WA0278.webp", width: 1280, height: 960 },
+  { src: "/images/trailing-images/20260123_145158.webp", width: 3000, height: 4000 },
+  { src: "/images/trailing-images/IMG-20191015-WA0175.webp", width: 1280, height: 854 },
+  { src: "/images/trailing-images/IMG-20191014-WA0380.webp", width: 1280, height: 959 },
+  { src: "/images/trailing-images/IMG-20191015-WA0179.webp", width: 1280, height: 854 },
+  { src: "/images/trailing-images/IMG-20191015-WA0182.webp", width: 1280, height: 854 },
+  { src: "/images/trailing-images/IMG-20191015-WA0195.webp", width: 1280, height: 854 },
+  { src: "/images/trailing-images/IMG-20191017-WA0235.webp", width: 1280, height: 854 },
+  { src: "/images/trailing-images/IMG-20210822-WA0252.webp", width: 1024, height: 768 },
 ] as const;
 
 const IMPACT_LINE_1: TextSegment[] = [{ text: "A stronger industry creates" }];
@@ -281,8 +281,8 @@ export function LeadershipImpactInkSection() {
         : [];
       const polaroidFloats = beat1El
         ? Array.from(
-            beat1El.querySelectorAll<HTMLElement>("[data-polaroid-float]"),
-          )
+          beat1El.querySelectorAll<HTMLElement>("[data-polaroid-float]"),
+        )
         : [];
       const juryHeading = beat2El?.querySelector<HTMLElement>(
         "[data-jury-heading]",
@@ -591,7 +591,7 @@ export function LeadershipImpactInkSection() {
       >
         <h2
           data-gsap-reveal
-          className="mx-auto max-w-4xl font-[family-name:var(--font-poppins)] text-[clamp(1.45rem,3.3vw,52px)] leading-[1.08] font-bold tracking-tight text-white"
+          className="mx-auto max-w-4xl font-[family-name:var(--font-poppins)] text-[clamp(1.45rem,3.3vw,52px)] leading-[1.08] font-normal tracking-tight text-white"
         >
           <span className="block">
             <SplitJumpText segments={IMPACT_LINE_1} />
@@ -606,9 +606,8 @@ export function LeadershipImpactInkSection() {
             <div
               key={item.src}
               data-polaroid-card
-              className={`relative will-change-transform ${
-                index === 1 ? "z-20 -ml-[12vw] sm:-ml-24 lg:-ml-36" : ""
-              } ${index === 2 ? "-ml-[12vw] sm:-ml-24 lg:-ml-36" : ""}`}
+              className={`relative will-change-transform ${index === 1 ? "z-20 -ml-[12vw] sm:-ml-24 lg:-ml-36" : ""
+                } ${index === 2 ? "-ml-[12vw] sm:-ml-24 lg:-ml-36" : ""}`}
             >
               <div data-polaroid-float className="will-change-transform">
                 <Image
@@ -642,7 +641,7 @@ export function LeadershipImpactInkSection() {
           </p>
           <h2
             data-gsap-reveal
-            className="mx-auto mt-3 max-w-3xl font-[family-name:var(--font-poppins)] text-[clamp(1.5rem,3.6vw,56px)] leading-[1.05] font-bold tracking-tight text-white sm:mt-5"
+            className="mx-auto mt-3 max-w-2xl font-[family-name:var(--font-poppins)] text-[clamp(1.5rem,3.6vw,56px)] leading-[1.05] font-normal tracking-tight text-white sm:mt-5"
           >
             <SplitJumpText segments={COLLECTIVE_SEGMENTS} />
           </h2>
@@ -654,7 +653,7 @@ export function LeadershipImpactInkSection() {
             className="relative mx-auto origin-center will-change-transform"
           >
             <Image
-              src="/images/leadership-jury.png"
+              src="/images/leadership-jury.webp"
               alt="Hotelier India Awards 2024 Grand Jury Meet"
               width={844}
               height={563}
@@ -681,8 +680,18 @@ export function LeadershipImpactInkSection() {
       {/* Beat 3: In-place transition into Beyond Hotel Doors */}
       <div
         data-impact-beat-3
-        className="pointer-events-none absolute inset-0 z-40 flex items-center justify-center px-6 py-8 text-left text-[#222] opacity-0 motion-reduce:static motion-reduce:mt-20 motion-reduce:bg-white motion-reduce:py-12 motion-reduce:opacity-100 lg:px-10"
+        className="pointer-events-none absolute inset-0 z-40 flex items-center justify-center px-6 pt-8 pb-24 text-left text-[#222] opacity-0 sm:pb-32 lg:px-10 lg:pb-40 motion-reduce:relative motion-reduce:mt-20 motion-reduce:bg-white motion-reduce:pt-12 motion-reduce:pb-36 motion-reduce:opacity-100 lg:motion-reduce:pb-48"
       >
+        <Image
+          data-focus-rise
+          src="/images/background-image/leadership/09-Sunset-Pier.webp"
+          alt=""
+          width={2172}
+          height={724}
+          className="pointer-events-none absolute inset-x-0 bottom-0 sm:bottom-[-14%] z-0 h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)]"
+          sizes="100vw"
+          aria-hidden
+        />
         <div
           className="pointer-events-none absolute inset-0 z-20 overflow-hidden motion-reduce:hidden"
           aria-hidden
@@ -718,11 +727,10 @@ export function LeadershipImpactInkSection() {
               <li
                 key={item.num}
                 data-focus-rise
-                className={`grid gap-2 border-b border-[#e4e4e4] px-2 py-4 sm:grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,22rem)] sm:items-center sm:gap-6 sm:px-4 sm:py-5 lg:px-2 lg:py-6 ${
-                  "emphasized" in item && item.emphasized
-                    ? "bg-[#f3f3f3]"
-                    : "bg-transparent"
-                }`}
+                className={`grid gap-2 border-b border-[#e4e4e4] px-2 py-4 sm:grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,22rem)] sm:items-center sm:gap-6 sm:px-4 sm:py-5 lg:px-2 lg:py-6 ${"emphasized" in item && item.emphasized
+                  ? "bg-[#f3f3f3]"
+                  : "bg-transparent"
+                  }`}
               >
                 <p
                   className="text-[13px] leading-none font-extrabold sm:text-[14px]"
@@ -732,7 +740,7 @@ export function LeadershipImpactInkSection() {
                 </p>
                 <h3
                   data-gsap-reveal
-                  className="text-[clamp(1.2rem,2.1vw,30px)] leading-tight font-bold tracking-tight text-[#111]"
+                  className="text-[clamp(1.2rem,2.1vw,30px)] leading-tight font-normal tracking-tight text-[#111]"
                 >
                   {item.title}
                 </h3>

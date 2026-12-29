@@ -74,7 +74,7 @@ export function LeadershipCountriesBeatContent({
     <div className="mx-auto flex w-full max-w-6xl flex-col items-center text-center">
       <h2
         data-gsap-reveal
-        className="font-[family-name:var(--font-poppins)] text-[clamp(1.65rem,3.6vw,54px)] leading-[1.06] font-bold tracking-tight text-[#111]"
+        className="font-[family-name:var(--font-poppins)] text-[clamp(1.65rem,3.6vw,54px)] leading-[1.06] font-normal tracking-tight text-[#111]"
       >
         <span className="block">
           <SplitJumpText segments={FOUR_COUNTRIES_LINE_1} />
@@ -136,7 +136,7 @@ export function LeadershipVisionBeatContent() {
       </p>
       <h2
         data-gsap-reveal
-        className="mx-auto mt-5 font-[family-name:var(--font-poppins)] text-[clamp(1.45rem,3.3vw,48px)] leading-[1.15] font-bold tracking-tight"
+        className="mx-auto mt-5 font-[family-name:var(--font-poppins)] text-[clamp(1.45rem,3.3vw,48px)] leading-[1.15] font-normal tracking-tight"
       >
         <span className="block">
           <SplitJumpText segments={REFLECT_LINE_1} />
@@ -162,7 +162,7 @@ export function LeadershipOdishaBeatContent() {
         </p>
         <h2
           data-gsap-reveal
-          className="relative font-[family-name:var(--font-poppins)] text-[clamp(1.5rem,3.1vw,46px)] leading-[1.08] font-semibold tracking-tight text-[#111]"
+          className="relative font-[family-name:var(--font-poppins)] text-[clamp(1.5rem,3.1vw,46px)] leading-[1.08] font-normal tracking-tight text-[#111]"
         >
           <span className="block sm:whitespace-nowrap">
             <SplitJumpText segments={ODISHA_LINE_1} />
@@ -192,7 +192,7 @@ export function LeadershipOdishaBeatContent() {
         className="relative justify-self-center lg:justify-self-end"
       >
         <Image
-          src="/images/leadership-konark.png"
+          src="/images/leadership-konark.webp"
           alt="The Konark Sun Temple in Odisha"
           width={693}
           height={604}
@@ -311,6 +311,7 @@ export function LeadershipHospitalitySection({
 
     const ctx = gsap.context(() => {
       const beat1El = stage.querySelector<HTMLElement>("[data-guest-beat-1]");
+      const beat1BgEl = stage.querySelector<HTMLElement>("[data-guest-beat-1-bg]");
       const beat2El = stage.querySelector<HTMLElement>("[data-guest-beat-2]");
       const beat3El = stage.querySelector<HTMLElement>("[data-guest-beat-3]");
       const beat4El = stage.querySelector<HTMLElement>("[data-guest-beat-4]");
@@ -344,6 +345,7 @@ export function LeadershipHospitalitySection({
       };
 
       gsap.set(stage, { backgroundColor: "#ffffff" });
+      if (beat1BgEl) gsap.set(beat1BgEl, { opacity: 0, y: 28 });
       if (glowEl) gsap.set(glowEl, { opacity: 0 });
       gsap.set(ringEls, {
         xPercent: -50,
@@ -381,6 +383,42 @@ export function LeadershipHospitalitySection({
 
       let beat1Active = false;
 
+      const setBeat1Active = (active: boolean, upward = false) => {
+        if (active === beat1Active) return;
+        beat1Active = active;
+        if (active) {
+          beat1.show();
+          if (beat1BgEl) {
+            gsap.killTweensOf(beat1BgEl);
+            gsap.fromTo(
+              beat1BgEl,
+              { y: 28, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.56,
+                ease: "power2.out",
+                overwrite: true,
+              },
+            );
+          }
+        } else {
+          beat1.hide(upward);
+          if (beat1BgEl) {
+            gsap.killTweensOf(beat1BgEl);
+            gsap.to(beat1BgEl, {
+              opacity: 0,
+              y: upward ? -24 : 0,
+              duration: 0.22,
+              ease: "power2.out",
+              onComplete: () => {
+                if (!beat1Active) gsap.set(beat1BgEl, { y: 28 });
+              },
+            });
+          }
+        }
+      };
+
       const tl = gsap.timeline({
         defaults: { ease: "none" },
         onUpdate: () => {
@@ -390,13 +428,9 @@ export function LeadershipHospitalitySection({
           const inBeat1Window =
             p < BEAT_2_PROGRESS && rect.top <= window.innerHeight * 0.75;
           if (inBeat1Window) {
-            if (!beat1Active) {
-              beat1Active = true;
-              beat1.show();
-            }
-          } else if (beat1Active) {
-            beat1Active = false;
-            beat1.hide(p >= BEAT_2_PROGRESS);
+            setBeat1Active(true);
+          } else {
+            setBeat1Active(false, p >= BEAT_2_PROGRESS);
           }
 
           if (p >= BEAT_2_PROGRESS && p < BEAT_3_PROGRESS) {
@@ -491,22 +525,13 @@ export function LeadershipHospitalitySection({
         invalidateOnRefresh: true,
         refreshPriority: 0,
         onEnter: () => {
-          if (tl.progress() < BEAT_2_PROGRESS && !beat1Active) {
-            beat1Active = true;
-            beat1.show();
-          }
+          if (tl.progress() < BEAT_2_PROGRESS) setBeat1Active(true);
         },
         onEnterBack: () => {
-          if (tl.progress() < BEAT_2_PROGRESS && !beat1Active) {
-            beat1Active = true;
-            beat1.show();
-          }
+          if (tl.progress() < BEAT_2_PROGRESS) setBeat1Active(true);
         },
         onLeaveBack: () => {
-          if (beat1Active) {
-            beat1Active = false;
-            beat1.hide(false);
-          }
+          setBeat1Active(false, false);
         },
       });
 
@@ -529,6 +554,22 @@ export function LeadershipHospitalitySection({
         <LeadershipCountriesGlow />
       </div>
 
+      {/* Beat 1 background artwork (behind circular photo ring) */}
+      <div
+        data-guest-beat-1-bg
+        className="pointer-events-none absolute inset-0 z-[5] overflow-hidden opacity-0 motion-reduce:hidden"
+        aria-hidden
+      >
+        <Image
+          src="/images/background-image/leadership/05-Hospitality-Pavilion-and-Catamaran.webp"
+          alt=""
+          width={2172}
+          height={724}
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)]"
+          sizes="100vw"
+        />
+      </div>
+
       {/* Homepage-style circular orbital photo ring */}
       <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden motion-reduce:hidden">
         {RING_ITEMS.map((item, i) => (
@@ -539,11 +580,11 @@ export function LeadershipHospitalitySection({
       {/* Beat 1: Great hospitality headline + script */}
       <div
         data-guest-beat-1
-        className="relative z-20 flex w-full max-w-4xl flex-col items-center justify-center px-4 motion-reduce:opacity-100"
+        className="relative z-20 flex w-full max-w-4xl flex-col items-center justify-center px-4 pb-28 sm:pb-40 lg:pb-52 motion-reduce:opacity-100 motion-reduce:pb-0"
       >
         <h2
           data-gsap-reveal
-          className="max-w-[22ch] font-[family-name:var(--font-poppins)] text-[clamp(1.4rem,2.9vw,2.75rem)] font-semibold leading-[1.2] tracking-tight text-[#111]"
+          className="max-w-[22ch] font-[family-name:var(--font-poppins)] text-[clamp(1.4rem,2.9vw,2.75rem)] font-normal leading-[1.2] tracking-tight text-[#111]"
         >
           <SplitJumpText segments={GUEST_ARRIVES_SEGMENTS} />
         </h2>
@@ -563,7 +604,7 @@ export function LeadershipHospitalitySection({
       >
         <h2
           data-gsap-reveal
-          className="max-w-[28ch] font-[family-name:var(--font-poppins)] text-[clamp(1.25rem,2.4vw,2.2rem)] font-semibold leading-[1.25] tracking-tight text-[#1a1a1a]"
+          className="max-w-[28ch] font-[family-name:var(--font-poppins)] text-[clamp(1.25rem,2.4vw,2.2rem)] font-normal leading-[1.25] tracking-tight text-[#1a1a1a]"
         >
           <SplitJumpText segments={PLACE_STORY_SEGMENTS} />
         </h2>
@@ -580,17 +621,41 @@ export function LeadershipHospitalitySection({
       {/* Beat 4: In-place transition into Regional Vision statement */}
       <div
         data-guest-beat-4
-        className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center opacity-0 motion-reduce:hidden lg:px-10"
+        className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-start px-6 pt-[14svh] text-center opacity-0 sm:pt-[8svh] lg:px-10 lg:pt-[9svh] motion-reduce:hidden"
       >
-        <LeadershipVisionBeatContent />
+        <Image
+          data-rise
+          src="/images/background-image/leadership/06-Dining-Room-and-Botanical-Edges.webp"
+          alt=""
+          width={1752}
+          height={897}
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] sm:-bottom-[12%]"
+          sizes="100vw"
+          aria-hidden
+        />
+        <div className="relative z-10 w-full">
+          <LeadershipVisionBeatContent />
+        </div>
       </div>
 
       {/* Beat 5: In-place transition into Odisha */}
       <div
         data-guest-beat-5
-        className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-6 py-8 opacity-0 motion-reduce:hidden lg:px-10"
+        className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-6 pt-8 pb-20 opacity-0 sm:pb-28 lg:px-10 lg:pb-36 motion-reduce:hidden"
       >
-        <LeadershipOdishaBeatContent />
+        <Image
+          data-rise
+          src="/images/background-image/leadership/07-Odisha-Konark-Wheel-and-Coast.webp"
+          alt=""
+          width={2172}
+          height={724}
+          className="pointer-events-none absolute inset-x-0 bottom-0 sm:bottom-[-10%] z-0 h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)]"
+          sizes="100vw"
+          aria-hidden
+        />
+        <div className="relative z-10 w-full">
+          <LeadershipOdishaBeatContent />
+        </div>
       </div>
     </section>
   );

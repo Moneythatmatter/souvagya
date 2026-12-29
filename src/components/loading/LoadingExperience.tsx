@@ -5,7 +5,6 @@ import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { BokehBackground } from "./BokehBackground";
 import { IntroSplash } from "./IntroSplash";
-import { LoadingAudio } from "./LoadingAudio";
 import { RevealCanvas } from "./RevealCanvas";
 import { SiteChrome } from "./SiteChrome";
 import { SketchOverlay } from "./SketchOverlay";
@@ -43,7 +42,7 @@ export function LoadingExperience() {
 
   return (
     <div className="relative">
-      {phase !== "ready" && <LoadingAudio />}
+
       <AnimatePresence mode="wait">
         {showSplash && <IntroSplash key="intro-splash" />}
       </AnimatePresence>
@@ -63,7 +62,7 @@ export function LoadingExperience() {
             transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
           >
             <Image
-              src={showSketch ? "/hero-final.jpg" : "/hero-necklace.jpg"}
+              src={showSketch ? "/hero-final.webp" : "/hero-necklace.webp"}
               alt="High jewelry necklace"
               fill
               priority
