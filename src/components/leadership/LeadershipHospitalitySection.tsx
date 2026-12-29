@@ -182,15 +182,15 @@ export function LeadershipOdishaBeatContent() {
       </div>
       <figure
         data-rise
-        className="relative justify-self-center lg:justify-self-end"
+        className="relative w-full max-w-[546px] justify-self-center lg:justify-self-end"
       >
         <Image
           src="/images/leadership-konark.webp"
           alt="The Konark Sun Temple in Odisha"
           width={693}
           height={604}
-          className="mx-auto h-auto max-h-[30svh] w-auto max-w-[min(86vw,520px)] object-contain sm:max-h-[36svh] lg:max-h-[54svh] lg:w-[min(42vw,540px)]"
-          sizes="(max-width: 1023px) 86vw, 540px"
+          className="block h-auto w-full object-contain"
+          sizes="(max-width: 767px) 100vw, 546px"
         />
         <figcaption
           className="mt-1 pr-2 text-right font-[family-name:var(--font-fasthand)] text-[1.75rem] sm:text-[2.25rem] lg:pointer-events-none lg:absolute lg:top-full lg:right-2 lg:mt-2 lg:pr-0 lg:text-[40px]"
