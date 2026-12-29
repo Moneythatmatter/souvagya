@@ -443,7 +443,7 @@ export function JourneyPage() {
 
   return (
     <div className="overflow-x-clip bg-white text-[#222]">
-      <div className="relative flex min-h-[100svh] flex-col overflow-x-clip bg-[linear-gradient(180deg,#f8f6f2_0%,#f5f2ed_100%)]">
+      <div className="relative flex flex-col overflow-x-clip bg-[linear-gradient(180deg,#f8f6f2_0%,#f5f2ed_100%)] lg:min-h-[100svh]">
         {/* Soft warm grain overlay for tactile paper feel */}
         <div
           className="pointer-events-none absolute inset-0 z-0 opacity-[0.28]"
@@ -457,7 +457,7 @@ export function JourneyPage() {
 
         <Navbar backgroundClassName="bg-transparent" />
 
-        <section className="relative z-10 flex flex-1 flex-col justify-between bg-transparent">
+        <section className="relative z-10 flex flex-1 flex-col justify-start bg-transparent lg:justify-between">
           <div className="relative z-10 mx-auto grid w-full max-w-[1280px] items-center gap-8 px-6 pt-8 pb-4 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] lg:gap-12 lg:px-10 lg:pt-14 lg:pb-2">
             {/* Copy column: centered on mobile, left-aligned on desktop */}
             <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
@@ -511,7 +511,7 @@ export function JourneyPage() {
 
               <MeltyText
                 as="h1"
-                className="text-center font-['Georgia','Times_New_Roman',Times,serif] text-[clamp(2.45rem,4.9vw,4.55rem)] font-normal tracking-[-0.025em] text-[#1e1d1b] lg:text-left"
+                className="text-center font-['Georgia','Times_New_Roman',Times,serif] text-[clamp(2.7rem,9.2vw,3.25rem)]! font-normal tracking-[-0.025em] text-[#1e1d1b] sm:text-[clamp(2.45rem,4.9vw,4.55rem)] lg:text-left"
                 lineClassName="leading-[1.08] sm:whitespace-nowrap"
                 initialScaleX={1}
                 initialScaleY={1.08}
@@ -543,7 +543,7 @@ export function JourneyPage() {
           </div>
 
           {/* Hospitality pavilion & catamaran illustration spanning the bottom */}
-          <div className="relative z-0 mt-6 w-full overflow-hidden sm:mt-6 lg:-mt-2 xl:-mt-4">
+          <div className="relative z-0 mt-1 w-full overflow-hidden pb-6 sm:mt-6 sm:pb-0 lg:-mt-2 xl:-mt-4">
             <Image
               src="/images/background-image/journey/Journey-Catamaran-Palms-Engraving-HD.webp"
               alt=""
