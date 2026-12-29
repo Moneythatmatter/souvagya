@@ -10,7 +10,6 @@ import {
 import { LeadershipImpactInkSection } from "@/components/leadership/LeadershipImpactInkSection";
 import { LeadershipIntroSection } from "@/components/leadership/LeadershipIntroSection";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
-import { ExpandingHeroPhoto } from "@/components/shared/ExpandingHeroPhoto";
 import { MeltyText } from "@/components/shared/MeltyText";
 import { PageFooter } from "@/components/shared/PageFooter";
 
@@ -115,15 +114,18 @@ export function LeadershipPage() {
             </div>
           </section>
 
-          <ExpandingHeroPhoto
-            src="/images/hero-main.webp"
-            alt="Dr. Souvagya Mohapatra"
-            stageClassName="z-[2] bg-transparent !pt-0 sm:!pt-2"
-            frameClassName="relative aspect-[717/877] w-[min(88vw,calc(70svh*0.817),490px)] origin-center overflow-hidden will-change-transform motion-reduce:w-[min(88vw,calc(60svh*0.817),430px)]"
-            imageClassName="object-contain object-top [mask-image:linear-gradient(to_bottom,#000_78%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,#000_78%,transparent_100%)]"
-            topBiasRatio={0.36}
-            refreshPriority={2}
-          />
+          <div className="relative z-[2] flex w-full justify-center bg-transparent pt-0 sm:pt-2">
+            <div className="relative aspect-[717/877] w-[min(88vw,calc(70svh*0.817),490px)] overflow-hidden">
+              <Image
+                src="/images/hero-main.webp"
+                alt="Dr. Souvagya Mohapatra"
+                fill
+                priority
+                className="object-contain object-top [mask-image:linear-gradient(to_bottom,#000_78%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,#000_78%,transparent_100%)]"
+                sizes="(max-width: 640px) 88vw, 490px"
+              />
+            </div>
+          </div>
         </div>
 
         <LeadershipIntroSection />
