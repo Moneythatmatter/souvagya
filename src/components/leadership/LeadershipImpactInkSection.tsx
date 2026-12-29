@@ -83,34 +83,14 @@ const COLLECTIVE_SEGMENTS: TextSegment[] = [
   { text: "The future of hospitality is a collective effort." },
 ];
 
-const INK_END_PROGRESS = 0.18;
-const BEAT_1_ENTER_PROGRESS = 0.21;
+const INK_END_PROGRESS = 0.11;
+const BEAT_1_ENTER_PROGRESS = 0.1;
 const BEAT_1_EXIT_PROGRESS = 0.48;
 const BEAT_2_ENTER_PROGRESS = 0.49;
 const BEAT_2_EXIT_PROGRESS = 0.87;
 const BEAT_3_ENTER_PROGRESS = 0.87;
 const FLOAT_PHASES = [0, 0.34, 0.68];
 const FLOAT_DURATIONS = [2.5, 2.85, 2.65];
-
-function OrangeBokehLayers() {
-  return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-      <div className="absolute inset-0 bg-[#cc5503]" />
-      {[12, 28, 44, 60, 76].map((left, i) => (
-        <span
-          key={left}
-          className="absolute rounded-full bg-white/15 blur-3xl"
-          style={{
-            width: 120 + i * 40,
-            height: 120 + i * 40,
-            left: `${left}%`,
-            top: `${8 + i * 14}%`,
-          }}
-        />
-      ))}
-    </div>
-  );
-}
 
 function createImpactBeat(
   container: HTMLElement | null,
@@ -230,7 +210,7 @@ export function LeadershipImpactInkSection() {
     ro.observe(stage);
 
     const drawCurrentFrame = (now: number) => {
-      const inkProgress = progress / INK_END_PROGRESS;
+      const inkProgress = Math.min(1, Math.max(0, progress / INK_END_PROGRESS));
       renderOrangeInkClouds({
         ctx2d,
         buffer: inkBuffer,
@@ -472,14 +452,31 @@ export function LeadershipImpactInkSection() {
         },
       });
 
+      // Pin the Odisha continuation section in place while orange ink sweeps over the full screen
+      const odishaContinuation = document.getElementById(
+        "leadership-odisha-continuation",
+      );
+      if (odishaContinuation) {
+        ScrollTrigger.create({
+          trigger: odishaContinuation,
+          start: "bottom bottom",
+          end: () => `+=${Math.round(window.innerHeight * 0.95)}`,
+          pin: true,
+          pinSpacing: false,
+          anticipatePin: 1,
+          refreshPriority: -1,
+          invalidateOnRefresh: true,
+        });
+      }
+
       tl.to({}, { duration: 1 }, 0);
 
-      // Lock in solid #cc5503 bokeh finish once ink cloud sweep covers viewport
+      // Lock in solid #cc5503 bokeh background finish once ink cloud sweep covers viewport
       if (orangeFinish) {
         tl.to(
           orangeFinish,
-          { opacity: 1, duration: 0.05, ease: "sine.inOut" },
-          0.155,
+          { opacity: 1, duration: 0.04, ease: "sine.inOut" },
+          0.08,
         );
       }
 
@@ -561,13 +558,8 @@ export function LeadershipImpactInkSection() {
   return (
     <section
       ref={stageRef}
-      className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-white px-6 py-0 text-center text-white lg:h-[100svh] lg:px-10 motion-reduce:block motion-reduce:h-auto motion-reduce:py-20"
+      className="relative z-30 -mt-[100svh] flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-transparent px-6 py-0 text-center text-white lg:h-[100svh] lg:px-10 motion-reduce:mt-0 motion-reduce:block motion-reduce:h-auto motion-reduce:bg-[#cc5503] motion-reduce:bg-[url('/images/background-image/about-orange-bg-mobile.webp')] motion-reduce:sm:bg-[url('/images/background-image/about-orange-bg.webp')] motion-reduce:bg-cover motion-reduce:bg-center motion-reduce:bg-no-repeat motion-reduce:py-20"
     >
-      {/* Reduced-motion orange bokeh backdrop */}
-      <div className="hidden motion-reduce:block">
-        <OrangeBokehLayers />
-      </div>
-
       {/* Hardware-blurred 2D fractal orange cloud ink canvas */}
       <canvas
         ref={canvasRef}
@@ -575,14 +567,12 @@ export function LeadershipImpactInkSection() {
         aria-hidden
       />
 
-      {/* Solid #cc5503 bokeh finish layer locked in once ink fills viewport */}
+      {/* Orange bokeh background finish locked in once ink fills viewport */}
       <div
         data-orange-finish
-        className="pointer-events-none absolute inset-0 opacity-0 motion-reduce:hidden"
+        className="pointer-events-none absolute inset-0 bg-[#cc5503] bg-[url('/images/background-image/about-orange-bg-mobile.webp')] bg-cover bg-center bg-no-repeat opacity-0 sm:bg-[url('/images/background-image/about-orange-bg.webp')] motion-reduce:hidden"
         aria-hidden
-      >
-        <OrangeBokehLayers />
-      </div>
+      />
 
       {/* Beat 1: Stronger industry headline + three floating polaroids */}
       <div
