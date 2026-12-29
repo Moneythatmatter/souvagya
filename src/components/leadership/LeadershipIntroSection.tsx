@@ -290,8 +290,8 @@ export function LeadershipIntroSection() {
           alt=""
           width={2172}
           height={724}
-          className="pointer-events-none absolute inset-x-0 bottom-0 sm:bottom-[-8%] h-auto w-full object-cover object-bottom select-none"
-          sizes="100vw"
+          className="pointer-events-none absolute bottom-0 left-1/2 h-auto w-[185%] max-w-none -translate-x-1/2 object-cover object-bottom select-none sm:inset-x-0 sm:bottom-[-8%] sm:left-0 sm:w-full sm:translate-x-0"
+          sizes="(max-width: 639px) 185vw, 100vw"
         />
       </div>
 

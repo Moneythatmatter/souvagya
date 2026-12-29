@@ -130,17 +130,18 @@ export function LeadershipVisionBeatContent() {
         data-rise
         className="mx-auto max-w-[50rem] text-[clamp(1rem,1.4vw,20px)] leading-[1.65] text-[#6a6a6a]"
       >
-        His work connects developers, partners, destinations, and the ambition
-        to create
+        His work connects developers, partners,
+        <br />
+        destinations, and the ambition to create
       </p>
       <h2
         data-gsap-reveal
-        className="mx-auto mt-2 font-[family-name:var(--font-poppins)] text-[clamp(1.45rem,3.3vw,48px)] leading-[1.15] font-normal tracking-tight"
+        className="mx-auto mt-2 font-[family-name:var(--font-poppins)] text-[clamp(1.45rem,3.3vw,48px)] leading-[1.15] font-normal tracking-tight text-balance"
       >
-        <span className="block">
+        <span className="inline sm:block">
           <SplitJumpText segments={REFLECT_LINE_1} />
-        </span>
-        <span className="block">
+        </span>{" "}
+        <span className="inline sm:block">
           <SplitJumpText segments={REFLECT_LINE_2} />
         </span>
       </h2>
@@ -625,7 +626,7 @@ export function LeadershipHospitalitySection({
       {/* Beat 4: In-place transition into Regional Vision statement */}
       <div
         data-guest-beat-4
-        className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-6 pt-0 pb-[18svh] text-center opacity-0 sm:justify-start sm:pt-[8svh] sm:pb-0 lg:px-10 lg:pt-[9svh] motion-reduce:hidden"
+        className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-6 pt-0 pb-[36svh] text-center opacity-0 sm:justify-start sm:pt-[8svh] sm:pb-0 lg:px-10 lg:pt-[9svh] motion-reduce:hidden"
       >
         <Image
           data-rise
@@ -633,7 +634,7 @@ export function LeadershipHospitalitySection({
           alt=""
           width={1752}
           height={897}
-          className="pointer-events-none absolute bottom-0 left-1/2 z-0 h-auto w-[138%] max-w-none -translate-x-1/2 object-contain object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] sm:bottom-[-8%] sm:w-[78%] sm:max-w-[1040px] lg:bottom-[-10%] lg:w-[68%]"
+          className="pointer-events-none absolute bottom-[14svh] left-1/2 z-0 h-auto w-[138%] max-w-none -translate-x-1/2 object-contain object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] sm:bottom-[-8%] sm:w-[78%] sm:max-w-[1040px] lg:bottom-[-10%] lg:w-[68%]"
           sizes="(max-width: 639px) 138vw, (max-width: 1023px) 78vw, 1040px"
           aria-hidden
         />
