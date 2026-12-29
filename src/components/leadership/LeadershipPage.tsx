@@ -146,17 +146,17 @@ export function LeadershipPage() {
         </section>
 
         {/* Odisha continuation */}
-        <section className="relative overflow-hidden bg-white px-6 pt-0 pb-28 sm:pb-36 lg:px-10 lg:pt-2 lg:pb-44 motion-reduce:py-16 lg:motion-reduce:pb-44">
+        <section className="relative overflow-hidden bg-white px-6 pt-14 pb-28 sm:pt-20 sm:pb-36 lg:px-10 lg:pt-28 lg:pb-44 motion-reduce:py-16 lg:motion-reduce:pb-44">
           <Image
             src="/images/background-image/leadership/08-Odisha-Lion-and-Jagannath-Temple.webp"
             alt=""
             width={2167}
             height={726}
-            className="pointer-events-none absolute inset-x-0 bottom-[-3%] sm:bottom-[-20%] z-0 h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 sm:bottom-[-16%] z-0 h-auto w-full object-contain object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)]"
             sizes="100vw"
             aria-hidden
           />
-          <div className="relative z-10 mx-auto grid max-w-[1160px] items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="relative z-10 mx-auto grid max-w-[1220px] items-center gap-10 lg:grid-cols-2 lg:gap-12">
             <figure className="relative justify-self-center lg:justify-self-start">
               <Image
                 src="/images/leadership-chariot.webp"
@@ -168,14 +168,14 @@ export function LeadershipPage() {
                 sizes="546px"
               />
               <figcaption
-                className="mt-2 text-center font-[family-name:var(--font-fasthand)] text-[32px] sm:text-[36px] lg:pointer-events-none lg:absolute lg:top-full lg:inset-x-0 lg:mt-3"
+                className="mt-2 text-center font-[family-name:var(--font-fasthand)] text-[32px] sm:text-[36px] lg:hidden"
                 style={{ color: accent }}
               >
                 A global perspective. Local roots.
               </figcaption>
             </figure>
-            <div className="max-w-[42rem]">
-              <h2 className="font-[family-name:var(--font-poppins)] text-[clamp(1.45rem,3vw,46px)] leading-[1.08] font-normal tracking-tight text-[#111]">
+            <div className="max-w-[44rem]">
+              <h2 className="font-[family-name:var(--font-poppins)] text-[clamp(2rem,4.1vw,60px)] leading-[1.06] font-normal tracking-tight text-[#111]">
                 <span className="block sm:whitespace-nowrap">
                   Every <span style={{ color: accent }}>destination</span> has
                 </span>
@@ -183,10 +183,16 @@ export function LeadershipPage() {
                   a story worth sharing.
                 </span>
               </h2>
-              <p className="mt-5 max-w-[32rem] text-[15px] leading-[1.65] text-[#6a6a6a] sm:text-[16px]">
+              <p className="mt-5 max-w-[34rem] text-[15.5px] leading-[1.6] text-[#6a6a6a] sm:text-[18px]">
                 Dr. Mohapatra has advocated for hospitality investment and development
                 that could bring greater recognition to the state while supporting its
                 economic growth.
+              </p>
+              <p
+                className="mt-7 hidden font-[family-name:var(--font-fasthand)] text-[40px] leading-tight lg:block"
+                style={{ color: accent }}
+              >
+                A global perspective. Local roots.
               </p>
             </div>
           </div>
