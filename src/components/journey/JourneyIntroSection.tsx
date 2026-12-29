@@ -202,15 +202,15 @@ export function JourneyIntroSection() {
   return (
     <section
       ref={stageRef}
-      className="relative  flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-[linear-gradient(180deg,#fcf9f4_0%,#faf4ec_55%,#f8f0e6_100%)]! bg-cover bg-center bg-no-repeat px-6 py-0 text-center lg:h-[100svh] lg:px-10 motion-reduce:block motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:py-20"
+      className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-[linear-gradient(180deg,#fcf9f4_0%,#faf4ec_55%,#f8f0e6_100%)]! bg-cover bg-center bg-no-repeat px-6 py-0 text-center lg:h-[100svh] lg:px-10 motion-reduce:block motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:py-20"
     >
       <Image
         src="/images/background-image/journey/02-Journey-Hospitality-Resort-Panorama.webp"
         alt=""
         width={2172}
         height={724}
-        className="pointer-events-none absolute bottom-0 left-1/2 z-[1] h-auto w-[155%] max-w-none -translate-x-1/2 object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] sm:bottom-[-2%] sm:max-h-[60svh] sm:w-full sm:object-contain sm:object-bottom lg:bottom-[-3%] lg:max-h-[59svh]"
-        sizes="(max-width: 640px) 155vw, 100vw"
+        className="pointer-events-none absolute top-[67%] left-1/2 z-[1] h-auto w-[180%] max-w-none -translate-x-1/2 -translate-y-1/2 object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] sm:top-auto sm:bottom-[-2%] sm:max-h-[60svh] sm:w-full sm:translate-y-0 sm:object-contain sm:object-bottom lg:bottom-[-3%] lg:max-h-[59svh]"
+        sizes="(max-width: 640px) 180vw, 100vw"
         aria-hidden
       />
 
