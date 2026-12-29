@@ -276,7 +276,7 @@ export function LeadershipIntroSection() {
         alt=""
         width={1774}
         height={887}
-        className="pointer-events-none absolute inset-x-0 bottom-0 sm:bottom-[-14%] z-[2] h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 sm:bottom-[-44%] z-[2] h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)]"
         sizes="90vw"
         aria-hidden
       />
@@ -299,12 +299,14 @@ export function LeadershipIntroSection() {
 
       {/* Trailing frames (Beat 1 left -> right, Beat 2 right -> left) */}
       <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden motion-reduce:hidden">
-        {LEFT_TRAIL_ITEMS.map((item, i) => (
-          <TrailNode key={`lead-left-${i}`} item={item} attr="data-left-arc" />
-        ))}
-        {RIGHT_TRAIL_ITEMS.map((item, i) => (
-          <TrailNode key={`lead-right-${i}`} item={item} attr="data-right-arc" />
-        ))}
+        <div className="relative h-full w-full -translate-y-[8svh] sm:-translate-y-[12svh]">
+          {LEFT_TRAIL_ITEMS.map((item, i) => (
+            <TrailNode key={`lead-left-${i}`} item={item} attr="data-left-arc" />
+          ))}
+          {RIGHT_TRAIL_ITEMS.map((item, i) => (
+            <TrailNode key={`lead-right-${i}`} item={item} attr="data-right-arc" />
+          ))}
+        </div>
       </div>
 
       {/* Beat 1: Name + Managing Director subtitle */}
