@@ -11,7 +11,6 @@ import {
   type TextSegment,
   TrailNode,
 } from "@/components/home/StoryScrollTrail";
-import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -36,10 +35,10 @@ const PLACE_STORY_SEGMENTS: TextSegment[] = [
   },
 ];
 
-const FOUR_COUNTRIES_LINE_1: TextSegment[] = [
-  { text: "Four countries.", accent: true },
+const FOUR_COUNTRIES_SEGMENTS: TextSegment[] = [
+  { text: "Four countries. ", accent: true },
+  { text: "One evolving vision." },
 ];
-const FOUR_COUNTRIES_LINE_2: TextSegment[] = [{ text: "One evolving vision." }];
 
 const REFLECT_LINE_1: TextSegment[] = [
   { text: "hospitality experiences that reflect", accent: true },
@@ -74,18 +73,13 @@ export function LeadershipCountriesBeatContent({
     <div className="mx-auto flex w-full max-w-6xl flex-col items-center text-center">
       <h2
         data-gsap-reveal
-        className="font-[family-name:var(--font-poppins)] text-[clamp(1.65rem,3.6vw,54px)] leading-[1.06] font-normal tracking-tight text-[#111]"
+        className="font-[family-name:var(--font-poppins)] text-[clamp(1.85rem,4.1vw,62px)] leading-[1.08] font-normal tracking-tight text-[#111] lg:whitespace-nowrap"
       >
-        <span className="block">
-          <SplitJumpText segments={FOUR_COUNTRIES_LINE_1} />
-        </span>
-        <span className="block">
-          <SplitJumpText segments={FOUR_COUNTRIES_LINE_2} />
-        </span>
+        <SplitJumpText segments={FOUR_COUNTRIES_SEGMENTS} />
       </h2>
       <p
         data-rise
-        className="mx-auto mt-3 max-w-[44rem] text-[clamp(0.95rem,1.8vw,24px)] leading-[1.45] text-[#6a6a6a] sm:mt-5"
+        className="mx-auto mt-3 max-w-[52rem] text-[clamp(0.9rem,1.75vw,22px)] leading-[1.45] text-[#6a6a6a] sm:mt-5"
       >
         At Atmosphere Core, Dr. Mohapatra leads regional business development and
         expansion, bringing international hospitality brands into new markets.
@@ -113,13 +107,13 @@ export function LeadershipCountriesBeatContent({
           </li>
         ))}
       </ul>
-      <p
+      {/* <p
         data-rise
         className="mt-6 font-[family-name:var(--font-fasthand)] text-[clamp(1.65rem,3.2vw,40px)] leading-none sm:mt-10"
         style={{ color: accent }}
       >
         explore the four markets
-      </p>
+      </p> */}
     </div>
   );
 }
@@ -129,14 +123,14 @@ export function LeadershipVisionBeatContent() {
     <div className="mx-auto flex w-full max-w-5xl flex-col items-center text-center">
       <p
         data-rise
-        className="mx-auto max-w-[34rem] text-[clamp(1rem,1.4vw,20px)] leading-[1.65] text-[#6a6a6a]"
+        className="mx-auto max-w-[50rem] text-[clamp(1rem,1.4vw,20px)] leading-[1.65] text-[#6a6a6a]"
       >
         His work connects developers, partners, destinations, and the ambition
         to create
       </p>
       <h2
         data-gsap-reveal
-        className="mx-auto mt-5 font-[family-name:var(--font-poppins)] text-[clamp(1.45rem,3.3vw,48px)] leading-[1.15] font-normal tracking-tight"
+        className="mx-auto mt-2 font-[family-name:var(--font-poppins)] text-[clamp(1.45rem,3.3vw,48px)] leading-[1.15] font-normal tracking-tight"
       >
         <span className="block">
           <SplitJumpText segments={REFLECT_LINE_1} />
@@ -151,18 +145,11 @@ export function LeadershipVisionBeatContent() {
 
 export function LeadershipOdishaBeatContent() {
   return (
-    <div className="mx-auto grid w-full max-w-[1160px] items-center gap-6 text-left lg:grid-cols-2 lg:gap-16">
-      <div className="relative max-w-[42rem]">
-        <p
-          data-rise
-          className="pointer-events-none hidden font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,4vw,4rem)] leading-none text-[#e2e2e2] opacity-55 sm:absolute sm:bottom-full sm:left-0 sm:mb-3 sm:block"
-          aria-hidden
-        >
-          <CalligraphySignature text="roots" />
-        </p>
+    <div className="mx-auto grid w-full max-w-[1220px] items-center gap-6 text-left lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-12">
+      <div className="relative max-w-[44rem]">
         <h2
           data-gsap-reveal
-          className="relative font-[family-name:var(--font-poppins)] text-[clamp(1.5rem,3.1vw,46px)] leading-[1.08] font-normal tracking-tight text-[#111]"
+          className="relative font-[family-name:var(--font-poppins)] text-[clamp(2rem,4.1vw,60px)] leading-[1.06] font-normal tracking-tight text-[#111]"
         >
           <span className="block sm:whitespace-nowrap">
             <SplitJumpText segments={ODISHA_LINE_1} />
@@ -173,14 +160,14 @@ export function LeadershipOdishaBeatContent() {
         </h2>
         <p
           data-rise
-          className="mt-3 text-[12px] font-semibold tracking-[0.12em] uppercase sm:mt-5 sm:text-[13px]"
+          className="mt-4 text-[13px] font-semibold tracking-[0.07em] uppercase sm:mt-5 sm:text-[13.5px] lg:whitespace-nowrap lg:text-[14px]"
           style={{ color: accent }}
         >
           The Oberoi Group · Early luxury hospitality experience
         </p>
         <p
           data-rise
-          className="mt-2.5 max-w-[28rem] text-[14px] leading-[1.6] text-[#6a6a6a] sm:mt-4 sm:text-[16px]"
+          className="mt-3 max-w-[33rem] text-[15.5px] leading-[1.6] text-[#6a6a6a] sm:mt-4 sm:text-[18px]"
         >
           From the heritage of Konark to the natural beauty of Chilika, Odisha
           offers a distinctive combination of culture, landscape and tourism
@@ -200,7 +187,7 @@ export function LeadershipOdishaBeatContent() {
           sizes="(max-width: 1023px) 86vw, 540px"
         />
         <figcaption
-          className="mt-1 pr-2 text-right font-[family-name:var(--font-fasthand)] text-[1.5rem] sm:text-[2rem] lg:pointer-events-none lg:absolute lg:top-full lg:right-2 lg:mt-2 lg:pr-0 lg:text-[36px]"
+          className="mt-1 pr-2 text-right font-[family-name:var(--font-fasthand)] text-[1.75rem] sm:text-[2.25rem] lg:pointer-events-none lg:absolute lg:top-full lg:right-2 lg:mt-2 lg:pr-0 lg:text-[40px]"
           style={{ color: accent }}
         >
           rooted in Odisha...
@@ -641,8 +628,8 @@ export function LeadershipHospitalitySection({
           alt=""
           width={1752}
           height={897}
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] sm:-bottom-[12%]"
-          sizes="100vw"
+          className="pointer-events-none absolute bottom-0 left-1/2 z-0 h-auto w-[92%] max-w-[1040px] -translate-x-1/2 object-contain object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] sm:bottom-[-8%] sm:w-[78%] lg:bottom-[-10%] lg:w-[68%]"
+          sizes="(max-width: 639px) 92vw, (max-width: 1023px) 78vw, 1040px"
           aria-hidden
         />
         <div className="relative z-10 w-full">
@@ -653,7 +640,7 @@ export function LeadershipHospitalitySection({
       {/* Beat 5: In-place transition into Odisha */}
       <div
         data-guest-beat-5
-        className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-6 pt-8 pb-20 opacity-0 sm:pb-28 lg:px-10 lg:pb-36 motion-reduce:hidden"
+        className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-6 pt-8 pb-32 opacity-0 sm:pb-44 lg:items-start lg:px-10 lg:pt-[11svh] lg:pb-0 motion-reduce:hidden"
       >
         <Image
           data-rise
