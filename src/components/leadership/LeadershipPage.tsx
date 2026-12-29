@@ -114,15 +114,15 @@ export function LeadershipPage() {
             </div>
           </section>
 
-          <div className="relative z-[2] flex w-full justify-center bg-transparent pt-0 sm:pt-2">
-            <div className="relative aspect-[717/877] w-[min(88vw,calc(70svh*0.817),490px)] overflow-hidden">
+          <div className="relative z-[2] flex w-full justify-center bg-transparent px-4 pt-6 pb-8 sm:pt-8 sm:pb-10">
+            <div className="relative aspect-[4/3] w-[min(78vw,440px)] overflow-hidden sm:aspect-[16/11] sm:w-[min(70vw,480px)]">
               <Image
-                src="/images/hero-main.webp"
+                src="/images/leadership/Screenshot_20260828_091634_Photos.jpg"
                 alt="Dr. Souvagya Mohapatra"
                 fill
                 priority
-                className="object-contain object-top [mask-image:linear-gradient(to_bottom,#000_78%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,#000_78%,transparent_100%)]"
-                sizes="(max-width: 640px) 88vw, 490px"
+                className="object-cover object-[50%_18%] [mask-image:linear-gradient(to_bottom,#000_78%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,#000_78%,transparent_100%)]"
+                sizes="(max-width: 640px) 78vw, 480px"
               />
             </div>
           </div>
