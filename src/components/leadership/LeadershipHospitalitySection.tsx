@@ -35,10 +35,10 @@ const PLACE_STORY_SEGMENTS: TextSegment[] = [
   },
 ];
 
-const FOUR_COUNTRIES_SEGMENTS: TextSegment[] = [
-  { text: "Four countries. ", accent: true },
-  { text: "One evolving vision." },
+const FOUR_COUNTRIES_LINE_1: TextSegment[] = [
+  { text: "Four countries.", accent: true },
 ];
+const FOUR_COUNTRIES_LINE_2: TextSegment[] = [{ text: "One evolving vision." }];
 
 const REFLECT_LINE_1: TextSegment[] = [
   { text: "hospitality experiences that reflect", accent: true },
@@ -73,13 +73,18 @@ export function LeadershipCountriesBeatContent({
     <div className="mx-auto flex w-full max-w-6xl flex-col items-center text-center">
       <h2
         data-gsap-reveal
-        className="font-[family-name:var(--font-poppins)] text-[clamp(1.85rem,4.1vw,62px)] leading-[1.08] font-normal tracking-tight text-[#111] lg:whitespace-nowrap"
+        className="font-[family-name:var(--font-poppins)] text-[clamp(2.3rem,4.2vw,64px)]! leading-[1.08] font-normal tracking-tight text-[#111] lg:whitespace-nowrap"
       >
-        <SplitJumpText segments={FOUR_COUNTRIES_SEGMENTS} />
+        <span className="block lg:inline">
+          <SplitJumpText segments={FOUR_COUNTRIES_LINE_1} />
+        </span>{" "}
+        <span className="block lg:inline">
+          <SplitJumpText segments={FOUR_COUNTRIES_LINE_2} />
+        </span>
       </h2>
       <p
         data-rise
-        className="mx-auto mt-3 max-w-[52rem] text-[clamp(0.9rem,1.75vw,22px)] leading-[1.45] text-[#6a6a6a] sm:mt-5"
+        className="mx-auto mt-5 max-w-[52rem] text-[clamp(1.12rem,1.75vw,22px)]! leading-[1.48] text-[#6a6a6a] sm:mt-6"
       >
         At Atmosphere Core, Dr. Mohapatra leads regional business development and
         expansion, bringing international hospitality brands into new markets.
