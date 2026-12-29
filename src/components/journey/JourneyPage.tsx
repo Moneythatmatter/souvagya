@@ -269,7 +269,7 @@ function ChapterRow({
       {"framed" in chapter && chapter.framed ? (
         <div
           ref={frameRef}
-          className={`my-5 inline-block bg-white p-[8px] shadow-[0_14px_30px_rgba(34,26,18,0.16)] sm:p-[10px] ${chapter.tilt === "right" ? "rotate-[4deg]" : "-rotate-[4deg]"
+          className={`my-4 inline-block w-[min(68vw,430px)] bg-white p-[7px] shadow-[0_14px_30px_rgba(34,26,18,0.16)] sm:my-5 sm:p-[9px] lg:w-[430px] ${chapter.tilt === "right" ? "rotate-[4deg]" : "-rotate-[4deg]"
             }`}
         >
           <Image
@@ -277,20 +277,19 @@ function ChapterRow({
             alt={chapter.imageAlt}
             width={chapter.imageWidth}
             height={chapter.imageHeight}
-            className="block h-auto w-[min(78vw,430px)] object-cover"
-            sizes="(max-width: 767px) 78vw, 430px"
+            className="block h-auto w-full object-cover"
+            sizes="(max-width: 1023px) 68vw, 430px"
           />
         </div>
       ) : (
-        <div ref={frameRef}>
+        <div ref={frameRef} className="w-[min(86vw,545px)]">
           <Image
             src={chapter.image}
             alt={chapter.imageAlt}
             width={chapter.imageWidth}
             height={chapter.imageHeight}
-            className="max-w-full object-contain max-[767px]:!h-auto max-[767px]:!w-full"
-            style={{ width: "545.61px", height: "447.22px" }}
-            sizes="546px"
+            className="block h-auto w-full object-contain"
+            sizes="(max-width: 767px) 86vw, 546px"
           />
         </div>
       )}
