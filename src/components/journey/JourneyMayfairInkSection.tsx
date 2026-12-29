@@ -155,7 +155,7 @@ export function JourneyNextChapterContent() {
       <div className="relative z-10 text-left lg:pl-10 xl:pl-14">
         <h2
           data-gsap-reveal
-          className="font-['Georgia','Times_New_Roman',Times,serif] text-[clamp(2.35rem,4.6vw,4.35rem)] leading-[1.06] font-normal tracking-[-0.025em] text-[#1e1d1b]"
+          className="font-['Georgia','Times_New_Roman',Times,serif] text-[clamp(2.55rem,4.9vw,4.75rem)]! leading-[1.06] font-normal tracking-[-0.025em] text-[#1e1d1b]"
         >
           <span className="block">
             <SplitJumpText segments={[{ text: "The next chapter" }]} />
@@ -187,14 +187,14 @@ export function JourneyNextChapterContent() {
       </div>
       <div
         data-stage-rise
-        className="relative z-0 flex justify-center lg:justify-end"
+        className="relative z-0 mt-6 flex justify-center sm:mt-8 lg:mt-0 lg:justify-end"
       >
         <Image
           src="/images/background-image/journey/OZEN-Mansion-Kolkata-Engraving-HD (1).png"
           alt="OZEN City Hotel illustration"
           width={1774}
           height={887}
-          className="h-auto w-[108%] max-w-[640px] object-contain mix-blend-multiply select-none sm:w-full lg:w-[114%] lg:max-w-none lg:translate-x-6 xl:w-[118%] xl:translate-x-10"
+          className="h-auto w-[120%] max-w-none shrink-0 object-contain mix-blend-multiply select-none sm:w-full sm:max-w-[680px] lg:w-[114%] lg:max-w-none lg:shrink lg:translate-x-6 xl:w-[118%] xl:translate-x-10"
           sizes="(max-width: 1024px) 100vw, 62vw"
         />
       </div>
@@ -633,7 +633,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
           </h2>
           <p
             data-mayfair-copy-item
-            className="mt-4 max-w-[34rem] text-[15px] leading-[1.65] text-white/90 opacity-0 sm:mt-6 sm:text-[16px] motion-reduce:opacity-100 motion-reduce:translate-y-0"
+            className="mt-4 max-w-[34rem] text-[18px] leading-[1.65] text-white/90 opacity-0 sm:mt-6 sm:text-[16px] motion-reduce:opacity-100 motion-reduce:translate-y-0"
           >
             As Executive Director, he entered the final chapter of his long
             association with MAYFAIR—a period during which he had witnessed
