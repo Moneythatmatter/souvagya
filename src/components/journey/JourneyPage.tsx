@@ -214,7 +214,7 @@ function ChapterCopy({
         <div>
           <div className="flex items-center gap-4">
             <p
-              className="shrink-0 font-['Georgia','Times_New_Roman',Times,serif] text-[2.85rem] leading-none font-bold tracking-tight sm:text-[3.5rem] lg:text-[4rem]"
+              className="shrink-0 font-inter text-[2.85rem] leading-none font-semibold tracking-tight sm:text-[3.5rem] lg:text-[4rem]"
               style={{ color: accent }}
             >
               {marker}
@@ -269,9 +269,8 @@ function ChapterRow({
       {"framed" in chapter && chapter.framed ? (
         <div
           ref={frameRef}
-          className={`my-5 inline-block bg-white p-[8px] shadow-[0_14px_30px_rgba(34,26,18,0.16)] sm:p-[10px] ${
-            chapter.tilt === "right" ? "rotate-[4deg]" : "-rotate-[4deg]"
-          }`}
+          className={`my-5 inline-block bg-white p-[8px] shadow-[0_14px_30px_rgba(34,26,18,0.16)] sm:p-[10px] ${chapter.tilt === "right" ? "rotate-[4deg]" : "-rotate-[4deg]"
+            }`}
         >
           <Image
             src={chapter.image}
