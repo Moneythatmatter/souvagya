@@ -382,40 +382,45 @@ export function LeadershipHospitalitySection({
       };
 
       let beat1Active = false;
+      let bgActive = false;
+
+      const setBgActive = (active: boolean, upward = false) => {
+        if (active === bgActive) return;
+        bgActive = active;
+        if (!beat1BgEl) return;
+        gsap.killTweensOf(beat1BgEl);
+        if (active) {
+          gsap.fromTo(
+            beat1BgEl,
+            { y: 28, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.56,
+              ease: "power2.out",
+              overwrite: true,
+            },
+          );
+        } else {
+          gsap.to(beat1BgEl, {
+            opacity: 0,
+            y: upward ? -24 : 0,
+            duration: 0.22,
+            ease: "power2.out",
+            onComplete: () => {
+              if (!bgActive) gsap.set(beat1BgEl, { y: 28 });
+            },
+          });
+        }
+      };
 
       const setBeat1Active = (active: boolean, upward = false) => {
         if (active === beat1Active) return;
         beat1Active = active;
         if (active) {
           beat1.show();
-          if (beat1BgEl) {
-            gsap.killTweensOf(beat1BgEl);
-            gsap.fromTo(
-              beat1BgEl,
-              { y: 28, opacity: 0 },
-              {
-                y: 0,
-                opacity: 1,
-                duration: 0.56,
-                ease: "power2.out",
-                overwrite: true,
-              },
-            );
-          }
         } else {
           beat1.hide(upward);
-          if (beat1BgEl) {
-            gsap.killTweensOf(beat1BgEl);
-            gsap.to(beat1BgEl, {
-              opacity: 0,
-              y: upward ? -24 : 0,
-              duration: 0.22,
-              ease: "power2.out",
-              onComplete: () => {
-                if (!beat1Active) gsap.set(beat1BgEl, { y: 28 });
-              },
-            });
-          }
         }
       };
 
@@ -424,6 +429,10 @@ export function LeadershipHospitalitySection({
         onUpdate: () => {
           const p = tl.progress();
           const rect = stage.getBoundingClientRect();
+
+          const inBgWindow =
+            p < BEAT_3_PROGRESS && rect.top <= window.innerHeight * 0.75;
+          setBgActive(inBgWindow, p >= BEAT_3_PROGRESS);
 
           const inBeat1Window =
             p < BEAT_2_PROGRESS && rect.top <= window.innerHeight * 0.75;
@@ -525,12 +534,15 @@ export function LeadershipHospitalitySection({
         invalidateOnRefresh: true,
         refreshPriority: 0,
         onEnter: () => {
+          if (tl.progress() < BEAT_3_PROGRESS) setBgActive(true);
           if (tl.progress() < BEAT_2_PROGRESS) setBeat1Active(true);
         },
         onEnterBack: () => {
+          if (tl.progress() < BEAT_3_PROGRESS) setBgActive(true);
           if (tl.progress() < BEAT_2_PROGRESS) setBeat1Active(true);
         },
         onLeaveBack: () => {
+          setBgActive(false, false);
           setBeat1Active(false, false);
         },
       });
@@ -565,7 +577,7 @@ export function LeadershipHospitalitySection({
           alt=""
           width={2172}
           height={724}
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 sm:bottom-[-12%] h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)]"
           sizes="100vw"
         />
       </div>
