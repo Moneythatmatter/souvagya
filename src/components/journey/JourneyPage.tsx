@@ -245,6 +245,126 @@ function ChapterCopy({
   );
 }
 
+function MobileChapterCard({
+  chapter,
+  index,
+}: {
+  chapter: (typeof earlyChapters)[number];
+  index: number;
+}) {
+  const lines = chapter.title.split("\n");
+  const compactMarker = chapter.marker.length <= 4;
+  const tiltRight = index % 2 === 1;
+
+  return (
+    <article className="relative overflow-visible rounded-[18px] border border-[#e5dbd0] bg-[#fcf9f4]/90 px-4 pt-5 pb-5 shadow-[0_2px_10px_rgba(120,78,42,0.04)]">
+      {/* Header: marker + title */}
+      {compactMarker ? (
+        <div className="flex items-stretch gap-3">
+          <p
+            className="shrink-0 self-center font-['Georgia','Times_New_Roman',Times,serif] text-[2.25rem] leading-none font-bold tracking-tight"
+            style={{ color: accent }}
+          >
+            {chapter.marker}
+          </p>
+          <span
+            className="my-1 w-[1px] shrink-0 rounded-full bg-[#cc5500]/35"
+            aria-hidden
+          />
+          <div
+            role="heading"
+            aria-level={3}
+            className="self-center font-['Georgia','Times_New_Roman',Times,serif] text-[1.15rem] leading-[1.18] font-normal tracking-[-0.01em] text-[#221f1c] text-balance"
+          >
+            {lines.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div>
+          <div className="flex items-center gap-3">
+            <p
+              className="shrink-0 font-['Georgia','Times_New_Roman',Times,serif] text-[2rem] leading-none font-bold tracking-tight"
+              style={{ color: accent }}
+            >
+              {chapter.marker}
+            </p>
+            <span
+              className="h-[1px] flex-1 bg-[#cc5500]/35"
+              aria-hidden
+            />
+          </div>
+          <div
+            role="heading"
+            aria-level={3}
+            className="mt-2 font-['Georgia','Times_New_Roman',Times,serif] text-[1.15rem] leading-[1.18] font-normal tracking-[-0.01em] text-[#221f1c] text-balance"
+          >
+            {lines.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Subtle curved orange underline */}
+      <svg
+        viewBox="0 0 120 10"
+        fill="none"
+        className="pointer-events-none mt-2.5 h-2 w-[82px]"
+        aria-hidden
+      >
+        <path
+          d="M2 8C34 2 84 2 118 6"
+          stroke={accent}
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeOpacity="0.72"
+        />
+      </svg>
+
+      {/* Body copy + tilted polaroid collage */}
+      <div className="mt-2.5 grid grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] items-start gap-2.5">
+        <div className="min-w-0 pr-0.5">
+          <p
+            className="text-[10.5px] font-semibold leading-[1.35] tracking-[0.04em] uppercase"
+            style={{ color: accent }}
+          >
+            {chapter.place}
+          </p>
+          <p className="mt-2.5 font-[family-name:var(--font-open-sans)] text-[12px] leading-[1.48] text-[#3d3630]">
+            {chapter.body}
+          </p>
+        </div>
+
+        <div className="relative -mr-2.5 mt-0.5 flex justify-end">
+          {/* Layered orange accent card peeking behind the Polaroid photo */}
+          <div
+            className={`pointer-events-none absolute top-[11%] right-[7%] bottom-[13%] left-[9%] rounded-[3px] ${
+              tiltRight
+                ? "rotate-[5deg] translate-y-[-3px] bg-[#f27a24]"
+                : "-rotate-[7deg] translate-y-[-4px] bg-[#f27a24]"
+            }`}
+            aria-hidden
+          />
+          <Image
+            src={chapter.image}
+            alt={chapter.imageAlt}
+            width={chapter.imageWidth}
+            height={chapter.imageHeight}
+            className="relative z-10 h-auto w-[114%] max-w-none object-contain drop-shadow-[0_6px_14px_rgba(65,38,18,0.12)]"
+            sizes="48vw"
+          />
+        </div>
+      </div>
+    </article>
+  );
+}
+
 function ChapterRow({
   chapter,
   imageOnLeft,
@@ -508,20 +628,121 @@ export function JourneyPage() {
       <main>
         <JourneyIntroSection />
 
-        <section className="relative z-20 overflow-x-clip bg-[linear-gradient(180deg,#fcf9f4_0%,#faf4ec_55%,#f8f0e6_100%)] px-6 pt-16 pb-20 sm:pt-24 lg:px-10 lg:pt-32 lg:pb-28">
+        <section className="relative z-20 overflow-x-clip bg-[linear-gradient(180deg,#fdfbf7_0%,#fbf5ec_58%,#f8efe3_100%)] px-4 pt-10 pb-24 sm:px-6 sm:pt-14 lg:bg-[linear-gradient(180deg,#fcf9f4_0%,#faf4ec_55%,#f8f0e6_100%)] lg:px-10 lg:pt-32 lg:pb-28">
+          {/* Mobile background resort panorama anchored top-right */}
           <Image
             src="/images/background-image/journey/02-Journey-Hospitality-Resort-Panorama.webp"
             alt=""
             width={2172}
             height={724}
-            className="pointer-events-none absolute top-[18rem] right-0 z-0 h-auto w-[78%] max-w-[680px] opacity-[0.18] mix-blend-multiply select-none lg:top-[10rem]"
-            sizes="(max-width: 1024px) 78vw, 680px"
+            className="pointer-events-none absolute top-4 -right-6 z-0 h-auto w-[72%] max-w-[340px] opacity-[0.42] mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,#000_62%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,#000_62%,transparent_100%)] lg:hidden"
+            sizes="72vw"
+            aria-hidden
+          />
+
+          {/* Mobile layout (< 1024px) */}
+          <div className="relative z-10 mx-auto max-w-[520px] lg:hidden">
+            <header className="px-2 pb-7">
+              <div
+                role="heading"
+                aria-level={2}
+                className="font-['Georgia','Times_New_Roman',Times,serif] tracking-[-0.02em]"
+              >
+                <span className="block text-[2.1rem] leading-[0.98] font-bold text-[#1f1c19]">
+                  The
+                </span>
+                <span
+                  className="block text-[2.75rem] leading-[0.95] font-bold"
+                  style={{ color: accent }}
+                >
+                  Journey
+                </span>
+              </div>
+
+              <svg
+                viewBox="0 0 180 12"
+                fill="none"
+                className="pointer-events-none mt-2 h-2.5 w-[108px]"
+                aria-hidden
+              >
+                <path
+                  d="M2 9C48 2 126 2 178 7"
+                  stroke={accent}
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeOpacity="0.8"
+                />
+              </svg>
+
+              <p className="mt-3 max-w-[14rem] font-['Georgia','Times_New_Roman',Times,serif] text-[13.5px] leading-[1.38] text-[#35302b]">
+                Key milestones that shaped a lifelong pursuit in hospitality.
+              </p>
+            </header>
+
+            <div className="flex flex-col gap-4">
+              {earlyChapters.map((chapter, index) => (
+                <MobileChapterCard
+                  key={chapter.marker}
+                  chapter={chapter}
+                  index={index}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Mobile bottom soft layered orange waves */}
+          <svg
+            viewBox="0 0 390 64"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[54px] w-full sm:h-[68px] lg:hidden"
+            aria-hidden
+          >
+            <defs>
+              <linearGradient
+                id="journey-mobile-wave-back"
+                x1="0%"
+                y1="0%"
+                x2="0%"
+                y2="100%"
+              >
+                <stop offset="0%" stopColor="#f59a55" stopOpacity="0.45" />
+                <stop offset="100%" stopColor="#fdf6ee" stopOpacity="0.05" />
+              </linearGradient>
+              <linearGradient
+                id="journey-mobile-wave-front"
+                x1="0%"
+                y1="0%"
+                x2="0%"
+                y2="100%"
+              >
+                <stop offset="0%" stopColor="#ee7b2d" stopOpacity="0.6" />
+                <stop offset="100%" stopColor="#fbe3cb" stopOpacity="0.12" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M0 30C68 10 132 52 214 34C282 19 332 4 390 18V64H0V30Z"
+              fill="url(#journey-mobile-wave-back)"
+            />
+            <path
+              d="M0 44C78 24 148 56 232 32C302 12 346 22 390 36V64H0V44Z"
+              fill="url(#journey-mobile-wave-front)"
+            />
+          </svg>
+
+          {/* Desktop layout (>= 1024px) */}
+          <Image
+            src="/images/background-image/journey/02-Journey-Hospitality-Resort-Panorama.webp"
+            alt=""
+            width={2172}
+            height={724}
+            className="pointer-events-none absolute top-[10rem] right-0 z-0 hidden h-auto w-[78%] max-w-[680px] opacity-[0.18] mix-blend-multiply select-none lg:block"
+            sizes="680px"
             aria-hidden
           />
 
           <div
             ref={timelineRef}
-            className="relative z-10 mx-auto max-w-[1320px] overflow-visible pt-4 pb-16 lg:pb-20"
+            className="relative z-10 mx-auto hidden max-w-[1320px] overflow-visible pt-4 pb-20 lg:block"
           >
             <TimelineScrollCurve
               containerRef={timelineRef}
