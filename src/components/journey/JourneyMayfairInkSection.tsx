@@ -611,7 +611,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
       {/* Stage 1: MAYFAIR copy + photo */}
       <div
         data-mayfair-stage
-        className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 self-start pt-10 will-change-transform sm:gap-14 sm:pt-14 lg:grid-cols-2 lg:gap-16 lg:self-center lg:pt-0 motion-reduce:opacity-100"
+        className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 self-start pt-10 will-change-transform sm:gap-14 sm:pt-14 lg:max-w-[1220px] lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] lg:gap-12 lg:self-center lg:pt-0 motion-reduce:opacity-100"
       >
         <div>
           <p
@@ -623,13 +623,17 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
           <h2
             data-gsap-reveal
             data-mayfair-copy-item
-            className="mt-3 text-[clamp(2rem,4.9vw,84px)] leading-[1.05] font-normal tracking-tight opacity-0 sm:mt-5 motion-reduce:opacity-100 motion-reduce:translate-y-0"
+            className="mt-3 text-[clamp(2rem,4.9vw,80px)] leading-[1.06] font-normal tracking-tight opacity-0 sm:mt-5 lg:text-[clamp(2rem,4vw,62px)] motion-reduce:opacity-100 motion-reduce:translate-y-0"
           >
-            Twenty-six years. From operations to executive leadership.
+            <span className="lg:block">Twenty-six years.</span>{" "}
+            <span className="lg:block">From operations to</span>{" "}
+            <span className="lg:block lg:whitespace-nowrap">
+              executive leadership.
+            </span>
           </h2>
           <p
             data-mayfair-copy-item
-            className="mt-4 text-[15px] leading-[1.65] text-white/90 opacity-0 sm:mt-6 sm:text-[16px] motion-reduce:opacity-100 motion-reduce:translate-y-0"
+            className="mt-4 max-w-[34rem] text-[15px] leading-[1.65] text-white/90 opacity-0 sm:mt-6 sm:text-[16px] motion-reduce:opacity-100 motion-reduce:translate-y-0"
           >
             As Executive Director, he entered the final chapter of his long
             association with MAYFAIR—a period during which he had witnessed
