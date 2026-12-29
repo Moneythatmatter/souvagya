@@ -32,7 +32,6 @@ const FOCUS_AREAS = [
     num: "03",
     title: "Hospitality Education",
     body: "Professional involvement with institutions and initiatives supporting future hospitality talent.",
-    emphasized: true,
   },
   {
     num: "04",
@@ -638,7 +637,7 @@ export function LeadershipImpactInkSection() {
           alt=""
           width={2172}
           height={724}
-          className="pointer-events-none absolute inset-x-0 bottom-0 sm:bottom-[-14%] z-0 h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 sm:bottom-[-22%] z-0 h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)]"
           sizes="100vw"
           aria-hidden
         />

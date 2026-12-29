@@ -264,7 +264,7 @@ export function LeadershipIntroSection() {
   return (
     <section
       ref={stageRef}
-      className="relative flex min-h-[100svh] w-full flex-col items-center justify-start overflow-hidden bg-[#e5e5e5] bg-cover bg-center bg-no-repeat px-6 pt-[12svh] text-center sm:pt-[11svh] lg:h-[100svh] lg:px-10 motion-reduce:block motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:py-20"
+      className="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden bg-[#e5e5e5] bg-cover bg-center bg-no-repeat px-6 pt-0 pb-[46svh] text-center sm:justify-start sm:pt-[11svh] sm:pb-0 lg:h-[100svh] lg:px-10 motion-reduce:block motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:py-20"
       style={{
         backgroundImage: "url('/images/background-image/about-bg.webp')",
       }}
@@ -274,7 +274,7 @@ export function LeadershipIntroSection() {
         alt=""
         width={1774}
         height={887}
-        className="pointer-events-none absolute inset-x-0 bottom-0 sm:bottom-[-44%] z-[2] h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)]"
+        className="pointer-events-none absolute inset-x-0 bottom-[12svh] sm:bottom-[-44%] z-[2] h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)]"
         sizes="90vw"
         aria-hidden
       />
@@ -297,7 +297,7 @@ export function LeadershipIntroSection() {
 
       {/* Trailing frames (Beat 1 left -> right, Beat 2 right -> left) */}
       <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden motion-reduce:hidden">
-        <div className="relative h-full w-full -translate-y-[8svh] sm:-translate-y-[12svh]">
+        <div className="relative h-full w-full translate-y-[2svh] sm:-translate-y-[12svh]">
           {LEFT_TRAIL_ITEMS.map((item, i) => (
             <TrailNode key={`lead-left-${i}`} item={item} attr="data-left-arc" />
           ))}
