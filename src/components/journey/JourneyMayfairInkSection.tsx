@@ -133,15 +133,15 @@ export function JourneyDoctorateContent() {
       </div>
 
       {/* Building sketch below the content */}
-      <div className="mt-10 flex justify-center sm:mt-12 lg:mt-10">
+      <div className="mt-12 flex justify-center sm:mt-14 lg:mt-14 xl:mt-16">
         <Image
           data-stage-rise
           src="/images/background-image/journey/05-Recognition-Facade-and-Laurels.webp"
           alt=""
           width={2172}
           height={724}
-          className="pointer-events-none h-auto w-[105%] max-w-[460px] object-contain opacity-85 mix-blend-multiply select-none sm:w-[76%] sm:max-w-[580px] lg:w-[62%] lg:max-w-[700px]"
-          sizes="(max-width: 640px) 105vw, (max-width: 1024px) 76vw, 700px"
+          className="pointer-events-none h-auto w-[108%] max-w-[500px] object-contain opacity-85 mix-blend-multiply select-none sm:w-[84%] sm:max-w-[660px] lg:w-[74%] lg:max-w-[840px]"
+          sizes="(max-width: 640px) 108vw, (max-width: 1024px) 84vw, 840px"
           aria-hidden
         />
       </div>
@@ -689,7 +689,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
       {/* Stage 3: In-place Doctorate Recognition */}
       <div
         data-doctorate-stage
-        className="pointer-events-none absolute inset-0 z-30 flex items-start justify-center overflow-hidden px-6 pt-12 pb-8 opacity-0 motion-reduce:hidden sm:pt-14 lg:items-center lg:px-10 lg:py-10"
+        className="pointer-events-none absolute inset-0 z-30 flex items-start justify-center overflow-hidden px-6 pt-12 pb-8 opacity-0 motion-reduce:hidden sm:pt-14 lg:items-center lg:px-10 lg:py-6"
       >
         <JourneyDoctorateContent />
       </div>
