@@ -15,7 +15,7 @@ import {
 gsap.registerPlugin(ScrollTrigger);
 
 const accent = "#cc5500";
-const linkedInUrl = "https://www.linkedin.com/";
+const linkedInUrl = "https://www.linkedin.com/in/iamsouvagyamohapatra";
 
 function isSignatureText(text: string): text is SignatureText {
   return text in SIGNATURE_LINES;
