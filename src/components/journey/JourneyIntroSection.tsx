@@ -214,10 +214,10 @@ export function JourneyIntroSection() {
         aria-hidden
       />
 
-      {/* Crossfade to pure white for Beat 2 so unpinning flows straight into the white timeline */}
+      {/* Crossfade to warm ivory (#fcf9f4) for Beat 2 so unpinning flows seamlessly into the timeline */}
       <div
         data-white-finish
-        className="pointer-events-none absolute inset-0 z-[2] bg-white opacity-0 motion-reduce:hidden"
+        className="pointer-events-none absolute inset-0 z-[2] bg-[#fcf9f4] opacity-0 motion-reduce:hidden"
         aria-hidden
       />
 
@@ -253,7 +253,7 @@ export function JourneyIntroSection() {
       {/* Beat 2: In-place instant transition into The Early Chapters */}
       <div
         data-beat-2
-        className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 px-6 pb-[22svh] text-center sm:gap-0 sm:pb-40 lg:pb-48 motion-reduce:relative motion-reduce:pointer-events-auto motion-reduce:mt-16 motion-reduce:bg-white motion-reduce:pt-12 motion-reduce:pb-44 lg:motion-reduce:pb-64"
+        className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 px-6 pb-[22svh] text-center sm:gap-0 sm:pb-40 lg:pb-48 motion-reduce:relative motion-reduce:pointer-events-auto motion-reduce:mt-16 motion-reduce:bg-[#fcf9f4] motion-reduce:pt-12 motion-reduce:pb-44 lg:motion-reduce:pb-64"
       >
         <Image
           data-rise
