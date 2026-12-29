@@ -113,7 +113,7 @@ export function LeadershipIntroSection() {
 
     const mm = gsap.matchMedia();
 
-    const setup = (isMobile: boolean) => {
+    const setup = () => {
       const beat1El = stage.querySelector<HTMLElement>("[data-beat-1]");
       const beat2El = stage.querySelector<HTMLElement>("[data-beat-2]");
       const whiteFinish = stage.querySelector<HTMLElement>("[data-white-finish]");
@@ -184,24 +184,22 @@ export function LeadershipIntroSection() {
 
       tl.to({}, { duration: 1 }, 0);
 
-      // Beat 1 trail: left-to-right sweep on tablet/desktop (matches About page mobile behavior)
-      if (!isMobile) {
-        leftEls.forEach((el, i) => {
-          const laneY = LEFT_TRAIL_ITEMS[i]?.laneY ?? 0.08;
-          const proxy = { p: 0 };
-          tl.to(
-            proxy,
-            {
-              p: 1,
-              duration: 0.14,
-              onUpdate: () => {
-                applySweepArcFrame(el, proxy.p, laneY, 1, W, H);
-              },
+      // Beat 1 trail: left-to-right sweep across viewport
+      leftEls.forEach((el, i) => {
+        const laneY = LEFT_TRAIL_ITEMS[i]?.laneY ?? 0.08;
+        const proxy = { p: 0 };
+        tl.to(
+          proxy,
+          {
+            p: 1,
+            duration: 0.14,
+            onUpdate: () => {
+              applySweepArcFrame(el, proxy.p, laneY, 1, W, H);
             },
-            0.02 + i * 0.028,
-          );
-        });
-      }
+          },
+          0.02 + i * 0.028,
+        );
+      });
 
       if (whiteFinish) {
         tl.to(
@@ -257,8 +255,8 @@ export function LeadershipIntroSection() {
       requestAnimationFrame(() => ScrollTrigger.refresh());
     };
 
-    mm.add("(max-width: 639px)", () => setup(true));
-    mm.add("(min-width: 640px)", () => setup(false));
+    mm.add("(max-width: 639px)", () => setup());
+    mm.add("(min-width: 640px)", () => setup());
 
     return () => mm.revert();
   }, []);
