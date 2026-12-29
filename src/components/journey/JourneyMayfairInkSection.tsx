@@ -689,7 +689,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
       {/* Stage 3: In-place Doctorate Recognition */}
       <div
         data-doctorate-stage
-        className="pointer-events-none absolute inset-0 z-30 flex items-start justify-center overflow-hidden px-6 pt-12 pb-8 opacity-0 motion-reduce:hidden sm:pt-14 lg:items-center lg:px-10 lg:py-6"
+        className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center overflow-hidden px-6 py-8 opacity-0 motion-reduce:hidden lg:px-10 lg:py-6"
       >
         <JourneyDoctorateContent />
       </div>
@@ -697,7 +697,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
       {/* Stage 4: In-place Next Chapter (#f7f5f2) */}
       <div
         data-next-chapter-stage
-        className="pointer-events-none absolute inset-0 z-30 flex items-start justify-center overflow-hidden px-6 pt-14 pb-8 opacity-0 motion-reduce:hidden sm:pt-16 lg:items-center lg:px-10 lg:py-8"
+        className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center overflow-hidden px-6 py-8 opacity-0 motion-reduce:hidden lg:px-10 lg:py-8"
       >
         <JourneyNextChapterContent />
       </div>
