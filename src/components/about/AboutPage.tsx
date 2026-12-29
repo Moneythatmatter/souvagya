@@ -16,7 +16,7 @@ import { MeltyText } from "@/components/shared/MeltyText";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 
 const accent = "#cc5500";
-const linkedInUrl = "https://www.linkedin.com/";
+const linkedInUrl = "https://www.linkedin.com/in/iamsouvagyamohapatra";
 
 const regions = [
   { name: "India", image: "/images/leadership-india.webp", width: 324, height: 266 },
@@ -338,7 +338,7 @@ export function AboutPage() {
         </AboutGrayToWhiteTransition>
 
         <SiteFooter
-          mutedClassName="text-[#777]"
+          mutedClassName="text-[#3d3a36]"
           className="border-t border-[#ece7e4] bg-[#fcfaf9]"
         />
       </main>

@@ -33,7 +33,7 @@ export function PageFooter({
   closingClassName,
   imageClassName,
   footerClassName,
-  mutedClassName = "text-[#777]",
+  mutedClassName = "text-[#3d3a36]",
 }: PageFooterProps) {
   return (
     <div
