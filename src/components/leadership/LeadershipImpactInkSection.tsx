@@ -82,8 +82,9 @@ const COLLECTIVE_SEGMENTS: TextSegment[] = [
   { text: "The future of hospitality is a collective effort." },
 ];
 
-const INK_END_PROGRESS = 0.11;
-const BEAT_1_ENTER_PROGRESS = 0.1;
+const INK_START_PROGRESS = 0.045;
+const INK_SPAN_PROGRESS = 0.11;
+const BEAT_1_ENTER_PROGRESS = 0.15;
 const BEAT_1_EXIT_PROGRESS = 0.48;
 const BEAT_2_ENTER_PROGRESS = 0.49;
 const BEAT_2_EXIT_PROGRESS = 0.87;
@@ -209,7 +210,10 @@ export function LeadershipImpactInkSection() {
     ro.observe(stage);
 
     const drawCurrentFrame = (now: number) => {
-      const inkProgress = Math.min(1, Math.max(0, progress / INK_END_PROGRESS));
+      const inkProgress = Math.min(
+        1,
+        Math.max(0, (progress - INK_START_PROGRESS) / INK_SPAN_PROGRESS),
+      );
       renderOrangeInkClouds({
         ctx2d,
         buffer: inkBuffer,
@@ -477,7 +481,7 @@ export function LeadershipImpactInkSection() {
         ScrollTrigger.create({
           trigger: odishaContinuation,
           start: "bottom bottom",
-          end: () => `+=${Math.round(window.innerHeight * 0.95)}`,
+          end: () => `+=${Math.round(window.innerHeight * 1.15)}`,
           pin: true,
           pinSpacing: false,
           anticipatePin: 1,
@@ -493,7 +497,7 @@ export function LeadershipImpactInkSection() {
         tl.to(
           orangeFinish,
           { opacity: 1, duration: 0.04, ease: "sine.inOut" },
-          0.08,
+          0.125,
         );
       }
 

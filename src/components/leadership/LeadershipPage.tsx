@@ -160,7 +160,7 @@ export function LeadershipPage() {
             aria-hidden
           />
           <div className="relative z-10 mx-auto grid max-w-[1220px] items-center gap-10 lg:grid-cols-2 lg:gap-12">
-            <figure className="relative justify-self-center lg:justify-self-start">
+            <figure className="order-2 relative justify-self-center lg:order-1 lg:justify-self-start">
               <Image
                 src="/images/leadership-chariot.webp"
                 alt="Festival chariots in Odisha"
@@ -177,7 +177,7 @@ export function LeadershipPage() {
                 A global perspective. Local roots.
               </figcaption>
             </figure>
-            <div className="max-w-[44rem]">
+            <div className="order-1 max-w-[44rem] lg:order-2">
               <h2 className="font-[family-name:var(--font-poppins)] text-[clamp(2rem,4.1vw,60px)] leading-[1.06] font-normal tracking-tight text-[#111]">
                 <span className="block sm:whitespace-nowrap">
                   Every <span style={{ color: accent }}>destination</span> has
