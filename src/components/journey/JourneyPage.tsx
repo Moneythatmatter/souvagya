@@ -565,12 +565,7 @@ export function JourneyPage() {
           <JourneyDoctorateContent />
         </section>
 
-        <section className="relative hidden overflow-hidden bg-[#1c1c1c] px-6 py-16 text-white lg:px-10 lg:py-20 motion-reduce:block">
-          <div className="pointer-events-none absolute inset-0" aria-hidden>
-            <div className="absolute -top-40 -right-32 size-[34rem] rounded-full bg-[#111]" />
-            <div className="absolute -bottom-48 -left-24 size-[32rem] rounded-full bg-black/50" />
-            <div className="absolute top-1/3 right-[18%] size-72 rounded-full bg-white/[0.03]" />
-          </div>
+        <section className="relative hidden overflow-hidden bg-[#f7f5f2] px-6 py-16 text-[#222] lg:px-10 lg:py-20 motion-reduce:block">
           <JourneyNextChapterContent />
         </section>
 

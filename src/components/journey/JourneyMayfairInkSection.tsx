@@ -151,11 +151,11 @@ export function JourneyDoctorateContent() {
 
 export function JourneyNextChapterContent() {
   return (
-    <div className="relative mx-auto grid w-full max-w-6xl items-center gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12">
-      <div>
+    <div className="relative mx-auto grid w-full max-w-[1360px] items-center gap-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-6">
+      <div className="relative z-10 text-left">
         <h2
           data-gsap-reveal
-          className="font-[family-name:var(--font-poppins)] text-[2.45rem] leading-[1.04] font-normal tracking-tight text-white sm:text-[clamp(1.85rem,4.45vw,64px)] sm:leading-[1.02]"
+          className="font-['Georgia','Times_New_Roman',Times,serif] text-[clamp(2.35rem,4.6vw,4.35rem)] leading-[1.06] font-normal tracking-[-0.025em] text-[#1e1d1b]"
         >
           <span className="block">
             <SplitJumpText segments={[{ text: "The next chapter" }]} />
@@ -171,7 +171,7 @@ export function JourneyNextChapterContent() {
         </h2>
         <p
           data-stage-rise
-          className="mt-5 max-w-xl text-[17.5px] leading-[1.6] text-white/90 sm:mt-6 sm:text-[16px] sm:leading-[1.65]"
+          className="mt-5 max-w-[30rem] font-['Georgia','Times_New_Roman',Times,serif] text-[clamp(1rem,1.3vw,1.18rem)] leading-[1.6] text-[#3d3a36] sm:mt-6"
         >
           With four South Asian markets under his regional leadership, the
           focus remains on new destinations, partnerships, and the continued
@@ -179,20 +179,23 @@ export function JourneyNextChapterContent() {
         </p>
         <p
           data-stage-rise
-          className="mt-5 font-[family-name:var(--font-fasthand)] text-[36px] sm:mt-6 sm:text-[32px]"
+          className="mt-5 font-[family-name:var(--font-fasthand)] text-[34px] sm:mt-7 sm:text-[38px]"
           style={{ color: accent }}
         >
           still unfolding...
         </p>
       </div>
-      <div data-stage-rise className="flex justify-center lg:justify-end">
+      <div
+        data-stage-rise
+        className="relative z-0 flex justify-center lg:justify-end"
+      >
         <Image
-          src="/images/journey-next-chapter.webp"
-          alt="Souvagya Mohapatra with the team at OZEN Reserve Bolifushi"
-          width={518}
-          height={343}
-          className="h-auto w-full max-w-[520px] object-contain sm:max-h-[40svh] sm:w-auto lg:max-h-none lg:w-full"
-          sizes="(max-width: 1024px) 92vw, 520px"
+          src="/images/background-image/leadership/03-OZEN-City-Hotel.webp"
+          alt="OZEN City Hotel illustration"
+          width={1774}
+          height={887}
+          className="h-auto w-[108%] max-w-[640px] object-contain mix-blend-multiply select-none sm:w-full lg:w-[114%] lg:max-w-none lg:translate-x-6 xl:w-[118%] xl:translate-x-10"
+          sizes="(max-width: 1024px) 100vw, 62vw"
         />
       </div>
     </div>
@@ -381,7 +384,6 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
       const countriesGlow = stage.querySelector<HTMLElement>(
         "[data-countries-glow]",
       );
-      const nextGlow = stage.querySelector<HTMLElement>("[data-next-glow]");
 
       const countriesStage = stage.querySelector<HTMLElement>(
         "[data-countries-stage]",
@@ -407,7 +409,6 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
         gsap.set(countriesBg, { opacity: 0, backgroundColor: "#f4f4f4" });
       }
       if (countriesGlow) gsap.set(countriesGlow, { opacity: 1 });
-      if (nextGlow) gsap.set(nextGlow, { opacity: 0 });
 
       // Continuous weightless float loop for country illustrations (matches About page)
       countryFloats.forEach((target, index) => {
@@ -552,25 +553,11 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
           { backgroundColor: "#faf5ee", duration: 0.07, ease: "sine.inOut" },
           0.56,
         );
-        // Stage 3 -> Stage 4: Smooth background transition (#faf5ee -> #1c1c1c) for Next Chapter
+        // Stage 3 -> Stage 4: Smooth background transition (#faf5ee -> #f7f5f2) for Next Chapter
         tl.to(
           countriesBg,
-          { backgroundColor: "#1c1c1c", duration: 0.075, ease: "sine.inOut" },
+          { backgroundColor: "#f7f5f2", duration: 0.075, ease: "sine.inOut" },
           0.76,
-        );
-      }
-      if (countriesGlow) {
-        tl.to(
-          countriesGlow,
-          { opacity: 0, duration: 0.06, ease: "sine.inOut" },
-          0.76,
-        );
-      }
-      if (nextGlow) {
-        tl.to(
-          nextGlow,
-          { opacity: 1, duration: 0.075, ease: "sine.inOut" },
-          0.77,
         );
       }
 
@@ -657,7 +644,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
         </div>
       </div>
 
-      {/* Shared backdrop crossfading #cc5503 -> #f4f4f4 -> #e4e4e4 -> #1c1c1c */}
+      {/* Shared backdrop crossfading #cc5503 -> #f4f4f4 -> #faf5ee -> #f7f5f2 */}
       <div
         data-countries-bg
         className="pointer-events-none absolute inset-0 z-20 overflow-hidden bg-[#f4f4f4] opacity-0 motion-reduce:hidden"
@@ -665,14 +652,6 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
       >
         <div data-countries-glow className="pointer-events-none absolute inset-0">
           <CountriesBackdropGlow />
-        </div>
-        <div
-          data-next-glow
-          className="pointer-events-none absolute inset-0 opacity-0"
-        >
-          <div className="absolute -top-40 -right-32 size-[34rem] rounded-full bg-[#111]" />
-          <div className="absolute -bottom-48 -left-24 size-[32rem] rounded-full bg-black/50" />
-          <div className="absolute top-1/3 right-[18%] size-72 rounded-full bg-white/[0.03]" />
         </div>
       </div>
 
@@ -697,10 +676,10 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
         <JourneyDoctorateContent />
       </div>
 
-      {/* Stage 4: In-place Next Chapter (#1c1c1c) */}
+      {/* Stage 4: In-place Next Chapter (#f7f5f2) */}
       <div
         data-next-chapter-stage
-        className="pointer-events-none absolute inset-0 z-30 flex items-start justify-center px-6 pt-14 pb-8 opacity-0 motion-reduce:hidden sm:pt-16 lg:items-center lg:px-10 lg:py-8"
+        className="pointer-events-none absolute inset-0 z-30 flex items-start justify-center overflow-hidden px-6 pt-14 pb-8 opacity-0 motion-reduce:hidden sm:pt-16 lg:items-center lg:px-10 lg:py-8"
       >
         <JourneyNextChapterContent />
       </div>
