@@ -171,7 +171,7 @@ export function JourneyNextChapterContent() {
         </h2>
         <p
           data-stage-rise
-          className="mt-5 max-w-[30rem] font-['Georgia','Times_New_Roman',Times,serif] text-[clamp(1rem,1.3vw,1.18rem)] leading-[1.6] text-[#3d3a36] sm:mt-6"
+          className="mt-5 max-w-[30rem] font-[family-name:var(--font-open-sans)] text-[15.5px] sm:text-[16.5px] leading-[1.62] text-[#3d3a36] sm:mt-6"
         >
           With four South Asian markets under his regional leadership, the
           focus remains on new destinations, partnerships, and the continued
