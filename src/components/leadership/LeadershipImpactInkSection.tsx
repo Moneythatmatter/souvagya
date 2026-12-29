@@ -633,7 +633,7 @@ export function LeadershipImpactInkSection() {
       {/* Beat 3: In-place transition into Beyond Hotel Doors */}
       <div
         data-impact-beat-3
-        className="pointer-events-none absolute inset-0 z-40 flex items-center justify-center px-6 pt-8 pb-24 text-left text-[#222] opacity-0 sm:pb-32 lg:px-10 lg:pb-40 motion-reduce:relative motion-reduce:mt-20 motion-reduce:bg-white motion-reduce:pt-12 motion-reduce:pb-36 motion-reduce:opacity-100 lg:motion-reduce:pb-48"
+        className="pointer-events-none absolute inset-0 z-40 flex items-center justify-center px-6 pt-8 pb-36 text-left text-[#222] opacity-0 sm:pb-32 lg:px-10 lg:pb-40 motion-reduce:relative motion-reduce:mt-20 motion-reduce:bg-white motion-reduce:pt-12 motion-reduce:pb-36 motion-reduce:opacity-100 lg:motion-reduce:pb-48"
       >
         <Image
           data-focus-rise
@@ -641,8 +641,8 @@ export function LeadershipImpactInkSection() {
           alt=""
           width={2172}
           height={724}
-          className="pointer-events-none absolute inset-x-0 bottom-0 sm:bottom-[-22%] z-0 h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)]"
-          sizes="100vw"
+          className="pointer-events-none absolute bottom-[6svh] left-1/2 z-0 h-auto w-[138%] max-w-none -translate-x-1/2 object-contain object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] sm:inset-x-0 sm:bottom-[-22%] sm:left-0 sm:w-full sm:translate-x-0 sm:object-cover"
+          sizes="(max-width: 639px) 138vw, 100vw"
           aria-hidden
         />
         <div
