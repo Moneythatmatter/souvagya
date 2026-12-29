@@ -561,7 +561,10 @@ export function JourneyPage() {
       <main>
         <JourneyIntroSection />
 
-        <section className="relative z-20 overflow-x-clip bg-[linear-gradient(180deg,#fcf9f4_0%,#faf4ec_55%,#f8f0e6_100%)] px-6 pt-8 pb-20 sm:pt-12 lg:-mt-28 lg:px-10 lg:pt-2 lg:pb-28">
+        <section
+          id="early-chapters-section"
+          className="relative z-20 overflow-x-clip bg-[linear-gradient(180deg,#fcf9f4_0%,#faf4ec_55%,#f8f0e6_100%)] px-6 pt-8 pb-6 sm:pt-12 lg:-mt-28 lg:px-10 lg:pt-2 lg:pb-8"
+        >
           <Image
             src="/images/background-image/journey/02-Journey-Hospitality-Resort-Panorama.webp"
             alt=""
@@ -574,7 +577,7 @@ export function JourneyPage() {
 
           <div
             ref={timelineRef}
-            className="relative z-10 mx-auto max-w-[1320px] overflow-visible pt-0 pb-16 lg:pb-20"
+            className="relative z-10 mx-auto max-w-[1320px] overflow-visible pt-0 pb-4 lg:pb-6"
           >
             <TimelineScrollCurve
               containerRef={timelineRef}

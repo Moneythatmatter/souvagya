@@ -19,7 +19,7 @@ import { SplitJumpText } from "@/components/home/StoryScrollTrail";
 gsap.registerPlugin(ScrollTrigger);
 
 const accent = "#cc5500";
-const INK_END_PROGRESS = 0.17;
+const INK_END_PROGRESS = 0.11;
 const COUNTRIES_ENTER_PROGRESS = 0.41;
 const COUNTRIES_EXIT_PROGRESS = 0.6;
 const DOCTORATE_ENTER_PROGRESS = 0.6;
@@ -331,7 +331,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
     ro.observe(stage);
 
     const drawCurrentFrame = (now: number) => {
-      const inkProgress = progress / INK_END_PROGRESS;
+      const inkProgress = Math.min(1, Math.max(0, progress / INK_END_PROGRESS));
       renderOrangeInkClouds({
         ctx2d,
         buffer: inkBuffer,
@@ -493,19 +493,36 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
         },
       });
 
+      // Pin the preceding early-chapters section in place while the orange ink sweeps over the full screen
+      const earlyChaptersSection = document.getElementById(
+        "early-chapters-section",
+      );
+      if (earlyChaptersSection) {
+        ScrollTrigger.create({
+          trigger: earlyChaptersSection,
+          start: "bottom bottom",
+          end: () => `+=${Math.round(window.innerHeight * 0.95)}`,
+          pin: true,
+          pinSpacing: false,
+          anticipatePin: 1,
+          refreshPriority: 0,
+          invalidateOnRefresh: true,
+        });
+      }
+
       // Dummy span mapping 0 -> 1 cleanly across the full pinned scroll range
       tl.to({}, { duration: 1 }, 0);
 
-      // Lock in solid #cc5503 finish as cloud ink sweeps bottom-to-top
+      // Lock in solid #cc5503 finish once the ink clouds cover the full viewport
       if (orangeFinish) {
         tl.to(
           orangeFinish,
-          { opacity: 1, duration: 0.05, ease: "sine.inOut" },
-          0.09,
+          { opacity: 1, duration: 0.04, ease: "sine.inOut" },
+          0.08,
         );
       }
 
-      // Reveal MAYFAIR copy & portrait immediately as the orange ink rises
+      // Reveal MAYFAIR copy & portrait once the orange ink covers the chapter behind it
       if (copyEls.length > 0) {
         tl.to(
           copyEls,
@@ -516,7 +533,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
             stagger: 0.004,
             ease: "power2.out",
           },
-          0.025,
+          0.055,
         );
       }
       if (imageEl) {
@@ -529,7 +546,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
             duration: 0.05,
             ease: "power2.out",
           },
-          0.025,
+          0.055,
         );
       }
 
@@ -575,7 +592,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
   return (
     <section
       ref={stageRef}
-      className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-white px-6 py-8 text-white lg:h-[100svh] lg:px-10 lg:py-0 motion-reduce:h-auto motion-reduce:bg-[#cc5503] motion-reduce:bg-[url('/images/background-image/about-orange-bg-mobile.webp')] motion-reduce:sm:bg-[url('/images/background-image/about-orange-bg.webp')] motion-reduce:bg-cover motion-reduce:bg-center motion-reduce:bg-no-repeat motion-reduce:py-16 lg:motion-reduce:py-24"
+      className="relative z-30 -mt-[100svh] flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-transparent px-6 py-8 text-white lg:h-[100svh] lg:px-10 lg:py-0 motion-reduce:mt-0 motion-reduce:h-auto motion-reduce:bg-[#cc5503] motion-reduce:bg-[url('/images/background-image/about-orange-bg-mobile.webp')] motion-reduce:sm:bg-[url('/images/background-image/about-orange-bg.webp')] motion-reduce:bg-cover motion-reduce:bg-center motion-reduce:bg-no-repeat motion-reduce:py-16 lg:motion-reduce:py-24"
     >
       {/* Hardware-blurred 2D fractal orange cloud ink canvas */}
       <canvas
