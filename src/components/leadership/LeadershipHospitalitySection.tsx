@@ -564,8 +564,8 @@ export function LeadershipHospitalitySection({
           alt=""
           width={2172}
           height={724}
-          className="pointer-events-none absolute inset-x-0 bottom-0 sm:bottom-[-12%] h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)]"
-          sizes="100vw"
+          className="pointer-events-none absolute bottom-0 left-1/2 h-auto w-[160%] max-w-none -translate-x-1/2 object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] sm:inset-x-0 sm:bottom-[-12%] sm:left-0 sm:w-full sm:translate-x-0"
+          sizes="(max-width: 639px) 160vw, 100vw"
         />
       </div>
 
@@ -603,7 +603,7 @@ export function LeadershipHospitalitySection({
       >
         <h2
           data-gsap-reveal
-          className="max-w-[28ch] font-[family-name:var(--font-poppins)] text-[clamp(1.25rem,2.4vw,2.2rem)] font-normal leading-[1.25] tracking-tight text-[#1a1a1a]"
+          className="max-w-[28ch] font-[family-name:var(--font-poppins)] text-[1.45rem]! font-normal leading-[1.3] tracking-tight text-[#1a1a1a] sm:text-[clamp(1.25rem,2.4vw,2.2rem)] sm:leading-[1.25]"
         >
           <SplitJumpText segments={PLACE_STORY_SEGMENTS} />
         </h2>
