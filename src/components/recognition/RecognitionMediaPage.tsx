@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { BlogsMediaSection } from "@/components/blogs/BlogsMediaSection";
 import { Navbar } from "@/components/home/Navbar";
 import { StoryPortraitReveal } from "@/components/home/StoryPortraitReveal";
 import { MediaStoriesGrid } from "@/components/recognition/MediaStoriesGrid";
@@ -109,6 +110,8 @@ export function RecognitionMediaPage() {
             </div>
           </div>
         </section> */}
+
+        <BlogsMediaSection />
 
       </main>
 

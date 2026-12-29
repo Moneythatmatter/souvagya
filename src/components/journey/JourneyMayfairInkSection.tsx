@@ -151,8 +151,8 @@ export function JourneyDoctorateContent() {
 
 export function JourneyNextChapterContent() {
   return (
-    <div className="relative mx-auto grid w-full max-w-[1360px] items-center gap-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-6">
-      <div className="relative z-10 text-left">
+    <div className="relative mx-auto grid w-full max-w-[1360px] items-center gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-6">
+      <div className="relative z-10 text-left lg:pl-10 xl:pl-14">
         <h2
           data-gsap-reveal
           className="font-['Georgia','Times_New_Roman',Times,serif] text-[clamp(2.35rem,4.6vw,4.35rem)] leading-[1.06] font-normal tracking-[-0.025em] text-[#1e1d1b]"
@@ -171,7 +171,7 @@ export function JourneyNextChapterContent() {
         </h2>
         <p
           data-stage-rise
-          className="mt-5 max-w-[30rem] font-['Georgia','Times_New_Roman',Times,serif] text-[clamp(1rem,1.3vw,1.18rem)] leading-[1.6] text-[#3d3a36] sm:mt-6"
+          className="mt-5 max-w-[30rem] font-[family-name:var(--font-open-sans)] text-[15.5px] sm:text-[16.5px] leading-[1.62] text-[#3d3a36] sm:mt-6"
         >
           With four South Asian markets under his regional leadership, the
           focus remains on new destinations, partnerships, and the continued
@@ -190,7 +190,7 @@ export function JourneyNextChapterContent() {
         className="relative z-0 flex justify-center lg:justify-end"
       >
         <Image
-          src="/images/background-image/leadership/03-OZEN-City-Hotel.webp"
+          src="/images/background-image/journey/OZEN-Mansion-Kolkata-Engraving-HD (1).png"
           alt="OZEN City Hotel illustration"
           width={1774}
           height={887}
@@ -575,7 +575,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
   return (
     <section
       ref={stageRef}
-      className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-white px-6 py-8 text-white lg:h-[100svh] lg:px-10 lg:py-0 motion-reduce:h-auto motion-reduce:bg-[#cc5503] motion-reduce:bg-[url('/images/background-image/about-orange-bg.webp')] motion-reduce:bg-cover motion-reduce:bg-center motion-reduce:bg-no-repeat motion-reduce:py-16 lg:motion-reduce:py-24"
+      className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-white px-6 py-8 text-white lg:h-[100svh] lg:px-10 lg:py-0 motion-reduce:h-auto motion-reduce:bg-[#cc5503] motion-reduce:bg-[url('/images/background-image/about-orange-bg-mobile.webp')] motion-reduce:sm:bg-[url('/images/background-image/about-orange-bg.webp')] motion-reduce:bg-cover motion-reduce:bg-center motion-reduce:bg-no-repeat motion-reduce:py-16 lg:motion-reduce:py-24"
     >
       {/* Hardware-blurred 2D fractal orange cloud ink canvas */}
       <canvas
@@ -587,10 +587,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
       {/* Orange bokeh finish layer locked in once ink sweep fills viewport */}
       <div
         data-orange-finish
-        className="pointer-events-none absolute inset-0 bg-[#cc5503] bg-cover bg-center bg-no-repeat opacity-0 motion-reduce:hidden"
-        style={{
-          backgroundImage: "url('/images/background-image/about-orange-bg.webp')",
-        }}
+        className="pointer-events-none absolute inset-0 bg-[#cc5503] bg-[url('/images/background-image/about-orange-bg-mobile.webp')] bg-cover bg-center bg-no-repeat opacity-0 sm:bg-[url('/images/background-image/about-orange-bg.webp')] motion-reduce:hidden"
         aria-hidden
       />
 

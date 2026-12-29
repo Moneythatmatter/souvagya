@@ -44,12 +44,12 @@ function smoothSpline(knots: Point[]) {
   return d;
 }
 
-function buildCornerPath(dots: Point[]) {
+function buildCornerPath(dots: Point[], start?: Point) {
   if (dots.length === 0) return "";
 
   const first = dots[0];
   const last = dots[dots.length - 1];
-  const knots: Point[] = [{ x: first.x - 36, y: first.y - 120 }];
+  const knots: Point[] = [start ?? { x: first.x - 36, y: first.y - 120 }];
 
   for (let i = 0; i < dots.length; i++) {
     knots.push(dots[i]);
@@ -74,11 +74,11 @@ function buildCornerPath(dots: Point[]) {
 
 const earlyChapters = [
   {
-    marker: "01",
-    title: "Every journey has a\nstarting point.",
-    place: "THE OBEROI GROUP · EARLY LUXURY HOSPITALITY EXPERIENCE",
-    body: "His introduction to luxury hospitality began with The Oberoi Group, where he developed his early professional experience in the industry.",
-    caption: "the foundations",
+    marker: "1994-1997",
+    title: "The first chapter",
+    place: "MAYFAIR ROULKELA",
+    body: "Hotel operations laid the foundation: understanding the guest, supporting the team, and learning how a hotel works.",
+    caption: "the first chapter",
     tilt: "left" as const,
     image: "/images/journey-foundations.webp",
     imageAlt: "Wooden resort and pool deck at sunset",
@@ -87,11 +87,11 @@ const earlyChapters = [
     captionRotate: -8,
   },
   {
-    marker: "1994",
-    title: "A new beginning. A lasting association.",
-    place: "MAYFAIR HOTELS & RESORTS · MANAGER – OPERATIONS",
-    body: "Joining MAYFAIR as Manager — Operations marked the beginning of a professional relationship that would span more than two decades.",
-    caption: "a lasting association",
+    marker: "1997–1998",
+    title: "Growing into responsibility",
+    place: "MAYFAIR Darjeeling",
+    body: "Management roles across Darjeeling to broaden his experience across destinations.",
+    caption: "growing into responsibility",
     tilt: "right" as const,
     image: "/images/journey-association.webp",
     imageAlt: "White resort hotel and pool at dusk",
@@ -100,11 +100,11 @@ const earlyChapters = [
     captionRotate: 8,
   },
   {
-    marker: "2000",
-    title: "From understanding a hotel to leading one.",
-    place: "MAYFAIR LAGOON, BHUBANESWAR · GENERAL MANAGER",
-    body: "Taking responsibility for an entire property brought a new perspective on people, guest experience, operations, and business performance.",
-    caption: "taking the lead",
+    marker: "1998–1999",
+    title: "Nostalgic Atmosphere",
+    place: "MAYFAIR ROULKELA",
+    body: "Greater responsibility brought a closer understanding of people, service, and everyday hotel performance.",
+    caption: "nostalgic atmosphere",
     tilt: "left" as const,
     image: "/images/journey-lead.webp",
     imageAlt: "Infinity pool overlooking the ocean",
@@ -113,13 +113,12 @@ const earlyChapters = [
     captionRotate: -8,
   },
   {
-    marker: "2005–10",
-    title: "The view expanded beyond a single property.",
-    place:
-      "MAYFAIR HOTELS & RESORTS • VICE PRESIDENT — SALES & MARKETING / EXECUTIVE VICE PRESIDENT — BUSINESS PLANNING & DEVELOPMENT",
-    body: "His responsibilities moved into sales, marketing, business planning, and development, connecting the operational side of hospitality with wider commercial strategy.",
-    caption: "a wider perspective",
-    tilt: "left" as const,
+    marker: "1999-2005",
+    title: "Leading a hotel",
+    place: "MAYFAIR Lagoon",
+    body: "As General Manager, he brought the whole picture together: teams, guest experiences, and business performance.",
+    caption: "leading a hotel",
+    tilt: "right" as const,
     image: "/images/journey-perspective.webp",
     imageAlt: "Meeting room prepared for planning",
     imageWidth: 693,
@@ -127,17 +126,45 @@ const earlyChapters = [
     captionRotate: 8,
   },
   {
-    marker: "2010",
-    title: "The responsibility grew with the organisation.",
-    place: "MAYFAIR HOTELS & RESORTS • CHIEF OPERATING OFFICER",
-    body: "Years of experience across hotels and business functions led to a broader executive role overseeing group operations.",
-    caption: "moving forward",
-    tilt: "right" as const,
+    marker: "2005–2010",
+    title: "Thinking beyond one property",
+    place: "MAYFAIR Hotels & Resorts",
+    body: "Advanced from Vice President — Sales & Marketing to Executive Vice President — Business Planning & Development, driving growth and strategy.",
+    caption: "a wider perspective",
+    tilt: "left" as const,
     image: "/images/journey-forward.webp",
     imageAlt: "Team working together around laptops",
     imageWidth: 686,
     imageHeight: 595,
     captionRotate: -8,
+  },
+  {
+    marker: "2010–2021",
+    title: "Helping lead the group",
+    place: "MAYFAIR Hotels & Resorts",
+    body: "As Chief Operating Officer and later Executive Director, operational experience met broader business leadership.",
+    caption: "helping lead the group",
+    tilt: "right" as const,
+    image: "/images/journey/mayfair-exterior.webp",
+    imageAlt: "MAYFAIR resort courtyard illuminated at dusk",
+    imageWidth: 1372,
+    imageHeight: 1190,
+    captionRotate: 8,
+    framed: true,
+  },
+  {
+    marker: "2021–Present",
+    title: "Opening a regional chapter",
+    place: "Atmosphere Core",
+    body: "Leading the group’s business across India, Nepal, Bhutan, and Sri Lanka.",
+    caption: "a regional chapter",
+    tilt: "left" as const,
+    image: "/images/journey/ozen-exterior.webp",
+    imageAlt: "OZEN Mansion illuminated at dusk with pool",
+    imageWidth: 1372,
+    imageHeight: 1190,
+    captionRotate: -8,
+    framed: true,
   },
 ];
 
@@ -187,16 +214,11 @@ function ChapterCopy({
         <div>
           <div className="flex items-center gap-4">
             <p
-              className="shrink-0 font-['Georgia','Times_New_Roman',Times,serif] text-[2.85rem] leading-none font-bold tracking-tight sm:text-[3.5rem] lg:text-[4rem]"
+              className="shrink-0 font-inter text-[2.85rem] leading-none font-semibold tracking-tight sm:text-[3.5rem] lg:text-[4rem]"
               style={{ color: accent }}
             >
               {marker}
             </p>
-            <span
-              className="h-[1px] flex-1 opacity-45"
-              style={{ backgroundColor: accent }}
-              aria-hidden
-            />
           </div>
           <h3 className="mt-3 font-['Georgia','Times_New_Roman',Times,serif] text-[1.65rem] leading-[1.12] font-normal tracking-tight text-[#221f1c] sm:text-[2.15rem] lg:text-[2.5rem]">
             {lines.map((line) => (
@@ -208,21 +230,7 @@ function ChapterCopy({
         </div>
       )}
 
-      {/* Delicate burnt-orange accent arc below the heading */}
-      <svg
-        viewBox="0 0 180 12"
-        fill="none"
-        className="pointer-events-none mt-3 h-2.5 w-[130px] sm:w-[155px]"
-        aria-hidden
-      >
-        <path
-          d="M2 10C48 2 126 2 178 8"
-          stroke={accent}
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeOpacity="0.82"
-        />
-      </svg>
+
 
       <p
         className="mt-4 text-[13.5px] font-semibold tracking-[0.09em] uppercase sm:text-[15px]"
@@ -258,17 +266,34 @@ function ChapterRow({
 }) {
   const photo = (
     <figure className="relative flex flex-col items-center">
-      <div ref={frameRef}>
-        <Image
-          src={chapter.image}
-          alt={chapter.imageAlt}
-          width={chapter.imageWidth}
-          height={chapter.imageHeight}
-          className="max-w-full object-contain max-[767px]:!h-auto max-[767px]:!w-full"
-          style={{ width: "545.61px", height: "447.22px" }}
-          sizes="546px"
-        />
-      </div>
+      {"framed" in chapter && chapter.framed ? (
+        <div
+          ref={frameRef}
+          className={`my-5 inline-block bg-white p-[8px] shadow-[0_14px_30px_rgba(34,26,18,0.16)] sm:p-[10px] ${chapter.tilt === "right" ? "rotate-[4deg]" : "-rotate-[4deg]"
+            }`}
+        >
+          <Image
+            src={chapter.image}
+            alt={chapter.imageAlt}
+            width={chapter.imageWidth}
+            height={chapter.imageHeight}
+            className="block h-auto w-[min(78vw,430px)] object-cover"
+            sizes="(max-width: 767px) 78vw, 430px"
+          />
+        </div>
+      ) : (
+        <div ref={frameRef}>
+          <Image
+            src={chapter.image}
+            alt={chapter.imageAlt}
+            width={chapter.imageWidth}
+            height={chapter.imageHeight}
+            className="max-w-full object-contain max-[767px]:!h-auto max-[767px]:!w-full"
+            style={{ width: "545.61px", height: "447.22px" }}
+            sizes="546px"
+          />
+        </div>
+      )}
       <div
         className="-mt-3 flex flex-col items-center sm:-mt-5"
         style={{ rotate: `${chapter.captionRotate}deg` }}
@@ -334,17 +359,19 @@ export function JourneyPage() {
     dots: Point[];
     width: number;
     height: number;
+    topBleed: number;
   }>({
     d: "",
     dots: [],
     width: 0,
     height: 0,
+    topBleed: 40,
   });
 
   const measure = useCallback(() => {
     const timeline = timelineRef.current;
     if (!timeline || window.innerWidth < 1024) {
-      setCurve({ d: "", dots: [], width: 0, height: 0 });
+      setCurve({ d: "", dots: [], width: 0, height: 0, topBleed: 40 });
       return;
     }
 
@@ -363,11 +390,37 @@ export function JourneyPage() {
       dots.push({ x, y });
     });
 
+    let start: Point | undefined;
+    const headingEl = document.getElementById("early-chapters-heading");
+    const introSection = headingEl?.closest("section");
+    if (headingEl && introSection && dots.length > 0) {
+      const pinSpacer = introSection.parentElement?.classList.contains(
+        "pin-spacer",
+      )
+        ? introSection.parentElement
+        : introSection;
+      const distFromIntroBottom =
+        introSection.getBoundingClientRect().bottom -
+        headingEl.getBoundingClientRect().bottom;
+      const startY =
+        pinSpacer.getBoundingClientRect().bottom -
+        distFromIntroBottom -
+        bounds.top +
+        14;
+      start = {
+        x: bounds.width / 2,
+        y: Math.min(startY, dots[0].y - 60),
+      };
+    }
+
+    const topBleed = start ? Math.max(40, Math.ceil(-start.y) + 40) : 40;
+
     setCurve({
-      d: buildCornerPath(dots),
+      d: buildCornerPath(dots, start),
       dots,
       width: bounds.width,
       height: bounds.height,
+      topBleed,
     });
   }, []);
 
@@ -508,7 +561,7 @@ export function JourneyPage() {
       <main>
         <JourneyIntroSection />
 
-        <section className="relative z-20 overflow-x-clip bg-[linear-gradient(180deg,#fcf9f4_0%,#faf4ec_55%,#f8f0e6_100%)] px-6 pt-16 pb-20 sm:pt-24 lg:px-10 lg:pt-32 lg:pb-28">
+        <section className="relative z-20 overflow-x-clip bg-[linear-gradient(180deg,#fcf9f4_0%,#faf4ec_55%,#f8f0e6_100%)] px-6 pt-8 pb-20 sm:pt-12 lg:-mt-28 lg:px-10 lg:pt-2 lg:pb-28">
           <Image
             src="/images/background-image/journey/02-Journey-Hospitality-Resort-Panorama.webp"
             alt=""
@@ -521,7 +574,7 @@ export function JourneyPage() {
 
           <div
             ref={timelineRef}
-            className="relative z-10 mx-auto max-w-[1320px] overflow-visible pt-4 pb-16 lg:pb-20"
+            className="relative z-10 mx-auto max-w-[1320px] overflow-visible pt-0 pb-16 lg:pb-20"
           >
             <TimelineScrollCurve
               containerRef={timelineRef}
@@ -533,6 +586,7 @@ export function JourneyPage() {
               strokeWidth={1.75}
               dotRadius={5}
               dashArray="6 8"
+              topBleed={curve.topBleed}
             />
 
             <div className="flex flex-col">
