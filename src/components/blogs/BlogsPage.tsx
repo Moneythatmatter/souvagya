@@ -1,6 +1,7 @@
 import Image from "next/image";
-import { BlogsComingSoonSection } from "@/components/blogs/BlogsComingSoonSection";
-import { BlogsInTheNewsSection } from "@/components/blogs/BlogsInTheNewsSection";
+// import { BlogsComingSoonSection } from "@/components/blogs/BlogsComingSoonSection";
+// import { BlogsInTheNewsSection } from "@/components/blogs/BlogsInTheNewsSection";
+import { BlogsMediaSection } from "@/components/blogs/BlogsMediaSection";
 import { Navbar } from "@/components/home/Navbar";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 import { MeltyText } from "@/components/shared/MeltyText";
@@ -91,9 +92,13 @@ export function BlogsPage() {
           />
         </section>
 
+        {/* Hidden (kept in codebase)
         <BlogsComingSoonSection />
 
         <BlogsInTheNewsSection />
+        */}
+
+        <BlogsMediaSection />
 
       </main>
 
