@@ -209,7 +209,7 @@ export function JourneyIntroSection() {
         alt=""
         width={2172}
         height={724}
-        className="pointer-events-none absolute bottom-0 left-1/2 z-[1] h-auto w-[155%] max-w-none -translate-x-1/2 object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] sm:bottom-[-2%] sm:max-h-[54svh] sm:w-full sm:object-contain sm:object-bottom lg:bottom-[-3%] lg:max-h-[52svh]"
+        className="pointer-events-none absolute bottom-0 left-1/2 z-[1] h-auto w-[155%] max-w-none -translate-x-1/2 object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] sm:bottom-[-2%] sm:max-h-[60svh] sm:w-full sm:object-contain sm:object-bottom lg:bottom-[-3%] lg:max-h-[59svh]"
         sizes="(max-width: 640px) 155vw, 100vw"
         aria-hidden
       />
