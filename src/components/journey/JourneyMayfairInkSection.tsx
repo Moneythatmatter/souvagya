@@ -151,8 +151,8 @@ export function JourneyDoctorateContent() {
 
 export function JourneyNextChapterContent() {
   return (
-    <div className="relative mx-auto grid w-full max-w-[1360px] items-center gap-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-6">
-      <div className="relative z-10 text-left">
+    <div className="relative mx-auto grid w-full max-w-[1360px] items-center gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-6">
+      <div className="relative z-10 text-left lg:pl-10 xl:pl-14">
         <h2
           data-gsap-reveal
           className="font-['Georgia','Times_New_Roman',Times,serif] text-[clamp(2.35rem,4.6vw,4.35rem)] leading-[1.06] font-normal tracking-[-0.025em] text-[#1e1d1b]"
@@ -190,7 +190,7 @@ export function JourneyNextChapterContent() {
         className="relative z-0 flex justify-center lg:justify-end"
       >
         <Image
-          src="/images/background-image/leadership/03-OZEN-City-Hotel.webp"
+          src="/images/background-image/journey/OZEN-Mansion-Kolkata-Engraving-HD (1).png"
           alt="OZEN City Hotel illustration"
           width={1774}
           height={887}
