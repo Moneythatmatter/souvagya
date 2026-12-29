@@ -264,21 +264,12 @@ export function LeadershipImpactInkSection() {
           beat1El.querySelectorAll<HTMLElement>("[data-polaroid-float]"),
         )
         : [];
-      const juryHeading = beat2El?.querySelector<HTMLElement>(
-        "[data-jury-heading]",
-      ) ?? null;
-      const juryExpand = beat2El?.querySelector<HTMLElement>(
-        "[data-jury-expand]",
-      ) ?? null;
-      const juryCaption = beat2El?.querySelector<HTMLElement>(
-        "[data-jury-caption]",
-      ) ?? null;
+      const juryImageEl =
+        beat2El?.querySelector<HTMLElement>("[data-jury-image]") ?? null;
       const whiteEnd = stage.querySelector<HTMLElement>("[data-white-end]");
 
       if (orangeFinish) gsap.set(orangeFinish, { opacity: 0 });
-      if (juryHeading) gsap.set(juryHeading, { y: 0, opacity: 1 });
-      if (juryCaption) gsap.set(juryCaption, { opacity: 1 });
-      if (juryExpand) gsap.set(juryExpand, { y: 0, scale: 1 });
+      if (juryImageEl) gsap.set(juryImageEl, { y: 72, opacity: 0 });
       if (whiteEnd) gsap.set(whiteEnd, { opacity: 0 });
 
       // Continuous floating + subtle alternating tilt on the three polaroid cards
@@ -304,13 +295,11 @@ export function LeadershipImpactInkSection() {
       });
 
       const beat1 = createImpactBeat(beat1El, "[data-polaroid-card]", 0.94);
-      const beat2 = createImpactBeat(
-        beat2El,
-        "[data-impact-rise], [data-jury-image]",
-      );
+      const beat2 = createImpactBeat(beat2El, "[data-impact-rise]");
       const beat3 = createImpactBeat(beat3El, "[data-focus-rise]");
       if (!beat1 || !beat2 || !beat3) return;
 
+      let beat2Shown = false;
       let beat3Active = false;
       let lastX: number | null = null;
       let lastY: number | null = null;
@@ -416,9 +405,38 @@ export function LeadershipImpactInkSection() {
           }
 
           if (p >= BEAT_2_ENTER_PROGRESS && p < BEAT_2_EXIT_PROGRESS) {
-            beat2.show();
-          } else {
+            if (!beat2Shown) {
+              beat2Shown = true;
+              beat2.show();
+              if (juryImageEl) {
+                gsap.killTweensOf(juryImageEl);
+                gsap.fromTo(
+                  juryImageEl,
+                  { y: 72, opacity: 0 },
+                  {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.95,
+                    ease: "power3.out",
+                    overwrite: true,
+                  },
+                );
+              }
+            }
+          } else if (beat2Shown) {
+            beat2Shown = false;
             beat2.hide(p >= BEAT_2_EXIT_PROGRESS);
+            if (juryImageEl) {
+              gsap.killTweensOf(juryImageEl);
+              gsap.to(juryImageEl, {
+                opacity: 0,
+                duration: 0.22,
+                ease: "power2.out",
+                onComplete: () => {
+                  if (!beat2Shown) gsap.set(juryImageEl, { y: 72 });
+                },
+              });
+            }
           }
 
           if (p >= BEAT_3_ENTER_PROGRESS) {
@@ -480,57 +498,7 @@ export function LeadershipImpactInkSection() {
         );
       }
 
-      // Beat 2 expansion: lift heading + caption cleanly while Jury photo scales edge-to-edge
-      if (juryHeading) {
-        tl.to(
-          juryHeading,
-          { y: -56, opacity: 0, duration: 0.055, ease: "power2.inOut" },
-          0.66,
-        );
-      }
-      if (juryCaption) {
-        tl.to(
-          juryCaption,
-          { opacity: 0, duration: 0.04, ease: "power2.inOut" },
-          0.66,
-        );
-      }
-      if (juryExpand && beat2El) {
-        const measureJuryTarget = () => {
-          const beatW = beat2El.offsetWidth;
-          const beatH = beat2El.offsetHeight;
-          const imgW = Math.max(1, juryExpand.offsetWidth);
-          const imgH = Math.max(1, juryExpand.offsetHeight);
-
-          let topWithinBeat = 0;
-          let el: HTMLElement | null = juryExpand;
-          while (el && el !== beat2El) {
-            topWithinBeat += el.offsetTop;
-            el = el.offsetParent as HTMLElement | null;
-          }
-
-          const scale = Math.max(beatW / imgW, beatH / imgH) * 1.02;
-          const scaledH = imgH * scale;
-          const extraH = Math.max(0, scaledH - beatH);
-          const imgCenterY = topWithinBeat + imgH / 2;
-          const y = beatH / 2 - imgCenterY + extraH * 0.25;
-          return { scale, y };
-        };
-
-        tl.to(
-          juryExpand,
-          {
-            scale: () => measureJuryTarget().scale,
-            y: () => measureJuryTarget().y,
-            force3D: true,
-            duration: 0.11,
-            ease: "sine.inOut",
-          },
-          0.66,
-        );
-      }
-
-      // Crossfade scaled photo straight into white Beat 3 (Beyond hotel doors) with zero empty pause
+      // Crossfade Beat 2 straight into white Beat 3 (Beyond hotel doors)
       if (whiteEnd) {
         tl.to(
           whiteEnd,
@@ -637,26 +605,18 @@ export function LeadershipImpactInkSection() {
           </h2>
         </div>
 
-        <div data-jury-image className="mt-6 will-change-transform sm:mt-8">
-          <div
-            data-jury-expand
-            className="relative mx-auto origin-center will-change-transform"
-          >
-            <Image
-              src="/images/leadership-jury.webp"
-              alt="Hotelier India Awards 2024 Grand Jury Meet"
-              width={844}
-              height={563}
-              className="mx-auto h-auto w-[min(88vw,60svh,760px)]"
-              sizes="100vw"
-            />
-            <p
-              data-jury-caption
-              className="pointer-events-none absolute bottom-[7%] -left-[2%] font-[family-name:var(--font-fasthand)] text-[clamp(1.35rem,3vw,40px)] leading-none text-white"
-            >
-              beyond the business
-            </p>
-          </div>
+        <div
+          data-jury-image
+          className="relative mx-auto mt-6 will-change-transform sm:mt-8"
+        >
+          <Image
+            src="/images/leadership-jury.webp"
+            alt="Hotelier India Awards 2024 Grand Jury Meet"
+            width={844}
+            height={563}
+            className="mx-auto h-auto w-[min(92vw,78svh,840px)]"
+            sizes="100vw"
+          />
         </div>
       </div>
 
