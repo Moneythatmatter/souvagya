@@ -202,10 +202,7 @@ export function JourneyIntroSection() {
   return (
     <section
       ref={stageRef}
-      className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-[#e5e5e5] bg-cover bg-center bg-no-repeat px-6 py-0 text-center lg:h-[100svh] lg:px-10 motion-reduce:block motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:py-20"
-      style={{
-        backgroundImage: "url('/images/background-image/about-bg.webp')",
-      }}
+      className="relative  flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-[linear-gradient(180deg,#fcf9f4_0%,#faf4ec_55%,#f8f0e6_100%)]! bg-cover bg-center bg-no-repeat px-6 py-0 text-center lg:h-[100svh] lg:px-10 motion-reduce:block motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:py-20"
     >
       <Image
         src="/images/background-image/journey/02-Journey-Hospitality-Resort-Panorama.webp"

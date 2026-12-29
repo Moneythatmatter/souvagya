@@ -913,7 +913,7 @@ export function AboutGroundUpSection({
             className="mx-auto flex w-full max-w-[92vw] flex-col items-center text-center"
           >
             <div>
-              <p className="text-center font-['Times_New_Roman',Times,serif] text-[clamp(1.35rem,5.2vw,50px)] leading-[1.2] font-bold text-white">
+              <p className="text-center font-['Times_New_Roman',Times,serif] text-[clamp(1.95rem,7.5vw,80px)] leading-[1.2] font-normal text-white">
                 <SplitLines lines={TODAY_LINES} desktopOnlyBreaks={false} />
               </p>
             </div>
