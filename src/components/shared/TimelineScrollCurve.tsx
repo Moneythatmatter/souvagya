@@ -20,6 +20,7 @@ type TimelineScrollCurveProps = {
   dotRadius?: number;
   dashArray?: string;
   showOnMobile?: boolean;
+  topBleed?: number;
 };
 
 /**
@@ -69,6 +70,7 @@ export function TimelineScrollCurve({
   dotRadius = 6.5,
   dashArray,
   showOnMobile = false,
+  topBleed = 40,
 }: TimelineScrollCurveProps) {
   const maskId = useId().replace(/:/g, "");
   const svgRef = useRef<SVGSVGElement>(null);
@@ -97,8 +99,12 @@ export function TimelineScrollCurve({
 
     const startPt = progressPath.getPointAtLength(0);
     const endPt = progressPath.getPointAtLength(totalLength);
-    const startY = Math.max(0, Math.round(startPt.y));
+    const startY = Math.round(startPt.y);
     const endY = Math.max(startY + 100, Math.round(endPt.y));
+    const startTrigger =
+      startY < 0 ? `top-=${Math.abs(startY)} 62%` : `top+=${startY} 62%`;
+    const endTrigger =
+      endY < 0 ? `top-=${Math.abs(endY)} 62%` : `top+=${endY} 62%`;
 
     const dotLengths = findDotLengths(progressPath, dots, totalLength);
     const activeState = dots.map(() => false);
@@ -125,8 +131,8 @@ export function TimelineScrollCurve({
         ease: "none",
         scrollTrigger: {
           trigger,
-          start: `top+=${startY} 62%`,
-          end: `top+=${endY} 62%`,
+          start: startTrigger,
+          end: endTrigger,
           scrub: 0.2,
           invalidateOnRefresh: true,
         },
@@ -180,9 +186,9 @@ export function TimelineScrollCurve({
             id={maskId}
             maskUnits="userSpaceOnUse"
             x={-40}
-            y={-40}
+            y={-Math.max(40, topBleed)}
             width={width + 80}
-            height={height + 80}
+            height={height + Math.max(40, topBleed) + 80}
           >
             <path
               ref={progressPathRef}

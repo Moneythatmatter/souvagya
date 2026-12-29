@@ -44,12 +44,12 @@ function smoothSpline(knots: Point[]) {
   return d;
 }
 
-function buildCornerPath(dots: Point[]) {
+function buildCornerPath(dots: Point[], start?: Point) {
   if (dots.length === 0) return "";
 
   const first = dots[0];
   const last = dots[dots.length - 1];
-  const knots: Point[] = [{ x: first.x - 36, y: first.y - 120 }];
+  const knots: Point[] = [start ?? { x: first.x - 36, y: first.y - 120 }];
 
   for (let i = 0; i < dots.length; i++) {
     knots.push(dots[i]);
@@ -208,21 +208,7 @@ function ChapterCopy({
         </div>
       )}
 
-      {/* Delicate burnt-orange accent arc below the heading */}
-      <svg
-        viewBox="0 0 180 12"
-        fill="none"
-        className="pointer-events-none mt-3 h-2.5 w-[130px] sm:w-[155px]"
-        aria-hidden
-      >
-        <path
-          d="M2 10C48 2 126 2 178 8"
-          stroke={accent}
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeOpacity="0.82"
-        />
-      </svg>
+
 
       <p
         className="mt-4 text-[13.5px] font-semibold tracking-[0.09em] uppercase sm:text-[15px]"
@@ -334,17 +320,19 @@ export function JourneyPage() {
     dots: Point[];
     width: number;
     height: number;
+    topBleed: number;
   }>({
     d: "",
     dots: [],
     width: 0,
     height: 0,
+    topBleed: 40,
   });
 
   const measure = useCallback(() => {
     const timeline = timelineRef.current;
     if (!timeline || window.innerWidth < 1024) {
-      setCurve({ d: "", dots: [], width: 0, height: 0 });
+      setCurve({ d: "", dots: [], width: 0, height: 0, topBleed: 40 });
       return;
     }
 
@@ -363,11 +351,37 @@ export function JourneyPage() {
       dots.push({ x, y });
     });
 
+    let start: Point | undefined;
+    const headingEl = document.getElementById("early-chapters-heading");
+    const introSection = headingEl?.closest("section");
+    if (headingEl && introSection && dots.length > 0) {
+      const pinSpacer = introSection.parentElement?.classList.contains(
+        "pin-spacer",
+      )
+        ? introSection.parentElement
+        : introSection;
+      const distFromIntroBottom =
+        introSection.getBoundingClientRect().bottom -
+        headingEl.getBoundingClientRect().bottom;
+      const startY =
+        pinSpacer.getBoundingClientRect().bottom -
+        distFromIntroBottom -
+        bounds.top +
+        14;
+      start = {
+        x: bounds.width / 2,
+        y: Math.min(startY, dots[0].y - 60),
+      };
+    }
+
+    const topBleed = start ? Math.max(40, Math.ceil(-start.y) + 40) : 40;
+
     setCurve({
-      d: buildCornerPath(dots),
+      d: buildCornerPath(dots, start),
       dots,
       width: bounds.width,
       height: bounds.height,
+      topBleed,
     });
   }, []);
 
@@ -508,7 +522,7 @@ export function JourneyPage() {
       <main>
         <JourneyIntroSection />
 
-        <section className="relative z-20 overflow-x-clip bg-[linear-gradient(180deg,#fcf9f4_0%,#faf4ec_55%,#f8f0e6_100%)] px-6 pt-16 pb-20 sm:pt-24 lg:px-10 lg:pt-32 lg:pb-28">
+        <section className="relative z-20 overflow-x-clip bg-[linear-gradient(180deg,#fcf9f4_0%,#faf4ec_55%,#f8f0e6_100%)] px-6 pt-8 pb-20 sm:pt-12 lg:-mt-28 lg:px-10 lg:pt-2 lg:pb-28">
           <Image
             src="/images/background-image/journey/02-Journey-Hospitality-Resort-Panorama.webp"
             alt=""
@@ -521,7 +535,7 @@ export function JourneyPage() {
 
           <div
             ref={timelineRef}
-            className="relative z-10 mx-auto max-w-[1320px] overflow-visible pt-4 pb-16 lg:pb-20"
+            className="relative z-10 mx-auto max-w-[1320px] overflow-visible pt-0 pb-16 lg:pb-20"
           >
             <TimelineScrollCurve
               containerRef={timelineRef}
@@ -533,6 +547,7 @@ export function JourneyPage() {
               strokeWidth={1.75}
               dotRadius={5}
               dashArray="6 8"
+              topBleed={curve.topBleed}
             />
 
             <div className="flex flex-col">
