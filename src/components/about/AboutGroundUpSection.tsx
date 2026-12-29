@@ -677,10 +677,7 @@ export function AboutGroundUpSection({
         {/* Crisp bokeh finish layer for the orange stages */}
         <div
           data-orange-finish
-          className="pointer-events-none absolute inset-0 bg-[#cc5503] bg-cover bg-center bg-no-repeat opacity-0 motion-reduce:hidden"
-          style={{
-            backgroundImage: "url('/images/background-image/about-orange-bg.webp')",
-          }}
+          className="pointer-events-none absolute inset-0 bg-[#cc5503] bg-[url('/images/background-image/about-orange-bg-mobile.webp')] bg-cover bg-center bg-no-repeat opacity-0 sm:bg-[url('/images/background-image/about-orange-bg.webp')] motion-reduce:hidden"
           aria-hidden
         />
 
