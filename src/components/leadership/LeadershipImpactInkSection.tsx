@@ -42,9 +42,9 @@ const FOCUS_AREAS = [
 
 const STORY_POLAROIDS = [
   {
-    src: "/images/leadership-polaroid-dinner.webp",
+    src: "/images/leadership-polaroid-dinner-fixed.png",
     alt: "Dinner with colleagues at a resort",
-    width: 542,
+    width: 572,
     height: 537,
   },
   {
