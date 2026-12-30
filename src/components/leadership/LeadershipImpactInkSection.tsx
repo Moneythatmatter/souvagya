@@ -54,8 +54,8 @@ const STORY_POLAROIDS = [
     height: 490,
   },
   {
-    src: "/images/leadership-polaroid-garden.webp",
-    alt: "Dr. Mohapatra in a resort garden",
+    src: "/images/leadership-polaroid-garden-group.png",
+    alt: "Dr. Souvagya Mohapatra with colleagues at a resort",
     width: 571,
     height: 550,
   },
