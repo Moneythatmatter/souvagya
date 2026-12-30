@@ -8,6 +8,7 @@ import {
   Poppins,
 } from "next/font/google";
 import "./globals.css";
+import { ScrollToTop } from "@/components/shared/ScrollToTop";
 import { TitleAppear } from "@/components/shared/TitleAppear";
 
 const geistSans = Geist({
@@ -54,9 +55,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} ${fasthand.variable} ${inter.variable} ${openSans.variable} ${poppins.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-[family-name:var(--font-poppins)]">
+        <ScrollToTop />
         <TitleAppear />
         {children}
       </body>
