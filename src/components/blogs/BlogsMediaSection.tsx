@@ -285,11 +285,10 @@ export function BlogsMediaSection() {
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setActive(filter)}
-                className={`cursor-pointer rounded-full border px-5 py-1.5 text-[13px] font-medium transition-colors duration-200 ${
-                  isActive
-                    ? "border-[#9e491c] bg-[#9e491c] text-white"
-                    : "border-[#d6d3cb] bg-[#f8f7f4] text-[#33302c] hover:border-[#9e491c]/55 hover:text-[#cc5500]"
-                }`}
+                className={`cursor-pointer rounded-full border px-5 py-1.5 text-[13px] font-medium transition-colors duration-200 ${isActive
+                  ? "border-[#9e491c] bg-[#9e491c] text-white"
+                  : "border-[#d6d3cb] bg-[#f8f7f4] text-[#33302c] hover:border-[#9e491c]/55 hover:text-[#cc5500]"
+                  }`}
               >
                 {filter}
               </button>

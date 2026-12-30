@@ -609,7 +609,7 @@ export function LeadershipHospitalitySection({
       >
         <h2
           data-gsap-reveal
-          className="max-w-[28ch] font-[family-name:var(--font-poppins)] text-[1.45rem]! font-normal leading-[1.3] tracking-tight text-[#1a1a1a] sm:text-[clamp(1.25rem,2.4vw,2.2rem)] sm:leading-[1.25]"
+          className="max-w-[28ch] font-[family-name:var(--font-poppins)] text-[1.45rem]! font-normal leading-[1.3] tracking-tight text-[#1a1a1a] sm:text-[38px]! sm:leading-[1.25]"
         >
           <SplitJumpText segments={PLACE_STORY_SEGMENTS} />
         </h2>
