@@ -77,7 +77,7 @@ const earlyChapters = [
     marker: "1994-1997",
     title: "The first chapter",
     place: "MAYFAIR ROULKELA",
-    body: "Hotel operations laid the foundation: understanding the guest, supporting the team, and\u00a0learning how a hotel works.",
+    body: "Hotel operations laid the foundation: understanding the guest, supporting the team, and learning how a hotel works.",
     caption: "the first chapter",
     tilt: "left" as const,
     image: "/images/journey-foundations.webp",
@@ -253,6 +253,86 @@ function ChapterCopy({
   );
 }
 
+function MobileChapterCard({
+  chapter,
+}: {
+  chapter: (typeof earlyChapters)[number];
+}) {
+  const lines = chapter.title.split("\n");
+  const isFramed = "framed" in chapter && chapter.framed;
+
+  return (
+    <article className="relative rounded-[18px] border border-[#e5dbd0] bg-[#fcf9f4]/90 px-4 pt-5 pb-5 shadow-[0_2px_10px_rgba(120,78,42,0.04)]">
+      {/* Header: marker | title */}
+      <div className="flex items-stretch gap-2.5 sm:gap-3">
+        <p
+          className="shrink-0 self-center whitespace-nowrap font-inter text-[clamp(1.05rem,4.4vw,1.5rem)] leading-none font-semibold tracking-tight"
+          style={{ color: accent }}
+        >
+          {chapter.marker}
+        </p>
+        <span
+          className="my-0.5 w-[1px] shrink-0 rounded-full bg-[#cc5500]/40"
+          aria-hidden
+        />
+        <div
+          role="heading"
+          aria-level={3}
+          className="self-center font-['Georgia','Times_New_Roman',Times,serif] text-[clamp(1.05rem,4.2vw,1.25rem)] leading-[1.18] font-normal tracking-[-0.01em] text-[#221f1c] text-balance"
+        >
+          {lines.map((line) => (
+            <span key={line} className="block">
+              {line}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Body copy + polaroid photo */}
+      <div className="mt-4 grid grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] items-center gap-3">
+        <div className="min-w-0">
+          <p
+            className="text-[10.5px] font-semibold leading-[1.35] tracking-[0.06em] uppercase"
+            style={{ color: accent }}
+          >
+            {chapter.place}
+          </p>
+          <p className="mt-2 font-[family-name:var(--font-open-sans)] text-[11px] leading-[1.52] text-[#4a433d]">
+            {chapter.body}
+          </p>
+        </div>
+
+        <div className="relative flex items-center justify-end">
+          {isFramed ? (
+            <div
+              className={`-mr-1 w-full bg-white p-[5px] shadow-[0_10px_22px_rgba(34,26,18,0.15)] ${chapter.tilt === "right" ? "rotate-[3.5deg]" : "-rotate-[3.5deg]"
+                }`}
+            >
+              <Image
+                src={chapter.image}
+                alt={chapter.imageAlt}
+                width={chapter.imageWidth}
+                height={chapter.imageHeight}
+                className="block aspect-[686/595] h-auto w-full object-cover"
+                sizes="44vw"
+              />
+            </div>
+          ) : (
+            <Image
+              src={chapter.image}
+              alt={chapter.imageAlt}
+              width={chapter.imageWidth}
+              height={chapter.imageHeight}
+              className="-mr-2 h-auto w-[112%] max-w-none object-contain drop-shadow-[0_6px_14px_rgba(65,38,18,0.12)]"
+              sizes="48vw"
+            />
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
 function ChapterRow({
   chapter,
   imageOnLeft,
@@ -269,7 +349,7 @@ function ChapterRow({
       {"framed" in chapter && chapter.framed ? (
         <div
           ref={frameRef}
-          className={`my-4 inline-block w-[min(68vw,430px)] bg-white p-[7px] shadow-[0_14px_30px_rgba(34,26,18,0.16)] sm:my-5 sm:p-[9px] lg:w-[430px] ${chapter.tilt === "right" ? "rotate-[4deg]" : "-rotate-[4deg]"
+          className={`my-5 inline-block bg-white p-[8px] shadow-[0_14px_30px_rgba(34,26,18,0.16)] sm:p-[10px] ${chapter.tilt === "right" ? "rotate-[4deg]" : "-rotate-[4deg]"
             }`}
         >
           <Image
@@ -277,19 +357,20 @@ function ChapterRow({
             alt={chapter.imageAlt}
             width={chapter.imageWidth}
             height={chapter.imageHeight}
-            className="block h-auto w-full object-cover"
-            sizes="(max-width: 1023px) 68vw, 430px"
+            className="block h-auto w-[min(78vw,430px)] object-cover"
+            sizes="(max-width: 767px) 78vw, 430px"
           />
         </div>
       ) : (
-        <div ref={frameRef} className="w-[min(86vw,545px)]">
+        <div ref={frameRef}>
           <Image
             src={chapter.image}
             alt={chapter.imageAlt}
             width={chapter.imageWidth}
             height={chapter.imageHeight}
-            className="block h-auto w-full object-contain"
-            sizes="(max-width: 767px) 86vw, 546px"
+            className="max-w-full object-contain max-[767px]:!h-auto max-[767px]:!w-full"
+            style={{ width: "545.61px", height: "447.22px" }}
+            sizes="546px"
           />
         </div>
       )}
@@ -442,7 +523,7 @@ export function JourneyPage() {
 
   return (
     <div className="overflow-x-clip bg-white text-[#222]">
-      <div className="relative flex flex-col overflow-x-clip bg-[linear-gradient(180deg,#f8f6f2_0%,#f5f2ed_100%)] lg:min-h-[100svh]">
+      <div className="relative flex min-h-[100svh] flex-col overflow-x-clip bg-[linear-gradient(180deg,#f8f6f2_0%,#f5f2ed_100%)]">
         {/* Soft warm grain overlay for tactile paper feel */}
         <div
           className="pointer-events-none absolute inset-0 z-0 opacity-[0.28]"
@@ -456,7 +537,7 @@ export function JourneyPage() {
 
         <Navbar backgroundClassName="bg-transparent" />
 
-        <section className="relative z-10 flex flex-1 flex-col justify-start bg-transparent lg:justify-between">
+        <section className="relative z-10 flex flex-1 flex-col justify-between bg-transparent">
           <div className="relative z-10 mx-auto grid w-full max-w-[1280px] items-center gap-8 px-6 pt-8 pb-4 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] lg:gap-12 lg:px-10 lg:pt-14 lg:pb-2">
             {/* Copy column: centered on mobile, left-aligned on desktop */}
             <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
@@ -510,7 +591,7 @@ export function JourneyPage() {
 
               <MeltyText
                 as="h1"
-                className="text-center font-['Georgia','Times_New_Roman',Times,serif] text-[clamp(2.7rem,9.2vw,3.25rem)]! font-normal tracking-[-0.025em] text-[#1e1d1b] sm:text-[clamp(2.45rem,4.9vw,4.55rem)] lg:text-left"
+                className="text-center font-['Georgia','Times_New_Roman',Times,serif] text-[clamp(2.45rem,4.9vw,4.55rem)] font-normal tracking-[-0.025em] text-[#1e1d1b] lg:text-left"
                 lineClassName="leading-[1.08] sm:whitespace-nowrap"
                 initialScaleX={1}
                 initialScaleY={1.08}
@@ -542,7 +623,7 @@ export function JourneyPage() {
           </div>
 
           {/* Hospitality pavilion & catamaran illustration spanning the bottom */}
-          <div className="relative z-0 mt-1 w-full overflow-hidden pb-6 sm:mt-6 sm:pb-0 lg:-mt-2 xl:-mt-4">
+          <div className="relative z-0 mt-6 w-full overflow-hidden sm:mt-6 lg:-mt-2 xl:-mt-4">
             <Image
               src="/images/background-image/journey/Journey-Catamaran-Palms-Engraving-HD.webp"
               alt=""
@@ -560,23 +641,28 @@ export function JourneyPage() {
       <main>
         <JourneyIntroSection />
 
-        <section
-          id="early-chapters-section"
-          className="relative z-20 overflow-x-clip bg-[linear-gradient(180deg,#fcf9f4_0%,#faf4ec_55%,#f8f0e6_100%)] px-6 pt-6 pb-6 sm:pt-12 lg:-mt-28 lg:px-10 lg:pt-2 lg:pb-8 motion-reduce:mt-0"
-        >
+        <section className="relative z-20 overflow-x-clip bg-[linear-gradient(180deg,#fcf9f4_0%,#faf4ec_55%,#f8f0e6_100%)] px-4 pt-8 pb-20 sm:px-6 sm:pt-12 lg:-mt-28 lg:px-10 lg:pt-2 lg:pb-28">
           <Image
             src="/images/background-image/journey/02-Journey-Hospitality-Resort-Panorama.webp"
             alt=""
             width={2172}
             height={724}
-            className="pointer-events-none absolute top-[18rem] right-0 z-0 h-auto w-[78%] max-w-[680px] opacity-[0.18] mix-blend-multiply select-none lg:top-[10rem]"
-            sizes="(max-width: 1024px) 78vw, 680px"
+            className="pointer-events-none absolute top-[10rem] right-0 z-0 hidden h-auto w-[78%] max-w-[680px] opacity-[0.18] mix-blend-multiply select-none lg:block"
+            sizes="680px"
             aria-hidden
           />
 
+          {/* Mobile card layout (< 1024px) */}
+          <div className="relative z-10 mx-auto flex max-w-[520px] flex-col gap-4 lg:hidden">
+            {earlyChapters.map((chapter) => (
+              <MobileChapterCard key={chapter.marker} chapter={chapter} />
+            ))}
+          </div>
+
+          {/* Desktop layout (>= 1024px) */}
           <div
             ref={timelineRef}
-            className="relative z-10 mx-auto max-w-[1320px] overflow-visible pt-0 pb-4 lg:pb-6"
+            className="relative z-10 mx-auto hidden max-w-[1320px] overflow-visible pt-0 pb-20 lg:block"
           >
             <TimelineScrollCurve
               containerRef={timelineRef}

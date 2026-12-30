@@ -247,7 +247,7 @@ export function BlogsMediaSection() {
   return (
     <section
       aria-label="Media and Recognition"
-      className="border-t border-[#e8e5de] bg-[#f6f5f1] px-6 py-16 sm:py-20 lg:px-10 lg:py-24"
+      className="border-t border-[#e8e5de] bg-[#f6f5f1] px-6 py-20 sm:py-28 lg:px-10 lg:py-36"
     >
       <div className="mx-auto max-w-[1140px]">
         {/* Section header */}

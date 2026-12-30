@@ -492,7 +492,6 @@ export function JourneySection() {
           width={curve.width}
           height={curve.height}
           color={accent}
-          showOnMobile
         />
 
         <div className="relative z-10 flex flex-col">
