@@ -206,7 +206,7 @@ export function LeadershipPage() {
 
       </main>
 
-      <PageFooter />
+      <PageFooter closingClassName="pt-16! sm:pt-24! lg:pt-40!" />
     </div>
   );
 }

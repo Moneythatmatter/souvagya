@@ -17,7 +17,7 @@ export function ContactPage() {
         <section className="relative overflow-hidden bg-[#f0efeb] px-6 pt-8 pb-12 sm:pt-10 sm:pb-14 lg:flex lg:min-h-[calc(100svh-5.25rem)] lg:items-center lg:px-10 lg:py-14 xl:px-14">
           <div className="relative mx-auto grid w-full max-w-[1360px] gap-10 lg:grid-cols-[minmax(0,1.14fr)_minmax(0,0.86fr)] lg:items-stretch lg:gap-10 xl:gap-12">
             {/* Left column: editorial copy, direct links, and veranda artwork */}
-            <div className="relative flex flex-col justify-start lg:min-h-[640px]">
+            <div className="relative flex flex-col justify-start lg:min-h-[640px] lg:translate-x-6 xl:translate-x-10">
               <div className="relative z-10 max-w-none">
                 <p
                   className="font-[family-name:var(--font-fasthand)] text-[clamp(1.85rem,2.5vw,2.25rem)] leading-tight"
@@ -136,7 +136,7 @@ export function ContactPage() {
             </div>
 
             {/* Right column: inquiry form card */}
-            <div className="relative z-10 w-full max-w-[540px] justify-self-center lg:max-w-none lg:justify-self-stretch">
+            <div className="relative z-10 w-full max-w-[540px] justify-self-center lg:max-w-none lg:-translate-x-6 lg:justify-self-stretch xl:-translate-x-10">
               <ContactForm />
             </div>
           </div>

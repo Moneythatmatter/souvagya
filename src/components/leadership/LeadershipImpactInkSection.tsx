@@ -529,8 +529,10 @@ export function LeadershipImpactInkSection() {
   return (
     <section
       ref={stageRef}
-      className="relative z-30 -mt-[100svh] flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-transparent px-6 py-0 text-center text-white lg:h-[100svh] lg:px-10 motion-reduce:mt-0 motion-reduce:block motion-reduce:h-auto motion-reduce:bg-[#cc5503] motion-reduce:bg-[url('/images/background-image/about-orange-bg-mobile.webp')] motion-reduce:sm:bg-[url('/images/background-image/about-orange-bg.webp')] motion-reduce:bg-cover motion-reduce:bg-center motion-reduce:bg-no-repeat motion-reduce:py-20"
+      className="relative z-30 -mt-[100svh] flex min-h-[100svh] w-full items-center justify-center overflow-x-clip bg-transparent px-6 py-0 text-center text-white lg:h-[100svh] lg:px-10 motion-reduce:mt-0 motion-reduce:block motion-reduce:h-auto motion-reduce:bg-[#cc5503] motion-reduce:bg-[url('/images/background-image/about-orange-bg-mobile.webp')] motion-reduce:sm:bg-[url('/images/background-image/about-orange-bg.webp')] motion-reduce:bg-cover motion-reduce:bg-center motion-reduce:bg-no-repeat motion-reduce:py-20"
     >
+      {/* Keep ink canvas, bokeh, Beat 1 & Beat 2 clipped to 100svh while letting Beat 3's pier reflection breathe uncropped */}
+      <div className="absolute inset-0 overflow-hidden motion-reduce:static motion-reduce:overflow-visible">
       {/* Hardware-blurred 2D fractal orange cloud ink canvas */}
       <canvas
         ref={canvasRef}
@@ -562,13 +564,13 @@ export function LeadershipImpactInkSection() {
           </span>
         </h2>
 
-        <div className="relative z-10 mt-8 flex items-center justify-center sm:mt-12">
+        <div className="relative z-10 mt-6 flex flex-col items-center justify-center gap-2 sm:mt-12 sm:flex-row sm:gap-0">
           {STORY_POLAROIDS.map((item, index) => (
             <div
               key={item.src}
               data-polaroid-card
-              className={`relative will-change-transform ${index === 1 ? "z-20 -ml-[12vw] sm:-ml-24 lg:-ml-36" : ""
-                } ${index === 2 ? "-ml-[12vw] sm:-ml-24 lg:-ml-36" : ""}`}
+              className={`relative will-change-transform ${index === 1 ? "z-20 sm:-ml-24 lg:-ml-36" : ""
+                } ${index === 2 ? "sm:-ml-24 lg:-ml-36" : ""}`}
             >
               <div data-polaroid-float className="will-change-transform">
                 <Image
@@ -576,8 +578,8 @@ export function LeadershipImpactInkSection() {
                   alt={item.alt}
                   width={item.width}
                   height={item.height}
-                  className="h-auto max-h-[28svh] w-[38vw] object-contain sm:max-h-[34svh] sm:w-[32vw] lg:max-h-[40svh] lg:w-[min(32vw,440px)]"
-                  sizes="(max-width: 1023px) 42vw, 440px"
+                  className="h-auto max-h-[21svh] w-[min(60vw,230px)] object-contain sm:max-h-[34svh] sm:w-[32vw] lg:max-h-[40svh] lg:w-[min(32vw,440px)]"
+                  sizes="(max-width: 639px) 60vw, (max-width: 1023px) 42vw, 440px"
                 />
               </div>
             </div>
@@ -629,6 +631,7 @@ export function LeadershipImpactInkSection() {
         className="pointer-events-none absolute inset-0 z-30 bg-white opacity-0 motion-reduce:hidden"
         aria-hidden
       />
+      </div>
 
       {/* Beat 3: In-place transition into Beyond Hotel Doors */}
       <div
@@ -641,7 +644,7 @@ export function LeadershipImpactInkSection() {
           alt=""
           width={2172}
           height={724}
-          className="pointer-events-none absolute bottom-[6svh] left-1/2 z-0 h-auto w-[138%] max-w-none -translate-x-1/2 object-contain object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] sm:inset-x-0 sm:bottom-[-22%] sm:left-0 sm:w-full sm:translate-x-0 sm:object-cover"
+          className="pointer-events-none absolute bottom-[6svh] left-1/2 z-0 h-auto w-[138%] max-w-none -translate-x-1/2 object-contain object-bottom select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] sm:inset-x-0 sm:bottom-[-22%] sm:left-0 sm:w-full sm:translate-x-0 sm:object-cover"
           sizes="(max-width: 639px) 138vw, 100vw"
           aria-hidden
         />
