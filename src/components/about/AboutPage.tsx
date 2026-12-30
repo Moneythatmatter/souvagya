@@ -109,15 +109,15 @@ export function AboutPage() {
             </div>
           </div>
 
-          {/* Odisha lion & Jagannath temple illustration along the bottom */}
+          {/* Overwater resort lagoon illustration along the bottom */}
           <div className="mx-auto mt-6 w-full max-w-[1280px] sm:mt-8 lg:mt-4">
             <Image
-              src="/images/background-image/leadership/08-Odisha-Lion-and-Jagannath-Temple.webp"
+              src="/images/overwater-resort-engraving.png"
               alt=""
-              width={2167}
-              height={726}
+              width={2000}
+              height={714}
               priority
-              className="pointer-events-none h-auto w-full object-contain object-bottom opacity-85 mix-blend-multiply select-none"
+              className="pointer-events-none h-auto w-full object-contain object-bottom opacity-95 select-none"
               sizes="(max-width: 1280px) 100vw, 1280px"
               aria-hidden
             />

@@ -151,11 +151,11 @@ export function LeadershipPage() {
           className="relative z-20 flex min-h-[100svh] flex-col justify-center overflow-hidden bg-white px-6 pt-14 pb-28 sm:pt-20 sm:pb-36 lg:px-10 lg:pt-28 lg:pb-44 motion-reduce:min-h-0 motion-reduce:py-16 lg:motion-reduce:pb-44"
         >
           <Image
-            src="/images/background-image/leadership/08-Odisha-Lion-and-Jagannath-Temple.webp"
+            src="/images/overwater-resort-engraving.png"
             alt=""
-            width={2167}
-            height={726}
-            className="pointer-events-none absolute inset-x-0 bottom-0 sm:bottom-[-16%] z-0 h-auto w-full object-contain object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)]"
+            width={2000}
+            height={714}
+            className="pointer-events-none absolute inset-x-0 bottom-0 sm:bottom-[-16%] z-0 h-auto w-full object-contain object-bottom select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)]"
             sizes="100vw"
             aria-hidden
           />
