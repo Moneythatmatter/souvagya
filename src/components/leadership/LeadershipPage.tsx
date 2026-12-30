@@ -10,7 +10,6 @@ import {
 import { LeadershipImpactInkSection } from "@/components/leadership/LeadershipImpactInkSection";
 import { LeadershipIntroSection } from "@/components/leadership/LeadershipIntroSection";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
-import { ExpandingHeroPhoto } from "@/components/shared/ExpandingHeroPhoto";
 import { MeltyText } from "@/components/shared/MeltyText";
 import { PageFooter } from "@/components/shared/PageFooter";
 
@@ -115,15 +114,18 @@ export function LeadershipPage() {
             </div>
           </section>
 
-          <ExpandingHeroPhoto
-            src="/images/hero-main.webp"
-            alt="Dr. Souvagya Mohapatra"
-            stageClassName="z-[2] bg-transparent !pt-0 sm:!pt-2"
-            frameClassName="relative aspect-[717/877] w-[min(88vw,calc(70svh*0.817),490px)] origin-center overflow-hidden will-change-transform motion-reduce:w-[min(88vw,calc(60svh*0.817),430px)]"
-            imageClassName="object-contain object-top [mask-image:linear-gradient(to_bottom,#000_78%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,#000_78%,transparent_100%)]"
-            topBiasRatio={0.36}
-            refreshPriority={2}
-          />
+          <div className="relative z-[2] flex w-full justify-center bg-transparent px-4 pt-6 pb-8 sm:pt-8 sm:pb-10">
+            <div className="relative aspect-[4/3] w-[min(78vw,440px)] overflow-hidden sm:aspect-[16/11] sm:w-[min(70vw,480px)]">
+              <Image
+                src="/images/leadership/Screenshot_20260828_091634_Photos.jpg"
+                alt="Dr. Souvagya Mohapatra"
+                fill
+                priority
+                className="object-cover object-[50%_18%] [mask-image:linear-gradient(to_bottom,#000_78%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,#000_78%,transparent_100%)]"
+                sizes="(max-width: 640px) 78vw, 480px"
+              />
+            </div>
+          </div>
         </div>
 
         <LeadershipIntroSection />
@@ -144,18 +146,21 @@ export function LeadershipPage() {
         </section>
 
         {/* Odisha continuation */}
-        <section className="relative overflow-hidden bg-white px-6 pt-0 pb-28 sm:pb-36 lg:px-10 lg:pt-2 lg:pb-44 motion-reduce:py-16 lg:motion-reduce:pb-44">
+        <section
+          id="leadership-odisha-continuation"
+          className="relative z-20 flex min-h-[100svh] flex-col justify-center overflow-hidden bg-white px-6 pt-14 pb-28 sm:pt-20 sm:pb-36 lg:px-10 lg:pt-28 lg:pb-44 motion-reduce:min-h-0 motion-reduce:py-16 lg:motion-reduce:pb-44"
+        >
           <Image
             src="/images/background-image/leadership/08-Odisha-Lion-and-Jagannath-Temple.webp"
             alt=""
             width={2167}
             height={726}
-            className="pointer-events-none absolute inset-x-0 bottom-[-3%] sm:bottom-[-20%] z-0 h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 sm:bottom-[-16%] z-0 h-auto w-full object-contain object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)]"
             sizes="100vw"
             aria-hidden
           />
-          <div className="relative z-10 mx-auto grid max-w-[1160px] items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <figure className="relative justify-self-center lg:justify-self-start">
+          <div className="relative z-10 mx-auto grid max-w-[1220px] items-center gap-10 lg:grid-cols-2 lg:gap-12">
+            <figure className="order-2 relative justify-self-center lg:order-1 lg:justify-self-start">
               <Image
                 src="/images/leadership-chariot.webp"
                 alt="Festival chariots in Odisha"
@@ -166,14 +171,14 @@ export function LeadershipPage() {
                 sizes="546px"
               />
               <figcaption
-                className="mt-2 text-center font-[family-name:var(--font-fasthand)] text-[32px] sm:text-[36px] lg:pointer-events-none lg:absolute lg:top-full lg:inset-x-0 lg:mt-3"
+                className="mt-2 text-center font-[family-name:var(--font-fasthand)] text-[32px] sm:text-[36px] lg:hidden"
                 style={{ color: accent }}
               >
                 A global perspective. Local roots.
               </figcaption>
             </figure>
-            <div className="max-w-[42rem]">
-              <h2 className="font-[family-name:var(--font-poppins)] text-[clamp(1.45rem,3vw,46px)] leading-[1.08] font-normal tracking-tight text-[#111]">
+            <div className="order-1 max-w-[44rem] lg:order-2">
+              <h2 className="font-[family-name:var(--font-poppins)] text-[clamp(2rem,4.1vw,60px)] leading-[1.06] font-normal tracking-tight text-[#111]">
                 <span className="block sm:whitespace-nowrap">
                   Every <span style={{ color: accent }}>destination</span> has
                 </span>
@@ -181,10 +186,16 @@ export function LeadershipPage() {
                   a story worth sharing.
                 </span>
               </h2>
-              <p className="mt-5 max-w-[32rem] text-[15px] leading-[1.65] text-[#6a6a6a] sm:text-[16px]">
+              <p className="mt-5 max-w-[34rem] text-[15.5px] leading-[1.6] text-[#6a6a6a] sm:text-[18px]">
                 Dr. Mohapatra has advocated for hospitality investment and development
                 that could bring greater recognition to the state while supporting its
                 economic growth.
+              </p>
+              <p
+                className="mt-7 hidden font-[family-name:var(--font-fasthand)] text-[40px] leading-tight lg:block"
+                style={{ color: accent }}
+              >
+                A global perspective. Local roots.
               </p>
             </div>
           </div>

@@ -11,7 +11,6 @@ import {
   type TextSegment,
   TrailNode,
 } from "@/components/home/StoryScrollTrail";
-import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -74,18 +73,18 @@ export function LeadershipCountriesBeatContent({
     <div className="mx-auto flex w-full max-w-6xl flex-col items-center text-center">
       <h2
         data-gsap-reveal
-        className="font-[family-name:var(--font-poppins)] text-[clamp(1.65rem,3.6vw,54px)] leading-[1.06] font-normal tracking-tight text-[#111]"
+        className="font-[family-name:var(--font-poppins)] text-[clamp(2.3rem,4.2vw,64px)]! leading-[1.08] font-normal tracking-tight text-[#111] lg:whitespace-nowrap"
       >
-        <span className="block">
+        <span className="block lg:inline">
           <SplitJumpText segments={FOUR_COUNTRIES_LINE_1} />
-        </span>
-        <span className="block">
+        </span>{" "}
+        <span className="block lg:inline">
           <SplitJumpText segments={FOUR_COUNTRIES_LINE_2} />
         </span>
       </h2>
       <p
         data-rise
-        className="mx-auto mt-3 max-w-[44rem] text-[clamp(0.95rem,1.8vw,24px)] leading-[1.45] text-[#6a6a6a] sm:mt-5"
+        className="mx-auto mt-5 max-w-[52rem] text-[clamp(1.12rem,1.75vw,22px)]! leading-[1.48] text-[#6a6a6a] sm:mt-6"
       >
         At Atmosphere Core, Dr. Mohapatra leads regional business development and
         expansion, bringing international hospitality brands into new markets.
@@ -113,13 +112,13 @@ export function LeadershipCountriesBeatContent({
           </li>
         ))}
       </ul>
-      <p
+      {/* <p
         data-rise
         className="mt-6 font-[family-name:var(--font-fasthand)] text-[clamp(1.65rem,3.2vw,40px)] leading-none sm:mt-10"
         style={{ color: accent }}
       >
         explore the four markets
-      </p>
+      </p> */}
     </div>
   );
 }
@@ -129,19 +128,20 @@ export function LeadershipVisionBeatContent() {
     <div className="mx-auto flex w-full max-w-5xl flex-col items-center text-center">
       <p
         data-rise
-        className="mx-auto max-w-[34rem] text-[clamp(1rem,1.4vw,20px)] leading-[1.65] text-[#6a6a6a]"
+        className="mx-auto max-w-[50rem] text-[clamp(1rem,1.4vw,20px)] leading-[1.65] text-[#6a6a6a]"
       >
-        His work connects developers, partners, destinations, and the ambition
-        to create
+        His work connects developers, partners,
+        <br />
+        destinations, and the ambition to create
       </p>
       <h2
         data-gsap-reveal
-        className="mx-auto mt-5 font-[family-name:var(--font-poppins)] text-[clamp(1.45rem,3.3vw,48px)] leading-[1.15] font-normal tracking-tight"
+        className="mx-auto mt-2 font-[family-name:var(--font-poppins)] text-[clamp(1.45rem,3.3vw,48px)] leading-[1.15] font-normal tracking-tight text-balance"
       >
-        <span className="block">
+        <span className="inline sm:block">
           <SplitJumpText segments={REFLECT_LINE_1} />
-        </span>
-        <span className="block">
+        </span>{" "}
+        <span className="inline sm:block">
           <SplitJumpText segments={REFLECT_LINE_2} />
         </span>
       </h2>
@@ -151,18 +151,11 @@ export function LeadershipVisionBeatContent() {
 
 export function LeadershipOdishaBeatContent() {
   return (
-    <div className="mx-auto grid w-full max-w-[1160px] items-center gap-6 text-left lg:grid-cols-2 lg:gap-16">
-      <div className="relative max-w-[42rem]">
-        <p
-          data-rise
-          className="pointer-events-none hidden font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,4vw,4rem)] leading-none text-[#e2e2e2] opacity-55 sm:absolute sm:bottom-full sm:left-0 sm:mb-3 sm:block"
-          aria-hidden
-        >
-          <CalligraphySignature text="roots" />
-        </p>
+    <div className="mx-auto grid w-full max-w-[1220px] items-center gap-6 text-left lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-12">
+      <div className="relative max-w-[44rem]">
         <h2
           data-gsap-reveal
-          className="relative font-[family-name:var(--font-poppins)] text-[clamp(1.5rem,3.1vw,46px)] leading-[1.08] font-normal tracking-tight text-[#111]"
+          className="relative font-[family-name:var(--font-poppins)] text-[clamp(2rem,4.1vw,60px)] leading-[1.06] font-normal tracking-tight text-[#111]"
         >
           <span className="block sm:whitespace-nowrap">
             <SplitJumpText segments={ODISHA_LINE_1} />
@@ -173,14 +166,14 @@ export function LeadershipOdishaBeatContent() {
         </h2>
         <p
           data-rise
-          className="mt-3 text-[12px] font-semibold tracking-[0.12em] uppercase sm:mt-5 sm:text-[13px]"
+          className="mt-4 text-[13px] font-semibold tracking-[0.07em] uppercase sm:mt-5 sm:text-[13.5px] lg:whitespace-nowrap lg:text-[14px]"
           style={{ color: accent }}
         >
           The Oberoi Group · Early luxury hospitality experience
         </p>
         <p
           data-rise
-          className="mt-2.5 max-w-[28rem] text-[14px] leading-[1.6] text-[#6a6a6a] sm:mt-4 sm:text-[16px]"
+          className="mt-3 max-w-[33rem] text-[15.5px] leading-[1.6] text-[#6a6a6a] sm:mt-4 sm:text-[18px]"
         >
           From the heritage of Konark to the natural beauty of Chilika, Odisha
           offers a distinctive combination of culture, landscape and tourism
@@ -189,18 +182,18 @@ export function LeadershipOdishaBeatContent() {
       </div>
       <figure
         data-rise
-        className="relative justify-self-center lg:justify-self-end"
+        className="relative w-full max-w-[546px] justify-self-center lg:justify-self-end"
       >
         <Image
           src="/images/leadership-konark.webp"
           alt="The Konark Sun Temple in Odisha"
           width={693}
           height={604}
-          className="mx-auto h-auto max-h-[30svh] w-auto max-w-[min(86vw,520px)] object-contain sm:max-h-[36svh] lg:max-h-[54svh] lg:w-[min(42vw,540px)]"
-          sizes="(max-width: 1023px) 86vw, 540px"
+          className="block h-auto w-full object-contain"
+          sizes="(max-width: 767px) 100vw, 546px"
         />
         <figcaption
-          className="mt-1 pr-2 text-right font-[family-name:var(--font-fasthand)] text-[1.5rem] sm:text-[2rem] lg:pointer-events-none lg:absolute lg:top-full lg:right-2 lg:mt-2 lg:pr-0 lg:text-[36px]"
+          className="mt-1 pr-2 text-right font-[family-name:var(--font-fasthand)] text-[1.75rem] sm:text-[2.25rem] lg:pointer-events-none lg:absolute lg:top-full lg:right-2 lg:mt-2 lg:pr-0 lg:text-[40px]"
           style={{ color: accent }}
         >
           rooted in Odisha...
@@ -382,40 +375,45 @@ export function LeadershipHospitalitySection({
       };
 
       let beat1Active = false;
+      let bgActive = false;
+
+      const setBgActive = (active: boolean, upward = false) => {
+        if (active === bgActive) return;
+        bgActive = active;
+        if (!beat1BgEl) return;
+        gsap.killTweensOf(beat1BgEl);
+        if (active) {
+          gsap.fromTo(
+            beat1BgEl,
+            { y: 28, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.56,
+              ease: "power2.out",
+              overwrite: true,
+            },
+          );
+        } else {
+          gsap.to(beat1BgEl, {
+            opacity: 0,
+            y: upward ? -24 : 0,
+            duration: 0.22,
+            ease: "power2.out",
+            onComplete: () => {
+              if (!bgActive) gsap.set(beat1BgEl, { y: 28 });
+            },
+          });
+        }
+      };
 
       const setBeat1Active = (active: boolean, upward = false) => {
         if (active === beat1Active) return;
         beat1Active = active;
         if (active) {
           beat1.show();
-          if (beat1BgEl) {
-            gsap.killTweensOf(beat1BgEl);
-            gsap.fromTo(
-              beat1BgEl,
-              { y: 28, opacity: 0 },
-              {
-                y: 0,
-                opacity: 1,
-                duration: 0.56,
-                ease: "power2.out",
-                overwrite: true,
-              },
-            );
-          }
         } else {
           beat1.hide(upward);
-          if (beat1BgEl) {
-            gsap.killTweensOf(beat1BgEl);
-            gsap.to(beat1BgEl, {
-              opacity: 0,
-              y: upward ? -24 : 0,
-              duration: 0.22,
-              ease: "power2.out",
-              onComplete: () => {
-                if (!beat1Active) gsap.set(beat1BgEl, { y: 28 });
-              },
-            });
-          }
         }
       };
 
@@ -424,6 +422,10 @@ export function LeadershipHospitalitySection({
         onUpdate: () => {
           const p = tl.progress();
           const rect = stage.getBoundingClientRect();
+
+          const inBgWindow =
+            p < BEAT_3_PROGRESS && rect.top <= window.innerHeight * 0.75;
+          setBgActive(inBgWindow, p >= BEAT_3_PROGRESS);
 
           const inBeat1Window =
             p < BEAT_2_PROGRESS && rect.top <= window.innerHeight * 0.75;
@@ -525,12 +527,15 @@ export function LeadershipHospitalitySection({
         invalidateOnRefresh: true,
         refreshPriority: 0,
         onEnter: () => {
+          if (tl.progress() < BEAT_3_PROGRESS) setBgActive(true);
           if (tl.progress() < BEAT_2_PROGRESS) setBeat1Active(true);
         },
         onEnterBack: () => {
+          if (tl.progress() < BEAT_3_PROGRESS) setBgActive(true);
           if (tl.progress() < BEAT_2_PROGRESS) setBeat1Active(true);
         },
         onLeaveBack: () => {
+          setBgActive(false, false);
           setBeat1Active(false, false);
         },
       });
@@ -565,8 +570,8 @@ export function LeadershipHospitalitySection({
           alt=""
           width={2172}
           height={724}
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)]"
-          sizes="100vw"
+          className="pointer-events-none absolute bottom-0 left-1/2 h-auto w-[160%] max-w-none -translate-x-1/2 object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] sm:inset-x-0 sm:bottom-[-12%] sm:left-0 sm:w-full sm:translate-x-0"
+          sizes="(max-width: 639px) 160vw, 100vw"
         />
       </div>
 
@@ -604,7 +609,7 @@ export function LeadershipHospitalitySection({
       >
         <h2
           data-gsap-reveal
-          className="max-w-[28ch] font-[family-name:var(--font-poppins)] text-[clamp(1.25rem,2.4vw,2.2rem)] font-normal leading-[1.25] tracking-tight text-[#1a1a1a]"
+          className="max-w-[28ch] font-[family-name:var(--font-poppins)] text-[1.45rem]! font-normal leading-[1.3] tracking-tight text-[#1a1a1a] sm:text-[clamp(1.25rem,2.4vw,2.2rem)] sm:leading-[1.25]"
         >
           <SplitJumpText segments={PLACE_STORY_SEGMENTS} />
         </h2>
@@ -621,7 +626,7 @@ export function LeadershipHospitalitySection({
       {/* Beat 4: In-place transition into Regional Vision statement */}
       <div
         data-guest-beat-4
-        className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-start px-6 pt-[14svh] text-center opacity-0 sm:pt-[8svh] lg:px-10 lg:pt-[9svh] motion-reduce:hidden"
+        className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-6 pt-0 pb-[36svh] text-center opacity-0 sm:justify-start sm:pt-[8svh] sm:pb-0 lg:px-10 lg:pt-[9svh] motion-reduce:hidden"
       >
         <Image
           data-rise
@@ -629,8 +634,8 @@ export function LeadershipHospitalitySection({
           alt=""
           width={1752}
           height={897}
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] sm:-bottom-[12%]"
-          sizes="100vw"
+          className="pointer-events-none absolute bottom-[14svh] left-1/2 z-0 h-auto w-[138%] max-w-none -translate-x-1/2 object-contain object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] sm:bottom-[-8%] sm:w-[78%] sm:max-w-[1040px] lg:bottom-[-10%] lg:w-[68%]"
+          sizes="(max-width: 639px) 138vw, (max-width: 1023px) 78vw, 1040px"
           aria-hidden
         />
         <div className="relative z-10 w-full">
@@ -641,7 +646,7 @@ export function LeadershipHospitalitySection({
       {/* Beat 5: In-place transition into Odisha */}
       <div
         data-guest-beat-5
-        className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-6 pt-8 pb-20 opacity-0 sm:pb-28 lg:px-10 lg:pb-36 motion-reduce:hidden"
+        className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-6 pt-8 pb-32 opacity-0 sm:pb-44 lg:items-start lg:px-10 lg:pt-[11svh] lg:pb-0 motion-reduce:hidden"
       >
         <Image
           data-rise
@@ -649,7 +654,7 @@ export function LeadershipHospitalitySection({
           alt=""
           width={2172}
           height={724}
-          className="pointer-events-none absolute inset-x-0 bottom-0 sm:bottom-[-10%] z-0 h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 sm:bottom-[-10%] z-0 h-auto w-full object-contain object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)]"
           sizes="100vw"
           aria-hidden
         />

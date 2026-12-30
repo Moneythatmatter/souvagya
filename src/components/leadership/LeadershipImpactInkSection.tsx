@@ -32,7 +32,6 @@ const FOCUS_AREAS = [
     num: "03",
     title: "Hospitality Education",
     body: "Professional involvement with institutions and initiatives supporting future hospitality talent.",
-    emphasized: true,
   },
   {
     num: "04",
@@ -83,34 +82,15 @@ const COLLECTIVE_SEGMENTS: TextSegment[] = [
   { text: "The future of hospitality is a collective effort." },
 ];
 
-const INK_END_PROGRESS = 0.18;
-const BEAT_1_ENTER_PROGRESS = 0.21;
+const INK_START_PROGRESS = 0.045;
+const INK_SPAN_PROGRESS = 0.11;
+const BEAT_1_ENTER_PROGRESS = 0.15;
 const BEAT_1_EXIT_PROGRESS = 0.48;
 const BEAT_2_ENTER_PROGRESS = 0.49;
 const BEAT_2_EXIT_PROGRESS = 0.87;
 const BEAT_3_ENTER_PROGRESS = 0.87;
 const FLOAT_PHASES = [0, 0.34, 0.68];
 const FLOAT_DURATIONS = [2.5, 2.85, 2.65];
-
-function OrangeBokehLayers() {
-  return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-      <div className="absolute inset-0 bg-[#cc5503]" />
-      {[12, 28, 44, 60, 76].map((left, i) => (
-        <span
-          key={left}
-          className="absolute rounded-full bg-white/15 blur-3xl"
-          style={{
-            width: 120 + i * 40,
-            height: 120 + i * 40,
-            left: `${left}%`,
-            top: `${8 + i * 14}%`,
-          }}
-        />
-      ))}
-    </div>
-  );
-}
 
 function createImpactBeat(
   container: HTMLElement | null,
@@ -230,7 +210,10 @@ export function LeadershipImpactInkSection() {
     ro.observe(stage);
 
     const drawCurrentFrame = (now: number) => {
-      const inkProgress = progress / INK_END_PROGRESS;
+      const inkProgress = Math.min(
+        1,
+        Math.max(0, (progress - INK_START_PROGRESS) / INK_SPAN_PROGRESS),
+      );
       renderOrangeInkClouds({
         ctx2d,
         buffer: inkBuffer,
@@ -284,21 +267,12 @@ export function LeadershipImpactInkSection() {
           beat1El.querySelectorAll<HTMLElement>("[data-polaroid-float]"),
         )
         : [];
-      const juryHeading = beat2El?.querySelector<HTMLElement>(
-        "[data-jury-heading]",
-      ) ?? null;
-      const juryExpand = beat2El?.querySelector<HTMLElement>(
-        "[data-jury-expand]",
-      ) ?? null;
-      const juryCaption = beat2El?.querySelector<HTMLElement>(
-        "[data-jury-caption]",
-      ) ?? null;
+      const juryImageEl =
+        beat2El?.querySelector<HTMLElement>("[data-jury-image]") ?? null;
       const whiteEnd = stage.querySelector<HTMLElement>("[data-white-end]");
 
       if (orangeFinish) gsap.set(orangeFinish, { opacity: 0 });
-      if (juryHeading) gsap.set(juryHeading, { y: 0, opacity: 1 });
-      if (juryCaption) gsap.set(juryCaption, { opacity: 1 });
-      if (juryExpand) gsap.set(juryExpand, { y: 0, scale: 1 });
+      if (juryImageEl) gsap.set(juryImageEl, { y: 72, opacity: 0 });
       if (whiteEnd) gsap.set(whiteEnd, { opacity: 0 });
 
       // Continuous floating + subtle alternating tilt on the three polaroid cards
@@ -324,13 +298,11 @@ export function LeadershipImpactInkSection() {
       });
 
       const beat1 = createImpactBeat(beat1El, "[data-polaroid-card]", 0.94);
-      const beat2 = createImpactBeat(
-        beat2El,
-        "[data-impact-rise], [data-jury-image]",
-      );
+      const beat2 = createImpactBeat(beat2El, "[data-impact-rise]");
       const beat3 = createImpactBeat(beat3El, "[data-focus-rise]");
       if (!beat1 || !beat2 || !beat3) return;
 
+      let beat2Shown = false;
       let beat3Active = false;
       let lastX: number | null = null;
       let lastY: number | null = null;
@@ -436,9 +408,38 @@ export function LeadershipImpactInkSection() {
           }
 
           if (p >= BEAT_2_ENTER_PROGRESS && p < BEAT_2_EXIT_PROGRESS) {
-            beat2.show();
-          } else {
+            if (!beat2Shown) {
+              beat2Shown = true;
+              beat2.show();
+              if (juryImageEl) {
+                gsap.killTweensOf(juryImageEl);
+                gsap.fromTo(
+                  juryImageEl,
+                  { y: 72, opacity: 0 },
+                  {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.95,
+                    ease: "power3.out",
+                    overwrite: true,
+                  },
+                );
+              }
+            }
+          } else if (beat2Shown) {
+            beat2Shown = false;
             beat2.hide(p >= BEAT_2_EXIT_PROGRESS);
+            if (juryImageEl) {
+              gsap.killTweensOf(juryImageEl);
+              gsap.to(juryImageEl, {
+                opacity: 0,
+                duration: 0.22,
+                ease: "power2.out",
+                onComplete: () => {
+                  if (!beat2Shown) gsap.set(juryImageEl, { y: 72 });
+                },
+              });
+            }
           }
 
           if (p >= BEAT_3_ENTER_PROGRESS) {
@@ -472,68 +473,35 @@ export function LeadershipImpactInkSection() {
         },
       });
 
+      // Pin the Odisha continuation section in place while orange ink sweeps over the full screen
+      const odishaContinuation = document.getElementById(
+        "leadership-odisha-continuation",
+      );
+      if (odishaContinuation) {
+        ScrollTrigger.create({
+          trigger: odishaContinuation,
+          start: "bottom bottom",
+          end: () => `+=${Math.round(window.innerHeight * 1.15)}`,
+          pin: true,
+          pinSpacing: false,
+          anticipatePin: 1,
+          refreshPriority: -1,
+          invalidateOnRefresh: true,
+        });
+      }
+
       tl.to({}, { duration: 1 }, 0);
 
-      // Lock in solid #cc5503 bokeh finish once ink cloud sweep covers viewport
+      // Lock in solid #cc5503 bokeh background finish once ink cloud sweep covers viewport
       if (orangeFinish) {
         tl.to(
           orangeFinish,
-          { opacity: 1, duration: 0.05, ease: "sine.inOut" },
-          0.155,
+          { opacity: 1, duration: 0.04, ease: "sine.inOut" },
+          0.125,
         );
       }
 
-      // Beat 2 expansion: lift heading + caption cleanly while Jury photo scales edge-to-edge
-      if (juryHeading) {
-        tl.to(
-          juryHeading,
-          { y: -56, opacity: 0, duration: 0.055, ease: "power2.inOut" },
-          0.66,
-        );
-      }
-      if (juryCaption) {
-        tl.to(
-          juryCaption,
-          { opacity: 0, duration: 0.04, ease: "power2.inOut" },
-          0.66,
-        );
-      }
-      if (juryExpand && beat2El) {
-        const measureJuryTarget = () => {
-          const beatW = beat2El.offsetWidth;
-          const beatH = beat2El.offsetHeight;
-          const imgW = Math.max(1, juryExpand.offsetWidth);
-          const imgH = Math.max(1, juryExpand.offsetHeight);
-
-          let topWithinBeat = 0;
-          let el: HTMLElement | null = juryExpand;
-          while (el && el !== beat2El) {
-            topWithinBeat += el.offsetTop;
-            el = el.offsetParent as HTMLElement | null;
-          }
-
-          const scale = Math.max(beatW / imgW, beatH / imgH) * 1.02;
-          const scaledH = imgH * scale;
-          const extraH = Math.max(0, scaledH - beatH);
-          const imgCenterY = topWithinBeat + imgH / 2;
-          const y = beatH / 2 - imgCenterY + extraH * 0.25;
-          return { scale, y };
-        };
-
-        tl.to(
-          juryExpand,
-          {
-            scale: () => measureJuryTarget().scale,
-            y: () => measureJuryTarget().y,
-            force3D: true,
-            duration: 0.11,
-            ease: "sine.inOut",
-          },
-          0.66,
-        );
-      }
-
-      // Crossfade scaled photo straight into white Beat 3 (Beyond hotel doors) with zero empty pause
+      // Crossfade Beat 2 straight into white Beat 3 (Beyond hotel doors)
       if (whiteEnd) {
         tl.to(
           whiteEnd,
@@ -561,13 +529,8 @@ export function LeadershipImpactInkSection() {
   return (
     <section
       ref={stageRef}
-      className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-white px-6 py-0 text-center text-white lg:h-[100svh] lg:px-10 motion-reduce:block motion-reduce:h-auto motion-reduce:py-20"
+      className="relative z-30 -mt-[100svh] flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-transparent px-6 py-0 text-center text-white lg:h-[100svh] lg:px-10 motion-reduce:mt-0 motion-reduce:block motion-reduce:h-auto motion-reduce:bg-[#cc5503] motion-reduce:bg-[url('/images/background-image/about-orange-bg-mobile.webp')] motion-reduce:sm:bg-[url('/images/background-image/about-orange-bg.webp')] motion-reduce:bg-cover motion-reduce:bg-center motion-reduce:bg-no-repeat motion-reduce:py-20"
     >
-      {/* Reduced-motion orange bokeh backdrop */}
-      <div className="hidden motion-reduce:block">
-        <OrangeBokehLayers />
-      </div>
-
       {/* Hardware-blurred 2D fractal orange cloud ink canvas */}
       <canvas
         ref={canvasRef}
@@ -575,14 +538,12 @@ export function LeadershipImpactInkSection() {
         aria-hidden
       />
 
-      {/* Solid #cc5503 bokeh finish layer locked in once ink fills viewport */}
+      {/* Orange bokeh background finish locked in once ink fills viewport */}
       <div
         data-orange-finish
-        className="pointer-events-none absolute inset-0 opacity-0 motion-reduce:hidden"
+        className="pointer-events-none absolute inset-0 bg-[#cc5503] bg-[url('/images/background-image/about-orange-bg-mobile.webp')] bg-cover bg-center bg-no-repeat opacity-0 sm:bg-[url('/images/background-image/about-orange-bg.webp')] motion-reduce:hidden"
         aria-hidden
-      >
-        <OrangeBokehLayers />
-      </div>
+      />
 
       {/* Beat 1: Stronger industry headline + three floating polaroids */}
       <div
@@ -647,26 +608,18 @@ export function LeadershipImpactInkSection() {
           </h2>
         </div>
 
-        <div data-jury-image className="mt-6 will-change-transform sm:mt-8">
-          <div
-            data-jury-expand
-            className="relative mx-auto origin-center will-change-transform"
-          >
-            <Image
-              src="/images/leadership-jury.webp"
-              alt="Hotelier India Awards 2024 Grand Jury Meet"
-              width={844}
-              height={563}
-              className="mx-auto h-auto w-[min(88vw,60svh,760px)]"
-              sizes="100vw"
-            />
-            <p
-              data-jury-caption
-              className="pointer-events-none absolute bottom-[7%] -left-[2%] font-[family-name:var(--font-fasthand)] text-[clamp(1.35rem,3vw,40px)] leading-none text-white"
-            >
-              beyond the business
-            </p>
-          </div>
+        <div
+          data-jury-image
+          className="relative mx-auto mt-6 will-change-transform sm:mt-8"
+        >
+          <Image
+            src="/images/leadership-jury.webp"
+            alt="Hotelier India Awards 2024 Grand Jury Meet"
+            width={844}
+            height={563}
+            className="mx-auto h-auto w-[min(92vw,78svh,840px)]"
+            sizes="100vw"
+          />
         </div>
       </div>
 
@@ -680,7 +633,7 @@ export function LeadershipImpactInkSection() {
       {/* Beat 3: In-place transition into Beyond Hotel Doors */}
       <div
         data-impact-beat-3
-        className="pointer-events-none absolute inset-0 z-40 flex items-center justify-center px-6 pt-8 pb-24 text-left text-[#222] opacity-0 sm:pb-32 lg:px-10 lg:pb-40 motion-reduce:relative motion-reduce:mt-20 motion-reduce:bg-white motion-reduce:pt-12 motion-reduce:pb-36 motion-reduce:opacity-100 lg:motion-reduce:pb-48"
+        className="pointer-events-none absolute inset-0 z-40 flex items-center justify-center px-6 pt-8 pb-36 text-left text-[#222] opacity-0 sm:pb-32 lg:px-10 lg:pb-40 motion-reduce:relative motion-reduce:mt-20 motion-reduce:bg-white motion-reduce:pt-12 motion-reduce:pb-36 motion-reduce:opacity-100 lg:motion-reduce:pb-48"
       >
         <Image
           data-focus-rise
@@ -688,8 +641,8 @@ export function LeadershipImpactInkSection() {
           alt=""
           width={2172}
           height={724}
-          className="pointer-events-none absolute inset-x-0 bottom-0 sm:bottom-[-14%] z-0 h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)]"
-          sizes="100vw"
+          className="pointer-events-none absolute bottom-[6svh] left-1/2 z-0 h-auto w-[138%] max-w-none -translate-x-1/2 object-contain object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%)] sm:inset-x-0 sm:bottom-[-22%] sm:left-0 sm:w-full sm:translate-x-0 sm:object-cover"
+          sizes="(max-width: 639px) 138vw, 100vw"
           aria-hidden
         />
         <div

@@ -113,7 +113,7 @@ export function LeadershipIntroSection() {
 
     const mm = gsap.matchMedia();
 
-    const setup = (isMobile: boolean) => {
+    const setup = () => {
       const beat1El = stage.querySelector<HTMLElement>("[data-beat-1]");
       const beat2El = stage.querySelector<HTMLElement>("[data-beat-2]");
       const whiteFinish = stage.querySelector<HTMLElement>("[data-white-finish]");
@@ -184,24 +184,22 @@ export function LeadershipIntroSection() {
 
       tl.to({}, { duration: 1 }, 0);
 
-      // Beat 1 trail: left-to-right sweep on tablet/desktop (matches About page mobile behavior)
-      if (!isMobile) {
-        leftEls.forEach((el, i) => {
-          const laneY = LEFT_TRAIL_ITEMS[i]?.laneY ?? 0.08;
-          const proxy = { p: 0 };
-          tl.to(
-            proxy,
-            {
-              p: 1,
-              duration: 0.14,
-              onUpdate: () => {
-                applySweepArcFrame(el, proxy.p, laneY, 1, W, H);
-              },
+      // Beat 1 trail: left-to-right sweep across viewport
+      leftEls.forEach((el, i) => {
+        const laneY = LEFT_TRAIL_ITEMS[i]?.laneY ?? 0.08;
+        const proxy = { p: 0 };
+        tl.to(
+          proxy,
+          {
+            p: 1,
+            duration: 0.14,
+            onUpdate: () => {
+              applySweepArcFrame(el, proxy.p, laneY, 1, W, H);
             },
-            0.02 + i * 0.028,
-          );
-        });
-      }
+          },
+          0.02 + i * 0.028,
+        );
+      });
 
       if (whiteFinish) {
         tl.to(
@@ -257,8 +255,8 @@ export function LeadershipIntroSection() {
       requestAnimationFrame(() => ScrollTrigger.refresh());
     };
 
-    mm.add("(max-width: 639px)", () => setup(true));
-    mm.add("(min-width: 640px)", () => setup(false));
+    mm.add("(max-width: 639px)", () => setup());
+    mm.add("(min-width: 640px)", () => setup());
 
     return () => mm.revert();
   }, []);
@@ -266,7 +264,7 @@ export function LeadershipIntroSection() {
   return (
     <section
       ref={stageRef}
-      className="relative flex min-h-[100svh] w-full flex-col items-center justify-start overflow-hidden bg-[#e5e5e5] bg-cover bg-center bg-no-repeat px-6 pt-[12svh] text-center sm:pt-[11svh] lg:h-[100svh] lg:px-10 motion-reduce:block motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:py-20"
+      className="relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden bg-[#e5e5e5] bg-cover bg-center bg-no-repeat px-6 pt-0 pb-[46svh] text-center sm:justify-start sm:pt-[11svh] sm:pb-0 lg:h-[100svh] lg:px-10 motion-reduce:block motion-reduce:h-auto motion-reduce:min-h-0 motion-reduce:py-20"
       style={{
         backgroundImage: "url('/images/background-image/about-bg.webp')",
       }}
@@ -276,7 +274,7 @@ export function LeadershipIntroSection() {
         alt=""
         width={1774}
         height={887}
-        className="pointer-events-none absolute inset-x-0 bottom-0 sm:bottom-[-14%] z-[2] h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)]"
+        className="pointer-events-none absolute inset-x-0 bottom-[12svh] sm:bottom-[-44%] z-[2] h-auto w-full object-cover object-bottom mix-blend-multiply select-none [mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_20%)]"
         sizes="90vw"
         aria-hidden
       />
@@ -292,19 +290,21 @@ export function LeadershipIntroSection() {
           alt=""
           width={2172}
           height={724}
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full object-cover object-bottom select-none"
-          sizes="100vw"
+          className="pointer-events-none absolute bottom-0 left-1/2 h-auto w-[185%] max-w-none -translate-x-1/2 object-cover object-bottom select-none sm:inset-x-0 sm:bottom-[-8%] sm:left-0 sm:w-full sm:translate-x-0"
+          sizes="(max-width: 639px) 185vw, 100vw"
         />
       </div>
 
       {/* Trailing frames (Beat 1 left -> right, Beat 2 right -> left) */}
       <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden motion-reduce:hidden">
-        {LEFT_TRAIL_ITEMS.map((item, i) => (
-          <TrailNode key={`lead-left-${i}`} item={item} attr="data-left-arc" />
-        ))}
-        {RIGHT_TRAIL_ITEMS.map((item, i) => (
-          <TrailNode key={`lead-right-${i}`} item={item} attr="data-right-arc" />
-        ))}
+        <div className="relative h-full w-full translate-y-[2svh] sm:-translate-y-[12svh]">
+          {LEFT_TRAIL_ITEMS.map((item, i) => (
+            <TrailNode key={`lead-left-${i}`} item={item} attr="data-left-arc" />
+          ))}
+          {RIGHT_TRAIL_ITEMS.map((item, i) => (
+            <TrailNode key={`lead-right-${i}`} item={item} attr="data-right-arc" />
+          ))}
+        </div>
       </div>
 
       {/* Beat 1: Name + Managing Director subtitle */}

@@ -19,7 +19,7 @@ import { SplitJumpText } from "@/components/home/StoryScrollTrail";
 gsap.registerPlugin(ScrollTrigger);
 
 const accent = "#cc5500";
-const INK_END_PROGRESS = 0.17;
+const INK_END_PROGRESS = 0.11;
 const COUNTRIES_ENTER_PROGRESS = 0.41;
 const COUNTRIES_EXIT_PROGRESS = 0.6;
 const DOCTORATE_ENTER_PROGRESS = 0.6;
@@ -133,15 +133,15 @@ export function JourneyDoctorateContent() {
       </div>
 
       {/* Building sketch below the content */}
-      <div className="mt-10 flex justify-center sm:mt-12 lg:mt-10">
+      <div className="mt-12 flex justify-center sm:mt-14 lg:mt-14 xl:mt-16">
         <Image
           data-stage-rise
           src="/images/background-image/journey/05-Recognition-Facade-and-Laurels.webp"
           alt=""
           width={2172}
           height={724}
-          className="pointer-events-none h-auto w-[105%] max-w-[460px] object-contain opacity-85 mix-blend-multiply select-none sm:w-[76%] sm:max-w-[580px] lg:w-[62%] lg:max-w-[700px]"
-          sizes="(max-width: 640px) 105vw, (max-width: 1024px) 76vw, 700px"
+          className="pointer-events-none h-auto w-[108%] max-w-[500px] object-contain opacity-85 mix-blend-multiply select-none sm:w-[84%] sm:max-w-[660px] lg:w-[74%] lg:max-w-[840px]"
+          sizes="(max-width: 640px) 108vw, (max-width: 1024px) 84vw, 840px"
           aria-hidden
         />
       </div>
@@ -155,7 +155,7 @@ export function JourneyNextChapterContent() {
       <div className="relative z-10 text-left lg:pl-10 xl:pl-14">
         <h2
           data-gsap-reveal
-          className="font-['Georgia','Times_New_Roman',Times,serif] text-[clamp(2.35rem,4.6vw,4.35rem)] leading-[1.06] font-normal tracking-[-0.025em] text-[#1e1d1b]"
+          className="font-['Georgia','Times_New_Roman',Times,serif] text-[clamp(2.55rem,4.9vw,4.75rem)]! leading-[1.06] font-normal tracking-[-0.025em] text-[#1e1d1b]"
         >
           <span className="block">
             <SplitJumpText segments={[{ text: "The next chapter" }]} />
@@ -187,14 +187,14 @@ export function JourneyNextChapterContent() {
       </div>
       <div
         data-stage-rise
-        className="relative z-0 flex justify-center lg:justify-end"
+        className="relative z-0 mt-6 flex justify-center sm:mt-8 lg:mt-0 lg:justify-end"
       >
         <Image
           src="/images/background-image/journey/OZEN-Mansion-Kolkata-Engraving-HD (1).png"
           alt="OZEN City Hotel illustration"
           width={1774}
           height={887}
-          className="h-auto w-[108%] max-w-[640px] object-contain mix-blend-multiply select-none sm:w-full lg:w-[114%] lg:max-w-none lg:translate-x-6 xl:w-[118%] xl:translate-x-10"
+          className="h-auto w-[120%] max-w-none shrink-0 object-contain mix-blend-multiply select-none sm:w-full sm:max-w-[680px] lg:w-[114%] lg:max-w-none lg:shrink lg:translate-x-6 xl:w-[118%] xl:translate-x-10"
           sizes="(max-width: 1024px) 100vw, 62vw"
         />
       </div>
@@ -331,7 +331,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
     ro.observe(stage);
 
     const drawCurrentFrame = (now: number) => {
-      const inkProgress = progress / INK_END_PROGRESS;
+      const inkProgress = Math.min(1, Math.max(0, progress / INK_END_PROGRESS));
       renderOrangeInkClouds({
         ctx2d,
         buffer: inkBuffer,
@@ -493,19 +493,36 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
         },
       });
 
+      // Pin the preceding early-chapters section in place while the orange ink sweeps over the full screen
+      const earlyChaptersSection = document.getElementById(
+        "early-chapters-section",
+      );
+      if (earlyChaptersSection) {
+        ScrollTrigger.create({
+          trigger: earlyChaptersSection,
+          start: "bottom bottom",
+          end: () => `+=${Math.round(window.innerHeight * 0.95)}`,
+          pin: true,
+          pinSpacing: false,
+          anticipatePin: 1,
+          refreshPriority: 0,
+          invalidateOnRefresh: true,
+        });
+      }
+
       // Dummy span mapping 0 -> 1 cleanly across the full pinned scroll range
       tl.to({}, { duration: 1 }, 0);
 
-      // Lock in solid #cc5503 finish as cloud ink sweeps bottom-to-top
+      // Lock in solid #cc5503 finish once the ink clouds cover the full viewport
       if (orangeFinish) {
         tl.to(
           orangeFinish,
-          { opacity: 1, duration: 0.05, ease: "sine.inOut" },
-          0.09,
+          { opacity: 1, duration: 0.04, ease: "sine.inOut" },
+          0.08,
         );
       }
 
-      // Reveal MAYFAIR copy & portrait immediately as the orange ink rises
+      // Reveal MAYFAIR copy & portrait once the orange ink covers the chapter behind it
       if (copyEls.length > 0) {
         tl.to(
           copyEls,
@@ -516,7 +533,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
             stagger: 0.004,
             ease: "power2.out",
           },
-          0.025,
+          0.055,
         );
       }
       if (imageEl) {
@@ -529,7 +546,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
             duration: 0.05,
             ease: "power2.out",
           },
-          0.025,
+          0.055,
         );
       }
 
@@ -575,7 +592,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
   return (
     <section
       ref={stageRef}
-      className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-white px-6 py-8 text-white lg:h-[100svh] lg:px-10 lg:py-0 motion-reduce:h-auto motion-reduce:bg-[#cc5503] motion-reduce:bg-[url('/images/background-image/about-orange-bg-mobile.webp')] motion-reduce:sm:bg-[url('/images/background-image/about-orange-bg.webp')] motion-reduce:bg-cover motion-reduce:bg-center motion-reduce:bg-no-repeat motion-reduce:py-16 lg:motion-reduce:py-24"
+      className="relative z-30 -mt-[100svh] flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-transparent px-6 py-8 text-white lg:h-[100svh] lg:px-10 lg:py-0 motion-reduce:mt-0 motion-reduce:h-auto motion-reduce:bg-[#cc5503] motion-reduce:bg-[url('/images/background-image/about-orange-bg-mobile.webp')] motion-reduce:sm:bg-[url('/images/background-image/about-orange-bg.webp')] motion-reduce:bg-cover motion-reduce:bg-center motion-reduce:bg-no-repeat motion-reduce:py-16 lg:motion-reduce:py-24"
     >
       {/* Hardware-blurred 2D fractal orange cloud ink canvas */}
       <canvas
@@ -594,7 +611,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
       {/* Stage 1: MAYFAIR copy + photo */}
       <div
         data-mayfair-stage
-        className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 self-start pt-10 will-change-transform sm:gap-14 sm:pt-14 lg:grid-cols-2 lg:gap-16 lg:self-center lg:pt-0 motion-reduce:opacity-100"
+        className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-8 self-start pt-8 will-change-transform sm:gap-14 sm:pt-14 lg:max-w-[1220px] lg:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)] lg:gap-12 lg:self-center lg:pt-0 motion-reduce:opacity-100"
       >
         <div>
           <p
@@ -606,13 +623,17 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
           <h2
             data-gsap-reveal
             data-mayfair-copy-item
-            className="mt-3 text-[clamp(2rem,4.9vw,84px)] leading-[1.05] font-normal tracking-tight opacity-0 sm:mt-5 motion-reduce:opacity-100 motion-reduce:translate-y-0"
+            className="mt-3 text-[clamp(2rem,4.9vw,80px)] leading-[1.06] font-normal tracking-tight opacity-0 sm:mt-5 lg:text-[clamp(2rem,4vw,62px)] motion-reduce:opacity-100 motion-reduce:translate-y-0"
           >
-            Twenty-six years. From operations to executive leadership.
+            <span className="lg:block">Twenty-six years.</span>{" "}
+            <span className="lg:block">From operations to</span>{" "}
+            <span className="lg:block lg:whitespace-nowrap">
+              executive leadership.
+            </span>
           </h2>
           <p
             data-mayfair-copy-item
-            className="mt-4 text-[15px] leading-[1.65] text-white/90 opacity-0 sm:mt-6 sm:text-[16px] motion-reduce:opacity-100 motion-reduce:translate-y-0"
+            className="mt-4 max-w-[34rem] text-[18px] leading-[1.65] text-white/90 opacity-0 sm:mt-6 sm:text-[16px] motion-reduce:opacity-100 motion-reduce:translate-y-0"
           >
             As Executive Director, he entered the final chapter of his long
             association with MAYFAIR—a period during which he had witnessed
@@ -635,8 +656,8 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
             alt="Souvagya Mohapatra with Mayfair colleagues"
             width={535}
             height={714}
-            className="h-auto max-h-[34svh] w-auto max-w-full object-contain sm:max-h-[42svh] lg:max-h-[78svh] lg:w-[min(100%,535px)]"
-            sizes="(max-width: 1023px) 85vw, 535px"
+            className="block h-auto w-[78vw] max-w-[360px] object-contain sm:w-[68vw] sm:max-w-[420px] lg:max-h-[78svh] lg:w-[min(100%,535px)] lg:max-w-none"
+            sizes="(max-width: 639px) 78vw, (max-width: 1023px) 68vw, 535px"
           />
         </div>
       </div>
@@ -655,7 +676,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
       {/* Stage 2: In-place Four Countries statement + floating illustrations */}
       <div
         data-countries-stage
-        className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-start px-6 pt-14 pb-10 opacity-0 motion-reduce:hidden sm:pt-16 lg:justify-center lg:px-10 lg:py-10"
+        className="pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center px-6 py-10 opacity-0 motion-reduce:hidden lg:px-10"
       >
         <div className="mx-auto flex w-full max-w-6xl flex-col items-center">
           <p className="mx-auto max-w-[50rem] text-center font-['Times_New_Roman',Times,serif] text-[clamp(1.35rem,2.4vw,1.95rem)] font-medium leading-[1.45] text-[#3a3a3a]">
@@ -668,7 +689,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
       {/* Stage 3: In-place Doctorate Recognition */}
       <div
         data-doctorate-stage
-        className="pointer-events-none absolute inset-0 z-30 flex items-start justify-center overflow-hidden px-6 pt-12 pb-8 opacity-0 motion-reduce:hidden sm:pt-14 lg:items-center lg:px-10 lg:py-10"
+        className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center overflow-hidden px-6 py-8 opacity-0 motion-reduce:hidden lg:px-10 lg:py-6"
       >
         <JourneyDoctorateContent />
       </div>
@@ -676,7 +697,7 @@ export function JourneyMayfairInkSection({ regions }: { regions: AboutRegion[] }
       {/* Stage 4: In-place Next Chapter (#f7f5f2) */}
       <div
         data-next-chapter-stage
-        className="pointer-events-none absolute inset-0 z-30 flex items-start justify-center overflow-hidden px-6 pt-14 pb-8 opacity-0 motion-reduce:hidden sm:pt-16 lg:items-center lg:px-10 lg:py-8"
+        className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center overflow-hidden px-6 py-8 opacity-0 motion-reduce:hidden lg:px-10 lg:py-8"
       >
         <JourneyNextChapterContent />
       </div>
