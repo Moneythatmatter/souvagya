@@ -113,19 +113,19 @@ export function MeltyText({
                                 animate={
                                   inView
                                     ? {
-                                        opacity: 1,
-                                        y: 0,
-                                        scaleY: 1,
-                                        scaleX: 1,
-                                        filter: "blur(0px)",
-                                      }
+                                      opacity: 1,
+                                      y: 0,
+                                      scaleY: 1,
+                                      scaleX: 1,
+                                      filter: "blur(0px)",
+                                    }
                                     : {
-                                        opacity: 0,
-                                        y: 10,
-                                        scaleY: initialScaleY,
-                                        scaleX: initialScaleX,
-                                        filter: "blur(0px)",
-                                      }
+                                      opacity: 0,
+                                      y: 10,
+                                      scaleY: initialScaleY,
+                                      scaleX: initialScaleX,
+                                      filter: "blur(0px)",
+                                    }
                                 }
                                 transition={{
                                   duration,

@@ -57,7 +57,7 @@ const GROUND_UP_STATEMENT: TextSegment[] = [
 ];
 
 const CAREER_LINES: TextSegment[][] = [
-  [{ text: "Souvagya Mohapatra began his career with The Oberoi Group" }],
+  [{ text: "Dr. Souvagya Mohapatra began his career with The Oberoi Group" }],
   [{ text: "before joining MAYFAIR Hotels & Resorts in 1994. Over 26 years, he" }],
   [{ text: "rose to Executive Director, contributing to the group's growth from" }],
   [{ text: "a single property to twelve luxury hotels and resorts." }],
@@ -772,7 +772,7 @@ export function AboutGroundUpSection({
               className="mt-4 space-y-3 text-[16px] leading-[1.55] text-[#6f6f6f] will-change-transform sm:mt-6 sm:space-y-5 sm:text-[19px] lg:mt-8 lg:space-y-6 lg:text-[23px] lg:leading-[1.65]"
             >
               <p>
-                Souvagya Mohapatra began his career with The Oberoi Group before
+                Dr. Souvagya Mohapatra began his career with The Oberoi Group before
                 joining{" "}
                 <strong className="font-semibold text-[#4a4a4a]">
                   MAYFAIR Hotels &amp; Resorts
@@ -986,7 +986,7 @@ export function AboutGroundUpSection({
             </h2>
             <div className="text-copy mt-8 space-y-6 text-[#6f6f6f]">
               <p>
-                Souvagya Mohapatra began his career with The Oberoi Group before
+                Dr. Souvagya Mohapatra began his career with The Oberoi Group before
                 joining{" "}
                 <strong className="font-semibold text-[#4a4a4a]">
                   MAYFAIR Hotels &amp; Resorts

@@ -1,22 +1,15 @@
 import Image from "next/image";
 import { AboutBoardroomSection } from "@/components/about/AboutBoardroomSection";
 import { AboutCountriesSection } from "@/components/about/AboutCountriesSection";
-import {
-  AboutCloseSignature,
-  AboutCloseUnderline,
-  AboutGrayToWhiteTransition,
-} from "@/components/about/AboutGrayToWhiteTransition";
 import { AboutGroundUpSection } from "@/components/about/AboutGroundUpSection";
 import { AboutPhilosophySection } from "@/components/about/AboutPhilosophySection";
 import { ThirtyYearsSection } from "@/components/about/ThirtyYearsSection";
 import { Navbar } from "@/components/home/Navbar";
-import { ArrowLinkCTA } from "@/components/shared/ArrowLinkCTA";
 import { CalligraphySignature } from "@/components/shared/CalligraphySignature";
 import { MeltyText } from "@/components/shared/MeltyText";
-import { SiteFooter } from "@/components/shared/SiteFooter";
+import { PageFooter } from "@/components/shared/PageFooter";
 
 const accent = "#cc5500";
-const linkedInUrl = "https://www.linkedin.com/in/iamsouvagyamohapatra";
 
 const regions = [
   { name: "India", image: "/images/leadership-india.webp", width: 324, height: 266 },
@@ -146,12 +139,8 @@ export function AboutPage() {
         {/* Outside the boardroom */}
         <AboutBoardroomSection />
 
-        <AboutGrayToWhiteTransition>
-          {/* Recognition */}
-          <section
-            data-recognition-panel
-            className="relative flex h-full w-full flex-col items-center justify-between overflow-hidden bg-transparent px-6 pt-10 pb-0 sm:pt-12 lg:px-10 lg:pt-16 motion-reduce:block motion-reduce:h-auto motion-reduce:bg-[#ececec] motion-reduce:pt-16 lg:motion-reduce:pt-24"
-          >
+        {/* Recognition */}
+        <section className="relative flex w-full flex-col items-center justify-between overflow-hidden bg-[#ececec] px-6 pt-12 pb-0 sm:pt-16 lg:px-10 lg:pt-24">
             <div
               data-recognition-glow
               className="pointer-events-none absolute inset-0"
@@ -206,140 +195,16 @@ export function AboutPage() {
                 aria-hidden
               />
             </div>
-          </section>
+        </section>
 
-          {/* Close */}
-          <section
-            data-close-panel
-            className="absolute inset-0 z-10 flex flex-col items-center justify-start bg-transparent px-6 pt-10 pb-0 text-center opacity-0 sm:pt-12 lg:pt-12 motion-reduce:static motion-reduce:relative motion-reduce:flex motion-reduce:bg-[#fcfaf9] motion-reduce:pt-20 motion-reduce:opacity-100 lg:motion-reduce:pt-24"
-          >
-            <div data-close-item className="relative z-10 mb-4 sm:mb-5">
-              <div data-close-keytag-float className="inline-block will-change-transform">
-                <Image
-                  src="/images/hotel-keycard.webp"
-                  alt=""
-                  width={120}
-                  height={120}
-                  className="mx-auto h-[4.75rem] w-auto -rotate-[8deg] object-contain sm:h-[5.5rem]"
-                  aria-hidden
-                />
-              </div>
-            </div>
-            <div data-close-item className="relative z-10">
-              {/* Mobile 3-line calligraphy so "through every new" stays on one single line */}
-              <div className="sm:hidden">
-                <p className="font-[family-name:var(--font-fasthand)] text-[clamp(2.35rem,11vw,3.4rem)] leading-[0.95] text-[#1a1a1a]">
-                  <span className="sr-only">The story continues</span>
-                  <AboutCloseSignature
-                    text="The story continues"
-                    align="center"
-                    lineHeight={0.95}
-                    delay={0.05}
-                    stagger={0.035}
-                    strokeDuration={0.36}
-                  />
-                </p>
-                <p className="mt-1 font-[family-name:var(--font-fasthand)] text-[clamp(2.35rem,11vw,3.4rem)] leading-[0.95] text-[#1a1a1a]">
-                  <span className="sr-only">through every new</span>
-                  <AboutCloseSignature
-                    text="through every new"
-                    align="center"
-                    lineHeight={0.95}
-                    delay={0.55}
-                    stagger={0.035}
-                    strokeDuration={0.36}
-                  />
-                </p>
-                <p className="mt-1 font-[family-name:var(--font-fasthand)] text-[clamp(2.35rem,11vw,3.4rem)] leading-[0.95] text-[#1a1a1a]">
-                  <span className="sr-only">responsibility</span>
-                  <AboutCloseSignature
-                    text="responsibility"
-                    align="center"
-                    lineHeight={0.95}
-                    delay={1.0}
-                    stagger={0.035}
-                    strokeDuration={0.36}
-                  />
-                </p>
-              </div>
-
-              {/* Desktop / tablet 2-line calligraphy */}
-              <div className="hidden sm:block">
-                <p className="font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,6vw,4.95rem)] leading-[0.92] text-[#1a1a1a]">
-                  <span className="sr-only">The story continues through</span>
-                  <AboutCloseSignature
-                    text="The story continues through"
-                    align="center"
-                    lineHeight={0.92}
-                    delay={0.05}
-                    stagger={0.035}
-                    strokeDuration={0.36}
-                  />
-                </p>
-                <p className="font-[family-name:var(--font-fasthand)] text-[clamp(2.5rem,6vw,4.95rem)] leading-[0.92] text-[#1a1a1a]">
-                  <span className="sr-only">every new responsibility</span>
-                  <AboutCloseSignature
-                    text="every new responsibility"
-                    align="center"
-                    lineHeight={0.92}
-                    delay={0.75}
-                    stagger={0.035}
-                    strokeDuration={0.36}
-                  />
-                </p>
-              </div>
-            </div>
-            <div
-              data-close-item
-              className="relative z-10 mx-auto mt-5 flex w-[15.5rem] justify-center sm:mt-6"
-            >
-              <ArrowLinkCTA
-                href={linkedInUrl}
-                label="Find Souvagya on LinkedIn"
-                variant="accent"
-                external
-              />
-            </div>
-            <div
-              data-close-item
-              className="relative z-10 mt-5 inline-flex flex-col items-center -rotate-[3deg] sm:mt-6"
-            >
-              <p className="font-[family-name:var(--font-fasthand)] text-[clamp(1.85rem,6.5vw,3.35rem)] leading-none text-[#cc5500]">
-                <span className="sr-only">the journey continues...</span>
-                <AboutCloseSignature
-                  text="the journey continues..."
-                  align="center"
-                  lineHeight={1}
-                  delay={1.45}
-                  stagger={0.032}
-                  strokeDuration={0.34}
-                />
-              </p>
-              <AboutCloseUnderline
-                delay={2.15}
-                className="mt-1.5 h-3.5 w-[min(64vw,210px)] sm:mt-2 sm:h-4 sm:w-[250px] lg:w-[290px]"
-              />
-            </div>
-            <div
-              data-close-item
-              className="pointer-events-none relative z-0 mt-auto -mx-6 w-[calc(100%+3rem)] overflow-hidden select-none"
-              aria-hidden
-            >
-              <Image
-                src="/images/background-image/Footer-3.webp"
-                alt=""
-                width={1774}
-                height={887}
-                className="relative left-1/2 h-[36svh] w-[155%] max-w-none -translate-x-1/2 object-cover object-bottom opacity-100 [mask-image:linear-gradient(to_bottom,transparent_0%,#000_22%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,#000_22%)] sm:left-0 sm:h-[42svh] sm:w-full sm:translate-x-0 lg:h-[46svh]"
-                sizes="(max-width: 640px) 155vw, 100vw"
-              />
-            </div>
-          </section>
-        </AboutGrayToWhiteTransition>
-
-        <SiteFooter
-          mutedClassName="text-[#3d3a36]"
-          className="border-t border-[#ece7e4] bg-[#fcfaf9]"
+        <PageFooter
+          lineOne="The story continues through"
+          lineTwo="every new responsibility"
+          mobileLines={[
+            "The story continues",
+            "through every new",
+            "responsibility",
+          ]}
         />
       </main>
     </div>

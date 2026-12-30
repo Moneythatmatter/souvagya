@@ -1,16 +1,9 @@
 "use client";
 
-import { Source_Serif_4 } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { MeltyText } from "@/components/shared/MeltyText";
-
-const editorialSerif = Source_Serif_4({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-});
 
 const accent = "#9e491c";
 
@@ -102,7 +95,12 @@ function FeaturedCard({ story }: { story: FeaturedStory }) {
   const isExternal = /^https?:\/\//.test(story.href);
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[10px] border border-[#e8e5de] bg-[#fbfbfa] transition-colors hover:border-[#d5cfc4]">
+    <Link
+      href={story.href}
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
+      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-[10px] border border-[#e8e5de] bg-[#fbfbfa] transition-colors hover:border-[#d5cfc4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9e491c]/55 focus-visible:ring-offset-2"
+    >
       <div className="p-6 sm:p-8 lg:px-9 lg:pt-8 lg:pb-6">
         <p
           className="text-[11px] font-semibold tracking-[0.13em] uppercase"
@@ -126,23 +124,19 @@ function FeaturedCard({ story }: { story: FeaturedStory }) {
 
         <h3
           data-gsap-reveal
-          className={`${editorialSerif.className} mt-3 text-[clamp(1.9rem,3.1vw,2.65rem)] font-medium leading-[1.08] tracking-[-0.02em] text-[#1c1a17]`}
+          className="mt-3 font-['Times_New_Roman',Times,serif] text-[clamp(1.9rem,3.1vw,2.65rem)] font-medium leading-[1.08] tracking-[-0.02em] text-[#1c1a17]"
         >
           {story.title}
         </h3>
 
         <p
-          className={`${editorialSerif.className} mt-3 max-w-[27rem] text-[16px] leading-[1.52] text-[#35322e] sm:text-[17px]`}
+          className="mt-3 max-w-[27rem] font-['Times_New_Roman',Times,serif] text-[16px] leading-[1.52] text-[#35322e] sm:text-[17px]"
         >
           {story.excerpt}
         </p>
 
-        <Link
-          href={story.href}
-          target={isExternal ? "_blank" : undefined}
-          rel={isExternal ? "noopener noreferrer" : undefined}
-          className="mt-4 inline-flex items-center gap-1 text-[14px] font-semibold transition-colors hover:text-[#7f3812]"
-          style={{ color: accent }}
+        <span
+          className="mt-4 inline-flex items-center gap-1 text-[14px] font-semibold text-[#9e491c] transition-colors group-hover:text-[#7f3812]"
         >
           {story.ctaLabel}
           <span
@@ -151,7 +145,7 @@ function FeaturedCard({ story }: { story: FeaturedStory }) {
           >
             ↗
           </span>
-        </Link>
+        </span>
       </div>
 
       <div className="relative mt-auto aspect-[16/7.2] w-full overflow-hidden bg-[#dedcd7] lg:min-h-[210px] lg:aspect-auto lg:flex-1">
@@ -163,7 +157,7 @@ function FeaturedCard({ story }: { story: FeaturedStory }) {
           className="object-cover object-center grayscale transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
       </div>
-    </article>
+    </Link>
   );
 }
 
@@ -171,7 +165,12 @@ function RecognitionItemCard({ item }: { item: RecognitionCard }) {
   const isExternal = /^https?:\/\//.test(item.href);
 
   return (
-    <article className="group flex flex-1 flex-col gap-4 rounded-[10px] border border-[#e8e5de] bg-[#fbfbfa] p-4 transition-colors hover:border-[#d5cfc4] sm:flex-row sm:items-center sm:gap-6 sm:p-5">
+    <Link
+      href={item.href}
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
+      className="group flex flex-1 cursor-pointer flex-col gap-4 rounded-[10px] border border-[#e8e5de] bg-[#fbfbfa] p-4 transition-colors hover:border-[#d5cfc4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9e491c]/55 focus-visible:ring-offset-2 sm:flex-row sm:items-center sm:gap-6 sm:p-5"
+    >
       <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-[6px] bg-[#dcdad4] sm:h-[118px] sm:w-[152px] sm:aspect-auto">
         <Image
           src={item.image}
@@ -192,17 +191,13 @@ function RecognitionItemCard({ item }: { item: RecognitionCard }) {
 
         <h3
           data-gsap-reveal
-          className={`${editorialSerif.className} mt-1.5 text-[20px] font-medium leading-[1.2] tracking-[-0.015em] text-[#1c1a17] sm:text-[22px]`}
+          className="mt-1.5 font-['Times_New_Roman',Times,serif] text-[20px] font-medium leading-[1.2] tracking-[-0.015em] text-[#1c1a17] sm:text-[22px]"
         >
           {item.title}
         </h3>
 
-        <Link
-          href={item.href}
-          target={isExternal ? "_blank" : undefined}
-          rel={isExternal ? "noopener noreferrer" : undefined}
-          className="mt-3 inline-flex items-center gap-1 text-[13.5px] font-semibold transition-colors hover:text-[#7f3812]"
-          style={{ color: accent }}
+        <span
+          className="mt-3 inline-flex items-center gap-1 text-[13.5px] font-semibold text-[#9e491c] transition-colors group-hover:text-[#7f3812]"
         >
           {item.ctaLabel}
           <span
@@ -211,9 +206,9 @@ function RecognitionItemCard({ item }: { item: RecognitionCard }) {
           >
             ↗
           </span>
-        </Link>
+        </span>
       </div>
-    </article>
+    </Link>
   );
 }
 
@@ -233,7 +228,7 @@ function PlaceholderCard({
         {eyebrow}
       </p>
       <p
-        className={`${editorialSerif.className} mt-1 text-[21px] font-normal italic leading-[1.25] text-[#22201d] sm:text-[22px]`}
+        className="mt-1 font-['Times_New_Roman',Times,serif] text-[21px] font-normal italic leading-[1.25] text-[#22201d] sm:text-[22px]"
       >
         {title}
       </p>
@@ -262,14 +257,14 @@ export function BlogsMediaSection() {
           <MeltyText
             as="h2"
             text="In conversation with the industry."
-            className={`${editorialSerif.className} mt-3 text-[clamp(2rem,3.6vw,3.1rem)] font-medium leading-[1.12] tracking-[-0.02em] text-[#1c1a17]`}
+            className="mt-3 font-['Times_New_Roman',Times,serif] text-[clamp(2rem,3.6vw,3.1rem)] font-medium leading-[1.12] tracking-[-0.02em] text-[#1c1a17]"
             lineClassName="lg:whitespace-nowrap"
             initialScaleX={1}
             initialScaleY={1.12}
           />
 
           <p
-            className={`${editorialSerif.className} mt-2.5 text-[16px] leading-[1.55] text-[#35322e] sm:text-[18px]`}
+            className="mt-2.5 font-['Times_New_Roman',Times,serif] text-[16px] leading-[1.55] text-[#35322e] sm:text-[18px]"
           >
             Interviews, recognitions, and perspectives from a career in
             hospitality.
@@ -290,10 +285,10 @@ export function BlogsMediaSection() {
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setActive(filter)}
-                className={`cursor-pointer rounded-full border px-5 py-1.5 text-[13px] font-medium transition-colors ${
+                className={`cursor-pointer rounded-full border px-5 py-1.5 text-[13px] font-medium transition-colors duration-200 ${
                   isActive
                     ? "border-[#9e491c] bg-[#9e491c] text-white"
-                    : "border-[#d6d3cb] bg-[#f8f7f4] text-[#33302c] hover:border-[#9e491c]/55 hover:text-[#1c1a17]"
+                    : "border-[#d6d3cb] bg-[#f8f7f4] text-[#33302c] hover:border-[#9e491c]/55 hover:text-[#cc5500]"
                 }`}
               >
                 {filter}

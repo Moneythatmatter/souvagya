@@ -29,7 +29,7 @@ export function ThirtyYearsSection() {
             sizes="529px"
           />
           <p className="mt-14 font-['Times_New_Roman',Times,serif] text-[1.45rem] leading-[1.4] font-medium text-white/95 sm:text-[clamp(1.05rem,4.4vw,35px)] sm:leading-[1.45] lg:relative lg:left-1/2 lg:w-max lg:max-w-[92vw] lg:-translate-x-1/2">
-            Souvagya Mohapatra began his career with The Oberoi Group
+            Dr. Souvagya Mohapatra began his career with The Oberoi Group
             <br className="hidden lg:block" />
             before joining MAYFAIR Hotels &amp; Resorts in 1994. Over 26 years, he
             <br className="hidden lg:block" />
