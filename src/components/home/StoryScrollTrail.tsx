@@ -32,16 +32,16 @@ export const LEFT_TRAIL_ITEMS: TrailItem[] = [
   { kind: "img", src: "/images/recognition-cert-doctorate.webp", w: 211, h: 281, size: 170, laneY: 0.09 },
   { kind: "img", src: "/images/trailing-images/hotelier-india-cover-lighting.webp", w: 1141, h: 1378, size: 175, laneY: 0.14 },
   { kind: "block", color: "#cc5500", size: 42, laneY: 0.12 },
-  { kind: "img", src: "/images/trailing-images/IMG-20191003-WA0278.webp", w: 1280, h: 960, size: 250, laneY: 0.06 },
+  { kind: "img", src: "/images/trailing-images/phil-leaders-conversation.jpg", w: 1600, h: 1067, size: 255, laneY: 0.06 },
   { kind: "img", src: "/images/recognition-cert-hotelier.webp", w: 270, h: 193, size: 225, laneY: 0.13 },
   { kind: "img", src: "/images/trailing-images/IMG-20191017-WA0239.webp", w: 854, h: 1280, size: 165, laneY: 0.02 },
   { kind: "img", src: "/images/trailing-images/20260123_145158.webp", w: 3000, h: 4000, size: 170, laneY: 0.11 },
   { kind: "img", src: "/images/recognition-cert-lifetime.webp", w: 177, h: 262, size: 135, laneY: 0.04 },
-  { kind: "img", src: "/images/trailing-images/group-selfie-lighting.webp", w: 941, h: 1672, size: 145, laneY: 0.05 },
+  { kind: "img", src: "/images/trailing-images/phil-networking-portrait.jpg", w: 1600, h: 1067, size: 240, laneY: 0.05 },
   { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0175.webp", w: 1280, h: 854, size: 255, laneY: 0.11 },
   { kind: "img", src: "/images/recognition-cert-poets.webp", w: 215, h: 300, size: 165, laneY: 0.08 },
-  { kind: "img", src: "/images/trailing-images/IMG-20191014-WA0380.webp", w: 1280, h: 959, size: 235, laneY: 0.04 },
-  { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0179.webp", w: 1280, h: 854, size: 245, laneY: 0.15 },
+  { kind: "img", src: "/images/trailing-images/phil-jury-group-courtyard.jpg", w: 1600, h: 1067, size: 250, laneY: 0.04 },
+  { kind: "img", src: "/images/trailing-images/phil-ficci-odisha-panel.jpg", w: 1280, h: 854, size: 245, laneY: 0.15 },
   { kind: "img", src: "/images/trailing-images/IMG_5957 - Copy.webp", w: 6000, h: 4000, size: 255, laneY: 0.07 },
 ];
 
@@ -65,16 +65,25 @@ export const RING_ITEMS: TrailItem[] = [
   { kind: "img", src: "/images/trailing-images/IMG-20191017-WA0239.webp", w: 854, h: 1280, size: 82 },
 ];
 
-const itemWidth = (size: number) =>
-  `clamp(${Math.round(size * 0.5)}px, ${(size / 14.4).toFixed(2)}vw, ${size}px)`;
+const itemWidth = (size: number, desktopBonus = 0) =>
+  `clamp(${Math.round(size * 0.5)}px, ${((size + desktopBonus) / 14.4).toFixed(2)}vw, ${size + desktopBonus}px)`;
 
-export function TrailNode({ item, attr }: { item: TrailItem; attr: string }) {
+export function TrailNode({
+  item,
+  attr,
+  desktopBonus = 0,
+}: {
+  item: TrailItem;
+  attr: string;
+  desktopBonus?: number;
+}) {
   const props = { [attr]: "" } as Record<string, string>;
+  const bonus = item.kind === "img" ? desktopBonus : 0;
   return (
     <div
       {...props}
       className="pointer-events-none absolute top-1/2 left-1/2 z-10 opacity-0 will-change-transform"
-      style={{ width: itemWidth(item.size) }}
+      style={{ width: itemWidth(item.size, bonus) }}
     >
       {item.kind === "img" ? (
         <Image
@@ -82,7 +91,7 @@ export function TrailNode({ item, attr }: { item: TrailItem; attr: string }) {
           alt=""
           width={item.w}
           height={item.h}
-          sizes={`${item.size}px`}
+          sizes={`${item.size + bonus}px`}
           className="h-auto w-full select-none object-cover shadow-[0_8px_22px_rgba(0,0,0,0.1)]"
           draggable={false}
         />
@@ -159,7 +168,7 @@ export function SplitJumpText({ segments }: { segments: TextSegment[] }) {
 
 const COPY1_SEGMENTS: TextSegment[] = [
   {
-    text: "Over 32 years, my journey has taken me from hotel operations to hospitality leadership across four countries.",
+    text: "33 years, my journey has taken me from hotel operations to hospitality leadership across four countries.",
   },
 ];
 
@@ -176,7 +185,7 @@ const Eyebrow = ({ className = "" }: { className?: string }) => (
   <p
     className={`text-center font-[family-name:var(--font-poppins)] text-xs uppercase tracking-[0.2em] text-[#777] md:text-sm ${className}`}
   >
-    32+ years in hospitality. <br className="block md:hidden" /> still looking ahead.
+    33 years in hospitality. <br className="block md:hidden" /> still looking ahead.
   </p>
 );
 
@@ -377,7 +386,7 @@ export default function StoryScrollTrail() {
           <TrailNode key={`arc-${i}`} item={item} attr="data-arc" />
         ))}
         {RING_ITEMS.map((item, i) => (
-          <TrailNode key={`ring-${i}`} item={item} attr="data-ring" />
+          <TrailNode key={`ring-${i}`} item={item} attr="data-ring" desktopBonus={12} />
         ))}
 
         {/* Beat 1: Eyebrow + first sentence */}

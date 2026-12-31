@@ -20,8 +20,16 @@ gsap.registerPlugin(ScrollTrigger);
 const accent = "#cc5500";
 const BEAT_2_PROGRESS = 0.48;
 
-const ROLE_SEGMENTS: TextSegment[] = [
-  { text: "Managing Director – South Asia, Atmosphere Core" },
+const ROLE_LINE_1: TextSegment[] = [
+  { text: "Managing Director – South Asia" },
+];
+
+const ROLE_LINE_2: TextSegment[] = [
+  { text: "(Nepal, Bhutan, Sri Lanka, India)" },
+];
+
+const ROLE_LINE_3: TextSegment[] = [
+  { text: "Atmosphere Core" },
 ];
 
 const LANDSCAPE_SEGMENTS: TextSegment[] = [
@@ -322,9 +330,17 @@ export function LeadershipIntroSection() {
 
         <h2
           data-gsap-reveal
-          className="mt-3 max-w-[24ch] font-[family-name:var(--font-poppins)] text-[clamp(1.4rem,2.9vw,2.75rem)] font-normal leading-[1.2] tracking-tight text-[#111]"
+          className="mt-3 flex w-full max-w-4xl flex-col items-center font-[family-name:var(--font-poppins)] text-[1.35rem]! leading-[1.22]! font-normal tracking-tight text-[#111] sm:text-[clamp(1.55rem,2.75vw,2.5rem)]! sm:leading-[1.2]!"
         >
-          <SplitJumpText segments={ROLE_SEGMENTS} />
+          <span className="block sm:whitespace-nowrap">
+            <SplitJumpText segments={ROLE_LINE_1} />
+          </span>
+          <span className="mt-1.5 block text-[0.62em] font-normal tracking-normal text-[#4a4a4a] sm:mt-2 sm:text-[clamp(1.05rem,1.55vw,1.4rem)] sm:whitespace-nowrap">
+            <SplitJumpText segments={ROLE_LINE_2} />
+          </span>
+          <span className="mt-1.5 block text-[0.86em] font-normal tracking-tight text-[#111] sm:mt-2 sm:text-[clamp(1.3rem,2.1vw,2rem)] sm:whitespace-nowrap">
+            <SplitJumpText segments={ROLE_LINE_3} />
+          </span>
         </h2>
       </div>
 

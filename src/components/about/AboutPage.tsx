@@ -97,10 +97,10 @@ export function AboutPage() {
               />
               <div className="relative z-10 rotate-[1.2deg] bg-white p-2 shadow-[0_20px_50px_rgba(80,55,35,0.16)] sm:p-2.5">
                 <Image
-                  src="/images/about/awardImage.webp"
-                  alt="Souvagya Mohapatra at a FICCI event in Odisha"
-                  width={6048}
-                  height={4024}
+                  src="/images/about/world-congress-award.jpg"
+                  alt="Dr. Souvagya Mohapatra receiving an award at the 39th World Congress of Poets"
+                  width={1280}
+                  height={720}
                   priority
                   className="block h-auto w-full object-cover"
                   sizes="(max-width: 1024px) 92vw, 660px"

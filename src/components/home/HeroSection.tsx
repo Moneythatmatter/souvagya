@@ -40,9 +40,9 @@ function IntroBlock({
           }`}
         style={{ color: accent }}
       >
-        Managing Director – South Asia{" "}
-        <br className={centered ? "block lg:hidden" : "hidden"} />
-        Atmosphere Core
+        Managing Director – South Asia (Nepal, Bhutan, Sri Lanka,
+        <br />
+        India) Atmosphere Core
       </p>
     </div>
   );

@@ -58,10 +58,10 @@ export function BoardroomContent({
         className="relative mx-auto mt-4 w-full max-w-[560px] will-change-transform lg:mt-0 lg:justify-self-end"
       >
         <Image
-          src="/images/about-boardroom.webp"
-          alt="Souvagya Mohapatra with family at the 39th World Congress of Poets"
-          width={642}
-          height={507}
+          src="/images/about-boardroom-family.png"
+          alt="Dr. Souvagya Mohapatra with family on the terrace"
+          width={1301}
+          height={1012}
           className={
             compactForStage
               ? "mx-auto h-auto max-h-[31svh] w-[min(86vw,380px)] object-contain sm:max-h-[36svh] lg:max-h-[56svh] lg:w-full"

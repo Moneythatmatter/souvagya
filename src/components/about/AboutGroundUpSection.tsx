@@ -73,7 +73,8 @@ const ATMOSPHERE_LINES: TextSegment[][] = [
 
 const TODAY_LINES: TextSegment[][] = [
   [{ text: "Today, he serves as Managing Director" }],
-  [{ text: "– South Asia at Atmosphere Core." }],
+  [{ text: "– South Asia (Nepal, Bhutan, Sri Lanka, India)" }],
+  [{ text: "at Atmosphere Core." }],
 ];
 
 function SplitLines({
@@ -780,7 +781,7 @@ export function AboutGroundUpSection({
                 in 1994.
               </p>
               <p>
-                What followed was a remarkable 30+ year chapter from managing
+                What followed was a remarkable 33 year chapter from managing
                 day-to-day hotel operations to becoming Executive Director of one of
                 eastern India&apos;s prominent hospitality groups.
               </p>
@@ -792,10 +793,10 @@ export function AboutGroundUpSection({
             className="mx-auto flex w-full max-w-[260px] flex-col items-end will-change-transform sm:max-w-[380px] lg:mx-0 lg:max-w-[520px] lg:justify-self-end"
           >
             <Image
-              src="/images/about-ozen-card.webp"
-              alt="Team at OZEN Reserve Bolifushi"
-              width={754}
-              height={493}
+              src="/images/about-atmosphere-team-card.png"
+              alt="Dr. Souvagya Mohapatra and the Atmosphere Core team"
+              width={1354}
+              height={967}
               className="h-auto w-full"
               sizes="(max-width: 1024px) 90vw, 520px"
             />
@@ -850,12 +851,9 @@ export function AboutGroundUpSection({
           <div className="mx-auto flex max-w-[760px] flex-col items-center">
             <p className="whitespace-nowrap font-[family-name:var(--font-inter)] text-[clamp(3.75rem,16.5vw,4.35rem)] font-semibold leading-none tracking-tight text-white sm:text-[clamp(3.25rem,8.5vw,118px)]">
               <span className="relative inline-block">
-                30
-                <sup className="pointer-events-none absolute top-[0.22em] left-full ml-[0.03em] text-[0.4em] font-semibold leading-none">
-                  +
-                </sup>
+                33
               </span>
-              <span className="ml-[0.38em]">Years</span>
+              <span className="ml-[0.22em]">Years</span>
             </p>
 
             <p className="mt-3 font-[family-name:var(--font-fasthand)] text-[2.35rem] leading-none text-white/95 sm:text-[clamp(1.75rem,5.2vw,3.15rem)]">
@@ -910,7 +908,7 @@ export function AboutGroundUpSection({
             className="mx-auto flex w-full max-w-[92vw] flex-col items-center text-center"
           >
             <div>
-              <p className="text-center font-['Times_New_Roman',Times,serif] text-[clamp(1.95rem,7.5vw,80px)] leading-[1.2] font-normal text-white">
+              <p className="text-center font-['Times_New_Roman',Times,serif] text-[clamp(1.1rem,3.6vw,48px)] leading-[1.2] font-normal text-white">
                 <SplitLines lines={TODAY_LINES} desktopOnlyBreaks={false} />
               </p>
             </div>
@@ -994,7 +992,7 @@ export function AboutGroundUpSection({
                 in 1994.
               </p>
               <p>
-                What followed was a remarkable 30+ year chapter from managing
+                What followed was a remarkable 33 year chapter from managing
                 day-to-day hotel operations to becoming Executive Director of one of
                 eastern India&apos;s prominent hospitality groups.
               </p>
@@ -1007,10 +1005,10 @@ export function AboutGroundUpSection({
           </div>
           <figure className="mx-auto flex w-full max-w-[520px] flex-col items-end lg:mx-0 lg:justify-self-end">
             <Image
-              src="/images/about-ozen-card.webp"
-              alt="Team at OZEN Reserve Bolifushi"
-              width={754}
-              height={493}
+              src="/images/about-atmosphere-team-card.png"
+              alt="Dr. Souvagya Mohapatra and the Atmosphere Core team"
+              width={1354}
+              height={967}
               className="h-auto w-full"
               sizes="(max-width: 1024px) 90vw, 520px"
             />

@@ -10,12 +10,9 @@ export function ThirtyYearsSection() {
         <div className="flex flex-col items-center">
           <p className="whitespace-nowrap font-[family-name:var(--font-inter)] text-[clamp(3.75rem,16.5vw,4.35rem)] font-semibold leading-none tracking-tight text-white sm:text-[clamp(3.25rem,8.5vw,118px)]">
             <span className="relative inline-block">
-              30
-              <sup className="pointer-events-none absolute -top-[0.22em] left-full ml-[0.03em] text-[0.4em] font-semibold leading-none">
-                +
-              </sup>
+              33
             </span>
-            <span className="ml-[0.38em]">Years</span>
+            <span className="ml-[0.22em]">Years</span>
           </p>
           <p className="mt-3 font-[family-name:var(--font-fasthand)] text-[2.35rem] leading-none text-white/95 sm:text-[clamp(1.75rem,5.2vw,3.15rem)]">
             one defining chapter.
@@ -48,10 +45,12 @@ export function ThirtyYearsSection() {
             <br className="hidden lg:block" />
             and new opportunities.
           </p>
-          <p className="mt-16 text-center text-[clamp(1.35rem,6vw,50px)] leading-snug font-bold text-white lg:relative lg:left-1/2 lg:mt-24 lg:w-max lg:max-w-[92vw] lg:-translate-x-1/2">
+          <p className="mt-16 text-center text-[clamp(1.1rem,5vw,42px)] leading-snug font-bold text-white lg:relative lg:left-1/2 lg:mt-24 lg:w-max lg:max-w-[92vw] lg:-translate-x-1/2">
             Today, he serves as Managing Director
             <br />
-            – South Asia at Atmosphere Core.
+            – South Asia (Nepal, Bhutan, Sri Lanka, India)
+            <br />
+            at Atmosphere Core.
           </p>
           <Image
             src="/images/about-30-meeting.webp"
