@@ -35,9 +35,9 @@ export function ThirtyYearsSection() {
             a single property to twelve luxury hotels and resorts.
           </p>
           <p className="mt-16 font-['Times_New_Roman',Times,serif] text-[1.45rem] leading-[1.4] font-medium text-white/95 sm:text-[clamp(1.05rem,4.4vw,35px)] sm:leading-[1.45] lg:relative lg:left-1/2 lg:mt-24 lg:w-max lg:max-w-[92vw] lg:-translate-x-1/2">
-            In 2021, he began a new chapter as Managing Director – South Asia at
+            In 2021, he began a new chapter as Managing Director at
             <br className="hidden lg:block" />
-            Atmosphere Hotels &amp; Resorts, leading its expansion across India,
+            Atmosphere core, leading its expansion across India,
             <br className="hidden lg:block" />
             Nepal, Bhutan, and Sri Lanka. Today, he continues to shape the region&apos;s
             <br className="hidden lg:block" />

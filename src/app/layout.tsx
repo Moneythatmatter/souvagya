@@ -48,7 +48,7 @@ const openSans = Open_Sans({
 export const metadata: Metadata = {
   title: "Souvagya Mohapatra",
   description:
-    "Dr. Souvagya Mohapatra — Managing Director, South Asia. Hospitality leadership across four countries.",
+    "Dr. Souvagya Mohapatra — Managing Director, (India, Nepal, Bhutan and Sri Lanka). Hospitality leadership across four countries.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

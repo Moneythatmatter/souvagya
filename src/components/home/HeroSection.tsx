@@ -29,7 +29,7 @@ function IntroBlock({
       </p>
       <MeltyText
         as="h1"
-        text={["Dr. Souvagya", "Mohapatra"]}
+        text={["Managing", "Director"]}
         className="mt-2.5 w-full font-['Times_New_Roman',Times,serif] text-[clamp(3.438rem,6.7vw,6.75rem)] tracking-[-0.025em] text-[#111]"
         lineClassName="leading-[0.98] lg:leading-[0.98] lg:whitespace-nowrap"
         initialScaleX={1}
@@ -40,9 +40,7 @@ function IntroBlock({
           }`}
         style={{ color: accent }}
       >
-        Managing Director – South Asia (India, Nepal, Bhutan,
-        <br />
-        Sri Lanka) Atmosphere Core
+        Dr. Souvagya Mohapatra – (India, Nepal, Bhutan and Sri Lanka) Atmosphere Core
       </p>
     </div>
   );

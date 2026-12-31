@@ -57,15 +57,15 @@ const GROUND_UP_STATEMENT: TextSegment[] = [
 ];
 
 const CAREER_LINES: TextSegment[][] = [
-  [{ text: "Dr. Souvagya Mohapatra began his career with The Oberoi Group" }],
+  [{ text: "Managing Director Dr. Souvagya Mohapatra began his career with The Oberoi Group" }],
   [{ text: "before joining MAYFAIR Hotels & Resorts in 1994. Over 26 years, he" }],
   [{ text: "rose to Executive Director, contributing to the group's growth from" }],
   [{ text: "a single property to twelve luxury hotels and resorts." }],
 ];
 
 const ATMOSPHERE_LINES: TextSegment[][] = [
-  [{ text: "In 2021, he began a new chapter as Managing Director – South Asia at" }],
-  [{ text: "Atmosphere Hotels & Resorts, leading its expansion across India," }],
+  [{ text: "In 2021, he began a new chapter as Managing Director at" }],
+  [{ text: "Atmosphere core, leading its expansion across India," }],
   [{ text: "Nepal, Bhutan, and Sri Lanka. Today, he continues to shape the region's" }],
   [{ text: "luxury hospitality landscape through strategic growth, partnerships," }],
   [{ text: "and new opportunities." }],
@@ -73,7 +73,7 @@ const ATMOSPHERE_LINES: TextSegment[][] = [
 
 const TODAY_LINES: TextSegment[][] = [
   [{ text: "Today, he serves as Managing Director" }],
-  [{ text: "– South Asia (India, Nepal, Bhutan, Sri Lanka)" }],
+  [{ text: "– (India, Nepal, Bhutan, Sri Lanka)" }],
   [{ text: "at Atmosphere Core." }],
 ];
 
