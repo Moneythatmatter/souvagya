@@ -91,22 +91,69 @@ export function SpatialGallery({ photos }: SpatialGalleryProps) {
     return () => observer.disconnect();
   }, [reducedMotion]);
 
-  // Organic orbital angle offsets so cards feel hand-placed in 3D space.
+  // Organic orbital offsets; keep the ring crisp and collision-free when crowded.
   const slotConfigs = useMemo(
     () =>
       photos.map((photo, index) => {
-        const baseAngle = (index / photos.length) * Math.PI * 2 - Math.PI / 2;
-        const radiusJitter = 0.92 + ((index * 37) % 17) / 100;
+        const baseFraction = index / photos.length;
+        const radiusJitter =
+          photos.length > 10 ? 1 : 0.96 + ((index * 37) % 9) / 100;
         const floatPhase = index * 1.15;
         return {
           ...photo,
-          baseAngle,
+          baseFraction,
           radiusJitter,
           floatPhase,
         };
       }),
     [photos],
   );
+
+  // Precompute an arc-length lookup table so cards stay evenly spaced at left, right, top, and bottom.
+  const arcTable = useMemo(() => {
+    const isCompact = stageSize.width < 640;
+    const maxRx = Math.max(80, stageSize.width * 0.5 - (isCompact ? 48 : 74));
+    const maxRy = Math.max(100, stageSize.height * 0.5 - (isCompact ? 68 : 74));
+    const rx = Math.min(
+      isCompact ? stageSize.width * 0.37 : photos.length > 10 ? 560 : 390,
+      maxRx,
+    );
+    const ry = Math.min(
+      isCompact ? stageSize.height * 0.35 : photos.length > 10 ? 258 : 225,
+      maxRy,
+    );
+
+    const SAMPLES = 360;
+    const cumLen = new Float64Array(SAMPLES + 1);
+    let prevX = rx;
+    let prevY = 0;
+    for (let i = 1; i <= SAMPLES; i++) {
+      const a = (i / SAMPLES) * Math.PI * 2;
+      const x = Math.cos(a) * rx;
+      const y = Math.sin(a) * ry;
+      cumLen[i] = cumLen[i - 1] + Math.hypot(x - prevX, y - prevY);
+      prevX = x;
+      prevY = y;
+    }
+
+    const totalLen = cumLen[SAMPLES] || 1;
+    const thetaForFraction = (rawFrac: number) => {
+      const frac = ((rawFrac % 1) + 1) % 1;
+      const target = frac * totalLen;
+      let lo = 0;
+      let hi = SAMPLES;
+      while (lo < hi - 1) {
+        const mid = (lo + hi) >> 1;
+        if (cumLen[mid] < target) lo = mid;
+        else hi = mid;
+      }
+      const seg = cumLen[hi] - cumLen[lo] || 1;
+      const t = (target - cumLen[lo]) / seg;
+      return ((lo + t) / SAMPLES) * Math.PI * 2;
+    };
+
+    return { rx, ry, thetaForFraction };
+  }, [photos.length, stageSize.height, stageSize.width]);
 
   // Drive orbital rotation, inertia, gentle air-float, and depth scaling via rAF.
   useEffect(() => {
@@ -120,61 +167,43 @@ export function SpatialGallery({ photos }: SpatialGalleryProps) {
       const state = orbitRef.current;
 
       if (state.inView && state.spread < 0.999) {
-        state.spread += (1 - state.spread) * Math.min(1, dt * 5.2);
+        state.spread += (1 - state.spread) * Math.min(1, dt * 3.8);
       }
 
       if (!reducedMotion && !state.pointerDown) {
         state.angle += state.velocity * dt;
-        state.velocity *= Math.pow(0.08, dt);
-        if (Math.abs(state.velocity) < 0.002) {
+        state.velocity *= Math.pow(0.24, dt);
+        if (Math.abs(state.velocity) < 0.0015) {
           state.velocity = 0;
         }
       }
 
-      const isCompact = stageSize.width < 640;
-      const maxRx = Math.max(80, stageSize.width * 0.5 - (isCompact ? 46 : 72));
-      const maxRy = Math.max(
-        100,
-        stageSize.height * 0.5 - (isCompact ? 76 : 86),
-      );
-      const rx =
-        Math.min(
-          isCompact
-            ? stageSize.width * 0.35
-            : photos.length > 10
-              ? 460
-              : 390,
-          maxRx,
-        ) * state.spread;
-      const ry =
-        Math.min(
-          isCompact
-            ? stageSize.height * 0.33
-            : photos.length > 10
-              ? 240
-              : 225,
-          maxRy,
-        ) * state.spread;
+      const rx = arcTable.rx * state.spread;
+      const ry = arcTable.ry * state.spread;
+      const angleFrac = state.angle / (Math.PI * 2);
       const timeSec = now / 1000;
 
       slotConfigs.forEach((slot, index) => {
         const el = tileRefs.current[index];
         if (!el) return;
 
-        const theta = slot.baseAngle + state.angle;
+        // Start from 12 o'clock (-0.25 turn) and walk at uniform arc length.
+        const theta = arcTable.thetaForFraction(
+          slot.baseFraction - 0.25 + angleFrac,
+        );
         const x = Math.cos(theta) * rx * slot.radiusJitter;
         const y = Math.sin(theta) * ry * slot.radiusJitter;
 
         // Subtle continuous vertical bobbing when reduced motion is off.
         const bobY = reducedMotion
           ? 0
-          : Math.sin(timeSec * 1.35 + slot.floatPhase) * 6;
+          : Math.sin(timeSec * 1.15 + slot.floatPhase) * 4;
 
         // Pseudo-3D depth wave: frames lower/frontward appear closer with richer scale.
         const depth = Math.sin(theta + 0.75);
         const scale =
-          (0.86 + (depth + 1) * 0.11) * (0.65 + 0.35 * state.spread);
-        const opacity = (0.72 + (depth + 1) * 0.14) * state.spread;
+          (0.92 + (depth + 1) * 0.065) * (0.72 + 0.28 * state.spread);
+        const opacity = (0.82 + (depth + 1) * 0.09) * state.spread;
         const zIndex = Math.round(10 + (depth + 1) * 8);
 
         el.style.transform = `translate3d(calc(-50% + ${x.toFixed(2)}px), calc(-50% + ${(y + bobY).toFixed(2)}px), 0) scale(${scale.toFixed(3)})`;
@@ -187,7 +216,7 @@ export function SpatialGallery({ photos }: SpatialGalleryProps) {
 
     rafId = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(rafId);
-  }, [photos.length, reducedMotion, slotConfigs, stageSize.height, stageSize.width]);
+  }, [arcTable, reducedMotion, slotConfigs]);
 
   // Pointer drag rotation with movement threshold so clicks remain crisp.
   const handlePointerDown = useCallback(
@@ -259,14 +288,20 @@ export function SpatialGallery({ photos }: SpatialGalleryProps) {
 
     if (absX > absY && absX > 1) {
       e.preventDefault();
-      const impulse = e.deltaX * 0.0022;
-      orbitRef.current.angle += impulse;
-      orbitRef.current.velocity = impulse * 18;
+      const clampedX = Math.max(-90, Math.min(90, e.deltaX));
+      orbitRef.current.velocity = Math.max(
+        -1.15,
+        Math.min(1.15, orbitRef.current.velocity + clampedX * 0.0022),
+      );
       return;
     }
 
     if (absY > 1) {
-      orbitRef.current.velocity += e.deltaY * 0.0035;
+      const clampedY = Math.max(-90, Math.min(90, e.deltaY));
+      orbitRef.current.velocity = Math.max(
+        -1.15,
+        Math.min(1.15, orbitRef.current.velocity + clampedY * 0.0018),
+      );
     }
   }, []);
 
@@ -319,10 +354,10 @@ export function SpatialGallery({ photos }: SpatialGalleryProps) {
     const isCompact = stageSize.width < 640;
     const baseArea = isCompact
       ? photos.length > 10
-        ? 3800
+        ? 3400
         : 6200
       : photos.length > 10
-        ? 8800
+        ? 8200
         : 12800;
     const clampedAspect = Math.max(0.62, Math.min(1.85, aspect));
     const width = Math.round(Math.sqrt(baseArea * clampedAspect));
@@ -331,15 +366,15 @@ export function SpatialGallery({ photos }: SpatialGalleryProps) {
   };
 
   // Compute focal center frame dimensions bounded comfortably within the stage.
-  const centerMaxW = stageSize.width < 640 ? 185 : 300;
-  const centerMaxH = stageSize.width < 640 ? 220 : 320;
+  const centerMaxW = stageSize.width < 640 ? 190 : 340;
+  const centerMaxH = stageSize.width < 640 ? 220 : 340;
   const centerAspect = Math.max(0.62, Math.min(1.75, activePhoto.aspect));
   const rawCenterW = Math.round(Math.min(centerMaxW, centerMaxH * centerAspect));
   const rawCenterH = Math.round(rawCenterW / centerAspect);
 
   return (
     <>
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-[1440px]">
         <div
           ref={stageRef}
           onPointerDown={handlePointerDown}
@@ -347,7 +382,7 @@ export function SpatialGallery({ photos }: SpatialGalleryProps) {
           onPointerUp={endPointerDrag}
           onPointerCancel={endPointerDrag}
           onWheel={handleWheel}
-          className={`relative mx-auto h-[460px] w-full overflow-hidden rounded-3xl select-none touch-pan-y sm:h-[540px] lg:h-[620px] ${isDragging ? "cursor-grabbing" : "cursor-grab"
+          className={`relative mx-auto h-[460px] w-full overflow-hidden rounded-3xl select-none touch-pan-y sm:h-[580px] lg:h-[680px] ${isDragging ? "cursor-grabbing" : "cursor-grab"
             }`}
         >
           {/* Orbiting outer spatial frames */}
