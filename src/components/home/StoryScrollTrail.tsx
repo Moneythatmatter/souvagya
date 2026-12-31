@@ -26,43 +26,75 @@ export type TrailItem =
   | { kind: "img"; src: string; w: number; h: number; size: number; laneY?: number }
   | { kind: "block"; color: string; size: number; laneY?: number };
 
-// Phase 1: Clean full-bleed frames gliding in from the left edge below Beat 1 text.
+// Phase 1: Home Beat 1 trail (unique images + 4 certificates + 3 distinct celebrities).
 export const LEFT_TRAIL_ITEMS: TrailItem[] = [
-  { kind: "img", src: "/images/trailing-images/lead-mohan-yadav-bouquet.jpg", w: 1802, h: 1202, size: 255, laneY: 0.03 },
+  { kind: "img", src: "/images/new-images/Doorway.webp", w: 1086, h: 1448, size: 165, laneY: 0.03 },
   { kind: "img", src: "/images/recognition-cert-doctorate.webp", w: 211, h: 281, size: 170, laneY: 0.09 },
-  { kind: "img", src: "/images/trailing-images/lead-hotelier-2025-cover.jpg", w: 1200, h: 1638, size: 175, laneY: 0.14 },
+  { kind: "img", src: "/images/new-images/gallery-sachin-tendulkar.jpg", w: 1218, h: 1132, size: 220, laneY: 0.14 },
   { kind: "block", color: "#cc5500", size: 42, laneY: 0.12 },
-  { kind: "img", src: "/images/trailing-images/phil-leaders-conversation.jpg", w: 1600, h: 1067, size: 255, laneY: 0.06 },
+  { kind: "img", src: "/images/new-images/gallery-sri-sri-ravi-shankar.jpg", w: 1600, h: 1066, size: 245, laneY: 0.06 },
   { kind: "img", src: "/images/recognition-cert-hotelier.webp", w: 270, h: 193, size: 225, laneY: 0.13 },
-  { kind: "img", src: "/images/trailing-images/lead-colleague-laugh.jpg", w: 1086, h: 724, size: 240, laneY: 0.02 },
-  { kind: "img", src: "/images/trailing-images/lead-kadambini-cover.jpg", w: 1200, h: 1441, size: 175, laneY: 0.11 },
+  { kind: "img", src: "/images/trailing-images/20260123_145158.webp", w: 3000, h: 4000, size: 170, laneY: 0.11 },
   { kind: "img", src: "/images/recognition-cert-lifetime.webp", w: 177, h: 262, size: 135, laneY: 0.04 },
-  { kind: "img", src: "/images/trailing-images/phil-networking-portrait.jpg", w: 1600, h: 1067, size: 240, laneY: 0.05 },
+  { kind: "img", src: "/images/trailing-images/group-selfie-lighting.webp", w: 941, h: 1672, size: 145, laneY: 0.05 },
   { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0175.webp", w: 1280, h: 854, size: 255, laneY: 0.11 },
   { kind: "img", src: "/images/recognition-cert-poets.webp", w: 215, h: 300, size: 165, laneY: 0.08 },
-  { kind: "img", src: "/images/trailing-images/phil-jury-group-courtyard.jpg", w: 1600, h: 1067, size: 250, laneY: 0.04 },
-  { kind: "img", src: "/images/trailing-images/phil-ficci-odisha-panel.jpg", w: 1280, h: 854, size: 245, laneY: 0.15 },
+  { kind: "img", src: "/images/trailing-images/IMG-20191014-WA0380.webp", w: 1280, h: 959, size: 235, laneY: 0.04 },
   { kind: "img", src: "/images/trailing-images/IMG_5957 - Copy.webp", w: 6000, h: 4000, size: 255, laneY: 0.07 },
 ];
 
-// Phase 2: Smaller circular frames popping sequentially around the center text.
+// Recognition page Beat 1 trail (isolated: 4 certificates + unique doctorate shot + 3 distinct celebrities).
+export const RECOGNITION_LEFT_TRAIL_ITEMS: TrailItem[] = [
+  { kind: "img", src: "/images/trailing-images/1F2A9324.webp", w: 6000, h: 4000, size: 265, laneY: 0.03 },
+  { kind: "img", src: "/images/recognition-cert-doctorate.webp", w: 211, h: 281, size: 170, laneY: 0.09 },
+  { kind: "img", src: "/images/new-images/Doorway.webp", w: 1086, h: 1448, size: 165, laneY: 0.14 },
+  { kind: "block", color: "#cc5500", size: 42, laneY: 0.12 },
+  { kind: "img", src: "/images/new-images/gallery-dharmendra-pradhan-award.jpg", w: 1968, h: 1501, size: 245, laneY: 0.06 },
+  { kind: "img", src: "/images/recognition-cert-hotelier.webp", w: 270, h: 193, size: 225, laneY: 0.13 },
+  { kind: "img", src: "/images/new-images/IMG-20210711-WA0229.jpg.webp", w: 1024, h: 1280, size: 170, laneY: 0.04 },
+  { kind: "img", src: "/images/recognition-cert-lifetime.webp", w: 177, h: 262, size: 135, laneY: 0.08 },
+  { kind: "img", src: "/images/new-images/gallery-sri-sri-ravi-shankar.jpg", w: 1600, h: 1066, size: 245, laneY: 0.11 },
+  { kind: "img", src: "/images/recognition-cert-poets.webp", w: 215, h: 300, size: 165, laneY: 0.06 },
+];
+
+// Recognition page Beat 2 trail (isolated: unique portraits/awards + 3 distinct celebrities).
+export const BASE_RIGHT_TRAIL_ITEMS: TrailItem[] = [
+  { kind: "img", src: "/images/new-images/Meeting.webp", w: 1254, h: 1254, size: 205, laneY: 0.04 },
+  { kind: "img", src: "/images/new-images/IMG_3185 (1).JPG.webp", w: 3840, h: 5760, size: 165, laneY: 0.14 },
+  { kind: "block", color: "#cc5500", size: 42, laneY: 0.11 },
+  { kind: "img", src: "/images/new-images/gallery-amitabh-jaya-bachchan.jpg", w: 1600, h: 1142, size: 245, laneY: 0.07 },
+  { kind: "img", src: "/images/recognition-atal-award-2026.jpg", w: 720, h: 1280, size: 155, laneY: 0.02 },
+  { kind: "img", src: "/images/new-images/gallery-baba-ramdev.jpg", w: 1600, h: 1167, size: 240, laneY: 0.13 },
+  { kind: "img", src: "/images/new-images/gallery-celeb-guest-2.jpg", w: 1077, h: 1600, size: 160, laneY: 0.06 },
+];
+
+// Phase 2: Home orbital ring (isolated: unique frames + 3 distinct celebrities).
 export const RING_ITEMS: TrailItem[] = [
-  { kind: "img", src: "/images/trailing-images/DSC_8107 - Copy.webp", w: 6048, h: 4024, size: 118 },
+  { kind: "img", src: "/images/new-images/Meeting.webp", w: 1254, h: 1254, size: 106 },
   { kind: "block", color: "#d98a4e", size: 42 },
   { kind: "img", src: "/images/trailing-images/IMG-20200229-WA0290.webp", w: 720, h: 960, size: 88 },
-  { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0182.webp", w: 1280, h: 854, size: 110 },
-  { kind: "img", src: "/images/trailing-images/IMG-20260713-WA0166(1).webp", w: 905, h: 989, size: 86 },
+  { kind: "img", src: "/images/trailing-images/IMG-20260713-WA0166(1).webp", w: 905, h: 989, size: 90 },
   { kind: "block", color: "#cc5500", size: 32 },
   { kind: "img", src: "/images/trailing-images/three-person-selfie-lighting.webp", w: 940, h: 1673, size: 82 },
-  { kind: "img", src: "/images/trailing-images/IMG_6260.webp", w: 6000, h: 4000, size: 124 },
-  { kind: "img", src: "/images/trailing-images/IMG-20260827-WA0228.webp", w: 1202, h: 1600, size: 96 },
+  { kind: "img", src: "/images/new-images/gallery-shah-rukh-khan.jpg", w: 1549, h: 1986, size: 92 },
   { kind: "block", color: "#8c6d53", size: 38 },
-  { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0195.webp", w: 1280, h: 854, size: 108 },
-  { kind: "img", src: "/images/trailing-images/IMG-20191017-WA0235.webp", w: 1280, h: 854, size: 114 },
   { kind: "img", src: "/images/trailing-images/hotelier-india-cover-lighting.webp", w: 1141, h: 1378, size: 94 },
   { kind: "block", color: "#a67c52", size: 34 },
-  { kind: "img", src: "/images/trailing-images/IMG-20210822-WA0252.webp", w: 1024, h: 768, size: 116 },
   { kind: "img", src: "/images/trailing-images/IMG-20191017-WA0239.webp", w: 854, h: 1280, size: 82 },
+];
+
+// Leadership orbital ring (isolated: unique frames + 3 distinct celebrities).
+export const LEADERSHIP_RING_ITEMS: TrailItem[] = [
+  { kind: "img", src: "/images/new-images/gallery-amitabh-jaya-bachchan.jpg", w: 1600, h: 1142, size: 114 },
+  { kind: "block", color: "#d98a4e", size: 42 },
+  { kind: "img", src: "/images/new-images/gallery-dignitary-welcome.jpg", w: 1280, h: 959, size: 108 },
+  { kind: "img", src: "/images/new-images/gallery-tshering-tobgay.jpg", w: 1600, h: 1200, size: 112 },
+  { kind: "block", color: "#cc5500", size: 32 },
+  { kind: "img", src: "/images/new-images/gallery-evening-event.jpg", w: 1200, h: 1600, size: 86 },
+  { kind: "block", color: "#8c6d53", size: 38 },
+  { kind: "img", src: "/images/new-images/gallery-revanth-reddy.jpg", w: 460, h: 314, size: 104 },
+  { kind: "block", color: "#a67c52", size: 34 },
+  { kind: "img", src: "/images/new-images/gallery-celeb-guest-1.jpg", w: 980, h: 1600, size: 82 },
 ];
 
 const itemWidth = (size: number, desktopBonus = 0) =>

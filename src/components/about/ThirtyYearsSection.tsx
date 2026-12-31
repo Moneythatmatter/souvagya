@@ -48,7 +48,7 @@ export function ThirtyYearsSection() {
           <p className="mt-16 text-center text-[clamp(1.1rem,5vw,42px)] leading-snug font-bold text-white lg:relative lg:left-1/2 lg:mt-24 lg:w-max lg:max-w-[92vw] lg:-translate-x-1/2">
             Today, he serves as Managing Director
             <br />
-            – South Asia (Nepal, Bhutan, Sri Lanka, India)
+            – South Asia (India, Nepal, Bhutan, Sri Lanka)
             <br />
             at Atmosphere Core.
           </p>

@@ -4,14 +4,11 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
-import {
-  applySweepArcFrame,
-  LEFT_TRAIL_ITEMS,
-  RIGHT_TRAIL_ITEMS,
-} from "@/components/about/AboutPhilosophySection";
+import { applySweepArcFrame } from "@/components/about/AboutPhilosophySection";
 import {
   SplitJumpText,
   type TextSegment,
+  type TrailItem,
   TrailNode,
 } from "@/components/home/StoryScrollTrail";
 
@@ -20,12 +17,43 @@ gsap.registerPlugin(ScrollTrigger);
 const accent = "#cc5500";
 const BEAT_2_PROGRESS = 0.48;
 
+// Leadership page Beat 1 trail (isolated: unique lead-* & non-dup photos + 4 certificates + 3 distinct celebrities including CM Mohan Yadav).
+const LEADERSHIP_LEFT_TRAIL_ITEMS: TrailItem[] = [
+  { kind: "img", src: "/images/trailing-images/lead-mohan-yadav-bouquet.jpg", w: 1802, h: 1202, size: 255, laneY: 0.03 },
+  { kind: "img", src: "/images/recognition-cert-doctorate.webp", w: 211, h: 281, size: 170, laneY: 0.09 },
+  { kind: "img", src: "/images/trailing-images/lead-hotelier-2025-cover.jpg", w: 1200, h: 1638, size: 175, laneY: 0.14 },
+  { kind: "block", color: "#cc5500", size: 42, laneY: 0.12 },
+  { kind: "img", src: "/images/trailing-images/IMG-20191003-WA0278.webp", w: 1280, h: 960, size: 250, laneY: 0.06 },
+  { kind: "img", src: "/images/recognition-cert-hotelier.webp", w: 270, h: 193, size: 225, laneY: 0.13 },
+  { kind: "img", src: "/images/trailing-images/lead-colleague-laugh.jpg", w: 1086, h: 724, size: 240, laneY: 0.02 },
+  { kind: "img", src: "/images/trailing-images/lead-kadambini-cover.jpg", w: 1200, h: 1441, size: 175, laneY: 0.11 },
+  { kind: "img", src: "/images/recognition-cert-lifetime.webp", w: 177, h: 262, size: 135, laneY: 0.04 },
+  { kind: "img", src: "/images/new-images/gallery-shah-rukh-khan.jpg", w: 1549, h: 1986, size: 170, laneY: 0.05 },
+  { kind: "img", src: "/images/new-images/gallery-kapil-dev.jpg", w: 1600, h: 1200, size: 245, laneY: 0.11 },
+  { kind: "img", src: "/images/recognition-cert-poets.webp", w: 215, h: 300, size: 165, laneY: 0.08 },
+  { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0179.webp", w: 1280, h: 854, size: 245, laneY: 0.15 },
+];
+
+// Leadership page Beat 2 trail (isolated: unique lead-* & non-dup photos + 3 distinct celebrities including Chandrababu Naidu).
+const LEADERSHIP_RIGHT_TRAIL_ITEMS: TrailItem[] = [
+  { kind: "img", src: "/images/trailing-images/lead-chandrababu-memento.jpg", w: 1280, h: 853, size: 255, laneY: 0.04 },
+  { kind: "img", src: "/images/new-images/Doorway.webp", w: 1086, h: 1448, size: 165, laneY: 0.14 },
+  { kind: "block", color: "#cc5500", size: 42, laneY: 0.11 },
+  { kind: "img", src: "/images/new-images/gallery-sachin-tendulkar.jpg", w: 1218, h: 1132, size: 220, laneY: 0.07 },
+  { kind: "img", src: "/images/trailing-images/lead-evening-duo.jpg", w: 1280, h: 853, size: 240, laneY: 0.02 },
+  { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0195.webp", w: 1280, h: 854, size: 250, laneY: 0.13 },
+  { kind: "img", src: "/images/trailing-images/lead-dignitary-group.jpg", w: 1280, h: 960, size: 245, laneY: 0.12 },
+  { kind: "img", src: "/images/trailing-images/IMG-20260827-WA0228.webp", w: 1202, h: 1600, size: 165, laneY: 0.04 },
+  { kind: "img", src: "/images/trailing-images/IMG-20210822-WA0252.webp", w: 1024, h: 768, size: 240, laneY: 0.14 },
+  { kind: "img", src: "/images/trailing-images/IMG_6260.webp", w: 6000, h: 4000, size: 260, laneY: 0.08 },
+];
+
 const ROLE_LINE_1: TextSegment[] = [
   { text: "Managing Director – South Asia" },
 ];
 
 const ROLE_LINE_2: TextSegment[] = [
-  { text: "(Nepal, Bhutan, Sri Lanka, India)" },
+  { text: "(India, Nepal, Bhutan, Sri Lanka)" },
 ];
 
 const ROLE_LINE_3: TextSegment[] = [
@@ -194,7 +222,7 @@ export function LeadershipIntroSection() {
 
       // Beat 1 trail: left-to-right sweep across viewport
       leftEls.forEach((el, i) => {
-        const laneY = LEFT_TRAIL_ITEMS[i]?.laneY ?? 0.08;
+        const laneY = LEADERSHIP_LEFT_TRAIL_ITEMS[i]?.laneY ?? 0.08;
         const proxy = { p: 0 };
         tl.to(
           proxy,
@@ -219,7 +247,7 @@ export function LeadershipIntroSection() {
 
       // Beat 2 trail: right-to-left sweep across lower half after Beat 2 enters
       rightEls.forEach((el, i) => {
-        const laneY = RIGHT_TRAIL_ITEMS[i]?.laneY ?? 0.08;
+        const laneY = LEADERSHIP_RIGHT_TRAIL_ITEMS[i]?.laneY ?? 0.08;
         const proxy = { p: 0 };
         tl.to(
           proxy,
@@ -306,10 +334,10 @@ export function LeadershipIntroSection() {
       {/* Trailing frames (Beat 1 left -> right, Beat 2 right -> left) */}
       <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden motion-reduce:hidden">
         <div className="relative h-full w-full translate-y-[2svh] sm:-translate-y-[12svh]">
-          {LEFT_TRAIL_ITEMS.map((item, i) => (
+          {LEADERSHIP_LEFT_TRAIL_ITEMS.map((item, i) => (
             <TrailNode key={`lead-left-${i}`} item={item} attr="data-left-arc" />
           ))}
-          {RIGHT_TRAIL_ITEMS.map((item, i) => (
+          {LEADERSHIP_RIGHT_TRAIL_ITEMS.map((item, i) => (
             <TrailNode key={`lead-right-${i}`} item={item} attr="data-right-arc" />
           ))}
         </div>

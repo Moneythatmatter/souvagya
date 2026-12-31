@@ -138,10 +138,23 @@ export function SpatialGallery({ photos }: SpatialGalleryProps) {
         stageSize.height * 0.5 - (isCompact ? 76 : 86),
       );
       const rx =
-        Math.min(isCompact ? stageSize.width * 0.35 : 390, maxRx) * state.spread;
+        Math.min(
+          isCompact
+            ? stageSize.width * 0.35
+            : photos.length > 10
+              ? 460
+              : 390,
+          maxRx,
+        ) * state.spread;
       const ry =
-        Math.min(isCompact ? stageSize.height * 0.33 : 225, maxRy) *
-        state.spread;
+        Math.min(
+          isCompact
+            ? stageSize.height * 0.33
+            : photos.length > 10
+              ? 240
+              : 225,
+          maxRy,
+        ) * state.spread;
       const timeSec = now / 1000;
 
       slotConfigs.forEach((slot, index) => {
@@ -174,7 +187,7 @@ export function SpatialGallery({ photos }: SpatialGalleryProps) {
 
     rafId = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(rafId);
-  }, [reducedMotion, slotConfigs, stageSize.height, stageSize.width]);
+  }, [photos.length, reducedMotion, slotConfigs, stageSize.height, stageSize.width]);
 
   // Pointer drag rotation with movement threshold so clicks remain crisp.
   const handlePointerDown = useCallback(
@@ -304,7 +317,13 @@ export function SpatialGallery({ photos }: SpatialGalleryProps) {
   // Compute balanced orbital tile sizing preserving each photo's editorial aspect ratio.
   const getTileDimensions = (aspect: number) => {
     const isCompact = stageSize.width < 640;
-    const baseArea = isCompact ? 6200 : 12800;
+    const baseArea = isCompact
+      ? photos.length > 10
+        ? 3800
+        : 6200
+      : photos.length > 10
+        ? 8800
+        : 12800;
     const clampedAspect = Math.max(0.62, Math.min(1.85, aspect));
     const width = Math.round(Math.sqrt(baseArea * clampedAspect));
     const height = Math.round(width / clampedAspect);

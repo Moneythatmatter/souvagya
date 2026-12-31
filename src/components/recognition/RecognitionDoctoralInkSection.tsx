@@ -5,17 +5,15 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {
-  applySweepArcFrame,
-  LEFT_TRAIL_ITEMS,
-  RIGHT_TRAIL_ITEMS,
-} from "@/components/about/AboutPhilosophySection";
+import { applySweepArcFrame } from "@/components/about/AboutPhilosophySection";
 import {
   createInkBuffer,
   renderOrangeInkClouds,
 } from "@/components/about/orangeInkCanvas";
 import { LaurelBadge } from "@/components/home/LaurelBadge";
 import {
+  BASE_RIGHT_TRAIL_ITEMS as RIGHT_TRAIL_ITEMS,
+  RECOGNITION_LEFT_TRAIL_ITEMS as LEFT_TRAIL_ITEMS,
   SplitJumpText,
   type TextSegment,
   TrailNode,

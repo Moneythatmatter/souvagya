@@ -40,9 +40,9 @@ function IntroBlock({
           }`}
         style={{ color: accent }}
       >
-        Managing Director – South Asia (Nepal, Bhutan, Sri Lanka,
+        Managing Director – South Asia (India, Nepal, Bhutan,
         <br />
-        India) Atmosphere Core
+        Sri Lanka) Atmosphere Core
       </p>
     </div>
   );

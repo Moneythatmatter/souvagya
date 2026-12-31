@@ -6,7 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { AboutRegion } from "@/components/about/AboutCountriesSection";
 import {
-  RING_ITEMS,
+  LEADERSHIP_RING_ITEMS as RING_ITEMS,
   SplitJumpText,
   type TextSegment,
   TrailNode,

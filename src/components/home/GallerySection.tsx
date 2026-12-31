@@ -58,6 +58,60 @@ const photos: GalleryPhoto[] = [
     alt: "Dr. Souvagya Mohapatra with Shah Rukh Khan",
     aspect: 1549 / 1986,
   },
+  {
+    id: "sachin-tendulkar",
+    src: "/images/new-images/gallery-sachin-tendulkar.jpg",
+    alt: "Dr. Souvagya Mohapatra welcoming Sachin Tendulkar",
+    aspect: 1218 / 1132,
+  },
+  {
+    id: "kapil-dev",
+    src: "/images/new-images/gallery-kapil-dev.jpg",
+    alt: "Dr. Souvagya Mohapatra with Kapil Dev",
+    aspect: 1600 / 1200,
+  },
+  {
+    id: "baba-ramdev",
+    src: "/images/new-images/gallery-baba-ramdev.jpg",
+    alt: "Dr. Souvagya Mohapatra with Baba Ramdev",
+    aspect: 1600 / 1167,
+  },
+  {
+    id: "tshering-tobgay",
+    src: "/images/new-images/gallery-tshering-tobgay.jpg",
+    alt: "Dr. Souvagya Mohapatra presenting a memento to Bhutan Prime Minister Tshering Tobgay",
+    aspect: 1600 / 1200,
+  },
+  {
+    id: "mohan-charan-majhi",
+    src: "/images/new-images/gallery-mohan-charan-majhi.jpg",
+    alt: "Dr. Souvagya Mohapatra presenting a memento to Odisha Chief Minister Mohan Charan Majhi",
+    aspect: 1280 / 853,
+  },
+  {
+    id: "hemant-soren",
+    src: "/images/new-images/gallery-hemant-soren.jpg",
+    alt: "Dr. Souvagya Mohapatra with Jharkhand Chief Minister Hemant Soren",
+    aspect: 905 / 989,
+  },
+  {
+    id: "revanth-reddy",
+    src: "/images/new-images/gallery-revanth-reddy.jpg",
+    alt: "Dr. Souvagya Mohapatra with Telangana Chief Minister A. Revanth Reddy",
+    aspect: 460 / 314,
+  },
+  {
+    id: "celeb-guest-1",
+    src: "/images/new-images/gallery-celeb-guest-1.jpg",
+    alt: "Dr. Souvagya Mohapatra with a guest",
+    aspect: 980 / 1600,
+  },
+  {
+    id: "celeb-guest-2",
+    src: "/images/new-images/gallery-celeb-guest-2.jpg",
+    alt: "Dr. Souvagya Mohapatra with a guest at a resort",
+    aspect: 1077 / 1600,
+  },
 ];
 
 export function GallerySection() {

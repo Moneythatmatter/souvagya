@@ -20,7 +20,7 @@ import {
   applySweepArcFrame,
   PHILOSOPHY_BEAT_1,
   PHILOSOPHY_BEAT_2,
-  RIGHT_TRAIL_ITEMS,
+  ABOUT_RIGHT_TRAIL_ITEMS,
 } from "./AboutPhilosophySection";
 import { createInkBuffer, renderOrangeInkClouds } from "./orangeInkCanvas";
 
@@ -73,7 +73,7 @@ const ATMOSPHERE_LINES: TextSegment[][] = [
 
 const TODAY_LINES: TextSegment[][] = [
   [{ text: "Today, he serves as Managing Director" }],
-  [{ text: "– South Asia (Nepal, Bhutan, Sri Lanka, India)" }],
+  [{ text: "– South Asia (India, Nepal, Bhutan, Sri Lanka)" }],
   [{ text: "at Atmosphere Core." }],
 ];
 
@@ -544,7 +544,7 @@ export function AboutGroundUpSection({
 
       // Stage 0 (t(0) -> t(0.16)): Sweep right-to-left trailing photos across the lower half
       rightEls.forEach((el, i) => {
-        const laneY = RIGHT_TRAIL_ITEMS[i]?.laneY ?? 0.08;
+        const laneY = ABOUT_RIGHT_TRAIL_ITEMS[i]?.laneY ?? 0.08;
         const proxy = { p: 0 };
         tl.to(
           proxy,
@@ -739,7 +739,7 @@ export function AboutGroundUpSection({
             aria-hidden
           />
         </div>
-        {RIGHT_TRAIL_ITEMS.map((item, i) => (
+        {ABOUT_RIGHT_TRAIL_ITEMS.map((item, i) => (
           <TrailNode key={`right-trail-${i}`} item={item} attr="data-arc-right" />
         ))}
         <div
