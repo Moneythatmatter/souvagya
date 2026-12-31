@@ -52,6 +52,20 @@ const ACHIEVEMENTS = [
     ],
   },
   {
+    badge: "2026",
+    title: "Atal Bihari Vajpayee Leadership Award & Honorary Doctorate Ceremony",
+    body: "Invited to the 29 December 2026 ceremony in Guwahati, Assam, following his nomination for an honorary doctorate in Hospitality & Tourism.",
+    images: [
+      {
+        src: "/images/recognition-atal-award-2026.jpg",
+        alt: "Dr. Souvagya Mohapatra at the Atal Bihari Vajpayee Leadership Award & Honorary Doctorate Ceremony",
+        width: 720,
+        height: 1280,
+        className: "h-auto w-[250px] shadow-[0_20px_44px_rgba(0,0,0,0.18)]",
+      },
+    ],
+  },
+  {
     badge: "2019",
     title: "Excellence in Tourism & Hospitality",
     body: "Honorary Diploma presented at the 39th World Congress of Poets.",
@@ -83,22 +97,22 @@ const ACHIEVEMENTS = [
 
 const DOCTORATE_POLAROIDS = [
   {
-    src: "/images/recognition-podium.webp",
-    alt: "Doctoral ceremony at ICFAI University",
-    width: 541,
-    height: 537,
+    src: "/images/recognition-gown.webp",
+    alt: "Dr. Souvagya Mohapatra in academic regalia",
+    width: 573,
+    height: 550,
+  },
+  {
+    src: "/images/recognition-podium-award.png",
+    alt: "Dr. Souvagya Mohapatra receiving the Honorary Doctorate Award",
+    width: 572,
+    height: 550,
   },
   {
     src: "/images/recognition-certificate.webp",
     alt: "Receiving the doctoral certificate",
     width: 572,
     height: 490,
-  },
-  {
-    src: "/images/recognition-gown.webp",
-    alt: "Dr. Souvagya Mohapatra in academic regalia",
-    width: 573,
-    height: 550,
   },
 ] as const;
 
