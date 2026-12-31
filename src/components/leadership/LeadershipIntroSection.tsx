@@ -23,7 +23,7 @@ const LEADERSHIP_LEFT_TRAIL_ITEMS: TrailItem[] = [
   { kind: "img", src: "/images/recognition-cert-doctorate.webp", w: 211, h: 281, size: 170, laneY: 0.09 },
   { kind: "img", src: "/images/trailing-images/lead-hotelier-2025-cover.jpg", w: 1200, h: 1638, size: 175, laneY: 0.14 },
   { kind: "block", color: "#cc5500", size: 42, laneY: 0.12 },
-  { kind: "img", src: "/images/trailing-images/IMG-20191003-WA0278.webp", w: 1280, h: 960, size: 250, laneY: 0.06 },
+  { kind: "img", src: "/images/trailing-images/lead-atal-award-plaque-2026.jpg", w: 1086, h: 1448, size: 165, laneY: 0.06 },
   { kind: "img", src: "/images/recognition-cert-hotelier.webp", w: 270, h: 193, size: 225, laneY: 0.13 },
   { kind: "img", src: "/images/trailing-images/lead-colleague-laugh.jpg", w: 1086, h: 724, size: 240, laneY: 0.02 },
   { kind: "img", src: "/images/trailing-images/lead-kadambini-cover.jpg", w: 1200, h: 1441, size: 175, laneY: 0.11 },
