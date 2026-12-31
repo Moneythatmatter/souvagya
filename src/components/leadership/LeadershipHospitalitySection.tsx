@@ -578,7 +578,12 @@ export function LeadershipHospitalitySection({
       {/* Homepage-style circular orbital photo ring */}
       <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden motion-reduce:hidden">
         {RING_ITEMS.map((item, i) => (
-          <TrailNode key={`lead-ring-${i}`} item={item} attr="data-ring" />
+          <TrailNode
+            key={`lead-ring-${i}`}
+            item={item}
+            attr="data-ring"
+            desktopBonus={12}
+          />
         ))}
       </div>
 

@@ -28,14 +28,14 @@ export type TrailItem =
 
 // Phase 1: Clean full-bleed frames gliding in from the left edge below Beat 1 text.
 export const LEFT_TRAIL_ITEMS: TrailItem[] = [
-  { kind: "img", src: "/images/trailing-images/1F2A9324.webp", w: 6000, h: 4000, size: 265, laneY: 0.03 },
+  { kind: "img", src: "/images/trailing-images/lead-mohan-yadav-bouquet.jpg", w: 1802, h: 1202, size: 255, laneY: 0.03 },
   { kind: "img", src: "/images/recognition-cert-doctorate.webp", w: 211, h: 281, size: 170, laneY: 0.09 },
-  { kind: "img", src: "/images/trailing-images/hotelier-india-cover-lighting.webp", w: 1141, h: 1378, size: 175, laneY: 0.14 },
+  { kind: "img", src: "/images/trailing-images/lead-hotelier-2025-cover.jpg", w: 1200, h: 1638, size: 175, laneY: 0.14 },
   { kind: "block", color: "#cc5500", size: 42, laneY: 0.12 },
   { kind: "img", src: "/images/trailing-images/phil-leaders-conversation.jpg", w: 1600, h: 1067, size: 255, laneY: 0.06 },
   { kind: "img", src: "/images/recognition-cert-hotelier.webp", w: 270, h: 193, size: 225, laneY: 0.13 },
-  { kind: "img", src: "/images/trailing-images/IMG-20191017-WA0239.webp", w: 854, h: 1280, size: 165, laneY: 0.02 },
-  { kind: "img", src: "/images/trailing-images/20260123_145158.webp", w: 3000, h: 4000, size: 170, laneY: 0.11 },
+  { kind: "img", src: "/images/trailing-images/lead-colleague-laugh.jpg", w: 1086, h: 724, size: 240, laneY: 0.02 },
+  { kind: "img", src: "/images/trailing-images/lead-kadambini-cover.jpg", w: 1200, h: 1441, size: 175, laneY: 0.11 },
   { kind: "img", src: "/images/recognition-cert-lifetime.webp", w: 177, h: 262, size: 135, laneY: 0.04 },
   { kind: "img", src: "/images/trailing-images/phil-networking-portrait.jpg", w: 1600, h: 1067, size: 240, laneY: 0.05 },
   { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0175.webp", w: 1280, h: 854, size: 255, laneY: 0.11 },

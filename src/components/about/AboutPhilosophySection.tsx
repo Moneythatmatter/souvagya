@@ -31,14 +31,14 @@ export const PHILOSOPHY_BEAT_2: TextSegment[] = [
 
 // Beat 2 trail: images entering from the right edge and sweeping left
 export const RIGHT_TRAIL_ITEMS: TrailItem[] = [
-  { kind: "img", src: "/images/trailing-images/DSC_8107 - Copy.webp", w: 6048, h: 4024, size: 265, laneY: 0.04 },
+  { kind: "img", src: "/images/trailing-images/lead-chandrababu-memento.jpg", w: 1280, h: 853, size: 255, laneY: 0.04 },
   { kind: "img", src: "/images/trailing-images/trail-chandrababu-naidu-felicitation.jpg", w: 1600, h: 1067, size: 245, laneY: 0.14 },
   { kind: "block", color: "#cc5500", size: 42, laneY: 0.11 },
   { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0182.webp", w: 1280, h: 854, size: 245, laneY: 0.07 },
-  { kind: "img", src: "/images/trailing-images/IMG-20200229-WA0290.webp", w: 720, h: 960, size: 170, laneY: 0.02 },
+  { kind: "img", src: "/images/trailing-images/lead-evening-duo.jpg", w: 1280, h: 853, size: 240, laneY: 0.02 },
   { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0195.webp", w: 1280, h: 854, size: 250, laneY: 0.13 },
   { kind: "img", src: "/images/trailing-images/IMG-20260713-WA0166(1).webp", w: 905, h: 989, size: 195, laneY: 0.05 },
-  { kind: "img", src: "/images/trailing-images/IMG-20191017-WA0235.webp", w: 1280, h: 854, size: 245, laneY: 0.12 },
+  { kind: "img", src: "/images/trailing-images/lead-dignitary-group.jpg", w: 1280, h: 960, size: 245, laneY: 0.12 },
   { kind: "img", src: "/images/trailing-images/IMG-20260827-WA0228.webp", w: 1202, h: 1600, size: 165, laneY: 0.04 },
   { kind: "img", src: "/images/trailing-images/trail-atmosphere-core-debut.jpg", w: 1600, h: 1066, size: 255, laneY: 0.14 },
   { kind: "img", src: "/images/trailing-images/trail-esg-summit-2026-portrait.jpg", w: 1066, h: 1600, size: 170, laneY: 0.08 },

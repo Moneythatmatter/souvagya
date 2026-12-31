@@ -42,22 +42,22 @@ const FOCUS_AREAS = [
 
 const STORY_POLAROIDS = [
   {
-    src: "/images/leadership-polaroid-dinner-fixed.png",
-    alt: "Dinner with colleagues at a resort",
-    width: 572,
-    height: 537,
+    src: "/images/leadership-polaroid-jury-steps.png",
+    alt: "Dr. Souvagya Mohapatra with hospitality industry leaders on the steps",
+    width: 801,
+    height: 594,
   },
   {
-    src: "/images/leadership-polaroid-zen.webp",
-    alt: "Team beside the ZEN sign at a resort",
-    width: 572,
-    height: 490,
+    src: "/images/leadership-polaroid-hotelier-cover.png",
+    alt: "Hotelier India December 2023 Power-Packed Jury cover",
+    width: 652,
+    height: 777,
   },
   {
-    src: "/images/leadership-polaroid-garden-group.png",
-    alt: "Dr. Souvagya Mohapatra with colleagues at a resort",
-    width: 571,
-    height: 550,
+    src: "/images/leadership-polaroid-award-stage.png",
+    alt: "Dr. Souvagya Mohapatra receiving an award on stage",
+    width: 804,
+    height: 647,
   },
 ] as const;
 
