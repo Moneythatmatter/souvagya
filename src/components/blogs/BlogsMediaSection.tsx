@@ -52,7 +52,7 @@ const featuredStory: FeaturedStory = {
     "A profile of his career progression and leadership across South Asia.",
   ctaLabel: "Read story",
   href: "https://interviewtimes.net/managing-director-india-nepal-bhutan-sri-lanka-atmosphere-core/",
-  image: "/images/blogs-featured-colonnade.jpg",
+  image: "/images/blogs-featured-colonnade.webp",
   imageAlt:
     "Black-and-white view of a grand heritage hotel colonnade veranda lounge",
 };
@@ -64,7 +64,7 @@ const recognitionItems: RecognitionCard[] = [
     title: "Honorary Doctorate",
     ctaLabel: "View recognition",
     href: "https://www.prameyanews.com/odisha-hospitality-icon-souvagya-mohapatra-honored-with-phd-for-tourism-contributions",
-    image: "/images/blogs-recognition-doctorate-ceremony.jpg",
+    image: "/images/blogs-recognition-doctorate-ceremony.webp",
     imageAlt:
       "Dr. Souvagya Mohapatra receiving the Honorary Doctorate citation on stage",
     imagePosition: "object-[50%_18%]",
@@ -75,7 +75,7 @@ const recognitionItems: RecognitionCard[] = [
     title: "Hotelier India Power List 2023",
     ctaLabel: "View recognition",
     href: "https://www.hotelierindia.com/lists/power-list-2023-souvagya-mohapatra",
-    image: "/images/blogs-recognition-power-list.png",
+    image: "/images/blogs-recognition-power-list.webp",
     imageAlt: "Dr. Souvagya Mohapatra — Hotelier India Power List 2023",
     imagePosition: "object-[50%_15%]",
   },

@@ -60,16 +60,16 @@ export function RecognitionMediaPage() {
             </div>
           </section>
 
-          <section className="relative z-[2] flex justify-center bg-transparent px-4 pt-6 pb-12 sm:px-6 lg:px-10 lg:pt-8 lg:pb-16">
-            <StoryPortraitReveal>
-              <div className="relative aspect-[571/738] w-[min(86vw,calc(70svh*0.774),460px)] overflow-hidden">
+          <section className="relative z-[2] flex justify-center bg-transparent px-4 pt-4 pb-10 sm:px-6 lg:px-10 lg:pt-6 lg:pb-14">
+            <StoryPortraitReveal className="flex w-full justify-center">
+              <div className="relative aspect-[4/3] w-[min(92vw,calc(58svh*1.333),720px)] overflow-hidden">
                 <Image
-                  src="/images/recognition-hero.webp"
+                  src="/images/recognition/hero.webp"
                   alt="Dr. Souvagya Mohapatra receiving an award on stage"
                   fill
                   priority
-                  className="object-contain object-top"
-                  sizes="(max-width: 640px) 86vw, 460px"
+                  className="object-cover object-center"
+                  sizes="(max-width: 640px) 92vw, 720px"
                 />
               </div>
             </StoryPortraitReveal>

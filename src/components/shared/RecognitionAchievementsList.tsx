@@ -23,16 +23,37 @@ const ACHIEVEMENTS = [
     ],
   },
   {
-    badge: "2026",
-    title: "Atal Bihari Vajpayee Leadership Award & Honorary Doctorate Ceremony",
-    body: "Invited to the 29 December 2026 ceremony in Guwahati, Assam, following his nomination for an honorary doctorate in Hospitality & Tourism.",
+    badge: "HON.",
+    title: "Honorary Doctorate Award (Honoris Causa)",
+    body: "Conferred by Integrated Global University in recognition of his commitment and contributions to society.",
     images: [
       {
-        src: "/images/recognition-atal-award-2026.jpg",
+        src: "/images/recognition/honorary-doctorate.webp",
+        alt: "ICFAI University doctorate certificate",
+        width: 211,
+        height: 281,
+        className: "h-auto w-[280px] shadow-[0_18px_40px_rgba(0,0,0,0.18)]",
+      },
+    ],
+  },
+  {
+    badge: "2026",
+    title: "Bharat Ratna Atal Bihari Vajpayee Leadership Award 2026 – Memento & Certificate of Appreciation",
+    body: "Presented by Deendayal Upadhyaya Foundation in recognition of outstanding achievements, exceptional service and professional dedication.",
+    images: [
+      {
+        src: "/images/recognition/atal-bihari-vajpayee-award.webp",
         alt: "Dr. Souvagya Mohapatra at the Atal Bihari Vajpayee Leadership Award & Honorary Doctorate Ceremony",
         width: 720,
         height: 1280,
-        className: "h-auto w-[250px] shadow-[0_20px_44px_rgba(0,0,0,0.18)]",
+        className: "h-[320px] w-auto object-contain shadow-[0_20px_44px_rgba(0,0,0,0.18)]",
+      },
+      {
+        src: "/images/recognition/bharat-ratna.webp",
+        alt: "Honorary doctorate certificate",
+        width: 1086,
+        height: 1448,
+        className: "h-[320px] w-auto object-contain shadow-[0_20px_44px_rgba(0,0,0,0.18)]",
       },
     ],
   },
@@ -87,17 +108,15 @@ export function RecognitionAchievementsList() {
               onFocus={() => setHoveredAchievement(index)}
               onBlur={() => setHoveredAchievement(null)}
               tabIndex={0}
-              className={`flex cursor-pointer gap-4 rounded-xl border-t border-[#d0d0d0] px-3 py-4 transition-colors duration-200 focus:outline-none sm:gap-6 sm:px-4 sm:py-6 ${
-                index === 0 ? "border-t-0" : ""
-              } ${isActive ? "bg-white/65" : "hover:bg-white/50"}`}
+              className={`flex cursor-pointer gap-4 rounded-xl border-t border-[#d0d0d0] px-3 py-4 transition-colors duration-200 focus:outline-none sm:gap-6 sm:px-4 sm:py-6 ${index === 0 ? "border-t-0" : ""
+                } ${isActive ? "bg-white/65" : "hover:bg-white/50"}`}
             >
               <LaurelBadge label={item.badge} />
               <div className="pt-0.5">
                 <h3
                   data-gsap-reveal
-                  className={`text-[17px] font-semibold transition-colors duration-200 sm:text-xl ${
-                    isActive ? "text-[#cc5500]" : "text-[#111]"
-                  }`}
+                  className={`text-[17px] font-semibold transition-colors duration-200 sm:text-xl ${isActive ? "text-[#cc5500]" : "text-[#111]"
+                    }`}
                 >
                   {item.title}
                 </h3>
@@ -137,9 +156,8 @@ export function RecognitionAchievementsList() {
           alt=""
           width={2172}
           height={724}
-          className={`pointer-events-none absolute top-1/2 left-1/2 z-0 h-auto w-[135%] max-w-[620px] -translate-x-1/2 -translate-y-1/2 object-contain mix-blend-multiply transition-opacity duration-300 select-none ${
-            hoveredAchievement !== null ? "opacity-35" : "opacity-100"
-          }`}
+          className={`pointer-events-none absolute top-1/2 left-1/2 z-0 h-auto w-[135%] max-w-[620px] -translate-x-1/2 -translate-y-1/2 object-contain mix-blend-multiply transition-opacity duration-300 select-none ${hoveredAchievement !== null ? "opacity-35" : "opacity-100"
+            }`}
           sizes="620px"
           aria-hidden
         />

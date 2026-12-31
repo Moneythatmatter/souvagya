@@ -97,7 +97,7 @@ export function AboutPage() {
               />
               <div className="relative z-10 rotate-[1.2deg] bg-white p-2 shadow-[0_20px_50px_rgba(80,55,35,0.16)] sm:p-2.5">
                 <Image
-                  src="/images/about/world-congress-award.jpg"
+                  src="/images/about/world-congress-award.webp"
                   alt="Dr. Souvagya Mohapatra receiving an award at the 39th World Congress of Poets"
                   width={1280}
                   height={720}
@@ -112,7 +112,7 @@ export function AboutPage() {
           {/* Overwater resort lagoon illustration along the bottom */}
           <div className="mx-auto mt-6 w-full max-w-[1280px] sm:mt-8 lg:mt-4">
             <Image
-              src="/images/overwater-resort-engraving.png"
+              src="/images/overwater-resort-engraving.webp"
               alt=""
               width={2000}
               height={714}

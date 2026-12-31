@@ -190,7 +190,7 @@ export function JourneyNextChapterContent() {
         className="relative z-0 mt-6 flex justify-center sm:mt-8 lg:mt-0 lg:justify-end"
       >
         <Image
-          src="/images/background-image/journey/OZEN-Mansion-Kolkata-Engraving-HD (1).png"
+          src="/images/background-image/journey/OZEN-Mansion-Kolkata-Engraving-HD (1).webp"
           alt="OZEN City Hotel illustration"
           width={1774}
           height={887}

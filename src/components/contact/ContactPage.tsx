@@ -109,7 +109,7 @@ export function ContactPage() {
               {/* Desktop veranda artwork tucked cleanly in bottom-right corner */}
               <div className="pointer-events-none absolute right-[-16px] bottom-[-24px] z-0 hidden w-[590px] lg:block xl:right-[-20px] xl:bottom-[-32px] xl:w-[710px]">
                 <Image
-                  src="/images/contact-veranda-illustration.png"
+                  src="/images/contact-veranda-illustration.webp"
                   alt=""
                   width={1536}
                   height={1024}
@@ -123,7 +123,7 @@ export function ContactPage() {
               {/* Mobile & tablet artwork below Connect directly */}
               <div className="pointer-events-none relative z-0 mt-6 w-full max-w-[460px] self-end lg:hidden">
                 <Image
-                  src="/images/contact-veranda-illustration.png"
+                  src="/images/contact-veranda-illustration.webp"
                   alt=""
                   width={1536}
                   height={1024}

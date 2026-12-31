@@ -13,15 +13,32 @@ import {
 import { LaurelBadge } from "@/components/home/LaurelBadge";
 import {
   BASE_RIGHT_TRAIL_ITEMS as RIGHT_TRAIL_ITEMS,
-  RECOGNITION_LEFT_TRAIL_ITEMS as LEFT_TRAIL_ITEMS,
   SplitJumpText,
   type TextSegment,
+  type TrailItem,
   TrailNode,
 } from "@/components/home/StoryScrollTrail";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const accent = "#cc5500";
+
+const RECOGNITION_LEFT_TRAIL_ITEMS: TrailItem[] = [
+  { kind: "img", src: "/images/recognition-trailing-images/trailing-image1.webp", w: 1968, h: 2184, size: 190, laneY: 0.03 },
+  { kind: "img", src: "/images/recognition-trailing-images/trailing-image2.webp", w: 1280, h: 853, size: 250, laneY: 0.09 },
+  { kind: "img", src: "/images/recognition-trailing-images/trailing-image3.webp", w: 1968, h: 2184, size: 190, laneY: 0.14 },
+  { kind: "block", color: "#cc5500", size: 42, laneY: 0.12 },
+  { kind: "img", src: "/images/recognition-trailing-images/trailing-image4.webp", w: 1267, h: 1280, size: 210, laneY: 0.06 },
+  { kind: "img", src: "/images/recognition-trailing-images/trailing-image5.webp", w: 1600, h: 1167, size: 245, laneY: 0.13 },
+  { kind: "img", src: "/images/recognition-trailing-images/trailing-image6.webp", w: 1644, h: 2560, size: 165, laneY: 0.02 },
+  { kind: "img", src: "/images/recognition-trailing-images/trailing-image7.webp", w: 1600, h: 1200, size: 250, laneY: 0.11 },
+  { kind: "img", src: "/images/recognition-trailing-images/trailing-image8.webp", w: 1200, h: 1600, size: 175, laneY: 0.04 },
+  { kind: "img", src: "/images/recognition-trailing-images/trailing-image9.webp", w: 1600, h: 1200, size: 245, laneY: 0.05 },
+  { kind: "img", src: "/images/recognition-trailing-images/trailing-image10.webp", w: 1600, h: 1066, size: 250, laneY: 0.11 },
+  { kind: "img", src: "/images/recognition-trailing-images/trailing-image11.webp", w: 959, h: 1280, size: 175, laneY: 0.08 },
+  { kind: "img", src: "/images/recognition-trailing-images/trailing-image12.webp", w: 6000, h: 4000, size: 250, laneY: 0.04 },
+  { kind: "img", src: "/images/recognition-trailing-images/trailing-image13.webp", w: 6048, h: 4024, size: 245, laneY: 0.15 },
+];
 
 const HERO_SUB_SEGMENTS: TextSegment[] = [
   {
@@ -50,16 +67,37 @@ const ACHIEVEMENTS = [
     ],
   },
   {
-    badge: "2026",
-    title: "Atal Bihari Vajpayee Leadership Award & Honorary Doctorate Ceremony",
-    body: "Invited to the 29 December 2026 ceremony in Guwahati, Assam, following his nomination for an honorary doctorate in Hospitality & Tourism.",
+    badge: "HON.",
+    title: "Honorary Doctorate Award (Honoris Causa)",
+    body: "Conferred by Integrated Global University in recognition of his commitment and contributions to society.",
     images: [
       {
-        src: "/images/recognition-atal-award-2026.jpg",
+        src: "/images/recognition/honorary-doctorate.webp",
+        alt: "ICFAI University doctorate certificate",
+        width: 211,
+        height: 281,
+        className: "h-auto w-[280px] shadow-[0_18px_40px_rgba(0,0,0,0.18)]",
+      },
+    ],
+  },
+  {
+    badge: "2026",
+    title: "Bharat Ratna Atal Bihari Vajpayee Leadership Award 2026 – Memento & Certificate of Appreciation",
+    body: "Presented by Deendayal Upadhyaya Foundation in recognition of outstanding achievements, exceptional service and professional dedication.",
+    images: [
+      {
+        src: "/images/recognition/atal-bihari-vajpayee-award.webp",
         alt: "Dr. Souvagya Mohapatra at the Atal Bihari Vajpayee Leadership Award & Honorary Doctorate Ceremony",
         width: 720,
         height: 1280,
-        className: "h-auto w-[250px] shadow-[0_20px_44px_rgba(0,0,0,0.18)]",
+        className: "h-[320px] w-auto object-contain shadow-[0_20px_44px_rgba(0,0,0,0.18)]",
+      },
+      {
+        src: "/images/recognition/bharat-ratna.webp",
+        alt: "Honorary doctorate certificate",
+        width: 1086,
+        height: 1448,
+        className: "h-[320px] w-auto object-contain shadow-[0_20px_44px_rgba(0,0,0,0.18)]",
       },
     ],
   },
@@ -101,7 +139,7 @@ const DOCTORATE_POLAROIDS = [
     height: 550,
   },
   {
-    src: "/images/recognition-podium-award.png",
+    src: "/images/recognition-podium-award.webp",
     alt: "Dr. Souvagya Mohapatra receiving the Honorary Doctorate Award",
     width: 572,
     height: 550,
@@ -430,7 +468,7 @@ export function RecognitionDoctoralInkSection() {
       // Intro Beat 1 trail: left-to-right sweep on tablet/desktop
       if (!isMobile) {
         leftEls.forEach((el, i) => {
-          const laneY = LEFT_TRAIL_ITEMS[i]?.laneY ?? 0.08;
+          const laneY = RECOGNITION_LEFT_TRAIL_ITEMS[i]?.laneY ?? 0.08;
           const proxy = { p: 0 };
           tl.to(
             proxy,
@@ -558,7 +596,7 @@ export function RecognitionDoctoralInkSection() {
 
       {/* Trailing frames for Intro Beats 1 & 2 */}
       <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden motion-reduce:hidden">
-        {LEFT_TRAIL_ITEMS.map((item, i) => (
+        {RECOGNITION_LEFT_TRAIL_ITEMS.map((item, i) => (
           <TrailNode key={`rec-left-${i}`} item={item} attr="data-left-arc" />
         ))}
         {RIGHT_TRAIL_ITEMS.map((item, i) => (
@@ -777,9 +815,8 @@ export function RecognitionDoctoralInkSection() {
               alt=""
               width={2172}
               height={724}
-              className={`pointer-events-none absolute top-1/2 left-1/2 z-0 h-auto w-[135%] max-w-[620px] -translate-x-1/2 -translate-y-1/2 object-contain mix-blend-multiply transition-opacity duration-300 select-none ${
-                hoveredAchievement !== null ? "opacity-35" : "opacity-100"
-              }`}
+              className={`pointer-events-none absolute top-1/2 left-1/2 z-0 h-auto w-[135%] max-w-[620px] -translate-x-1/2 -translate-y-1/2 object-contain mix-blend-multiply transition-opacity duration-300 select-none ${hoveredAchievement !== null ? "opacity-35" : "opacity-100"
+                }`}
               sizes="620px"
               aria-hidden
             />

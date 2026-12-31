@@ -42,19 +42,19 @@ const FOCUS_AREAS = [
 
 const STORY_POLAROIDS = [
   {
-    src: "/images/leadership-polaroid-jury-steps.png",
+    src: "/images/leadership-polaroid-jury-steps.webp",
     alt: "Dr. Souvagya Mohapatra with hospitality industry leaders on the steps",
     width: 801,
     height: 594,
   },
   {
-    src: "/images/leadership-polaroid-hotelier-cover.png",
+    src: "/images/leadership-polaroid-hotelier-cover.webp",
     alt: "Hotelier India December 2023 Power-Packed Jury cover",
     width: 652,
     height: 777,
   },
   {
-    src: "/images/leadership-polaroid-award-stage.png",
+    src: "/images/leadership-polaroid-award-stage.webp",
     alt: "Dr. Souvagya Mohapatra receiving an award on stage",
     width: 804,
     height: 647,

@@ -793,7 +793,7 @@ export function AboutGroundUpSection({
             className="mx-auto flex w-full max-w-[260px] flex-col items-end will-change-transform sm:max-w-[380px] lg:mx-0 lg:max-w-[520px] lg:justify-self-end"
           >
             <Image
-              src="/images/about-atmosphere-team-card.png"
+              src="/images/about-atmosphere-team-card.webp"
               alt="Dr. Souvagya Mohapatra and the Atmosphere Core team"
               width={1354}
               height={967}
@@ -1005,7 +1005,7 @@ export function AboutGroundUpSection({
           </div>
           <figure className="mx-auto flex w-full max-w-[520px] flex-col items-end lg:mx-0 lg:justify-self-end">
             <Image
-              src="/images/about-atmosphere-team-card.png"
+              src="/images/about-atmosphere-team-card.webp"
               alt="Dr. Souvagya Mohapatra and the Atmosphere Core team"
               width={1354}
               height={967}

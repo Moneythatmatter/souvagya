@@ -58,7 +58,7 @@ export function BoardroomContent({
         className="relative mx-auto mt-4 w-full max-w-[560px] will-change-transform lg:mt-0 lg:justify-self-end"
       >
         <Image
-          src="/images/about-boardroom-family.png"
+          src="/images/about-boardroom-family.webp"
           alt="Dr. Souvagya Mohapatra with family on the terrace"
           width={1301}
           height={1012}

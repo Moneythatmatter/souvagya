@@ -117,7 +117,7 @@ export function LeadershipPage() {
           <div className="relative z-[2] flex w-full justify-center bg-transparent px-4 pt-6 pb-8 sm:pt-8 sm:pb-10">
             <div className="relative aspect-[4/3] w-[min(78vw,440px)] overflow-hidden sm:aspect-[16/11] sm:w-[min(70vw,480px)]">
               <Image
-                src="/images/leadership/Screenshot_20260828_091634_Photos.jpg"
+                src="/images/leadership/Screenshot_20260828_091634_Photos.webp"
                 alt="Dr. Souvagya Mohapatra"
                 fill
                 priority
@@ -151,7 +151,7 @@ export function LeadershipPage() {
           className="relative z-20 flex min-h-[100svh] flex-col justify-center overflow-hidden bg-white px-6 pt-14 pb-28 sm:pt-20 sm:pb-36 lg:px-10 lg:pt-28 lg:pb-44 motion-reduce:min-h-0 motion-reduce:py-16 lg:motion-reduce:pb-44"
         >
           <Image
-            src="/images/overwater-resort-engraving.png"
+            src="/images/overwater-resort-engraving.webp"
             alt=""
             width={2000}
             height={714}

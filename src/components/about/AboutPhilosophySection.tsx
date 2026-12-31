@@ -29,30 +29,30 @@ export const PHILOSOPHY_BEAT_2: TextSegment[] = [
 
 // About page Beat 1 trail (isolated: 4 unique phil-* photos + 4 certificates + 3 distinct celebrities).
 const ABOUT_LEFT_TRAIL_ITEMS: TrailItem[] = [
-  { kind: "img", src: "/images/new-images/gallery-amitabh-jaya-bachchan.jpg", w: 1600, h: 1142, size: 245, laneY: 0.03 },
+  { kind: "img", src: "/images/new-images/gallery-amitabh-jaya-bachchan.webp", w: 1600, h: 1142, size: 245, laneY: 0.03 },
   { kind: "img", src: "/images/recognition-cert-doctorate.webp", w: 211, h: 281, size: 170, laneY: 0.09 },
-  { kind: "img", src: "/images/new-images/gallery-baba-ramdev.jpg", w: 1600, h: 1167, size: 240, laneY: 0.14 },
+  { kind: "img", src: "/images/new-images/gallery-baba-ramdev.webp", w: 1600, h: 1167, size: 240, laneY: 0.14 },
   { kind: "block", color: "#cc5500", size: 42, laneY: 0.12 },
-  { kind: "img", src: "/images/trailing-images/phil-leaders-conversation.jpg", w: 1600, h: 1067, size: 255, laneY: 0.06 },
+  { kind: "img", src: "/images/trailing-images/phil-leaders-conversation.webp", w: 1600, h: 1067, size: 255, laneY: 0.06 },
   { kind: "img", src: "/images/recognition-cert-hotelier.webp", w: 270, h: 193, size: 225, laneY: 0.13 },
-  { kind: "img", src: "/images/new-images/gallery-dharmendra-pradhan-award.jpg", w: 1968, h: 1501, size: 245, laneY: 0.02 },
+  { kind: "img", src: "/images/new-images/gallery-dharmendra-pradhan-award.webp", w: 1968, h: 1501, size: 245, laneY: 0.02 },
   { kind: "img", src: "/images/recognition-cert-lifetime.webp", w: 177, h: 262, size: 135, laneY: 0.04 },
-  { kind: "img", src: "/images/trailing-images/phil-networking-portrait.jpg", w: 1600, h: 1067, size: 240, laneY: 0.05 },
+  { kind: "img", src: "/images/trailing-images/phil-networking-portrait.webp", w: 1600, h: 1067, size: 240, laneY: 0.05 },
   { kind: "img", src: "/images/recognition-cert-poets.webp", w: 215, h: 300, size: 165, laneY: 0.08 },
-  { kind: "img", src: "/images/trailing-images/phil-jury-group-courtyard.jpg", w: 1600, h: 1067, size: 250, laneY: 0.04 },
-  { kind: "img", src: "/images/trailing-images/phil-ficci-odisha-panel.jpg", w: 1280, h: 854, size: 245, laneY: 0.15 },
+  { kind: "img", src: "/images/trailing-images/phil-jury-group-courtyard.webp", w: 1600, h: 1067, size: 250, laneY: 0.04 },
+  { kind: "img", src: "/images/trailing-images/phil-ficci-odisha-panel.webp", w: 1280, h: 854, size: 245, laneY: 0.15 },
 ];
 
 // About page Beat 2 trail (isolated: unique trail-* & non-dup photos + 3 distinct celebrities including Chandrababu Naidu).
 export const ABOUT_RIGHT_TRAIL_ITEMS: TrailItem[] = [
   { kind: "img", src: "/images/new-images/Meeting.webp", w: 1254, h: 1254, size: 205, laneY: 0.04 },
-  { kind: "img", src: "/images/trailing-images/trail-chandrababu-naidu-felicitation.jpg", w: 1600, h: 1067, size: 245, laneY: 0.14 },
+  { kind: "img", src: "/images/trailing-images/trail-chandrababu-naidu-felicitation.webp", w: 1600, h: 1067, size: 245, laneY: 0.14 },
   { kind: "block", color: "#cc5500", size: 42, laneY: 0.11 },
   { kind: "img", src: "/images/trailing-images/IMG-20191015-WA0182.webp", w: 1280, h: 854, size: 245, laneY: 0.07 },
-  { kind: "img", src: "/images/new-images/gallery-mohan-charan-majhi.jpg", w: 1280, h: 853, size: 245, laneY: 0.02 },
+  { kind: "img", src: "/images/new-images/gallery-mohan-charan-majhi.webp", w: 1280, h: 853, size: 245, laneY: 0.02 },
   { kind: "img", src: "/images/trailing-images/IMG-20191017-WA0235.webp", w: 1280, h: 854, size: 245, laneY: 0.12 },
-  { kind: "img", src: "/images/trailing-images/trail-atmosphere-core-debut.jpg", w: 1600, h: 1066, size: 255, laneY: 0.14 },
-  { kind: "img", src: "/images/trailing-images/trail-esg-summit-2026-portrait.jpg", w: 1066, h: 1600, size: 170, laneY: 0.08 },
+  { kind: "img", src: "/images/trailing-images/trail-atmosphere-core-debut.webp", w: 1600, h: 1066, size: 255, laneY: 0.14 },
+  { kind: "img", src: "/images/trailing-images/trail-esg-summit-2026-portrait.webp", w: 1066, h: 1600, size: 170, laneY: 0.08 },
 ];
 
 export function applySweepArcFrame(
