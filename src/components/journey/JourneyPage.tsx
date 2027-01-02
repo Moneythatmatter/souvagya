@@ -74,11 +74,25 @@ function buildCornerPath(dots: Point[], start?: Point) {
 
 const earlyChapters = [
   {
-    marker: "1994-1997",
+    marker: "1993–1994",
     title: "The first chapter",
+    place: "THE OBEROI GROUP",
+    body: "Early training in luxury hospitality—learning service discipline, attention to detail, and the standards that define guest experience.",
+    caption: "the first chapter",
+    tilt: "left" as const,
+    image: "/images/home-journey-1993-oberoi.jpg",
+    imageAlt: "Classic luxury heritage hotel facade",
+    imageWidth: 1248,
+    imageHeight: 832,
+    captionRotate: -8,
+    framed: true,
+  },
+  {
+    marker: "1994-1997",
+    title: "Where the journey took root",
     place: "MAYFAIR ROULKELA",
     body: "Hotel operations laid the foundation: understanding the guest, supporting the team, and learning how a hotel works.",
-    caption: "the first chapter",
+    caption: "where the journey took root",
     tilt: "left" as const,
     image: "/images/journey-rourkela-polaroid.webp",
     imageAlt: "MAYFAIR Rourkela entrance",
@@ -101,7 +115,7 @@ const earlyChapters = [
   },
   {
     marker: "1998–1999",
-    title: "Nostalgic Atmosphere",
+    title: "Nostalgic atmosphere",
     place: "MAYFAIR ROULKELA",
     body: "Greater responsibility brought a closer understanding of people, service, and everyday hotel performance.",
     caption: "nostalgic atmosphere",

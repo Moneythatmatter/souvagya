@@ -96,7 +96,7 @@ export function JourneyDoctorateContent() {
             className="mt-3 text-[15px] font-semibold sm:mt-4 sm:text-[17px]"
             style={{ color: accent }}
           >
-            Doctorate in Philosophy in Hospitality and Tourism
+            Honorary Doctorate of Philosophy in Hospitality and Tourism
           </p>
 
           <div
@@ -109,7 +109,7 @@ export function JourneyDoctorateContent() {
               aria-hidden
             />
             <p className="font-[family-name:var(--font-open-sans)] text-[14.5px] leading-[1.6] text-[#4a433d] sm:text-[16.5px]">
-              Conferred a Doctorate in Philosophy in Hospitality and Tourism for
+              Conferred an Honorary Doctorate of Philosophy in Hospitality and Tourism for
               his contributions to the industry.
             </p>
           </div>

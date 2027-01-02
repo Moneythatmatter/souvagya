@@ -156,7 +156,7 @@ const MOMENT_LINE_1: TextSegment[] = [{ text: "A lifetime in hospitality." }];
 const MOMENT_LINE_2: TextSegment[] = [{ text: "A doctoral recognition." }];
 const CONFERRED_SEGMENTS: TextSegment[] = [
   {
-    text: "In November 2025, Dr. Souvagya Mohapatra was conferred a Doctorate in Philosophy (Ph.D.) in Hospitality and Tourism.",
+    text: "In November 2025, Dr. Souvagya Mohapatra was conferred an Honorary Doctorate of Philosophy (Ph.D.) in Hospitality and Tourism.",
   },
 ];
 

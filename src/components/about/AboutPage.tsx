@@ -173,7 +173,7 @@ export function AboutPage() {
                   Not the end of it.
                 </h2>
                 <p className="mt-3 text-[17px] font-semibold text-[#cc5500] lg:mt-6 lg:text-[22px]">
-                  Doctorate in Philosophy in Hospitality and Tourism
+                  Honorary Doctorate of Philosophy in Hospitality and Tourism
                 </p>
                 <div className="mt-3 max-w-2xl space-y-4 text-[clamp(0.95rem,1.45vw,20px)] leading-relaxed text-[#6a6a6a] lg:mt-6">
                   <p>
