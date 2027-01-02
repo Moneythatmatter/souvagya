@@ -22,7 +22,7 @@ function IntroBlock({
         } ${className}`}
     >
       <p
-        className={`text-[18px] font-semibold leading-none text-[#222] lg:text-[19px] ${centered ? "mt-2" : ""
+        className={`font-['Times_New_Roman',Times,serif] text-[19px] font-semibold leading-none text-[#1f1e1d] lg:text-[22px] ${centered ? "mt-2" : ""
           }`}
       >
         Hello, I&apos;m
@@ -30,18 +30,28 @@ function IntroBlock({
       <MeltyText
         as="h1"
         text={["Managing", "Director"]}
-        className="mt-2.5 w-full font-['Times_New_Roman',Times,serif] text-[clamp(3.438rem,6.7vw,6.75rem)] tracking-[-0.025em] text-[#111]"
-        lineClassName="leading-[0.98] lg:leading-[0.98] lg:whitespace-nowrap"
+        className="mt-2.5 w-full font-['Times_New_Roman',Times,serif] text-[clamp(3.6rem,7.2vw,7.1rem)] tracking-[-0.025em] text-[#111]"
+        lineClassName="leading-[0.94] lg:leading-[0.94] lg:whitespace-nowrap"
         initialScaleX={1}
         initialScaleY={1.12}
       />
-      <p
-        className={`hero-copy-rise w-full text-[15px] font-medium leading-[1.5] lg:mt-4 lg:text-[18.5px] lg:leading-[1.5] ${centered ? "mt-3" : ""
+      <div
+        className={`hero-copy-rise w-full font-['Times_New_Roman',Times,serif] ${centered ? "mt-3" : "mt-4 lg:mt-5"
           }`}
-        style={{ color: accent }}
       >
-        Dr. Souvagya Mohapatra – (India, Nepal, Bhutan and Sri Lanka) Atmosphere Core
-      </p>
+        <p
+          className="text-[clamp(1.45rem,2.4vw,2.2rem)] font-semibold leading-[1.18] tracking-[-0.01em]"
+          style={{ color: accent }}
+        >
+          Dr. Souvagya Mohapatra
+        </p>
+        <p className="mt-1 text-[clamp(1.1rem,1.65vw,1.45rem)] font-normal leading-[1.3] text-[#2c2b29]">
+          Atmosphere Core
+        </p>
+        <p className="mt-0.5 text-[clamp(1rem,1.45vw,1.28rem)] font-normal leading-[1.3] text-[#363535]">
+          (India, Nepal, Bhutan and Sri Lanka)
+        </p>
+      </div>
     </div>
   );
 }
